@@ -1,0 +1,17 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< dev.ferryman.fixtures:spring-boot-green >---------------
+[INFO] Building spring-boot-green 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- versions:2.25.3:display-parent-updates (default-cli) @ spring-boot-green ---
+[INFO] The parent project is the latest version
+[INFO] The parent project is the latest version:
+[INFO]   org.springframework.boot:spring-boot-starter-parent ......... 4.2.0
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.749 s
+[INFO] Finished at: 2026-12-01T21:47:09Z
+[INFO] ------------------------------------------------------------------------
