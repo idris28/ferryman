@@ -1,0 +1,43 @@
+package dev.ferryman;
+
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Model.CommandSpec;
+import picocli.CommandLine.ParameterException;
+import picocli.CommandLine.Spec;
+
+/**
+ * Entry point of the {@code ferryman} command line tool.
+ */
+@Command(
+        name = "ferryman",
+        mixinStandardHelpOptions = true,
+        versionProvider = Ferryman.VersionProvider.class,
+        description = "Upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.1.")
+public final class Ferryman implements Runnable {
+
+    @Spec
+    CommandSpec spec;
+
+    public static void main(String[] args) {
+        System.exit(newCommandLine().execute(args));
+    }
+
+    /** Builds the command line with all subcommands wired to their real dependencies. */
+    public static CommandLine newCommandLine() {
+        return new CommandLine(new Ferryman());
+    }
+
+    @Override
+    public void run() {
+        throw new ParameterException(spec.commandLine(), "Missing required subcommand");
+    }
+
+    static final class VersionProvider implements CommandLine.IVersionProvider {
+        @Override
+        public String[] getVersion() {
+            String version = Ferryman.class.getPackage().getImplementationVersion();
+            return new String[] {"ferryman " + (version == null ? "dev" : version)};
+        }
+    }
+}
