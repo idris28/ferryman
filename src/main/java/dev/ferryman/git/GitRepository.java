@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * A git repository on the host. Git is not a build, so it runs on the host rather than in the sandbox.
@@ -93,9 +94,20 @@ public final class GitRepository {
         return new GitRepository(git, target);
     }
 
-    /** Stages everything and commits it; returns the new commit hash. */
-    public String commitAll(String message, String authorName, String authorEmail) {
-        check(List.of("add", "--all"));
+    /**
+     * Stages all changes except paths matching {@code excludedGlobs} (e.g. {@code **}{@code /target/**}) and
+     * commits them.
+     *
+     * @return the new commit hash, or empty when there was nothing to commit
+     */
+    public Optional<String> commitAll(
+            String message, String authorName, String authorEmail, List<String> excludedGlobs) {
+        List<String> add = new ArrayList<>(List.of("add", "--all", "--", "."));
+        excludedGlobs.forEach(glob -> add.add(":(exclude,glob)" + glob));
+        check(add);
+        if (git(List.of("diff", "--cached", "--quiet")).exitCode() == 0) {
+            return Optional.empty();
+        }
         List<String> commit = new ArrayList<>(List.of(
                 "-c", "user.name=" + authorName,
                 "-c", "user.email=" + authorEmail,
@@ -104,7 +116,7 @@ public final class GitRepository {
         if (!result.succeeded()) {
             throw new GitException("git commit failed:\n" + result.stderr().strip() + result.stdout().strip());
         }
-        return head();
+        return Optional.of(head());
     }
 
     /** {@code git diff --numstat} between two commits. */

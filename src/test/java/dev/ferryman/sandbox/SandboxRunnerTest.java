@@ -72,6 +72,19 @@ class SandboxRunnerTest {
     }
 
     @Test
+    void mountsExtraFoldersReadOnlyAtTheirOwnPath() {
+        SandboxRunner runner = new SandboxRunner(SandboxConfig.defaults(), new SandboxImage(SandboxConfig.defaults(), ""));
+        Path gitDir = Path.of("/Users/someone/My Drive/petclinic/.git");
+
+        List<String> command = runner.dockerRunCommand("img", "c", project, List.of(gitDir), MVN);
+
+        String joined = String.join(" ", command);
+        assertThat(command).contains(
+                "type=bind,source=/Users/someone/My Drive/petclinic/.git,target=/Users/someone/My Drive/petclinic/.git,readonly");
+        assertThat(joined.indexOf("readonly")).isLessThan(joined.indexOf(" img "));
+    }
+
+    @Test
     void quotesMountSourcesContainingCommasOrQuotes() {
         assertThat(SandboxRunner.csvField("source=/a b")).isEqualTo("source=/a b");
         assertThat(SandboxRunner.csvField("source=/a,b")).isEqualTo("\"source=/a,b\"");

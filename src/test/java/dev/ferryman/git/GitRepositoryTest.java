@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -117,7 +118,9 @@ class GitRepositoryTest {
         Files.writeString(folder.resolve("pom.xml"), "<project>\n  <version>4.2.0</version>\n</project>\n");
         Files.writeString(folder.resolve("NEW.md"), "new\n");
 
-        String commit = repo.commitAll("Stage 1: OpenRewrite recipe\n\nDetails.", "Ferryman", "ferryman@example.com");
+        String commit = repo.commitAll(
+                        "Stage 1: OpenRewrite recipe\n\nDetails.", "Ferryman", "ferryman@example.com", List.of())
+                .orElseThrow();
 
         assertThat(commit).isEqualTo(repo.head()).isNotEqualTo(before);
         assertThat(git(folder, "log", "-1", "--format=%an <%ae>|%s|%b").strip())
@@ -127,11 +130,35 @@ class GitRepositoryTest {
     }
 
     @Test
+    void leavesExcludedPathsOutOfTheCommit() throws IOException {
+        // A project that forgot to ignore target/: build output must not be committed.
+        Files.writeString(folder.resolve(".gitignore"), "");
+        Files.createDirectories(folder.resolve("core/target/classes"));
+        Files.writeString(folder.resolve("core/target/classes/App.class"), "x");
+        Files.writeString(folder.resolve("pom.xml"), "<project>changed</project>\n");
+
+        String commit = repo.commitAll("change", "Ferryman", "ferryman@example.com", List.of("**/target/**"))
+                .orElseThrow();
+
+        assertThat(git(folder, "show", "--name-only", "--format=", commit).lines())
+                .containsExactlyInAnyOrder(".gitignore", "pom.xml");
+        assertThat(repo.uncommittedChanges()).containsExactly("?? core/target/classes/App.class");
+    }
+
+    @Test
+    void commitsNothingWhenNothingChanged() {
+        String before = repo.head();
+
+        assertThat(repo.commitAll("nothing", "Ferryman", "ferryman@example.com", List.of())).isEmpty();
+        assertThat(repo.head()).isEqualTo(before);
+    }
+
+    @Test
     void reportsDiffStatsBetweenCommits() throws IOException {
         String before = repo.head();
         Files.writeString(folder.resolve("pom.xml"), "<project>\n  <version>4.2.0</version>\n</project>\n");
         Files.writeString(folder.resolve("NEW.md"), "a\nb\n");
-        String after = repo.commitAll("change", "Ferryman", "ferryman@example.com");
+        String after = repo.commitAll("change", "Ferryman", "ferryman@example.com", List.of()).orElseThrow();
 
         DiffStats stats = repo.diffStats(before, after);
 

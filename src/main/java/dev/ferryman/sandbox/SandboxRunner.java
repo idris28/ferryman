@@ -43,7 +43,16 @@ public final class SandboxRunner {
      * @throws SandboxException when Docker is unavailable or fails before the command runs
      */
     public SandboxResult run(Path project, List<String> command, Duration timeout) {
+        return run(project, List.of(), command, timeout);
+    }
+
+    /**
+     * Like {@link #run(Path, List, Duration)}, and also mounts each of {@code readOnlyMounts} read-only at its
+     * own host path, e.g. the main repository's {@code .git} folder that a worktree's {@code .git} file points to.
+     */
+    public SandboxResult run(Path project, List<Path> readOnlyMounts, List<String> command, Duration timeout) {
         Objects.requireNonNull(project, "project");
+        Objects.requireNonNull(readOnlyMounts, "readOnlyMounts");
         if (command.isEmpty()) {
             throw new IllegalArgumentException("command must not be empty");
         }
@@ -53,7 +62,7 @@ public final class SandboxRunner {
 
         String imageName = image.ensureBuilt();
         String containerName = "ferryman-" + UUID.randomUUID();
-        List<String> dockerRun = dockerRunCommand(imageName, containerName, project, command);
+        List<String> dockerRun = dockerRunCommand(imageName, containerName, project, readOnlyMounts, command);
 
         ProcessResult output = DockerCli.run(dockerRun, null, timeout, () -> kill(containerName));
 
@@ -65,6 +74,11 @@ public final class SandboxRunner {
     }
 
     List<String> dockerRunCommand(String imageName, String containerName, Path project, List<String> command) {
+        return dockerRunCommand(imageName, containerName, project, List.of(), command);
+    }
+
+    List<String> dockerRunCommand(
+            String imageName, String containerName, Path project, List<Path> readOnlyMounts, List<String> command) {
         String source = project.toAbsolutePath().normalize().toString();
         List<String> args = new ArrayList<>(List.of(
                 config.docker(), "run",
@@ -79,9 +93,13 @@ public final class SandboxRunner {
                 "--cap-drop", "ALL",
                 "--security-opt", "no-new-privileges",
                 "--mount", "type=bind," + csvField("source=" + source) + ",target=" + WORKDIR,
-                "--mount", "type=volume,source=" + config.cacheVolume() + ",target=" + CACHE_DIR,
-                "--workdir", WORKDIR,
-                imageName));
+                "--mount", "type=volume,source=" + config.cacheVolume() + ",target=" + CACHE_DIR));
+        for (Path mount : readOnlyMounts) {
+            String path = mount.toAbsolutePath().normalize().toString();
+            args.addAll(List.of(
+                    "--mount", "type=bind," + csvField("source=" + path) + "," + csvField("target=" + path) + ",readonly"));
+        }
+        args.addAll(List.of("--workdir", WORKDIR, imageName));
         args.addAll(command);
         return args;
     }
