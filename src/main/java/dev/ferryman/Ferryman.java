@@ -1,5 +1,6 @@
 package dev.ferryman;
 
+import dev.ferryman.cli.RunCommand;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
@@ -25,7 +26,7 @@ public final class Ferryman implements Runnable {
 
     /** Builds the command line with all subcommands wired to their real dependencies. */
     public static CommandLine newCommandLine() {
-        return new CommandLine(new Ferryman());
+        return new CommandLine(new Ferryman()).addSubcommand(new RunCommand());
     }
 
     @Override

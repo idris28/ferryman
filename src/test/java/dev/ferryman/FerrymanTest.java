@@ -32,6 +32,11 @@ class FerrymanTest {
     }
 
     @Test
+    void registersTheRunSubcommand() {
+        assertThat(Ferryman.newCommandLine().getSubcommands()).containsKey("run");
+    }
+
+    @Test
     void failsWithUsageErrorWhenNoSubcommandIsGiven() {
         assertThat(execute()).isEqualTo(CommandLine.ExitCode.USAGE);
         assertThat(err.toString()).contains("Missing required subcommand");
