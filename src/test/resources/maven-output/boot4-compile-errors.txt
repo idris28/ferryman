@@ -1,0 +1,56 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------< dev.ferryman.fixtures:boot4-compile-errors >-------------
+[INFO] Building boot4-compile-errors 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ boot4-compile-errors ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ boot4-compile-errors ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ boot4-compile-errors ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ boot4-compile-errors ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /work/src/test/java/demo/DemoApplicationTests.java:[8,50] package org.springframework.boot.test.mock.mockito does not exist
+[ERROR] /work/src/test/java/demo/GreetingServiceTests.java:[9,50] package org.springframework.boot.test.mock.mockito does not exist
+[ERROR] /work/src/test/java/demo/DemoApplicationTests.java:[13,6] cannot find symbol
+  symbol:   class MockBean
+  location: class demo.DemoApplicationTests
+[ERROR] /work/src/test/java/demo/GreetingServiceTests.java:[14,6] cannot find symbol
+  symbol:   class MockBean
+  location: class demo.GreetingServiceTests
+[INFO] 4 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.383 s
+[INFO] Finished at: 2026-12-01T22:10:10Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project boot4-compile-errors: Compilation failure: Compilation failure: 
+[ERROR] /work/src/test/java/demo/DemoApplicationTests.java:[8,50] package org.springframework.boot.test.mock.mockito does not exist
+[ERROR] /work/src/test/java/demo/GreetingServiceTests.java:[9,50] package org.springframework.boot.test.mock.mockito does not exist
+[ERROR] /work/src/test/java/demo/DemoApplicationTests.java:[13,6] cannot find symbol
+[ERROR]   symbol:   class MockBean
+[ERROR]   location: class demo.DemoApplicationTests
+[ERROR] /work/src/test/java/demo/GreetingServiceTests.java:[14,6] cannot find symbol
+[ERROR]   symbol:   class MockBean
+[ERROR]   location: class demo.GreetingServiceTests
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
