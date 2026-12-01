@@ -1,0 +1,47 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< dev.ferryman.fixtures:spring-boot-green >---------------
+[INFO] Building spring-boot-green 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:run (default-cli) > process-test-classes @ spring-boot-green >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ spring-boot-green ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ spring-boot-green ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ spring-boot-green ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ spring-boot-green ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] <<< rewrite:6.46.1:run (default-cli) < process-test-classes @ spring-boot-green <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:run (default-cli) @ spring-boot-green ---
+[INFO] Using active recipe(s) [org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0]
+[INFO] Using active styles(s) []
+[INFO] Validating active recipes...
+[WARNING] Thread[#36,JGit-FileStoreAttributeReader-1,5,main]: got smaller file timestamp on /work (/run/host_mark/private), /work/.git: 2026-12-01T21:46:37Z < 2026-12-01T21:46:37.85374735Z. Aborting measurement at resolution PT0.14625265S.
+[INFO] Project [spring-boot-green] Resolving Poms...
+[INFO] Project [spring-boot-green] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to pom.xml by:
+[WARNING]     org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5
+[WARNING]         org.openrewrite.maven.UpgradeParentVersion
+[WARNING]         org.openrewrite.maven.UpgradeParentVersion: {groupId=org.springframework.boot, artifactId=spring-boot-starter-parent, newVersion=4.0.x}
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 10m
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  29.006 s
+[INFO] Finished at: 2026-12-01T21:46:46Z
+[INFO] ------------------------------------------------------------------------

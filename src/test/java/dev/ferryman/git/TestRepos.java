@@ -28,6 +28,29 @@ public final class TestRepos {
         return folder;
     }
 
+    /** A repository on branch {@code main} whose one commit holds a copy of {@code fixture}. */
+    public static Path fromFixture(Path fixture, Path folder) throws IOException {
+        Files.createDirectories(folder);
+        try (var paths = Files.walk(fixture)) {
+            for (Path path : (Iterable<Path>) paths::iterator) {
+                Path target = folder.resolve(fixture.relativize(path).toString());
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(target);
+                } else {
+                    Files.copy(path, target);
+                }
+            }
+        }
+        Files.writeString(folder.resolve(".gitignore"), "target/\n");
+        git(folder, "init", "--quiet", "--initial-branch=main");
+        git(folder, "config", "user.name", "Test User");
+        git(folder, "config", "user.email", "test@example.com");
+        git(folder, "config", "commit.gpgSign", "false");
+        git(folder, "add", "--all");
+        git(folder, "commit", "--quiet", "--message", "Initial commit");
+        return folder;
+    }
+
     public static String git(Path folder, String... args) {
         List<String> command = new ArrayList<>(List.of("git", "-c", "core.hooksPath=/dev/null"));
         command.addAll(List.of(args));

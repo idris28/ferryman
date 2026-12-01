@@ -1,0 +1,255 @@
+package dev.ferryman.rewrite;
+
+import static dev.ferryman.git.TestRepos.git;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import dev.ferryman.git.DiffStats;
+import dev.ferryman.git.TestRepos;
+import dev.ferryman.maven.PomParent;
+import dev.ferryman.sandbox.FakeDocker;
+import dev.ferryman.sandbox.SandboxConfig;
+import dev.ferryman.sandbox.SandboxRunner;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class OpenRewriteStageTest {
+
+    private static final Path FIXTURE = Path.of("src/test/projects/spring-boot-green");
+
+    @TempDir
+    Path tempDir;
+
+    private Path project;
+    private Path recorded;
+
+    @BeforeEach
+    void setUp() throws IOException, URISyntaxException {
+        project = TestRepos.fromFixture(FIXTURE, tempDir.resolve("My Drive/demo")).toRealPath();
+        recorded = Path.of(getClass().getResource("/stage1-output/rewrite-run.txt").toURI()).getParent();
+    }
+
+    /**
+     * A fake docker whose "run" finds the project mounted at /work and does to its pom what the real recipe and
+     * versions plugin did when the output in src/test/resources/stage1-output was recorded.
+     */
+    private FakeDocker docker(String onRecipe) throws IOException {
+        String run = """
+                src=""
+                for a in "$@"; do
+                  case "$a" in
+                    type=bind,source=*,target=/work) src="${a#type=bind,source=}"; src="${src%%,target=/work}" ;;
+                  esac
+                done
+                case "$*" in
+                  *rewrite-maven-plugin*) %s ;;
+                  *display-parent-updates*)
+                    if grep -q '<version>4.2.0</version>' "$src/pom.xml"; then cat '%s/display-parent-updates-latest.txt';
+                    else cat '%s/display-parent-updates.txt'; fi ;;
+                  *update-parent*)
+                    sed -i.bak 's#<version>4.0.10</version>#<version>4.2.0</version>#' "$src/pom.xml" && rm "$src/pom.xml.bak"
+                    cat '%s/update-parent.txt' ;;
+                esac
+                """.formatted(onRecipe, recorded, recorded, recorded);
+        return FakeDocker.withRun(Files.createDirectories(tempDir.resolve("docker")), run);
+    }
+
+    private String recipeBumpsParentTo4010() {
+        return "sed -i.bak 's#<version>3.5.6</version>#<version>4.0.10</version>#' \"$src/pom.xml\" && rm \"$src/pom.xml.bak\"; "
+                + "cat '" + recorded + "/rewrite-run.txt'";
+    }
+
+    private OpenRewriteStage stage(FakeDocker docker) {
+        return new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults().withDocker(docker.executable())));
+    }
+
+    // --- commands
+
+    @Test
+    void runsThePinnedRecipeWithoutTouchingGradleFiles() {
+        assertThat(OpenRewriteStage.recipeCommand()).containsExactly(
+                "mvn", "-B", "-ntp", "-U",
+                "org.openrewrite.maven:rewrite-maven-plugin:6.46.1:run",
+                "-Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-spring:6.37.1",
+                "-Drewrite.activeRecipes=org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0",
+                "-Drewrite.exclusions=*.gradle,*.gradle.kts,**/*.gradle,**/*.gradle.kts,gradle/**,**/gradle/**,"
+                        + "gradlew,gradlew.bat,**/gradlew,**/gradlew.bat");
+    }
+
+    @Test
+    void checksAndUpdatesTheParentWithThePinnedVersionsPlugin() {
+        assertThat(OpenRewriteStage.displayParentUpdatesCommand()).containsExactly(
+                "mvn", "-B", "-ntp", "org.codehaus.mojo:versions-maven-plugin:2.25.3:display-parent-updates",
+                "-DallowMajorUpdates=false");
+        assertThat(OpenRewriteStage.updateParentCommand("4.2.0")).containsExactly(
+                "mvn", "-B", "-ntp", "org.codehaus.mojo:versions-maven-plugin:2.25.3:update-parent",
+                "-DparentVersion=[4.2.0]", "-DgenerateBackupPoms=false");
+    }
+
+    // --- prepare
+
+    @Test
+    void preparesAWorktreeNextToTheRepository() throws IOException {
+        RecipeStagePlan plan = stage(docker("exit 0")).prepare(project);
+
+        assertThat(plan.repository().root()).isEqualTo(project);
+        assertThat(plan.projectPath()).isEqualTo(Path.of(""));
+        assertThat(plan.worktreeFolder()).isEqualTo(project.resolveSibling("demo-ferryman"));
+        assertThat(plan.branch()).isEqualTo("ferryman/boot4");
+        assertThat(plan.worktreeFolder()).doesNotExist();
+    }
+
+    @Test
+    void supportsAProjectInASubfolderOfTheRepository() throws IOException {
+        Path repo = TestRepos.create(tempDir.resolve("mono")).toRealPath();
+        Path sub = Files.createDirectories(repo.resolve("services/api"));
+        Files.writeString(sub.resolve("pom.xml"), "<project/>");
+        git(repo, "add", "--all");
+        git(repo, "commit", "--quiet", "-m", "api");
+
+        RecipeStagePlan plan = stage(docker("exit 0")).prepare(sub);
+
+        assertThat(plan.projectPath()).isEqualTo(Path.of("services/api"));
+        assertThat(plan.worktreeFolder()).isEqualTo(repo.resolveSibling("mono-ferryman"));
+    }
+
+    @Test
+    void refusesAFolderThatIsNotAGitRepository() throws IOException {
+        Path plain = Files.createDirectories(tempDir.resolve("plain"));
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(plain))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessageContaining("not inside a git repository");
+    }
+
+    @Test
+    void refusesADirtyWorkingTree() throws IOException {
+        Files.writeString(project.resolve("pom.xml"), "<project>edited</project>");
+        Files.writeString(project.resolve("scratch.txt"), "x");
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessageContaining("uncommitted changes")
+                .hasMessageContaining(" M pom.xml")
+                .hasMessageContaining("?? scratch.txt");
+    }
+
+    @Test
+    void refusesWhenTheBranchAlreadyExists() throws IOException {
+        git(project, "branch", "ferryman/boot4");
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessageContaining("Branch ferryman/boot4 already exists");
+    }
+
+    @Test
+    void refusesWhenTheWorktreeFolderAlreadyExists() throws IOException {
+        Files.createDirectories(project.resolveSibling("demo-ferryman"));
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessageContaining("demo-ferryman already exists");
+    }
+
+    // --- run
+
+    @Test
+    void appliesTheRecipeBumpsTheParentAndCommitsOnTheNewBranch() throws IOException {
+        String originalHead = git(project, "rev-parse", "HEAD").strip();
+        String originalPom = Files.readString(project.resolve("pom.xml"));
+        FakeDocker docker = docker(recipeBumpsParentTo4010());
+        OpenRewriteStage stage = stage(docker);
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isTrue();
+        Path worktree = project.resolveSibling("demo-ferryman");
+        assertThat(result.worktree()).isEqualTo(worktree);
+        assertThat(result.baseCommit()).isEqualTo(originalHead);
+        assertThat(PomParent.read(worktree.resolve("pom.xml"))).map(PomParent::version).contains("4.2.0");
+        assertThat(result.diff().files()).containsExactly(new DiffStats.FileChange("pom.xml", 1, 1, false));
+        assertThat(result.log()).contains(
+                "Parent spring-boot-starter-parent 3.5.6 -> 4.0.10 (recipe)",
+                "Parent spring-boot-starter-parent 4.0.10 -> 4.2.0 (org.codehaus.mojo:versions-maven-plugin:2.25.3)");
+
+        String commit = result.commit().orElseThrow();
+        assertThat(git(worktree, "rev-parse", "HEAD").strip()).isEqualTo(commit);
+        assertThat(git(worktree, "rev-parse", "HEAD~1").strip()).isEqualTo(originalHead);
+        assertThat(git(worktree, "log", "-1", "--format=%an <%ae>%n%B"))
+                .startsWith("Ferryman <ferryman@users.noreply.github.com>\nStage 1: OpenRewrite recipe\n\n")
+                .contains("Recipe: org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0")
+                .contains("rewrite-spring:6.37.1")
+                .contains("3.5.6 -> 4.0.10 (recipe)")
+                .contains("4.0.10 -> 4.2.0");
+
+        // The user's checkout is untouched.
+        assertThat(git(project, "rev-parse", "HEAD").strip()).isEqualTo(originalHead);
+        assertThat(git(project, "branch", "--show-current").strip()).isEqualTo("main");
+        assertThat(Files.readString(project.resolve("pom.xml"))).isEqualTo(originalPom);
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+    }
+
+    @Test
+    void mountsTheMainGitFolderReadOnlyForEveryStep() throws IOException {
+        FakeDocker docker = docker(recipeBumpsParentTo4010());
+        OpenRewriteStage stage = stage(docker);
+
+        stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        String gitDir = project.resolve(".git").toString();
+        List<String> runs = docker.calls().stream().filter(call -> call.startsWith("run ")).toList();
+        // recipe, display-parent-updates, update-parent
+        assertThat(runs).hasSize(3);
+        assertThat(runs).allSatisfy(call -> assertThat(call)
+                .contains("type=bind,source=" + project.resolveSibling("demo-ferryman") + ",target=/work")
+                .contains("type=bind,source=" + gitDir + ",target=" + gitDir + ",readonly"));
+    }
+
+    @Test
+    void leavesTheWorktreeAndCommitsNothingWhenTheRecipeFails() throws IOException {
+        OpenRewriteStage stage = stage(docker("echo '[ERROR] Recipe(s) not found'; exit 1"));
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isFalse();
+        assertThat(result.failedStep()).isEqualTo("OpenRewrite recipe");
+        assertThat(result.failedOutput()).contains("Recipe(s) not found");
+        assertThat(result.commit()).isEmpty();
+        assertThat(result.worktree()).exists();
+        assertThat(git(result.worktree(), "rev-parse", "HEAD").strip()).isEqualTo(result.baseCommit());
+    }
+
+    @Test
+    void skipsTheParentBumpWhenTheRecipeDidNotReach4() throws IOException {
+        FakeDocker docker = docker("cat '" + recorded + "/rewrite-run.txt'");
+        OpenRewriteStage stage = stage(docker);
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isTrue();
+        assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("left the parent at 3.5.6"));
+        assertThat(result.commit()).isEmpty();
+        assertThat(result.log()).last().asString().contains("Nothing to commit");
+        assertThat(docker.calls()).noneMatch(call -> call.contains("versions-maven-plugin"));
+    }
+
+    @Test
+    void skipsTheParentBumpForProjectsWithoutTheSpringBootParent() throws IOException {
+        Path plain = TestRepos.fromFixture(Path.of("src/test/projects/red-tests"), tempDir.resolve("plain")).toRealPath();
+        FakeDocker docker = docker("echo 'nothing to do'");
+        OpenRewriteStage stage = stage(docker);
+
+        RecipeStageResult result = stage.run(stage.prepare(plain), Duration.ofMinutes(1));
+
+        assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("Parent bump skipped"));
+        assertThat(docker.calls()).noneMatch(call -> call.contains("display-parent-updates"));
+    }
+}
