@@ -1,0 +1,167 @@
+package dev.ferryman.git;
+
+import dev.ferryman.process.ProcessException;
+import dev.ferryman.process.ProcessResult;
+import dev.ferryman.process.ProcessRunner;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * A git repository on the host. Git is not a build, so it runs on the host rather than in the sandbox.
+ *
+ * <p>Every command disables hooks and signing: hooks are code from the target project and must not run
+ * on the host, and a signing prompt would hang the run.
+ */
+public final class GitRepository {
+
+    private static final Duration TIMEOUT = Duration.ofMinutes(2);
+
+    private final String git;
+    private final Path root;
+
+    private GitRepository(String git, Path root) {
+        this.git = git;
+        this.root = root;
+    }
+
+    /** Opens the repository containing {@code folder}. */
+    public static GitRepository open(Path folder) {
+        return open("git", folder);
+    }
+
+    static GitRepository open(String git, Path folder) {
+        Path absolute = folder.toAbsolutePath().normalize();
+        if (!Files.isDirectory(absolute)) {
+            throw new GitException("Not a folder: " + absolute);
+        }
+        ProcessResult result = run(git, absolute, List.of("rev-parse", "--show-toplevel"));
+        if (!result.succeeded()) {
+            throw new GitException(absolute + " is not inside a git repository");
+        }
+        return new GitRepository(git, Path.of(result.stdout().strip()));
+    }
+
+    /** Top-level folder of the working tree. */
+    public Path root() {
+        return root;
+    }
+
+    /** The {@code .git} folder shared by all worktrees of this repository. */
+    public Path commonGitDir() {
+        return Path.of(check(List.of("rev-parse", "--path-format=absolute", "--git-common-dir")).strip());
+    }
+
+    /** {@code git status --porcelain} lines, including untracked (but not ignored) files. Empty when clean. */
+    public List<String> uncommittedChanges() {
+        return check(List.of("status", "--porcelain=v1", "--untracked-files=all")).lines()
+                .filter(line -> !line.isBlank())
+                .toList();
+    }
+
+    public boolean branchExists(String branch) {
+        ProcessResult result = git(List.of("rev-parse", "--verify", "--quiet", "refs/heads/" + branch));
+        return result.succeeded();
+    }
+
+    /** Full hash of HEAD. Fails in a repository without commits. */
+    public String head() {
+        ProcessResult result = git(List.of("rev-parse", "--verify", "HEAD"));
+        if (!result.succeeded()) {
+            throw new GitException(root + " has no commits yet");
+        }
+        return result.stdout().strip();
+    }
+
+    /** Name of the checked-out branch, or {@code null} when HEAD is detached. */
+    public String currentBranch() {
+        ProcessResult result = git(List.of("symbolic-ref", "--quiet", "--short", "HEAD"));
+        return result.succeeded() ? result.stdout().strip() : null;
+    }
+
+    /**
+     * Creates {@code branch} at HEAD, checked out in a new worktree at {@code folder}. This repository's own
+     * working tree and branch are left alone.
+     */
+    public GitRepository addWorktree(Path folder, String branch) {
+        Path target = folder.toAbsolutePath().normalize();
+        check(List.of("worktree", "add", "-b", branch, target.toString(), "HEAD"));
+        return new GitRepository(git, target);
+    }
+
+    /** Stages everything and commits it; returns the new commit hash. */
+    public String commitAll(String message, String authorName, String authorEmail) {
+        check(List.of("add", "--all"));
+        List<String> commit = new ArrayList<>(List.of(
+                "-c", "user.name=" + authorName,
+                "-c", "user.email=" + authorEmail,
+                "commit", "--no-verify", "--quiet", "--file=-"));
+        ProcessResult result = run(git, root, prefixed(commit), message);
+        if (!result.succeeded()) {
+            throw new GitException("git commit failed:\n" + result.stderr().strip() + result.stdout().strip());
+        }
+        return head();
+    }
+
+    /** {@code git diff --numstat} between two commits. */
+    public DiffStats diffStats(String from, String to) {
+        return DiffStats.parseNumstat(check(List.of("diff", "--numstat", "--no-renames", from, to)));
+    }
+
+    private String check(List<String> args) {
+        ProcessResult result = git(args);
+        if (!result.succeeded()) {
+            throw new GitException("git " + String.join(" ", args) + " failed:\n" + result.stderr().strip());
+        }
+        return result.stdout();
+    }
+
+    private ProcessResult git(List<String> args) {
+        return run(git, root, prefixed(args), null);
+    }
+
+    private static ProcessResult run(String git, Path folder, List<String> args) {
+        return run(git, folder, prefixed(args), null);
+    }
+
+    private static List<String> prefixed(List<String> args) {
+        List<String> all = new ArrayList<>(List.of(
+                "-c", "core.hooksPath=/dev/null",
+                "-c", "commit.gpgSign=false",
+                "-c", "core.quotePath=false"));
+        all.addAll(args);
+        return all;
+    }
+
+    private static ProcessResult run(String git, Path folder, List<String> prefixedArgs, String stdin) {
+        List<String> command = new ArrayList<>();
+        command.add(git);
+        command.addAll(prefixedArgs);
+        try {
+            return ProcessRunner.run(
+                    command, folder, stdin == null ? null : stdin.getBytes(StandardCharsets.UTF_8),
+                    TIMEOUT, () -> {});
+        } catch (ProcessException e) {
+            throw new GitException("Could not run git. Is it installed and on the PATH?", e);
+        }
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return other instanceof GitRepository repo && repo.root.equals(root);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(root);
+    }
+
+    @Override
+    public String toString() {
+        return "GitRepository[" + root + "]";
+    }
+}

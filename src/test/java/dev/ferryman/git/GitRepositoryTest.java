@@ -1,0 +1,143 @@
+package dev.ferryman.git;
+
+import static dev.ferryman.git.TestRepos.git;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.PosixFilePermissions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class GitRepositoryTest {
+
+    @TempDir
+    Path tempDir;
+
+    private Path folder;
+    private GitRepository repo;
+
+    @BeforeEach
+    void createRepo() throws IOException {
+        folder = TestRepos.create(tempDir.resolve("My Drive/petclinic")).toRealPath();
+        repo = GitRepository.open(folder);
+    }
+
+    @Test
+    void opensFromASubfolder() throws IOException {
+        Path sub = Files.createDirectories(folder.resolve("src/main"));
+
+        assertThat(GitRepository.open(sub).root()).isEqualTo(folder);
+    }
+
+    @Test
+    void refusesAFolderOutsideGit() throws IOException {
+        Path plain = Files.createDirectories(tempDir.resolve("plain"));
+
+        assertThatThrownBy(() -> GitRepository.open(plain))
+                .isInstanceOf(GitException.class)
+                .hasMessageContaining("is not inside a git repository");
+    }
+
+    @Test
+    void reportsAMissingGit() {
+        assertThatThrownBy(() -> GitRepository.open(tempDir.resolve("no-git").toString(), folder))
+                .isInstanceOf(GitException.class)
+                .hasMessageContaining("Is it installed");
+    }
+
+    @Test
+    void cleanTreeHasNoUncommittedChanges() {
+        assertThat(repo.uncommittedChanges()).isEmpty();
+    }
+
+    @Test
+    void reportsModifiedAndUntrackedFilesButNotIgnoredOnes() throws IOException {
+        Files.writeString(folder.resolve("pom.xml"), "<project>changed</project>\n");
+        Files.createDirectories(folder.resolve("notes"));
+        Files.writeString(folder.resolve("notes/todo.txt"), "x");
+        Files.createDirectories(folder.resolve("target"));
+        Files.writeString(folder.resolve("target/app.jar"), "x");
+
+        assertThat(repo.uncommittedChanges()).containsExactly(" M pom.xml", "?? notes/todo.txt");
+    }
+
+    @Test
+    void knowsWhichBranchesExist() {
+        git(folder, "branch", "ferryman/boot4");
+
+        assertThat(repo.branchExists("ferryman/boot4")).isTrue();
+        assertThat(repo.branchExists("ferryman/other")).isFalse();
+        assertThat(repo.currentBranch()).isEqualTo("main");
+    }
+
+    @Test
+    void currentBranchIsNullWhenDetached() {
+        git(folder, "checkout", "--quiet", "--detach");
+
+        assertThat(repo.currentBranch()).isNull();
+    }
+
+    @Test
+    void headFailsInARepositoryWithoutCommits() throws IOException {
+        Path empty = Files.createDirectories(tempDir.resolve("empty"));
+        git(empty, "init", "--quiet");
+
+        assertThatThrownBy(() -> GitRepository.open(empty).head())
+                .isInstanceOf(GitException.class)
+                .hasMessageContaining("no commits");
+    }
+
+    @Test
+    void addsAWorktreeWithoutTouchingTheOriginalCheckout() throws IOException {
+        String head = repo.head();
+        Path worktreeFolder = tempDir.resolve("My Drive/petclinic-ferryman");
+
+        GitRepository worktree = repo.addWorktree(worktreeFolder, "ferryman/boot4");
+
+        assertThat(worktree.root()).isEqualTo(worktreeFolder.toAbsolutePath().normalize());
+        assertThat(worktree.currentBranch()).isEqualTo("ferryman/boot4");
+        assertThat(worktree.head()).isEqualTo(head);
+        assertThat(worktree.root().resolve("pom.xml")).exists();
+        assertThat(repo.currentBranch()).isEqualTo("main");
+        assertThat(repo.uncommittedChanges()).isEmpty();
+        assertThat(GitRepository.open(worktree.root()).commonGitDir()).isEqualTo(repo.commonGitDir());
+        assertThat(repo.commonGitDir()).isEqualTo(folder.resolve(".git"));
+    }
+
+    @Test
+    void commitsEverythingAsTheGivenAuthorWithoutRunningHooks() throws IOException {
+        Path hook = folder.resolve(".git/hooks/pre-commit");
+        Files.writeString(hook, "#!/bin/sh\ntouch \"$(git rev-parse --show-toplevel)/hook-ran\"\nexit 1\n");
+        Files.setPosixFilePermissions(hook, PosixFilePermissions.fromString("rwxr-xr-x"));
+        String before = repo.head();
+        Files.writeString(folder.resolve("pom.xml"), "<project>\n  <version>4.2.0</version>\n</project>\n");
+        Files.writeString(folder.resolve("NEW.md"), "new\n");
+
+        String commit = repo.commitAll("Stage 1: OpenRewrite recipe\n\nDetails.", "Ferryman", "ferryman@example.com");
+
+        assertThat(commit).isEqualTo(repo.head()).isNotEqualTo(before);
+        assertThat(git(folder, "log", "-1", "--format=%an <%ae>|%s|%b").strip())
+                .isEqualTo("Ferryman <ferryman@example.com>|Stage 1: OpenRewrite recipe|Details.");
+        assertThat(folder.resolve("hook-ran")).doesNotExist();
+        assertThat(repo.uncommittedChanges()).isEmpty();
+    }
+
+    @Test
+    void reportsDiffStatsBetweenCommits() throws IOException {
+        String before = repo.head();
+        Files.writeString(folder.resolve("pom.xml"), "<project>\n  <version>4.2.0</version>\n</project>\n");
+        Files.writeString(folder.resolve("NEW.md"), "a\nb\n");
+        String after = repo.commitAll("change", "Ferryman", "ferryman@example.com");
+
+        DiffStats stats = repo.diffStats(before, after);
+
+        assertThat(stats.files()).containsExactly(
+                new DiffStats.FileChange("NEW.md", 2, 0, false),
+                new DiffStats.FileChange("pom.xml", 3, 1, false));
+        assertThat(stats.summary()).isEqualTo("2 files changed, +5 -1");
+    }
+}
