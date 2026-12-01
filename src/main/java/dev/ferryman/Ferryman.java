@@ -1,6 +1,9 @@
 package dev.ferryman;
 
+import dev.ferryman.baseline.MavenBaselineRunner;
 import dev.ferryman.cli.RunCommand;
+import dev.ferryman.sandbox.SandboxConfig;
+import dev.ferryman.sandbox.SandboxRunner;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
@@ -26,7 +29,9 @@ public final class Ferryman implements Runnable {
 
     /** Builds the command line with all subcommands wired to their real dependencies. */
     public static CommandLine newCommandLine() {
-        return new CommandLine(new Ferryman()).addSubcommand(new RunCommand());
+        SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
+        return new CommandLine(new Ferryman())
+                .addSubcommand(new RunCommand(new MavenBaselineRunner(sandbox)));
     }
 
     @Override

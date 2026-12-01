@@ -10,7 +10,7 @@ import java.util.List;
  * A shell script that stands in for the docker CLI in tests. Every call appends its arguments to
  * {@code calls.log}; each docker subcommand gets its own shell snippet.
  */
-final class FakeDocker {
+public final class FakeDocker {
 
     private final Path dir;
     private final Path script;
@@ -27,7 +27,7 @@ final class FakeDocker {
      * @param run     shell for {@code docker run}
      * @param kill    shell for {@code docker kill}
      */
-    static FakeDocker create(Path dir, String inspect, String build, String run, String kill) throws IOException {
+    public static FakeDocker create(Path dir, String inspect, String build, String run, String kill) throws IOException {
         FakeDocker fake = new FakeDocker(dir);
         String body = """
                 #!/bin/sh
@@ -47,11 +47,11 @@ final class FakeDocker {
     }
 
     /** Image already present; {@code docker run} executes {@code run}. */
-    static FakeDocker withRun(Path dir, String run) throws IOException {
+    public static FakeDocker withRun(Path dir, String run) throws IOException {
         return create(dir, "exit 0", "exit 0", run, "exit 0");
     }
 
-    String executable() {
+    public String executable() {
         return script.toString();
     }
 
@@ -59,7 +59,7 @@ final class FakeDocker {
         return dir;
     }
 
-    List<String> calls() throws IOException {
+    public List<String> calls() throws IOException {
         Path log = dir.resolve("calls.log");
         return Files.exists(log) ? Files.readAllLines(log) : List.of();
     }
