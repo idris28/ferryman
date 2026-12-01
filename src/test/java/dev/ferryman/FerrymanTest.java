@@ -28,7 +28,9 @@ class FerrymanTest {
     @Test
     void printsHelp() {
         assertThat(execute("--help")).isZero();
-        assertThat(out.toString()).contains("Usage: ferryman");
+        assertThat(out.toString())
+                .contains("Usage: ferryman")
+                .contains("Spring Boot 3.5 Maven apps to Spring Boot 4.2");
     }
 
     @Test

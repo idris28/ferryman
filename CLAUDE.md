@@ -1,6 +1,6 @@
 # Ferryman
 
-Open-source CLI that upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.1.
+Open-source CLI that upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.2.
 It runs OpenRewrite first, then an AI fix loop on what's still broken.
 
 ## Rules

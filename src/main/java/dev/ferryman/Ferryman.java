@@ -17,7 +17,7 @@ import picocli.CommandLine.Spec;
         name = "ferryman",
         mixinStandardHelpOptions = true,
         versionProvider = Ferryman.VersionProvider.class,
-        description = "Upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.1.")
+        description = "Upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.2.")
 public final class Ferryman implements Runnable {
 
     @Spec
