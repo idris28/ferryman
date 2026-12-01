@@ -1,5 +1,6 @@
 package dev.ferryman.sandbox;
 
+import dev.ferryman.process.ProcessResult;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -44,14 +45,14 @@ public final class SandboxImage {
     /** Builds the image unless it already exists locally, and returns its name. */
     public String ensureBuilt() {
         String name = name();
-        ProcessRunner.Output inspect =
-                ProcessRunner.run(List.of(config.docker(), "image", "inspect", name), null, INSPECT_TIMEOUT, () -> {});
+        ProcessResult inspect =
+                DockerCli.run(List.of(config.docker(), "image", "inspect", name), null, INSPECT_TIMEOUT, () -> {});
         if (inspect.exitCode() == 0 && !inspect.timedOut()) {
             return name;
         }
 
         // "-" reads the Dockerfile from stdin with an empty build context; the Dockerfile copies no files.
-        ProcessRunner.Output build = ProcessRunner.run(
+        ProcessResult build = DockerCli.run(
                 List.of(config.docker(), "build", "--tag", name, "-"),
                 dockerfile.getBytes(StandardCharsets.UTF_8),
                 BUILD_TIMEOUT,

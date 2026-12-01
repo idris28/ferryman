@@ -1,5 +1,6 @@
 package dev.ferryman.sandbox;
 
+import dev.ferryman.process.ProcessResult;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -54,7 +55,7 @@ public final class SandboxRunner {
         String containerName = "ferryman-" + UUID.randomUUID();
         List<String> dockerRun = dockerRunCommand(imageName, containerName, project, command);
 
-        ProcessRunner.Output output = ProcessRunner.run(dockerRun, null, timeout, () -> kill(containerName));
+        ProcessResult output = DockerCli.run(dockerRun, null, timeout, () -> kill(containerName));
 
         if (!output.timedOut() && output.exitCode() == DOCKER_RUN_ERROR) {
             throw new SandboxException("docker run failed:\n" + output.stderr().strip());
@@ -95,6 +96,6 @@ public final class SandboxRunner {
 
     private void kill(String containerName) {
         // Killing the docker CLI alone can leave the container running, so kill the container itself.
-        ProcessRunner.run(List.of(config.docker(), "kill", containerName), null, KILL_TIMEOUT, () -> {});
+        DockerCli.run(List.of(config.docker(), "kill", containerName), null, KILL_TIMEOUT, () -> {});
     }
 }

@@ -1,37 +1,51 @@
-package dev.ferryman.sandbox;
+package dev.ferryman.process;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/** Runs a host process (always the docker CLI), capturing both output streams and enforcing a timeout. */
-final class ProcessRunner {
+/**
+ * Runs a host process (the docker or git CLI), capturing both output streams and enforcing a timeout.
+ * Never used to build target projects; those run inside the sandbox.
+ */
+public final class ProcessRunner {
 
     /** How long to wait for the process to exit after {@code onTimeout} ran, before force-killing it. */
     private static final Duration KILL_GRACE = Duration.ofSeconds(30);
 
     private static final Duration READER_JOIN = Duration.ofSeconds(10);
 
-    record Output(int exitCode, String stdout, String stderr, boolean timedOut, Duration duration) {}
-
     private ProcessRunner() {}
 
+    /** Runs {@code command} in the current directory with no input and no timeout action. */
+    public static ProcessResult run(List<String> command, Duration timeout) {
+        return run(command, null, null, timeout, () -> {});
+    }
+
     /**
-     * @param stdin     bytes to write to the process, or {@code null} for none
-     * @param onTimeout called once when the timeout hits (or the caller is interrupted), e.g. to kill a container
+     * @param workingDir folder to run in, or {@code null} for the current directory
+     * @param stdin      bytes to write to the process, or {@code null} for none
+     * @param onTimeout  called once when the timeout hits (or the caller is interrupted), e.g. to kill a container
+     * @throws ProcessException when the process cannot be started or the caller is interrupted
      */
-    static Output run(List<String> command, byte[] stdin, Duration timeout, Runnable onTimeout) {
+    public static ProcessResult run(
+            List<String> command, Path workingDir, byte[] stdin, Duration timeout, Runnable onTimeout) {
         long start = System.nanoTime();
         Process process;
         try {
-            process = new ProcessBuilder(command).start();
+            ProcessBuilder builder = new ProcessBuilder(command);
+            if (workingDir != null) {
+                builder.directory(workingDir.toFile());
+            }
+            process = builder.start();
         } catch (IOException e) {
-            throw new SandboxException("Could not start '" + command.get(0) + "'. Is Docker installed and on the PATH?", e);
+            throw new ProcessException("Could not start '" + command.get(0) + "'", e);
         }
 
         ByteArrayOutputStream stdout = new ByteArrayOutputStream();
@@ -56,10 +70,10 @@ final class ProcessRunner {
             onTimeout.run();
             process.destroyForcibly();
             Thread.currentThread().interrupt();
-            throw new SandboxException("Interrupted while waiting for " + String.join(" ", command), e);
+            throw new ProcessException("Interrupted while waiting for " + String.join(" ", command), e);
         }
 
-        return new Output(
+        return new ProcessResult(
                 process.exitValue(),
                 text(stdout),
                 text(stderr),
