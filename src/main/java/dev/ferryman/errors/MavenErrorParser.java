@@ -47,6 +47,17 @@ public final class MavenErrorParser {
             "^\\[ERROR\\] Failed to execute goal (?:(\\S+) (?:\\(([^)]*)\\) )?)?on project (\\S+): ?(.*)$");
     private static final Pattern LISTED_FILE = Pattern.compile("^\\[ERROR\\]\\s+\\* (\\S.*)$");
 
+    // dependencies
+    private static final Pattern MISSING_ARTIFACT =
+            Pattern.compile("(Could not (?:find|transfer) artifact ([\\w.-]+):([\\w.-]+):\\S+ .*)$");
+    private static final Pattern DEPENDENCY_LINE = Pattern.compile("^\\[ERROR\\]\\s*dependency: ([\\w.-]+):([\\w.-]+):.*$");
+    private static final String POM_PROBLEMS = "[ERROR] [ERROR] Some problems were encountered while processing the POMs:";
+    private static final Pattern POM_PROBLEM = Pattern.compile("^\\[ERROR\\]\\s+(.+?) @ line (\\d+), column (\\d+)\\s*$");
+    private static final Pattern POM_PROJECT = Pattern.compile("^\\[ERROR\\]\\s+The project \\S+ \\((.+)\\) has \\d+ errors?\\s*$");
+    private static final Pattern COORDINATES_FOR = Pattern.compile("for ([\\w.-]+):([\\w.-]+)(?::[\\w.-]+)*");
+    private static final Pattern DEPENDENCY_PROBLEM = Pattern.compile(
+            "dependencies\\.dependency|dependencyManagement|Non-resolvable|Could not (?:find|transfer) artifact|parent");
+
     private final String projectRoot;
     private final List<String> appPackages;
 
@@ -99,6 +110,8 @@ public final class MavenErrorParser {
         private final Map<Integer, String> toTestName = new LinkedHashMap<>();
 
         private Draft goal;
+        private PomProblems pomProblems;
+        private final List<PomProblems> allPomProblems = new ArrayList<>();
         private boolean inResults;
         private String lastResultsItem;
 
@@ -113,6 +126,7 @@ public final class MavenErrorParser {
                     i = onError(i);
                 } else if (line.startsWith("[INFO]") || line.startsWith("[WARNING]")) {
                     goal = null;
+                    pomProblems = null;
                     if (line.startsWith("[INFO] Results:")) {
                         inResults = true;
                     } else if (RESULTS_SUMMARY.matcher(line).matches()) {
@@ -120,6 +134,8 @@ public final class MavenErrorParser {
                     }
                 } else if (goal != null && !line.isBlank()) {
                     goal.lines.add(i);
+                } else if (pomProblems != null && !line.isBlank()) {
+                    pomProblems.continuation(i);
                 }
             }
             finish();
@@ -144,6 +160,15 @@ public final class MavenErrorParser {
             }
             if (goal != null) {
                 goal.lines.add(i);
+                return i;
+            }
+            if (line.startsWith(POM_PROBLEMS)) {
+                pomProblems = new PomProblems(i);
+                allPomProblems.add(pomProblems);
+                return i;
+            }
+            if (pomProblems != null) {
+                pomProblems.add(i, line);
                 return i;
             }
             Matcher testStart = TEST_START.matcher(line);
@@ -254,11 +279,15 @@ public final class MavenErrorParser {
         }
 
         private void finish() {
+            allPomProblems.forEach(PomProblems::finish);
             Draft firstCompile = first(Kind.COMPILE);
             Draft firstTest = first(Kind.TEST);
             for (Draft goalDraft : goals) {
                 String plugin = goalDraft.symbol == null ? "" : goalDraft.symbol;
-                if (plugin.contains("maven-compiler-plugin") && firstCompile != null) {
+                if (goalDraft.message.contains("Could not resolve dependencies")
+                        || goalDraft.message.contains("Failed to collect dependencies")) {
+                    splitDependencyGoal(goalDraft);
+                } else if (plugin.contains("maven-compiler-plugin") && firstCompile != null) {
                     goalDraft.absorbInto(firstCompile);
                 } else if ((plugin.contains("maven-surefire-plugin") || plugin.contains("maven-failsafe-plugin"))
                         && firstTest != null) {
@@ -276,6 +305,109 @@ public final class MavenErrorParser {
                     .findFirst()
                     .orElse(null)));
             toFirstOfKind.forEach((kind, indexes) -> indexes.forEach(index -> attach(index, first(kind))));
+        }
+
+        /**
+         * "Could not resolve dependencies": one DEPENDENCY error per missing artifact, in place of the goal block.
+         * The rest of the block goes with the first of them.
+         */
+        private void splitDependencyGoal(Draft goalDraft) {
+            Map<String, Draft> byArtifact = new LinkedHashMap<>();
+            Integer pendingDependencyLine = null;
+            for (int index : goalDraft.lines) {
+                String line = lines.get(index);
+                if (DEPENDENCY_LINE.matcher(line).matches()) {
+                    pendingDependencyLine = index;
+                    continue;
+                }
+                Matcher missing = MISSING_ARTIFACT.matcher(line);
+                if (missing.find()) {
+                    String coordinates = missing.group(2) + ":" + missing.group(3);
+                    Draft draft = byArtifact.computeIfAbsent(coordinates, c -> {
+                        Draft d = new Draft(Kind.DEPENDENCY, missing.group(1).strip());
+                        d.symbol = c;
+                        return d;
+                    });
+                    draft.lines.add(index);
+                    if (pendingDependencyLine != null) {
+                        draft.lines.add(pendingDependencyLine);
+                        pendingDependencyLine = null;
+                    }
+                }
+            }
+            if (byArtifact.isEmpty()) {
+                goalDraft.kind = Kind.DEPENDENCY;
+                return;
+            }
+            List<Draft> dependencies = new ArrayList<>(byArtifact.values());
+            dependencies.forEach(d -> goalDraft.lines.removeAll(d.lines));
+            drafts.addAll(drafts.indexOf(goalDraft), dependencies);
+            goalDraft.absorbInto(dependencies.get(0));
+        }
+
+        /** One "Some problems were encountered while processing the POMs" section. */
+        private final class PomProblems {
+
+            private final Draft section;
+            private final Map<String, Draft> problems = new LinkedHashMap<>();
+            private final int position;
+            private Draft lastProblem;
+            private String file;
+
+            PomProblems(int start) {
+                section = new Draft(Kind.OTHER, withoutPrefix(lines.get(start)));
+                section.lines.add(start);
+                position = drafts.size();
+            }
+
+            void add(int index, String line) {
+                Matcher project = POM_PROJECT.matcher(line);
+                if (project.matches()) {
+                    file = relative(project.group(1).strip());
+                    section.lines.add(index);
+                    lastProblem = null;
+                    return;
+                }
+                Matcher problem = POM_PROBLEM.matcher(line);
+                if (!problem.matches()) {
+                    section.lines.add(index);
+                    lastProblem = null;
+                    return;
+                }
+                String message = problem.group(1).strip();
+                String key = message + "@" + problem.group(2) + ":" + problem.group(3);
+                lastProblem = problems.computeIfAbsent(key, k -> {
+                    Draft draft = new Draft(
+                            DEPENDENCY_PROBLEM.matcher(message).find() ? Kind.DEPENDENCY : Kind.OTHER, message);
+                    draft.line = Integer.valueOf(problem.group(2));
+                    draft.column = Integer.valueOf(problem.group(3));
+                    Matcher coordinates = COORDINATES_FOR.matcher(message);
+                    Matcher artifact = MISSING_ARTIFACT.matcher(message);
+                    if (artifact.find()) {
+                        draft.symbol = artifact.group(2) + ":" + artifact.group(3);
+                    } else if (coordinates.find()) {
+                        draft.symbol = coordinates.group(1) + ":" + coordinates.group(2);
+                    }
+                    return draft;
+                });
+                lastProblem.lines.add(index);
+            }
+
+            /** Unprefixed lines, such as the " @ " Maven prints under a problem. */
+            void continuation(int index) {
+                (lastProblem != null ? lastProblem : section).lines.add(index);
+            }
+
+            void finish() {
+                List<Draft> found = new ArrayList<>(problems.values());
+                found.forEach(problem -> problem.file = file);
+                if (found.isEmpty()) {
+                    drafts.add(Math.min(position, drafts.size()), section);
+                    return;
+                }
+                drafts.addAll(Math.min(position, drafts.size()), found);
+                section.absorbInto(found.get(0));
+            }
         }
 
         private void attach(int index, Draft target) {

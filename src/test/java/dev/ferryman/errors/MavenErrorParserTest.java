@@ -1,10 +1,12 @@
 package dev.ferryman.errors;
 
 import static dev.ferryman.errors.BuildError.Kind.COMPILE;
+import static dev.ferryman.errors.BuildError.Kind.DEPENDENCY;
 import static dev.ferryman.errors.BuildError.Kind.OTHER;
 import static dev.ferryman.errors.BuildError.Kind.TEST;
 import static dev.ferryman.errors.Samples.lines;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -152,6 +154,54 @@ class MavenErrorParserTest {
         assertThat(MavenErrorParser.splitTestName("demo.FooTest")).containsExactly("demo.FooTest", null);
         assertThat(MavenErrorParser.simpleTestName("demo.FooTest#adds(int)[1]")).isEqualTo("FooTest.adds");
         assertThat(MavenErrorParser.simpleTestName("demo.FooTest")).isEqualTo("FooTest");
+    }
+
+    // --- dependency errors
+
+    @Test
+    void dependencyNotFound() {
+        String sample = "dependency-not-found.txt";
+
+        assertThat(parse(sample)).containsExactly(new BuildError(
+                DEPENDENCY,
+                null,
+                null,
+                null,
+                "dev.ferryman.fixtures:does-not-exist",
+                "Could not find artifact dev.ferryman.fixtures:does-not-exist:jar:1.0.0 in central "
+                        + "(https://repo.maven.apache.org/maven2)",
+                lines(sample, 14, 23)));
+    }
+
+    @Test
+    void dependencyVersionNoLongerManaged() {
+        String sample = "dependency-unmanaged-version.txt";
+
+        // Maven lists the problem twice; both copies and the section around them are one error.
+        assertThat(parse(sample)).containsExactly(new BuildError(
+                DEPENDENCY,
+                "pom.xml",
+                23,
+                21,
+                "org.springframework.retry:spring-retry",
+                "'dependencies.dependency.version' for org.springframework.retry:spring-retry:jar is missing.",
+                lines(sample, 2, 14)));
+    }
+
+    @Test
+    void oneErrorPerMissingArtifactInTheOlderOneLineFormat() {
+        String output = """
+                [ERROR] Failed to execute goal on project app: Could not resolve dependencies for project g:app:jar:1: \
+                The following artifacts could not be resolved: g:a:jar:1 (absent), g:b:jar:2 (absent): \
+                Could not find artifact g:a:jar:1 in central (https://repo.maven.apache.org/maven2) -> [Help 1]
+                [ERROR] Could not find artifact g:b:jar:2 in central (https://repo.maven.apache.org/maven2)
+                """;
+
+        assertThat(parser.parse(output))
+                .extracting(BuildError::kind, BuildError::symbol)
+                .containsExactly(
+                        tuple(DEPENDENCY, "g:a"),
+                        tuple(DEPENDENCY, "g:b"));
     }
 
     // --- other
