@@ -2,6 +2,7 @@ package dev.ferryman.errors;
 
 import static dev.ferryman.errors.BuildError.Kind.COMPILE;
 import static dev.ferryman.errors.BuildError.Kind.OTHER;
+import static dev.ferryman.errors.BuildError.Kind.TEST;
 import static dev.ferryman.errors.Samples.lines;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -85,6 +86,72 @@ class MavenErrorParserTest {
                         "class MockBean",
                         "cannot find symbol",
                         lines(sample, 30, 32, 47, 49)));
+    }
+
+    // --- test failures
+
+    @Test
+    void redTests() {
+        String sample = "red-tests.txt";
+
+        assertThat(parse(sample)).containsExactly(
+                new BuildError(
+                        TEST,
+                        "demo/CalculatorTest.java",
+                        22,
+                        null,
+                        "demo.CalculatorTest#throwsUnexpectedly",
+                        "java.lang.IllegalStateException: boom",
+                        // per-class line, the block, the Results headers, its own summary item, the totals
+                        // and Maven's closing surefire goal block
+                        lines(sample, 28, 34, 52, 52, 54, 55, 57, 57, 65, 75)),
+                new BuildError(
+                        TEST,
+                        "demo/CalculatorTest.java",
+                        17,
+                        null,
+                        "demo.CalculatorTest#failsAnAssertion",
+                        "org.opentest4j.AssertionFailedError: expected: <5> but was: <4>",
+                        lines(sample, 36, 47, 53, 53)));
+    }
+
+    @Test
+    void petclinicPostgresContextFailure() {
+        String sample = "petclinic-build-02.txt";
+        MavenErrorParser petclinic = new MavenErrorParser("/work", List.of("org.springframework.samples.petclinic"));
+        String output = Samples.load(sample);
+
+        List<BuildError> errors = petclinic.parse(output);
+
+        Samples.assertEveryErrorLineKeptOnce(output, errors);
+        // No petclinic frame in either trace: the context failed before any test code ran.
+        assertThat(errors).containsExactly(
+                new BuildError(
+                        TEST,
+                        null,
+                        null,
+                        null,
+                        "org.springframework.samples.petclinic.PostgresIntegrationTests#testFindAll",
+                        lines(sample, 2497, 2497).strip(),
+                        lines(sample, 2495, 2583, 2988, 2989, 2992, 2992, 3000, 3010)),
+                new BuildError(
+                        TEST,
+                        null,
+                        null,
+                        null,
+                        "org.springframework.samples.petclinic.PostgresIntegrationTests#testOwnerDetails",
+                        lines(sample, 2586, 2586).strip(),
+                        lines(sample, 2585, 2606, 2990, 2990)));
+        assertThat(errors.get(0).message()).startsWith("java.lang.IllegalStateException: Failed to load ApplicationContext");
+    }
+
+    @Test
+    void splitsTestNames() {
+        assertThat(MavenErrorParser.splitTestName("demo.FooTest.adds")).containsExactly("demo.FooTest", "adds");
+        assertThat(MavenErrorParser.splitTestName("demo.FooTest.adds(int)[1]")).containsExactly("demo.FooTest", "adds(int)[1]");
+        assertThat(MavenErrorParser.splitTestName("demo.FooTest")).containsExactly("demo.FooTest", null);
+        assertThat(MavenErrorParser.simpleTestName("demo.FooTest#adds(int)[1]")).isEqualTo("FooTest.adds");
+        assertThat(MavenErrorParser.simpleTestName("demo.FooTest")).isEqualTo("FooTest");
     }
 
     // --- other
