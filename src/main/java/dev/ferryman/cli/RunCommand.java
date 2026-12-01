@@ -3,6 +3,12 @@ package dev.ferryman.cli;
 import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.BaselineRunner;
 import dev.ferryman.baseline.MavenBaselineRunner;
+import dev.ferryman.git.DiffStats;
+import dev.ferryman.git.GitException;
+import dev.ferryman.rewrite.RecipeStage;
+import dev.ferryman.rewrite.RecipeStagePlan;
+import dev.ferryman.rewrite.RecipeStageResult;
+import dev.ferryman.rewrite.StageRefusedException;
 import dev.ferryman.sandbox.SandboxException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
@@ -24,19 +30,26 @@ import picocli.CommandLine.Spec;
 @Command(
         name = "run",
         mixinStandardHelpOptions = true,
-        description = "Builds the project in the sandbox to get a baseline, then upgrades it.",
+        description = {
+            "Builds the project in the sandbox to get a baseline, then upgrades it on a new branch",
+            "(ferryman/boot4) in a separate worktree folder next to the repository."
+        },
         exitCodeListHeading = "%nExit codes:%n",
         exitCodeList = {
-            "0:Baseline build is green",
+            "0:Done (baseline green, stage 1 committed)",
             "1:Baseline build is red",
             "2:Invalid arguments",
-            "3:Sandbox (Docker) problem"
+            "3:Sandbox (Docker) problem",
+            "4:Refused: not a git repository, uncommitted changes, or branch ferryman/boot4 exists",
+            "5:Stage 1 (OpenRewrite) failed"
         })
 public final class RunCommand implements Callable<Integer> {
 
     public static final int EXIT_GREEN = 0;
     public static final int EXIT_RED = 1;
     public static final int EXIT_SANDBOX_ERROR = 3;
+    public static final int EXIT_REFUSED = 4;
+    public static final int EXIT_STAGE_FAILED = 5;
 
     @Spec
     CommandSpec spec;
@@ -71,44 +84,86 @@ public final class RunCommand implements Callable<Integer> {
     static final int OUTPUT_TAIL_LINES = 40;
 
     private final BaselineRunner baselineRunner;
+    private final RecipeStage recipeStage;
 
-    public RunCommand(BaselineRunner baselineRunner) {
+    public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage) {
         this.baselineRunner = Objects.requireNonNull(baselineRunner, "baselineRunner");
+        this.recipeStage = Objects.requireNonNull(recipeStage, "recipeStage");
     }
 
     @Override
     public Integer call() {
         Path project = validatedProject();
         PrintWriter out = spec.commandLine().getOut();
-
+        PrintWriter err = spec.commandLine().getErr();
         out.printf("Project: %s%n", project);
+
+        // Refuse before spending minutes on the baseline.
+        RecipeStagePlan plan = null;
+        if (!baselineOnly) {
+            try {
+                plan = recipeStage.prepare(project);
+            } catch (StageRefusedException e) {
+                err.println("Refusing to run: " + e.getMessage());
+                err.flush();
+                return EXIT_REFUSED;
+            }
+        }
+
         out.printf("Running baseline build in the sandbox: %s (timeout %s)%n",
                 String.join(" ", MavenBaselineRunner.COMMAND), format(timeout));
         out.flush();
 
-        BaselineResult baseline;
         try {
-            baseline = baselineRunner.run(project, timeout);
+            BaselineResult baseline = baselineRunner.run(project, timeout);
+            out.println(describe(baseline));
+            if (!baseline.green()) {
+                out.printf("--- last %d lines of build output ---%n", OUTPUT_TAIL_LINES);
+                out.println(tail(baseline.build().stdout(), OUTPUT_TAIL_LINES));
+                out.println("Ferryman needs a green baseline before it can upgrade the project.");
+                out.flush();
+                return EXIT_RED;
+            }
+            if (baselineOnly) {
+                out.flush();
+                return EXIT_GREEN;
+            }
+
+            out.printf("Stage 1: OpenRewrite recipe (new branch %s, your checkout is not touched)%n", plan.branch());
+            out.flush();
+            RecipeStageResult stage = recipeStage.run(plan, timeout);
+            stage.log().forEach(line -> out.println("  " + line));
+            if (!stage.succeeded()) {
+                out.printf("--- last %d lines of %s output ---%n", OUTPUT_TAIL_LINES, stage.failedStep());
+                out.println(tail(stage.failedOutput(), OUTPUT_TAIL_LINES));
+                out.flush();
+                return EXIT_STAGE_FAILED;
+            }
+            printDiff(out, stage.diff());
+            out.println("Next stages (AI fixes) are not implemented yet.");
+            out.flush();
+            return EXIT_GREEN;
         } catch (SandboxException e) {
-            PrintWriter err = spec.commandLine().getErr();
             err.println("Sandbox error: " + e.getMessage());
             err.flush();
             return EXIT_SANDBOX_ERROR;
+        } catch (GitException e) {
+            err.println("Git error: " + e.getMessage());
+            err.flush();
+            return EXIT_STAGE_FAILED;
         }
+    }
 
-        out.println(describe(baseline));
-        if (!baseline.green()) {
-            out.printf("--- last %d lines of build output ---%n", OUTPUT_TAIL_LINES);
-            out.println(tail(baseline.build().stdout(), OUTPUT_TAIL_LINES));
-            out.println("Ferryman needs a green baseline before it can upgrade the project.");
-            out.flush();
-            return EXIT_RED;
+    private static void printDiff(PrintWriter out, DiffStats diff) {
+        if (diff.isEmpty()) {
+            return;
         }
-        if (!baselineOnly) {
-            out.println("Upgrade steps are not implemented yet; stopping after the baseline.");
+        out.println("  Diff: " + diff.summary());
+        for (DiffStats.FileChange file : diff.files()) {
+            out.println(file.binary()
+                    ? "    " + file.path() + " (binary)"
+                    : "    " + file.path() + " +" + file.added() + " -" + file.deleted());
         }
-        out.flush();
-        return EXIT_GREEN;
     }
 
     static String describe(BaselineResult baseline) {

@@ -41,12 +41,12 @@ public record RecipeStageResult(
         Objects.requireNonNull(failedOutput, "failedOutput");
     }
 
-    static RecipeStageResult success(
+    public static RecipeStageResult success(
             Path worktree, String branch, String baseCommit, Optional<String> commit, DiffStats diff, List<String> log) {
         return new RecipeStageResult(true, worktree, branch, baseCommit, commit, diff, log, "", "");
     }
 
-    static RecipeStageResult failure(
+    public static RecipeStageResult failure(
             Path worktree, String branch, String baseCommit, List<String> log, String failedStep, String output) {
         return new RecipeStageResult(
                 false, worktree, branch, baseCommit, Optional.empty(), new DiffStats(List.of()), log, failedStep, output);

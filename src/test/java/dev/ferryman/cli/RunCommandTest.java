@@ -6,6 +6,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.BaselineRunner;
 import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.git.DiffStats;
+import dev.ferryman.git.GitException;
+import dev.ferryman.git.GitRepository;
+import dev.ferryman.git.TestRepos;
+import dev.ferryman.rewrite.RecipeStage;
+import dev.ferryman.rewrite.RecipeStagePlan;
+import dev.ferryman.rewrite.RecipeStageResult;
+import dev.ferryman.rewrite.StageRefusedException;
 import dev.ferryman.sandbox.SandboxException;
 import dev.ferryman.sandbox.SandboxResult;
 import java.io.IOException;
@@ -17,6 +25,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,24 +43,57 @@ class RunCommandTest {
     Path tempDir;
 
     private Path project;
+    private RecipeStagePlan plan;
     private final StringWriter out = new StringWriter();
     private final StringWriter err = new StringWriter();
-    private final List<String> baselineCalls = new ArrayList<>();
+    private final List<String> calls = new ArrayList<>();
+
+    /** What the fake stage's run() does; defaults to a successful stage 1. */
+    private Supplier<RecipeStageResult> stageRun;
+    private RuntimeException prepareFailure;
 
     @BeforeEach
     void createProject() throws IOException {
-        project = Files.createDirectories(tempDir.resolve("My Drive/petclinic"));
-        Files.writeString(project.resolve("pom.xml"), "<project/>");
+        project = TestRepos.create(tempDir.resolve("My Drive/petclinic"));
+        plan = new RecipeStagePlan(
+                GitRepository.open(project), Path.of(""), project.resolveSibling("petclinic-ferryman"), "ferryman/boot4");
+        stageRun = () -> RecipeStageResult.success(
+                plan.worktreeFolder(),
+                plan.branch(),
+                "abc1234",
+                Optional.of("def5678"),
+                new DiffStats(List.of(
+                        new DiffStats.FileChange("pom.xml", 3, 3, false),
+                        new DiffStats.FileChange("src/main/resources/logo.png", 0, 0, true))),
+                List.of("Recipe applied", "Parent spring-boot-starter-parent 4.0.10 -> 4.2.0"));
     }
 
+    private final RecipeStage stage = new RecipeStage() {
+        @Override
+        public RecipeStagePlan prepare(Path path) {
+            calls.add("prepare");
+            if (prepareFailure != null) {
+                throw prepareFailure;
+            }
+            return plan;
+        }
+
+        @Override
+        public RecipeStageResult run(RecipeStagePlan given, Duration timeout) {
+            calls.add("stage " + timeout);
+            assertThat(given).isSameAs(plan);
+            return stageRun.get();
+        }
+    };
+
     private RunCommand parse(String... args) {
-        RunCommand command = new RunCommand(NOT_CALLED);
+        RunCommand command = new RunCommand(NOT_CALLED, stage);
         new CommandLine(command).parseArgs(args);
         return command;
     }
 
     private int execute(BaselineRunner baseline, String... args) {
-        CommandLine cli = new CommandLine(new RunCommand(baseline));
+        CommandLine cli = new CommandLine(new RunCommand(baseline, stage));
         cli.setOut(new PrintWriter(out));
         cli.setErr(new PrintWriter(err));
         return cli.execute(args);
@@ -59,7 +101,7 @@ class RunCommandTest {
 
     private BaselineRunner returning(BaselineResult result) {
         return (path, timeout) -> {
-            baselineCalls.add(path + " " + timeout);
+            calls.add("baseline " + path + " " + timeout);
             return result;
         };
     }
@@ -72,6 +114,10 @@ class RunCommandTest {
     private static BaselineResult red(String stdout, boolean timedOut, Optional<TestSummary> tests) {
         SandboxResult build = new SandboxResult(timedOut ? 137 : 1, stdout, "", timedOut, Duration.ofSeconds(5));
         return new BaselineResult(BaselineResult.Status.RED, tests, build);
+    }
+
+    private static String lines(int from, int to) {
+        return IntStream.rangeClosed(from, to).mapToObj(i -> "line " + i).collect(Collectors.joining("\n"));
     }
 
     // --- argument parsing
@@ -136,39 +182,32 @@ class RunCommandTest {
         assertThat(err.toString()).contains("No pom.xml found");
     }
 
-    // --- running the baseline
+    // --- baseline
 
     @Test
-    void passesTheProjectAndTimeoutToTheBaseline() {
-        execute(returning(green(3)), "--baseline-only", "--timeout", "2m", project.toString());
-
-        assertThat(baselineCalls).containsExactly(project + " PT2M");
-    }
-
-    @Test
-    void greenBaselineExitsWithZeroAndReportsTheTestCount() {
-        int exit = execute(returning(green(58)), "--baseline-only", project.toString());
+    void baselineOnlyRunsJustTheBaseline() {
+        int exit = execute(returning(green(58)), "--baseline-only", "--timeout", "2m", project.toString());
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(calls).containsExactly("baseline " + project + " PT2M");
         assertThat(out.toString())
-                .contains("mvn -B -ntp verify (timeout 15m)")
+                .contains("mvn -B -ntp verify (timeout 2m)")
                 .contains("Baseline: GREEN - 58 tests run, 0 failures, 0 errors, 0 skipped in 1m 23s")
-                .doesNotContain("not implemented");
+                .doesNotContain("Stage 1");
     }
 
     @Test
-    void withoutBaselineOnlySaysTheUpgradeIsNotImplementedYet() {
-        int exit = execute(returning(green(3)), project.toString());
+    void baselineOnlyWorksOnADirtyTree() {
+        prepareFailure = new StageRefusedException("The working tree has uncommitted changes.");
 
-        assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
-        assertThat(out.toString()).contains("Upgrade steps are not implemented yet");
+        assertThat(execute(returning(green(3)), "--baseline-only", project.toString())).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(calls).doesNotContain("prepare");
     }
 
     @Test
-    void redBaselineExitsWithOneAndShowsTheEndOfTheOutput() {
-        String stdout = IntStream.rangeClosed(1, 100).mapToObj(i -> "line " + i).collect(Collectors.joining("\n"));
-
-        int exit = execute(returning(red(stdout, false, Optional.of(new TestSummary(4, 1, 1, 1)))), project.toString());
+    void redBaselineExitsWithOneAndDoesNotRunTheStage() {
+        int exit = execute(
+                returning(red(lines(1, 100), false, Optional.of(new TestSummary(4, 1, 1, 1)))), project.toString());
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_RED);
         assertThat(out.toString())
@@ -176,8 +215,8 @@ class RunCommandTest {
                 .contains("line 61\n")
                 .contains("line 100")
                 .doesNotContain("line 60\n")
-                .contains("needs a green baseline")
-                .doesNotContain("not implemented");
+                .contains("needs a green baseline");
+        assertThat(calls).noneMatch(call -> call.startsWith("stage"));
     }
 
     @Test
@@ -198,6 +237,70 @@ class RunCommandTest {
 
         assertThat(execute(broken, project.toString())).isEqualTo(RunCommand.EXIT_SANDBOX_ERROR);
         assertThat(err.toString()).contains("Sandbox error: Could not start 'docker'");
+    }
+
+    // --- stage 1
+
+    @Test
+    void refusesBeforeRunningTheBaseline() {
+        prepareFailure = new StageRefusedException("Branch ferryman/boot4 already exists. Delete or rename it to run again.");
+
+        int exit = execute(NOT_CALLED, project.toString());
+
+        assertThat(exit).isEqualTo(RunCommand.EXIT_REFUSED);
+        assertThat(err.toString()).contains("Refusing to run: Branch ferryman/boot4 already exists");
+        assertThat(calls).containsExactly("prepare");
+    }
+
+    @Test
+    void runsStage1AfterAGreenBaselineAndPrintsTheDiff() {
+        int exit = execute(returning(green(3)), "--timeout", "5m", project.toString());
+
+        assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(calls).containsExactly("prepare", "baseline " + project + " PT5M", "stage PT5M");
+        assertThat(out.toString())
+                .contains("Stage 1: OpenRewrite recipe (new branch ferryman/boot4, your checkout is not touched)")
+                .contains("  Parent spring-boot-starter-parent 4.0.10 -> 4.2.0")
+                .contains("  Diff: 2 files changed, +3 -3")
+                .contains("    pom.xml +3 -3")
+                .contains("    src/main/resources/logo.png (binary)")
+                .contains("AI fixes) are not implemented yet");
+    }
+
+    @Test
+    void failedStageExitsWithFiveAndShowsTheOutput() {
+        stageRun = () -> RecipeStageResult.failure(
+                plan.worktreeFolder(), plan.branch(), "abc1234",
+                List.of("OpenRewrite recipe failed with exit code 1; the worktree is left as it is for inspection"),
+                "OpenRewrite recipe", lines(1, 50));
+
+        int exit = execute(returning(green(3)), project.toString());
+
+        assertThat(exit).isEqualTo(RunCommand.EXIT_STAGE_FAILED);
+        assertThat(out.toString())
+                .contains("worktree is left as it is")
+                .contains("--- last 40 lines of OpenRewrite recipe output ---")
+                .contains("line 50")
+                .doesNotContain("line 10\n");
+    }
+
+    @Test
+    void gitProblemsDuringTheStageExitWithFive() {
+        stageRun = () -> {
+            throw new GitException("git worktree add failed:\nfatal: could not create directory");
+        };
+
+        assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_STAGE_FAILED);
+        assertThat(err.toString()).contains("Git error: git worktree add failed");
+    }
+
+    @Test
+    void sandboxProblemsDuringTheStageExitWithThree() {
+        stageRun = () -> {
+            throw new SandboxException("docker run failed:\nno space left on device");
+        };
+
+        assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_SANDBOX_ERROR);
     }
 
     @Test
