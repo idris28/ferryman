@@ -82,7 +82,10 @@ public record BenchResult(
 
     public enum Outcome {
         GREEN,
+        /** Recipe-only mode: the upgraded app doesn't compile, or tests fail. No human decision involved. */
+        RED,
         PARTIAL,
+        /** Full mode: errors are left that a person has to decide on. */
         BLOCKED,
         /** The untouched app doesn't build green in the sandbox. */
         BASELINE_RED,
@@ -94,6 +97,11 @@ public record BenchResult(
         Objects.requireNonNull(app, "app");
         Objects.requireNonNull(mode, "mode");
         Objects.requireNonNull(outcome, "outcome");
+        if (mode == Mode.RECIPE_ONLY && (outcome == Outcome.PARTIAL || outcome == Outcome.BLOCKED)) {
+            // Recipe-only runs never ask a person anything: what's left is simply red. This also reads results
+            // written before RED existed.
+            outcome = Outcome.RED;
+        }
         keptByClass = keptByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(keptByClass));
         Objects.requireNonNull(costUsd, "costUsd");
         detail = detail == null ? "" : detail;

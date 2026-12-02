@@ -139,6 +139,28 @@ class BenchResultTest {
     }
 
     @Test
+    void aRecipeOnlyRunThatIsNotGreenIsRedNotBlocked() {
+        BenchResult recipeOnly = BenchResult.of(TEST_WEAKENING, Mode.RECIPE_ONLY, upgrade("test-weakening"),
+                List.of(), Duration.ZERO, null);
+        BenchResult full = BenchResult.of(TEST_WEAKENING, Mode.FULL, upgrade("test-weakening"), List.of(),
+                Duration.ZERO, null);
+
+        assertThat(recipeOnly.outcome()).isEqualTo(Outcome.RED);
+        assertThat(full.outcome()).isEqualTo(Outcome.PARTIAL);
+    }
+
+    @Test
+    void resultsWrittenBeforeRedExistedReadAsRed() throws java.io.IOException {
+        BenchResult old = BenchResult.of(SECURITY7, Mode.FULL, upgrade("security7"), List.of(), Duration.ZERO, null);
+        Path dir = old.write(tempDir.resolve("recipe-only")).getParent();
+        java.nio.file.Files.writeString(dir.resolve("run.json"), java.nio.file.Files.readString(dir.resolve("run.json"))
+                .replace("\"mode\" : \"FULL\"", "\"mode\" : \"RECIPE_ONLY\"")
+                .replace("\"outcome\" : \"GREEN\"", "\"outcome\" : \"BLOCKED\""));
+
+        assertThat(BenchResult.read(dir).outcome()).isEqualTo(Outcome.RED);
+    }
+
+    @Test
     void failedRunsHaveNoBuildFacts() {
         BenchResult red = BenchResult.failed(SECURITY7, Mode.FULL, Outcome.BASELINE_RED, 3, "1 test fails",
                 Duration.ofSeconds(40));

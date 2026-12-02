@@ -2,6 +2,7 @@ package dev.ferryman.cli;
 
 import dev.ferryman.bench.AppList;
 import dev.ferryman.bench.BenchApp;
+import dev.ferryman.bench.BenchResult;
 import dev.ferryman.bench.BenchResult.Mode;
 import dev.ferryman.bench.BenchRunner;
 import dev.ferryman.bench.BenchSummary;
@@ -124,7 +125,8 @@ public final class BenchCommand implements Callable<Integer> {
     Path into;
 
     @Option(names = "--results-only", paramLabel = "<folder>",
-            description = "Don't run anything: rewrite RESULTS.md in this results folder from its summary.json.")
+            description = {"Don't run anything: rewrite summary.json (totals recomputed), each app's run.json and",
+                "RESULTS.md in this results folder, e.g. after a change to how results are counted."})
     Path resultsOnly;
 
     /** For the Docker test, which uses fixture repositories. */
@@ -168,7 +170,9 @@ public final class BenchCommand implements Callable<Integer> {
                 throw new ParameterException(spec.commandLine(), "--results-only: no " + BenchSummary.FILE + " in "
                         + resultsOnly);
             }
-            out.println("Results: " + writeResults(BenchSummary.read(resultsOnly), appList, resultsOnly));
+            BenchSummary summary = rewrite(resultsOnly);
+            out.println("Summary: " + resultsOnly.resolve(BenchSummary.FILE));
+            out.println("Results: " + writeResults(summary, appList, resultsOnly));
             out.flush();
             return 0;
         }
@@ -207,6 +211,20 @@ public final class BenchCommand implements Callable<Integer> {
         out.println("Results: " + writeResults(summary, appList, results));
         out.flush();
         return 0;
+    }
+
+    /** Reads the folder's results with today's rules and writes them back, totals and per-app files included. */
+    static BenchSummary rewrite(Path folder) {
+        BenchSummary read = BenchSummary.read(folder);
+        BenchSummary fresh = BenchSummary.of(read.date(), read.results());
+        fresh.write(folder);
+        for (BenchResult result : fresh.results()) {
+            Path modeFolder = folder.resolve(result.app()).resolve(result.mode().folder());
+            if (Files.isRegularFile(modeFolder.resolve(BenchResult.FILE))) {
+                result.write(modeFolder);
+            }
+        }
+        return fresh;
     }
 
     private static Path writeResults(BenchSummary summary, AppList apps, Path folder) {

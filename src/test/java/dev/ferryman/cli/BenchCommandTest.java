@@ -141,7 +141,7 @@ class BenchCommandTest {
 
         cli.execute("--apps", apps.toString(), "--results", tempDir.resolve("r").toString(), "--only", "alpha");
 
-        assertThat(out.toString()).contains("full: 1 app(s), {GREEN=0, PARTIAL=0, BLOCKED=0, BASELINE_RED=1, "
+        assertThat(out.toString()).contains("full: 1 app(s), {GREEN=0, RED=0, PARTIAL=0, BLOCKED=0, BASELINE_RED=1, "
                 + "ENV_FAILURE=0}; green n/a, compiles n/a; US$0.00, 0 model call(s)");
     }
 
@@ -172,6 +172,28 @@ class BenchCommandTest {
 
         assertThat(execute("--results-only", tempDir.toString())).isEqualTo(CommandLine.ExitCode.USAGE);
         assertThat(err.toString()).contains("--results-only: no summary.json in");
+    }
+
+    @Test
+    void resultsOnlyRewritesOldBlockedRecipeOnlyResultsAsRed() throws IOException {
+        Path folder = Files.createDirectories(tempDir.resolve("r/2026-12-03"));
+        BenchApp alpha = new BenchApp("alpha", "https://github.com/example/alpha", SHA, "", BenchApp.Size.SMALL,
+                List.of(), null, false, "");
+        BenchResult red = BenchResult.failed(alpha, Mode.RECIPE_ONLY, BenchResult.Outcome.BASELINE_RED, 1, "x",
+                Duration.ZERO);
+        BenchSummary.of("2026-12-03", List.of(red)).write(folder);
+        red.write(folder.resolve("alpha/recipe-only"));
+        String json = Files.readString(folder.resolve("summary.json")).replace("BASELINE_RED", "BLOCKED");
+        Files.writeString(folder.resolve("summary.json"), json);
+        Files.writeString(folder.resolve("alpha/recipe-only/run.json"),
+                Files.readString(folder.resolve("alpha/recipe-only/run.json")).replace("BASELINE_RED", "BLOCKED"));
+
+        assertThat(execute("--results-only", folder.toString())).isZero();
+
+        assertThat(Files.readString(folder.resolve("summary.json"))).doesNotContain("\"BLOCKED\" : 1")
+                .contains("\"outcome\" : \"RED\"").contains("\"RED\" : 1");
+        assertThat(BenchResult.read(folder.resolve("alpha/recipe-only")).outcome()).isEqualTo(BenchResult.Outcome.RED);
+        assertThat(Files.readString(folder.resolve("alpha/recipe-only/run.json"))).doesNotContain("BLOCKED");
     }
 
     @Test

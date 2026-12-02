@@ -96,9 +96,9 @@ class BenchDockerTest {
         BenchSummary summary = BenchSummary.read(results);
         assertThat(summary.results()).extracting(BenchResult::app, BenchResult::mode, BenchResult::outcome)
                 .containsExactly(
-                        org.assertj.core.groups.Tuple.tuple("jackson3", Mode.RECIPE_ONLY, Outcome.BLOCKED),
+                        org.assertj.core.groups.Tuple.tuple("jackson3", Mode.RECIPE_ONLY, Outcome.RED),
                         org.assertj.core.groups.Tuple.tuple("jackson3", Mode.FULL, Outcome.GREEN),
-                        org.assertj.core.groups.Tuple.tuple("test-weakening", Mode.RECIPE_ONLY, Outcome.BLOCKED),
+                        org.assertj.core.groups.Tuple.tuple("test-weakening", Mode.RECIPE_ONLY, Outcome.RED),
                         org.assertj.core.groups.Tuple.tuple("test-weakening", Mode.FULL, Outcome.PARTIAL));
 
         BenchResult recipeOnly = summary.results().get(0);

@@ -150,8 +150,8 @@ public final class ResultsMarkdown {
                     .append("\n"));
             md.append("\n");
         }
-        md.append("Recipe-only runs end BLOCKED whenever errors are left that need the fix loop; that is the point of ")
-                .append("the comparison, so they aren't listed one by one. Each app's `run.json`, report and logs are ")
+        md.append("Recipe-only runs end RED whenever the upgraded app doesn't compile or tests fail: that is what the ")
+                .append("fix loop is for, so they aren't listed one by one. Each app's `run.json`, report and logs are ")
                 .append("in its results folder.\n");
     }
 

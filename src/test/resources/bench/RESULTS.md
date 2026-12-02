@@ -21,7 +21,7 @@ Percentages are of the apps whose baseline was green and that got to the upgrade
 |---|---|---|---|---|---|---|
 | red-app | large | jpa | not run | BASELINE_RED |  |  |
 | security7 | small | security | GREEN, 3/3 tests | GREEN, 3/3 tests | SPRING_SECURITY_7 3 | US$0.13 |
-| test-weakening (heldout) | small | jackson | PARTIAL, 1/1 tests, 1 failing | PARTIAL, 1/1 tests, 1 failing | JACKSON_3 1 | US$0.09 |
+| test-weakening (heldout) | small | jackson | RED, 1/1 tests, 1 failing | PARTIAL, 1/1 tests, 1 failing | JACKSON_3 1 | US$0.09 |
 
 ## Failure classes seen
 
@@ -43,4 +43,4 @@ Tests left out because the sandbox can't run them (they need Docker or a databas
 
 - red-app: `DatabaseScriptsTest`
 
-Recipe-only runs end BLOCKED whenever errors are left that need the fix loop; that is the point of the comparison, so they aren't listed one by one. Each app's `run.json`, report and logs are in its results folder.
+Recipe-only runs end RED whenever the upgraded app doesn't compile or tests fail: that is what the fix loop is for, so they aren't listed one by one. Each app's `run.json`, report and logs are in its results folder.
