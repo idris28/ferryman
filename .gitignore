@@ -1,4 +1,7 @@
 target/
+
+# UpgradeBench output (large logs); commit chosen summaries by hand
+bench/results/
 *.class
 *.log
 

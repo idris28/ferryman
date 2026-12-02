@@ -1,0 +1,219 @@
+package dev.ferryman.cli;
+
+import dev.ferryman.bench.AppList;
+import dev.ferryman.bench.BenchApp;
+import dev.ferryman.bench.BenchResult.Mode;
+import dev.ferryman.bench.BenchRunner;
+import dev.ferryman.bench.BenchSummary;
+import java.io.PrintWriter;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Model.CommandSpec;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.ParameterException;
+import picocli.CommandLine.Spec;
+
+/**
+ * {@code ferryman bench [--only <id>] [--mode recipe-only|full|both] [--skip-heldout] [--parallel 2]}.
+ */
+@Command(
+        name = "bench",
+        mixinStandardHelpOptions = true,
+        description = {
+            "UpgradeBench: upgrades every app in bench/apps.yaml, each at its pinned commit, in two modes:",
+            "recipe-only (OpenRewrite recipe and project formatter, no AI) and full (plus the fix loop, billed,",
+            "see --max-cost). Clones go to ~/.ferryman/bench-work; nothing is pushed. Results go to",
+            "bench/results/<date>/<app>/<mode>/ and bench/results/<date>/summary.json."
+        },
+        exitCodeListHeading = "%nExit codes:%n",
+        exitCodeList = {"0:The benchmark ran (whatever the apps' outcomes)", "2:Invalid arguments or app list"})
+public final class BenchCommand implements Callable<Integer> {
+
+    /** What runs the benchmark; {@link BenchRunner#run} in the real command. */
+    @FunctionalInterface
+    public interface Runner {
+        BenchSummary run(List<BenchApp> apps, BenchRunner.Options options, Path results, Consumer<String> progress);
+    }
+
+    /** {@code --mode} values. */
+    public enum ModeChoice {
+        RECIPE_ONLY("recipe-only"),
+        FULL("full"),
+        BOTH("both");
+
+        private final String text;
+
+        ModeChoice(String text) {
+            this.text = text;
+        }
+
+        @Override
+        public String toString() {
+            return text;
+        }
+
+        Set<Mode> modes() {
+            return switch (this) {
+                case RECIPE_ONLY -> EnumSet.of(Mode.RECIPE_ONLY);
+                case FULL -> EnumSet.of(Mode.FULL);
+                case BOTH -> EnumSet.allOf(Mode.class);
+            };
+        }
+
+        static ModeChoice parse(String value) {
+            for (ModeChoice choice : values()) {
+                if (choice.text.equals(value)) {
+                    return choice;
+                }
+            }
+            throw new IllegalArgumentException("must be recipe-only, full or both");
+        }
+    }
+
+    @Spec
+    CommandSpec spec;
+
+    @Option(names = "--apps", paramLabel = "<file>", defaultValue = "bench/apps.yaml",
+            description = "The app list (default: ${DEFAULT-VALUE}).")
+    Path appsFile;
+
+    @Option(names = "--only", paramLabel = "<id>", split = ",",
+            description = "Run only these apps (repeat or comma-separate).")
+    List<String> only = new ArrayList<>();
+
+    @Option(names = "--mode", paramLabel = "<mode>", defaultValue = "both", converter = ModeConverter.class,
+            description = "recipe-only, full or both (default: ${DEFAULT-VALUE}).")
+    ModeChoice mode;
+
+    @Option(names = "--skip-heldout", description = "Leave out heldout apps (use while tuning prompts or guidance).")
+    boolean skipHeldout;
+
+    @Option(names = "--parallel", paramLabel = "<n>", defaultValue = "2",
+            description = "Apps at a time (default: ${DEFAULT-VALUE}).")
+    int parallel;
+
+    @Option(names = "--max-cost", paramLabel = "<usd>", defaultValue = "3.00",
+            description = "Maximum US$ of model calls per app in full mode (default: ${DEFAULT-VALUE}).")
+    BigDecimal maxCost;
+
+    @Option(names = "--timeout", paramLabel = "<duration>", defaultValue = "15m", converter = DurationConverter.class,
+            description = "Maximum time for one sandbox build (default: ${DEFAULT-VALUE}).")
+    Duration timeout;
+
+    @Option(names = "--results", paramLabel = "<folder>", defaultValue = "bench/results",
+            description = "Where the dated results folder goes (default: ${DEFAULT-VALUE}).")
+    Path resultsRoot;
+
+    /** For the Docker test, which uses fixture repositories. */
+    @Option(names = "--allow-local-repos", hidden = true)
+    boolean allowLocalRepos;
+
+    private final Runner runner;
+    private final Clock clock;
+
+    public BenchCommand(Runner runner, Clock clock) {
+        this.runner = Objects.requireNonNull(runner, "runner");
+        this.clock = Objects.requireNonNull(clock, "clock");
+    }
+
+    static final class ModeConverter implements picocli.CommandLine.ITypeConverter<ModeChoice> {
+        @Override
+        public ModeChoice convert(String value) {
+            return ModeChoice.parse(value);
+        }
+    }
+
+    @Override
+    public Integer call() {
+        if (parallel < 1) {
+            throw new ParameterException(spec.commandLine(), "--parallel must be at least 1");
+        }
+        if (maxCost.signum() <= 0) {
+            throw new ParameterException(spec.commandLine(), "--max-cost must be greater than zero");
+        }
+        List<BenchApp> apps;
+        try {
+            apps = AppList.read(appsFile, allowLocalRepos).select(only, skipHeldout);
+        } catch (IllegalArgumentException e) {
+            throw new ParameterException(spec.commandLine(), e.getMessage());
+        }
+        PrintWriter out = spec.commandLine().getOut();
+        if (apps.isEmpty()) {
+            out.println("No apps to run.");
+            out.flush();
+            return 0;
+        }
+        Set<Mode> modes = mode.modes();
+        Path results = resultsFolder(resultsRoot, LocalDate.now(clock));
+        out.printf("UpgradeBench: %d app(s) (%s), mode %s, %d at a time%n", apps.size(),
+                String.join(", ", apps.stream().map(BenchApp::id).toList()), mode, parallel);
+        if (modes.contains(Mode.FULL)) {
+            out.printf("Full mode calls the model (billed): at most US$%s per app, US$%s in all%n",
+                    maxCost.toPlainString(), maxCost.multiply(BigDecimal.valueOf(apps.size())).toPlainString());
+        }
+        out.println("Results: " + results);
+        out.flush();
+
+        BenchSummary summary = runner.run(apps, new BenchRunner.Options(modes, maxCost, timeout, parallel), results,
+                line -> {
+                    out.println(line);
+                    out.flush();
+                });
+
+        summary.totals().forEach((modeName, groups) -> {
+            BenchSummary.Totals all = groups.get("all");
+            out.printf("%s: %d app(s), %s; green %s, compiles %s; US$%s, %d model call(s)%n", modeName, all.apps(),
+                    all.outcomes(), percent(all.greenRate()), percent(all.compileRate()),
+                    all.costUsd().setScale(2, RoundingMode.HALF_UP).toPlainString(), all.modelCalls());
+        });
+        out.println("Summary: " + results.resolve(BenchSummary.FILE));
+        out.flush();
+        return 0;
+    }
+
+    /** {@code <root>/<date>}, or {@code <date>-2}, {@code -3}, ... when that already exists. */
+    static Path resultsFolder(Path root, LocalDate date) {
+        Path folder = root.resolve(date.toString());
+        for (int n = 2; Files.exists(folder); n++) {
+            folder = root.resolve(date + "-" + n);
+        }
+        return folder;
+    }
+
+    private static String percent(Double rate) {
+        return rate == null ? "n/a" : Math.round(rate * 100) + "%";
+    }
+
+    public List<String> only() {
+        return only;
+    }
+
+    public ModeChoice mode() {
+        return mode;
+    }
+
+    public boolean skipHeldout() {
+        return skipHeldout;
+    }
+
+    public int parallel() {
+        return parallel;
+    }
+
+    public BigDecimal maxCost() {
+        return maxCost;
+    }
+}

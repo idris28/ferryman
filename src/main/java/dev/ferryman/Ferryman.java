@@ -1,6 +1,9 @@
 package dev.ferryman;
 
 import dev.ferryman.baseline.MavenBaselineRunner;
+import dev.ferryman.bench.BenchRunner;
+import dev.ferryman.bench.GitClones;
+import dev.ferryman.cli.BenchCommand;
 import dev.ferryman.cli.RunCommand;
 import dev.ferryman.fix.FailureClasses;
 import dev.ferryman.fix.FixLoop;
@@ -11,6 +14,8 @@ import dev.ferryman.rewrite.OpenRewriteStage;
 import dev.ferryman.runstore.RunStore;
 import dev.ferryman.sandbox.SandboxConfig;
 import dev.ferryman.sandbox.SandboxRunner;
+import dev.ferryman.upgrade.UpgradePipeline;
+import java.time.Clock;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
@@ -38,10 +43,18 @@ public final class Ferryman implements Runnable {
     public static CommandLine newCommandLine() {
         SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
         AnthropicModelClient model = new AnthropicModelClient();
-        FixLoop fixLoop = new FixLoop(sandbox, model, FailureClasses.bundled(), RunStore.defaultRoot());
+        FailureClasses classes = FailureClasses.bundled();
+        FixLoop fixLoop = new FixLoop(sandbox, model, classes, RunStore.defaultRoot());
         ReportGenerator reports = new ReportGenerator(new SummaryWriter(model));
-        return new CommandLine(new Ferryman()).addSubcommand(
-                new RunCommand(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox), fixLoop, reports));
+        BenchRunner bench = new BenchRunner(
+                runStoreRoot -> new UpgradePipeline(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox),
+                        new FixLoop(sandbox, model, classes, runStoreRoot), reports),
+                new GitClones("git", GitClones.defaultCache()),
+                BenchRunner.defaultWorkRoot());
+        return new CommandLine(new Ferryman())
+                .addSubcommand(new RunCommand(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox), fixLoop,
+                        reports))
+                .addSubcommand(new BenchCommand(bench::run, Clock.systemDefaultZone()));
     }
 
     @Override
