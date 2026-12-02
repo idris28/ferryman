@@ -93,6 +93,29 @@ class FixLoopTest {
     }
 
     @Test
+    void recipeOnlyBuildsButNeverCallsTheModel() throws IOException {
+        builds("jackson3-after-recipe.txt:1");
+
+        FixLoopResult result = loop.run(new FixTarget(GitRepository.open(project), "", List.of()),
+                FixOptions.recipeOnly(Duration.ofMinutes(1)), progress::add);
+
+        assertThat(result.outcome()).isEqualTo(FixLoopResult.Outcome.BLOCKED);
+        assertThat(result.stopReason()).isEqualTo("recipe-only: the errors left need the fix loop");
+        assertThat(result.remaining()).hasSize(2);
+        assertThat(result.modelCalls()).isZero();
+        assertThat(model.requests).isEmpty();
+    }
+
+    @Test
+    void onlyRunsThatUseTheModelNeedABudget() {
+        assertThat(FixOptions.recipeOnly(Duration.ofMinutes(1)).useModel()).isFalse();
+        assertThat(new FixOptions(Duration.ofMinutes(1), BigDecimal.ONE, false).useModel()).isTrue();
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                () -> new FixOptions(Duration.ofMinutes(1), BigDecimal.ZERO, false))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void classifiesFixesAndEndsGreen() throws IOException {
         builds("jackson3-after-recipe.txt:1", "jackson3-fixed.txt:0");
         model.reply(CLASSIFY_JACKSON).reply(FIX);

@@ -83,6 +83,7 @@ public final class FixLoop implements FixStage {
         private final FixTarget target;
         private final Duration timeout;
         private final CostBudget budget;
+        private final boolean useModel;
         private final EditPolicy policy;
         private final Consumer<String> progress;
         private final RunStore store = RunStore.create(runStoreRoot);
@@ -101,7 +102,9 @@ public final class FixLoop implements FixStage {
         Run(FixTarget target, FixOptions options, Consumer<String> progress) {
             this.target = target;
             this.timeout = options.timeout();
-            this.budget = new CostBudget(options.maxCost());
+            this.useModel = options.useModel();
+            // Recipe-only runs never reach a model call; the budget is only there to keep the code paths the same.
+            this.budget = new CostBudget(useModel ? options.maxCost() : BigDecimal.ONE);
             this.policy = new EditPolicy(options.allowBuildEdits());
             this.progress = progress;
             MavenErrorParser parser = new MavenErrorParser(MavenErrorParser.SANDBOX_ROOT, appPackages(target.project()));
@@ -134,7 +137,9 @@ public final class FixLoop implements FixStage {
                 }
                 Optional<BuildOutcome> after = work(next.get().errors().get(0), current);
                 if (after == null) {
-                    stopReason = "cost budget reached (US$" + budget.spent() + " of US$" + budget.limit() + " spent)";
+                    stopReason = useModel
+                            ? "cost budget reached (US$" + budget.spent() + " of US$" + budget.limit() + " spent)"
+                            : "recipe-only: the errors left need the fix loop";
                 } else if (after.isPresent()) {
                     current = after.get();
                 }
@@ -163,6 +168,9 @@ public final class FixLoop implements FixStage {
                 return format(error, key, label, current);
             }
 
+            if (!useModel) {
+                return null;
+            }
             Classification classification = classified.get(key);
             if (classification == null) {
                 ModelRequest request = classifier.request(error, contexts.sourceExcerpt(error), failedOnBaseline(error));
