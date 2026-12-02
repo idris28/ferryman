@@ -5,6 +5,7 @@ import dev.ferryman.bench.BenchApp;
 import dev.ferryman.bench.BenchResult.Mode;
 import dev.ferryman.bench.BenchRunner;
 import dev.ferryman.bench.BenchSummary;
+import dev.ferryman.bench.ResultsMarkdown;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -122,6 +123,10 @@ public final class BenchCommand implements Callable<Integer> {
                 "kept, the apps and modes run now are replaced (e.g. full mode after a recipe-only run)."})
     Path into;
 
+    @Option(names = "--results-only", paramLabel = "<folder>",
+            description = "Don't run anything: rewrite RESULTS.md in this results folder from its summary.json.")
+    Path resultsOnly;
+
     /** For the Docker test, which uses fixture repositories. */
     @Option(names = "--allow-local-repos", hidden = true)
     boolean allowLocalRepos;
@@ -149,13 +154,24 @@ public final class BenchCommand implements Callable<Integer> {
         if (maxCost.signum() <= 0) {
             throw new ParameterException(spec.commandLine(), "--max-cost must be greater than zero");
         }
+        AppList appList;
         List<BenchApp> apps;
         try {
-            apps = AppList.read(appsFile, allowLocalRepos).select(only, skipHeldout);
+            appList = AppList.read(appsFile, allowLocalRepos);
+            apps = appList.select(only, skipHeldout);
         } catch (IllegalArgumentException e) {
             throw new ParameterException(spec.commandLine(), e.getMessage());
         }
         PrintWriter out = spec.commandLine().getOut();
+        if (resultsOnly != null) {
+            if (!Files.isRegularFile(resultsOnly.resolve(BenchSummary.FILE))) {
+                throw new ParameterException(spec.commandLine(), "--results-only: no " + BenchSummary.FILE + " in "
+                        + resultsOnly);
+            }
+            out.println("Results: " + writeResults(BenchSummary.read(resultsOnly), appList, resultsOnly));
+            out.flush();
+            return 0;
+        }
         if (apps.isEmpty()) {
             out.println("No apps to run.");
             out.flush();
@@ -188,8 +204,18 @@ public final class BenchCommand implements Callable<Integer> {
                     all.costUsd().setScale(2, RoundingMode.HALF_UP).toPlainString(), all.modelCalls());
         });
         out.println("Summary: " + results.resolve(BenchSummary.FILE));
+        out.println("Results: " + writeResults(summary, appList, results));
         out.flush();
         return 0;
+    }
+
+    private static Path writeResults(BenchSummary summary, AppList apps, Path folder) {
+        try {
+            Files.createDirectories(folder);
+            return Files.writeString(folder.resolve(ResultsMarkdown.FILE), ResultsMarkdown.render(summary, apps.apps()));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException("Could not write " + folder.resolve(ResultsMarkdown.FILE), e);
+        }
     }
 
     /** {@code <root>/<date>}, or {@code <date>-2}, {@code -3}, ... when that already exists. */

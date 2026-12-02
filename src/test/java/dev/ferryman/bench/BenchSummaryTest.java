@@ -17,7 +17,7 @@ class BenchSummaryTest {
     @TempDir
     Path tempDir;
 
-    private static List<BenchResult> results() {
+    static List<BenchResult> results() {
         BenchApp red = new BenchApp("red-app", "https://github.com/e/red", "0123456789abcdef0123456789abcdef01234567",
                 "", BenchApp.Size.LARGE, List.of(), null, false, "");
         return List.of(

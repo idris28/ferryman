@@ -56,7 +56,9 @@ class BenchCommandTest {
             options = given;
             results = folder;
             progress.accept("[alpha] baseline");
-            return BenchSummary.of(folder.getFileName().toString(), List.of());
+            BenchSummary summary = BenchSummary.of(folder.getFileName().toString(), List.of());
+            summary.write(folder);
+            return summary;
         };
         CommandLine cli = new CommandLine(new BenchCommand(runner, DEC_2));
         cli.setOut(new PrintWriter(out));
@@ -153,6 +155,23 @@ class BenchCommandTest {
 
         assertThat(execute("--into", tempDir.resolve("r/nothing-here").toString())).isEqualTo(CommandLine.ExitCode.USAGE);
         assertThat(err.toString()).contains("--into: no summary.json in");
+    }
+
+    @Test
+    void writesResultsMdAfterARunAndRewritesItWithResultsOnly() throws IOException {
+        assertThat(execute("--only", "alpha")).isZero();
+        Path written = tempDir.resolve("r/2026-12-02/RESULTS.md");
+        assertThat(out.toString()).contains("Results: " + written);
+        assertThat(written).content().startsWith("# UpgradeBench results, 2026-12-02");
+
+        Files.delete(written);
+        runs.clear();
+        assertThat(execute("--results-only", tempDir.resolve("r/2026-12-02").toString())).isZero();
+        assertThat(written).exists();
+        assertThat(runs).isEmpty();
+
+        assertThat(execute("--results-only", tempDir.toString())).isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("--results-only: no summary.json in");
     }
 
     @Test
