@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
-import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -52,25 +51,70 @@ public final class ResultsMarkdown {
 
     private static void headline(StringBuilder md, BenchSummary summary) {
         md.append("## Headline\n\n");
-        md.append("| | Recipe only | Recipe + Ferryman |\n|---|---|---|\n");
-        row(md, "Compiling", summary, mode -> rate(summary, mode, r -> true, r -> Boolean.TRUE.equals(r.compiles())));
-        row(md, "Green (all tests pass)", summary, mode -> rate(summary, mode, r -> true, r -> r.outcome() == Outcome.GREEN));
-        row(md, "Green on heldout apps", summary,
-                mode -> rate(summary, mode, BenchResult::heldout, r -> r.outcome() == Outcome.GREEN));
-        row(md, "Test-weakening patches refused", summary, mode -> String.valueOf(
-                results(summary, mode).stream().mapToInt(BenchResult::testGuardRejections).sum()));
-        row(md, "Median cost per app", summary, mode -> money(median(upgraded(summary, mode).stream()
-                .map(BenchResult::costUsd).toList())));
-        row(md, "Median time per app", summary, mode -> time(median(upgraded(summary, mode).stream()
-                .map(r -> BigDecimal.valueOf(r.wallClockSeconds())).toList()).longValue()));
-        md.append("\nPercentages are of the apps whose baseline was green and that got to the upgrade (")
-                .append(upgradedCounts(summary)).append("). Time is the upgrade only, without the baseline build.\n\n");
+        md.append("Each row compares the same apps in both modes: the apps of that group with a green baseline and ")
+                .append("both modes run.\n\n");
+        md.append("| Apps | Recipe only: compiling | Recipe only: green | Ferryman: compiling | Ferryman: green ")
+                .append("| Test-weakening patches refused | Median cost per app | Median time per app |\n");
+        md.append("|---|---|---|---|---|---|---|---|\n");
+        List<String> missing = new ArrayList<>();
+        group(md, summary, "Tuning", r -> !r.heldout(), missing);
+        group(md, summary, "Heldout", BenchResult::heldout, missing);
+        List<String> all = apps(summary, r -> true);
+        if (!all.isEmpty() && all.stream().allMatch(app -> bothModes(summary, app))) {
+            row(md, "All " + all.size(), summary, upgradedInBoth(summary, all));
+        }
+        md.append("\n");
+        if (!missing.isEmpty()) {
+            md.append(String.join(" ", missing)).append("\n\n");
+        }
+        md.append("Cost and time are for recipe + Ferryman, the upgrade only (without the baseline build). Apps whose ")
+                .append("baseline was red, or that failed before the upgrade, are left out of both columns.\n\n");
     }
 
-    private static void row(StringBuilder md, String label, BenchSummary summary, Function<Mode, String> value) {
-        md.append("| ").append(label).append(" | ");
-        md.append(results(summary, Mode.RECIPE_ONLY).isEmpty() ? "not run" : value.apply(Mode.RECIPE_ONLY)).append(" | ");
-        md.append(results(summary, Mode.FULL).isEmpty() ? "not run" : value.apply(Mode.FULL)).append(" |\n");
+    /** One headline row for a group, over its apps that have both modes. */
+    private static void group(StringBuilder md, BenchSummary summary, String name, Predicate<BenchResult> inGroup,
+            List<String> missing) {
+        List<String> apps = apps(summary, inGroup);
+        List<String> both = apps.stream().filter(app -> bothModes(summary, app)).toList();
+        if (both.size() < apps.size()) {
+            missing.add(name + ": " + (apps.size() - both.size()) + " of " + apps.size()
+                    + " app(s) haven't run in both modes yet.");
+        }
+        List<String> upgraded = upgradedInBoth(summary, both);
+        if (!upgraded.isEmpty()) {
+            row(md, name + " (" + upgraded.size() + ")", summary, upgraded);
+        }
+    }
+
+    private static void row(StringBuilder md, String label, BenchSummary summary, List<String> apps) {
+        List<BenchResult> recipe = apps.stream().map(app -> find(summary, app, Mode.RECIPE_ONLY).orElseThrow()).toList();
+        List<BenchResult> full = apps.stream().map(app -> find(summary, app, Mode.FULL).orElseThrow()).toList();
+        md.append("| ").append(label)
+                .append(" | ").append(rate(recipe, r -> Boolean.TRUE.equals(r.compiles())))
+                .append(" | ").append(rate(recipe, r -> r.outcome() == Outcome.GREEN))
+                .append(" | ").append(rate(full, r -> Boolean.TRUE.equals(r.compiles())))
+                .append(" | ").append(rate(full, r -> r.outcome() == Outcome.GREEN))
+                .append(" | ").append(full.stream().mapToInt(BenchResult::testGuardRejections).sum())
+                .append(" | ").append(money(median(full.stream().map(BenchResult::costUsd).toList())))
+                .append(" | ").append(time(median(full.stream().map(r -> BigDecimal.valueOf(r.wallClockSeconds()))
+                        .toList()).longValue()))
+                .append(" |\n");
+    }
+
+    private static List<String> apps(BenchSummary summary, Predicate<BenchResult> inGroup) {
+        return summary.results().stream().filter(inGroup).map(BenchResult::app).distinct().toList();
+    }
+
+    private static boolean bothModes(BenchSummary summary, String app) {
+        return find(summary, app, Mode.RECIPE_ONLY).isPresent() && find(summary, app, Mode.FULL).isPresent();
+    }
+
+    /** Of these apps, the ones that got to the upgrade in both modes (green baseline, no failure before it). */
+    private static List<String> upgradedInBoth(BenchSummary summary, List<String> apps) {
+        return apps.stream()
+                .filter(app -> find(summary, app, Mode.RECIPE_ONLY).map(r -> r.compiles() != null).orElse(false))
+                .filter(app -> find(summary, app, Mode.FULL).map(r -> r.compiles() != null).orElse(false))
+                .toList();
     }
 
     private static void perApp(StringBuilder md, BenchSummary summary, List<String> ids, Map<String, BenchApp> byId) {
@@ -161,23 +205,9 @@ public final class ResultsMarkdown {
         return summary.results().stream().filter(r -> r.mode() == mode).toList();
     }
 
-    private static List<BenchResult> upgraded(BenchSummary summary, Mode mode) {
-        return results(summary, mode).stream().filter(r -> r.compiles() != null).toList();
-    }
-
-    private static String rate(BenchSummary summary, Mode mode, Predicate<BenchResult> among,
-            Predicate<BenchResult> counts) {
-        List<BenchResult> base = upgraded(summary, mode).stream().filter(among).toList();
-        if (base.isEmpty()) {
-            return "n/a";
-        }
-        long hits = base.stream().filter(counts).count();
-        return Math.round(100.0 * hits / base.size()) + "% (" + hits + "/" + base.size() + ")";
-    }
-
-    private static String upgradedCounts(BenchSummary summary) {
-        return "recipe only " + upgraded(summary, Mode.RECIPE_ONLY).size() + ", recipe + Ferryman "
-                + upgraded(summary, Mode.FULL).size();
+    private static String rate(List<BenchResult> results, Predicate<BenchResult> counts) {
+        long hits = results.stream().filter(counts).count();
+        return Math.round(100.0 * hits / results.size()) + "% (" + hits + "/" + results.size() + ")";
     }
 
     private static Optional<BenchResult> find(BenchSummary summary, String id, Mode mode) {

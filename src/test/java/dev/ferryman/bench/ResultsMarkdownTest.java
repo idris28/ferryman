@@ -49,9 +49,27 @@ class ResultsMarkdownTest {
                 Mode.RECIPE_ONLY, BenchResultTest.upgrade("security7"), List.of(), Duration.ofSeconds(30), null))),
                 apps());
 
-        assertThat(markdown).contains("| Compiling | 100% (1/1) | not run |")
+        assertThat(markdown).contains("Tuning: 1 of 1 app(s) haven't run in both modes yet.")
+                .doesNotContain("| Tuning (")
                 .contains("None yet: the full mode hasn't classified any error.")
                 .contains("| security7 | small | security | GREEN, 3/3 tests | not run |  |  |");
+    }
+
+    @Test
+    void addsAnAllRowOnlyWhenEveryAppRanInBothModes() {
+        List<BenchResult> results = new ArrayList<>();
+        for (Mode mode : Mode.values()) {
+            results.add(BenchResult.of(BenchResultTest.SECURITY7, mode, BenchResultTest.upgrade("security7"), List.of(),
+                    Duration.ofSeconds(30), null));
+            results.add(BenchResult.of(BenchResultTest.TEST_WEAKENING, mode, BenchResultTest.upgrade("test-weakening"),
+                    List.of(), Duration.ofSeconds(30), null));
+        }
+
+        String markdown = ResultsMarkdown.render(BenchSummary.of("d", results), apps());
+
+        assertThat(markdown).contains("| Tuning (1) |").contains("| Heldout (1) |")
+                .contains("| All 2 | 100% (2/2) | 50% (1/2) | 100% (2/2) | 50% (1/2) |")
+                .doesNotContain("haven't run in both modes");
     }
 
     @Test

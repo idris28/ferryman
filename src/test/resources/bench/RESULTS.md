@@ -4,16 +4,16 @@
 
 ## Headline
 
-| | Recipe only | Recipe + Ferryman |
-|---|---|---|
-| Compiling | 100% (2/2) | 100% (2/2) |
-| Green (all tests pass) | 50% (1/2) | 50% (1/2) |
-| Green on heldout apps | 0% (0/1) | 0% (0/1) |
-| Test-weakening patches refused | 0 | 0 |
-| Median cost per app | US$0.00 | US$0.11 |
-| Median time per app | 35s | 1m 15s |
+Each row compares the same apps in both modes: the apps of that group with a green baseline and both modes run.
 
-Percentages are of the apps whose baseline was green and that got to the upgrade (recipe only 2, recipe + Ferryman 2). Time is the upgrade only, without the baseline build.
+| Apps | Recipe only: compiling | Recipe only: green | Ferryman: compiling | Ferryman: green | Test-weakening patches refused | Median cost per app | Median time per app |
+|---|---|---|---|---|---|---|---|
+| Tuning (1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 0 | US$0.13 | 1m 40s |
+| Heldout (1) | 100% (1/1) | 0% (0/1) | 100% (1/1) | 0% (0/1) | 0 | US$0.09 | 50s |
+
+Tuning: 1 of 2 app(s) haven't run in both modes yet.
+
+Cost and time are for recipe + Ferryman, the upgrade only (without the baseline build). Apps whose baseline was red, or that failed before the upgrade, are left out of both columns.
 
 ## Per app
 
