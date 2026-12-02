@@ -47,7 +47,8 @@ class SummaryWriterTest {
         assertThat(request.effort()).isEqualTo(ModelRequest.Effort.LOW);
         assertThat(request.maxTokens()).isEqualTo(SummaryWriter.MAX_TOKENS);
         assertThat(request.prompt())
-                .startsWith("Write the summary section of a migration report")
+                .startsWith("Write the summary at the top of a migration report")
+                .contains("Never write a list of decisions or a checklist")
                 .contains("\"outcome\" : \"GREEN\"")
                 .contains("\"concern\" : \"SECURITY\"")
                 .contains("Security 7 removed AntPathRequestMatcher.")
@@ -78,6 +79,27 @@ class SummaryWriterTest {
         String prompt = replying("x", "end_turn").request(ReportFacts.from(run, List.of())).prompt();
 
         assertThat(prompt).doesNotContain("hunter2secret").contains(SecretMasker.PLACEHOLDER);
+    }
+
+    @Test
+    void aReplyWithADecisionsChecklistOrHeadingsIsNotUsed() {
+        Summary checklist = replying("PARTIAL: one test fails.\n\n- [ ] Retire the guard test.", "end_turn")
+                .write(RecordedRuns.facts("test-weakening"), BUDGET, store);
+        Summary heading = replying("GREEN.\n\n### What changed\n- recipe", "end_turn")
+                .write(RecordedRuns.facts("jackson3"), BUDGET, store);
+
+        assertThat(checklist.unavailable()).isEqualTo(SummaryWriter.NOT_ALLOWED);
+        assertThat(heading.unavailable()).isEqualTo(SummaryWriter.NOT_ALLOWED);
+        assertThat(store.attempts()).extracting(Attempt::detail).containsOnly(SummaryWriter.NOT_ALLOWED);
+    }
+
+    @Test
+    void allowsSecondLookBulletsAndALeadingSummaryHeading() {
+        assertThat(SummaryWriter.breaksRules("GREEN.\n\nWorth a second look:\n- `SecurityConfig.java` matchers.")).isFalse();
+        assertThat(SummaryWriter.breaksRules("Text\n  * [x] done")).isTrue();
+        Summary summary = replying("## Summary\n\nGREEN: done.", "end_turn")
+                .write(RecordedRuns.facts("jackson3"), BUDGET, store);
+        assertThat(summary.text()).isEqualTo("GREEN: done.");
     }
 
     @Test
