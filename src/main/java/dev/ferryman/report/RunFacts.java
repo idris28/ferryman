@@ -8,6 +8,7 @@ import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.git.DiffStats.FileChange;
+import dev.ferryman.git.GitRepository;
 import dev.ferryman.rewrite.RecipeStagePlan;
 import dev.ferryman.rewrite.RecipeStageResult;
 import java.io.IOException;
@@ -34,6 +35,8 @@ import java.util.Objects;
  * @param securityFiles    Java files in the upgraded project that use Spring Security, relative to the repository
  * @param blocked          errors a person must decide on, with the reason (and the model's options, if it gave any)
  * @param environment      environment problems: reported, never patched
+ * @param recipeTestChecks TestGuard on each test source the recipe changed (empty in run.json files from before
+ *                         this was recorded)
  */
 public record RunFacts(
         String runId,
@@ -50,7 +53,8 @@ public record RunFacts(
         String stopReason,
         List<String> blocked,
         List<String> environment,
-        int errorsLeft) {
+        int errorsLeft,
+        List<RecipeTestChecks.Check> recipeTestChecks) {
 
     public static final String FILE = "run.json";
 
@@ -70,6 +74,16 @@ public record RunFacts(
         Objects.requireNonNull(stopReason, "stopReason");
         blocked = List.copyOf(blocked);
         environment = List.copyOf(environment);
+        recipeTestChecks = recipeTestChecks == null ? List.of() : List.copyOf(recipeTestChecks);
+    }
+
+    /** Facts without recipe test checks. */
+    public RunFacts(String runId, String projectPath, String branch, String fromVersion, String toVersion,
+            TestSummary testsBefore, TestSummary testsAfter, List<FileChange> recipeChanges,
+            List<FileChange> formatterChanges, List<String> securityFiles, String outcome, String stopReason,
+            List<String> blocked, List<String> environment, int errorsLeft) {
+        this(runId, projectPath, branch, fromVersion, toVersion, testsBefore, testsAfter, recipeChanges,
+                formatterChanges, securityFiles, outcome, stopReason, blocked, environment, errorsLeft, List.of());
     }
 
     /** Everything the report needs from a finished run that isn't in {@code attempts.jsonl}. */
@@ -90,7 +104,9 @@ public record RunFacts(
                 result.stopReason(),
                 result.blocked(),
                 result.reported(),
-                result.remaining().size());
+                result.remaining().size(),
+                RecipeTestChecks.of(GitRepository.open(stage.worktree()), stage.baseCommit(), stage.commit(),
+                        stage.diff().files()));
     }
 
     /** Writes {@value #FILE} into the run folder. */

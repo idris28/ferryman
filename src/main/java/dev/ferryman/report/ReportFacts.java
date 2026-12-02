@@ -292,8 +292,16 @@ public record ReportFacts(
         }
         Set<String> security = Set.copyOf(run.securityFiles());
 
+        Map<String, RecipeTestChecks.Check> testChecks = new LinkedHashMap<>();
+        run.recipeTestChecks().forEach(check -> testChecks.put(check.file(), check));
         for (FileChange change : run.recipeChanges()) {
             note(found, change.path(), "recipe", security.contains(change.path()));
+            RecipeTestChecks.Check check = testChecks.get(change.path());
+            if (check != null && isTestFile(change.path())) {
+                // Only the test-file entry says what TestGuard found.
+                List<String> sources = found.get(Concern.TEST_FILE).get(change.path());
+                sources.set(sources.lastIndexOf("recipe"), "recipe; " + check.describe());
+            }
         }
         for (FileChange change : run.formatterChanges()) {
             note(found, change.path(), "Stage 1b formatter", security.contains(change.path()));

@@ -123,6 +123,25 @@ class ReportFactsTest {
     }
 
     @Test
+    void theTestFileEntrySaysWhatTestGuardFoundInTheRecipeChange() {
+        RunFacts recorded = RecordedRuns.run("security7");
+        String test = "src/test/java/demo/SecurityRulesTest.java";
+        RunFacts run = new RunFacts(recorded.runId(), "", recorded.branch(), "3.5.6", "4.2.0", null, null,
+                recorded.recipeChanges(), List.of(), recorded.securityFiles(), "GREEN", "", List.of(), List.of(), 0,
+                List.of(new RecipeTestChecks.Check(test, RecipeTestChecks.Check.Status.CHANGED,
+                        "removes or changes a check: andExpect(status().isForbidden())")));
+
+        ReportFacts facts = ReportFacts.from(run, List.of());
+
+        assertThat(facts.lookClosely()).filteredOn(item -> item.file().equals(test))
+                .extracting(LookClosely::concern, LookClosely::changedBy)
+                .containsExactly(
+                        org.assertj.core.groups.Tuple.tuple(Concern.SECURITY, List.of("recipe")),
+                        org.assertj.core.groups.Tuple.tuple(Concern.TEST_FILE, List.of(
+                                "recipe; TestGuard: removes or changes a check: andExpect(status().isForbidden())")));
+    }
+
+    @Test
     void aPatchMentioningSpringSecurityIsSecurityRelated() {
         RunFacts run = new RunFacts("r", "", "b", null, null, null, null, List.of(), List.of(), List.of(), "GREEN", "",
                 List.of(), List.of(), 0);
