@@ -139,6 +139,9 @@ public final class PatchVerifier {
             return Verification.rejected(Outcome.REJECTED_SCOPE,
                     "patch edits files it was not offered: " + String.join(", ", outside));
         }
+        // The model writes LF; files with CRLF lines need the diff in their own line endings to apply.
+        patch = LineEndings.adapt(patch, file -> Files.isRegularFile(target.project().resolve(file))
+                ? Optional.of(read(target.project().resolve(file))) : Optional.empty());
         Optional<String> applyProblem = target.repository().apply(patch, target.projectDir(), true);
         if (applyProblem.isPresent()) {
             return Verification.rejected(Outcome.APPLY_FAILED, applyProblem.get());
