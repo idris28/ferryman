@@ -1,0 +1,162 @@
+package dev.ferryman.fix;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dev.ferryman.errors.BuildError;
+import dev.ferryman.errors.ErrorIdentity;
+import dev.ferryman.errors.MavenErrorParser;
+import dev.ferryman.runstore.Attempt;
+import dev.ferryman.runstore.RunStore;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.List;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/** Runs on a copy of the jackson3 fixture with errors parsed from its recorded sandbox builds. */
+class ContextBuilderTest {
+
+    @TempDir
+    Path tempDir;
+
+    private Path project;
+    private RunStore runStore;
+    private ContextBuilder builder;
+    private final FailureClasses classes = FailureClasses.bundled();
+
+    @BeforeEach
+    void setUp() throws IOException {
+        project = copy(Path.of("src/test/projects/jackson3"), tempDir.resolve("jackson3"));
+        runStore = RunStore.create(tempDir.resolve("runs"));
+        builder = new ContextBuilder(project, runStore);
+    }
+
+    private static List<BuildError> errors(String sample) throws IOException {
+        try (InputStream in = ContextBuilderTest.class.getResourceAsStream("/maven-output/" + sample)) {
+            return new MavenErrorParser().parse(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        }
+    }
+
+    private FailureClasses.FailureClass failureClass(String name) {
+        return classes.get(name).orElseThrow();
+    }
+
+    @Test
+    void compileErrorGetsItsFileThePomAndTheProjectTypesItUses() throws IOException {
+        BuildError missingCustomizer = errors("jackson3-after-recipe.txt").get(1);
+
+        FixContext context = builder.build(missingCustomizer, failureClass("JACKSON_3"));
+
+        assertThat(context.editableFiles().keySet())
+                .containsExactly("src/main/java/demo/JacksonConfig.java", "pom.xml");
+        assertThat(context.editableFiles().get("src/main/java/demo/JacksonConfig.java"))
+                .contains("Jackson2ObjectMapperBuilderCustomizer skipNullFields()");
+        // Jackson2ObjectMapperBuilderCustomizer and SimpleModule are library types: not in the project.
+        assertThat(context.relatedFiles().keySet())
+                .containsExactly("src/main/java/demo/Money.java", "src/main/java/demo/MoneySerializer.java");
+        assertThat(context.allowedFiles()).containsExactly("src/main/java/demo/JacksonConfig.java", "pom.xml");
+        assertThat(context.filesSent()).hasSize(4);
+        assertThat(context.errorKey()).isEqualTo(ErrorIdentity.of(missingCustomizer));
+        assertThat(context.previousAttempts()).isEmpty();
+    }
+
+    @Test
+    void leavesThePomOutWhenTheClassDoesNotAllowPomEdits() throws IOException {
+        FixContext context = builder.build(errors("jackson3-after-recipe.txt").get(0), failureClass("SPRING_SECURITY_7"));
+
+        assertThat(context.editableFiles().keySet()).containsExactly("src/main/java/demo/JacksonConfig.java");
+    }
+
+    @Test
+    void testFailureUsesTheFileOfTheFirstAppFrame() throws IOException {
+        BuildError failure = errors("jackson3-tests-fail.txt").get(0);
+
+        FixContext context = builder.build(failure, failureClass("JACKSON_3"));
+
+        assertThat(context.editableFiles().keySet())
+                .containsExactly("src/test/java/demo/OrderJsonServiceTest.java", "pom.xml");
+        assertThat(context.relatedFiles().keySet()).containsExactly(
+                "src/main/java/demo/OrderJsonService.java",
+                "src/main/java/demo/Order.java",
+                "src/main/java/demo/Money.java");
+    }
+
+    @Test
+    void testFailureWithoutAppFrameUsesTheTestClass() {
+        BuildError contextFailure = new BuildError(BuildError.Kind.TEST, null, null, null,
+                "demo.OrderControllerTest#writesMoneyAsTextDatesAsIsoAndSkipsNulls",
+                "java.lang.IllegalStateException: Failed to load ApplicationContext", "[ERROR] ...");
+
+        FixContext context = builder.build(contextFailure, failureClass("UNKNOWN"));
+
+        assertThat(context.editableFiles().keySet()).containsExactly("src/test/java/demo/OrderControllerTest.java");
+    }
+
+    @Test
+    void dependencyErrorEditsThePom() {
+        BuildError unmanaged = new BuildError(BuildError.Kind.DEPENDENCY, null, 23, 21,
+                "org.springframework.retry:spring-retry",
+                "'dependencies.dependency.version' for org.springframework.retry:spring-retry:jar is missing.", "x");
+
+        FixContext context = builder.build(unmanaged, failureClass("DEPENDENCY_VERSION"));
+
+        assertThat(context.editableFiles().keySet()).containsExactly("pom.xml");
+        assertThat(context.relatedFiles()).isEmpty();
+    }
+
+    @Test
+    void includesEarlierFailedAttemptsForTheSameError() throws IOException {
+        BuildError error = errors("jackson3-after-recipe.txt").get(1);
+        String key = ErrorIdentity.of(error);
+        runStore.record(attempt(1, key, Attempt.Outcome.NEW_ERRORS));
+        runStore.record(attempt(2, "COMPILE|other|x|y", Attempt.Outcome.NOT_IMPROVED));
+
+        FixContext context = builder.build(error, failureClass("JACKSON_3"));
+
+        assertThat(context.previousAttempts()).extracting(Attempt::number).containsExactly(1);
+    }
+
+    @Test
+    void unparsableJavaHasNoRelatedFiles() throws IOException {
+        Files.writeString(project.resolve("src/main/java/demo/JacksonConfig.java"), "class {{{ nope");
+
+        FixContext context = builder.build(errors("jackson3-after-recipe.txt").get(1), failureClass("JACKSON_3"));
+
+        assertThat(context.relatedFiles()).isEmpty();
+    }
+
+    @Test
+    void findsSourceRootsOfModules() throws IOException {
+        Files.createDirectories(project.resolve("core/src/main/java/demo"));
+        Files.createDirectories(project.resolve("target/generated/src/main/java"));
+
+        assertThat(builder.sourceRoots()).containsExactly(
+                project.resolve("core/src/main/java"), project.resolve("src/main/java"), project.resolve("src/test/java"));
+    }
+
+    private Attempt attempt(int number, String key, Attempt.Outcome outcome) {
+        return new Attempt(runStore.runId(), number, Attempt.FIX, key, "JACKSON_3", List.of(), "diff", "why",
+                outcome, "", "claude-opus-5-5", 1, 1, BigDecimal.ONE, runStore.now());
+    }
+
+    private static Path copy(Path from, Path to) throws IOException {
+        try (Stream<Path> paths = Files.walk(from)) {
+            for (Path path : (Iterable<Path>) paths::iterator) {
+                Path target = to.resolve(from.relativize(path).toString());
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(target);
+                } else {
+                    Files.copy(path, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
+        return to.toRealPath();
+    }
+}

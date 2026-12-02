@@ -1,0 +1,179 @@
+package dev.ferryman.fix;
+
+import com.github.javaparser.JavaParser;
+import com.github.javaparser.ParseResult;
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.ImportDeclaration;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.type.ClassOrInterfaceType;
+import dev.ferryman.errors.BuildError;
+import dev.ferryman.errors.ErrorIdentity;
+import dev.ferryman.fix.FailureClasses.FailureClass;
+import dev.ferryman.runstore.RunStore;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Stream;
+
+/**
+ * Collects what the fix agent needs for one error: the failing file, up to {@value #MAX_RELATED_FILES}
+ * project files for the types it references (found with JavaParser), the class guidance, and earlier
+ * failed attempts from the run store.
+ */
+public final class ContextBuilder {
+
+    public static final int MAX_RELATED_FILES = 3;
+    static final String POM = "pom.xml";
+
+    private static final int SOURCE_ROOT_SEARCH_DEPTH = 6;
+
+    private final Path project;
+    private final RunStore runStore;
+    private final JavaParser parser =
+            new JavaParser(new ParserConfiguration().setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21));
+
+    /** @param project the Maven project folder in the worktree */
+    public ContextBuilder(Path project, RunStore runStore) {
+        this.project = Objects.requireNonNull(project, "project");
+        this.runStore = Objects.requireNonNull(runStore, "runStore");
+    }
+
+    public FixContext build(BuildError error, FailureClass failureClass) {
+        List<Path> sourceRoots = sourceRoots();
+        Map<String, String> editable = new LinkedHashMap<>();
+        Optional<String> failingFile = failingFile(error, sourceRoots);
+        failingFile.ifPresent(file -> editable.put(file, read(file)));
+        if (failureClass.pomEditAllowed() && Files.isRegularFile(project.resolve(POM))) {
+            editable.putIfAbsent(POM, read(POM));
+        }
+
+        Map<String, String> related = new LinkedHashMap<>();
+        failingFile.filter(file -> file.endsWith(".java")).ifPresent(file ->
+                relatedFiles(file, error, sourceRoots).forEach(path -> related.put(path, read(path))));
+
+        String errorKey = ErrorIdentity.of(error);
+        return new FixContext(error, errorKey, failureClass, editable, related, runStore.failedFixesFor(errorKey));
+    }
+
+    /**
+     * The file to edit: the error's own file for compile and pom errors; for test errors the source of the first
+     * app frame, or failing that the test class itself.
+     */
+    Optional<String> failingFile(BuildError error, List<Path> sourceRoots) {
+        if (error.kind() == BuildError.Kind.DEPENDENCY) {
+            String pom = error.file() != null ? error.file() : POM;
+            return Files.isRegularFile(project.resolve(pom)) ? Optional.of(pom) : Optional.empty();
+        }
+        if (error.file() != null && Files.isRegularFile(project.resolve(error.file()))) {
+            return Optional.of(error.file());
+        }
+        if (error.file() != null) {
+            Optional<String> inRoot = inSourceRoots(error.file(), sourceRoots);
+            if (inRoot.isPresent()) {
+                return inRoot;
+            }
+        }
+        if (error.kind() == BuildError.Kind.TEST && error.symbol() != null) {
+            String className = error.symbol().split("#", 2)[0];
+            String outer = className.contains("$") ? className.substring(0, className.indexOf('$')) : className;
+            return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots);
+        }
+        return Optional.empty();
+    }
+
+    /**
+     * Project files for the types {@code file} uses: types named in the error first, then in the order they
+     * appear. Library types (not in the project) are skipped.
+     */
+    List<String> relatedFiles(String file, BuildError error, List<Path> sourceRoots) {
+        ParseResult<CompilationUnit> result = parser.parse(read(file));
+        if (result.getResult().isEmpty()) {
+            return List.of();
+        }
+        CompilationUnit unit = result.getResult().get();
+        String packageName = unit.getPackageDeclaration().map(p -> p.getNameAsString()).orElse("");
+        Map<String, String> imports = new LinkedHashMap<>();
+        for (ImportDeclaration declaration : unit.getImports()) {
+            if (!declaration.isStatic() && !declaration.isAsterisk()) {
+                imports.put(declaration.getName().getIdentifier(), declaration.getNameAsString());
+            }
+        }
+
+        Set<String> names = new LinkedHashSet<>();
+        unit.findAll(ClassOrInterfaceType.class).stream()
+                .sorted(Comparator.comparing((Node node) -> node.getBegin().map(p -> p.line).orElse(0))
+                        .thenComparing(node -> node.getBegin().map(p -> p.column).orElse(0)))
+                .forEach(type -> names.add(outermost(type)));
+        String errorText = error.message() + " " + (error.symbol() == null ? "" : error.symbol());
+        List<String> ordered = new ArrayList<>(names.stream().filter(name -> mentions(errorText, name)).toList());
+        names.stream().filter(name -> !ordered.contains(name)).forEach(ordered::add);
+
+        List<String> related = new ArrayList<>();
+        for (String name : ordered) {
+            String qualified = imports.getOrDefault(name, packageName.isEmpty() ? name : packageName + "." + name);
+            Optional<String> path = inSourceRoots(qualified.replace('.', '/') + ".java", sourceRoots);
+            if (path.isPresent() && !path.get().equals(file) && !related.contains(path.get())) {
+                related.add(path.get());
+                if (related.size() == MAX_RELATED_FILES) {
+                    break;
+                }
+            }
+        }
+        return related;
+    }
+
+    /** {@code src/main/java} and {@code src/test/java} folders of the project and its modules. */
+    List<Path> sourceRoots() {
+        try (Stream<Path> paths = Files.walk(project, SOURCE_ROOT_SEARCH_DEPTH)) {
+            return paths.filter(Files::isDirectory)
+                    .filter(path -> !path.toString().contains("/target/") && !path.toString().contains("/.git/"))
+                    .filter(path -> path.endsWith(Path.of("src", "main", "java"))
+                            || path.endsWith(Path.of("src", "test", "java")))
+                    .sorted()
+                    .toList();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private Optional<String> inSourceRoots(String relativeSource, List<Path> sourceRoots) {
+        return sourceRoots.stream()
+                .map(root -> root.resolve(relativeSource))
+                .filter(Files::isRegularFile)
+                .map(path -> project.relativize(path).toString())
+                .findFirst();
+    }
+
+    /** {@code Map.Entry} and {@code JsonInclude.Include} are found through their outermost type. */
+    private static String outermost(ClassOrInterfaceType type) {
+        ClassOrInterfaceType current = type;
+        while (current.getScope().isPresent()) {
+            current = current.getScope().get();
+        }
+        return current.getNameAsString();
+    }
+
+    private static boolean mentions(String text, String name) {
+        return text.matches("(?s).*\\b" + java.util.regex.Pattern.quote(name) + "\\b.*");
+    }
+
+    private String read(String relative) {
+        try {
+            return Files.readString(project.resolve(relative), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}
