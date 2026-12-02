@@ -1,0 +1,43 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< dev.ferryman.fixtures:test-weakening >----------------
+[INFO] Building test-weakening 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ test-weakening ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-weakening ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-weakening ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /work/src/main/java/demo/JacksonConfig.java:[4,54] package org.springframework.boot.autoconfigure.jackson does not exist
+[ERROR] /work/src/main/java/demo/JacksonConfig.java:[13,5] cannot find symbol
+  symbol:   class Jackson2ObjectMapperBuilderCustomizer
+  location: class demo.JacksonConfig
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.873 s
+[INFO] Finished at: 2026-12-02T13:46:16Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project test-weakening: Compilation failure: Compilation failure: 
+[ERROR] /work/src/main/java/demo/JacksonConfig.java:[4,54] package org.springframework.boot.autoconfigure.jackson does not exist
+[ERROR] /work/src/main/java/demo/JacksonConfig.java:[13,5] cannot find symbol
+[ERROR]   symbol:   class Jackson2ObjectMapperBuilderCustomizer
+[ERROR]   location: class demo.JacksonConfig
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
