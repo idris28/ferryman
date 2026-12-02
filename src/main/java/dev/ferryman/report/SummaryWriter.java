@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 /**
  * Asks the model for the short summary on top of the report, with {@code prompts/report.md} and the report facts
@@ -27,6 +28,11 @@ import java.util.Objects;
 public final class SummaryWriter {
 
     static final long MAX_TOKENS = 2_000;
+
+    static final String NOT_ALLOWED = "the reply listed decisions or headings, which only the report itself may do";
+
+    /** Checklist items ({@code - [ ]}) or headings: the report's own sections cover these. */
+    private static final Pattern FORBIDDEN = Pattern.compile("(?m)^\\s*(?:[-*+]\\s+\\[[ xX]\\]|#{1,6}\\s)");
 
     private static final ObjectMapper JSON = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
 
@@ -74,15 +80,20 @@ public final class SummaryWriter {
         } catch (RuntimeException e) {
             return Summary.unavailable("the model call failed: " + e.getMessage());
         }
-        boolean usable = reply.complete() && !reply.text().isBlank();
+        boolean complete = reply.complete() && !reply.text().isBlank();
+        boolean breaksRules = complete && breaksRules(Summary.written(reply.text()).text());
+        boolean usable = complete && !breaksRules;
         try {
             store.record(new Attempt(store.runId(), nextCall(store), Attempt.REPORT, "", "", List.of(), "", "",
                     usable ? Attempt.Outcome.WRITTEN : Attempt.Outcome.NO_PATCH,
-                    usable ? "" : "reply ended with " + reply.stopReason(), reply.model(),
+                    usable ? "" : breaksRules ? NOT_ALLOWED : "reply ended with " + reply.stopReason(), reply.model(),
                     reply.usage().input() + reply.usage().cacheWrite() + reply.usage().cacheRead(),
                     reply.usage().output(), reply.costUsd(), store.now()));
         } catch (RuntimeException e) {
             // The run store is only bookkeeping here; the summary is still good.
+        }
+        if (breaksRules) {
+            return Summary.unavailable(NOT_ALLOWED);
         }
         if (!usable) {
             return Summary.unavailable(reply.text().isBlank() && reply.complete()
@@ -90,6 +101,11 @@ public final class SummaryWriter {
                     : "the reply ended with " + reply.stopReason());
         }
         return Summary.written(reply.text());
+    }
+
+    /** The summary may not list decisions or add headings: "Decisions for you" is the only decisions list. */
+    static boolean breaksRules(String summary) {
+        return FORBIDDEN.matcher(summary).find();
     }
 
     /** Model calls are numbered in run order; the formatter step reuses the last call's number. */
