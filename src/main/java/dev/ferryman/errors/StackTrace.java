@@ -30,13 +30,21 @@ record StackTrace(String exception, List<Frame> frames, List<String> causes) {
             "org.junit.", "junit.", "org.opentest4j.", "org.assertj.", "org.mockito.", "org.hamcrest.",
             "net.bytebuddy.", "org.apache.maven.", "org.springframework.", "kotlin.", "org.gradle.");
 
+    /**
+     * The exception is everything before the first frame or cause, joined into one line: AssertJ and others
+     * print multi-line messages with blank lines in them.
+     */
     static StackTrace parse(List<String> lines) {
-        String exception = "";
+        StringBuilder header = new StringBuilder();
+        boolean inHeader = true;
         List<Frame> frames = new ArrayList<>();
         List<String> causes = new ArrayList<>();
         for (String line : lines) {
             Matcher frame = FRAME.matcher(line);
             Matcher cause = CAUSE.matcher(line);
+            if (frame.matches() || cause.matches()) {
+                inHeader = false;
+            }
             if (frame.matches()) {
                 frames.add(new Frame(
                         frame.group(1),
@@ -45,11 +53,11 @@ record StackTrace(String exception, List<Frame> frames, List<String> causes) {
                         frame.group(4) == null ? null : Integer.valueOf(frame.group(4))));
             } else if (cause.matches()) {
                 causes.add(cause.group(1).strip());
-            } else if (exception.isEmpty() && !line.isBlank()) {
-                exception = line.strip();
+            } else if (inHeader && !line.isBlank()) {
+                header.append(header.isEmpty() ? "" : " ").append(line.strip());
             }
         }
-        return new StackTrace(exception, frames, causes);
+        return new StackTrace(header.toString(), frames, causes);
     }
 
     /** The innermost {@code Caused by:}, or the exception itself when there is none. */

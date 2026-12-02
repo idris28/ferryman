@@ -1,0 +1,79 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< dev.ferryman.fixtures:jackson3 >-------------------
+[INFO] Building jackson3 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jackson3 ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jackson3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jackson3 ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jackson3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ jackson3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running demo.OrderJsonServiceTest
+11:38:28.557 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [demo.OrderJsonServiceTest]: OrderJsonServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:38:28.605 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration demo.DemoApplication for test class demo.OrderJsonServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-02T11:38:28.768Z  INFO 74 --- [           main] demo.OrderJsonServiceTest                : Starting OrderJsonServiceTest using Java 21.0.10 with PID 74 (started by ferryman in /work)
+2026-12-02T11:38:28.769Z  INFO 74 --- [           main] demo.OrderJsonServiceTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T11:38:29.225Z  INFO 74 --- [           main] demo.OrderJsonServiceTest                : Started OrderJsonServiceTest in 0.561 seconds (process running for 0.986)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.150 s -- in demo.OrderJsonServiceTest
+[INFO] Running demo.OrderControllerTest
+2026-12-02T11:38:29.638Z  INFO 74 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [demo.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T11:38:29.644Z  INFO 74 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration demo.DemoApplication for test class demo.OrderControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-02T11:38:29.660Z  INFO 74 --- [           main] demo.OrderControllerTest                 : Starting OrderControllerTest using Java 21.0.10 with PID 74 (started by ferryman in /work)
+2026-12-02T11:38:29.660Z  INFO 74 --- [           main] demo.OrderControllerTest                 : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T11:38:29.817Z  INFO 74 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T11:38:29.817Z  INFO 74 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T11:38:29.818Z  INFO 74 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-02T11:38:29.822Z  INFO 74 --- [           main] demo.OrderControllerTest                 : Started OrderControllerTest in 0.175 seconds (process running for 1.582)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in demo.OrderControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ jackson3 ---
+[INFO] Building jar: /work/target/jackson3-1.0.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.919 s
+[INFO] Finished at: 2026-12-02T11:38:31Z
+[INFO] ------------------------------------------------------------------------

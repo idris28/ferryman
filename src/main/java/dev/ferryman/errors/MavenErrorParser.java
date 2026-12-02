@@ -255,11 +255,17 @@ public final class MavenErrorParser {
             return j - 1;
         }
 
-        /** A failed test: the start line, the exception and its stack trace up to the next blank or log line. */
+        /**
+         * A failed test: the start line, the exception and its stack trace up to the next Maven log line. Blank
+         * lines inside are kept (AssertJ messages contain them); trailing blank lines are not.
+         */
         private int onTest(int i, String name) {
             int j = i + 1;
-            while (j < lines.size() && !lines.get(j).isBlank() && !lines.get(j).startsWith("[")) {
+            while (j < lines.size() && !lines.get(j).startsWith("[")) {
                 j++;
+            }
+            while (j > i + 1 && lines.get(j - 1).isBlank()) {
+                j--;
             }
             StackTrace trace = StackTrace.parse(lines.subList(i + 1, j));
             String[] classAndMethod = splitTestName(name);

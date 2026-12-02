@@ -28,7 +28,10 @@ class MavenErrorParserTest {
     // --- green builds
 
     @ParameterizedTest
-    @ValueSource(strings = {"spring-boot-green.txt", "multi-module.txt", "petclinic-build-03.txt", "petclinic-build-04.txt"})
+    @ValueSource(strings = {
+        "spring-boot-green.txt", "multi-module.txt", "petclinic-build-03.txt", "petclinic-build-04.txt",
+        "jackson3-fixed.txt"
+    })
     void greenBuildsHaveNoErrors(String sample) {
         // petclinic-build-03/04 also contain [WARNING] lines in javac format (deprecations); those are not errors.
         assertThat(parse(sample)).isEmpty();
@@ -90,7 +93,70 @@ class MavenErrorParserTest {
                         lines(sample, 30, 32, 47, 49)));
     }
 
+    @Test
+    void jackson3AfterTheRecipe() {
+        String sample = "jackson3-after-recipe.txt";
+
+        assertThat(parse(sample)).containsExactly(
+                new BuildError(
+                        COMPILE,
+                        "src/main/java/demo/JacksonConfig.java",
+                        5,
+                        54,
+                        "org.springframework.boot.autoconfigure.jackson",
+                        "package org.springframework.boot.autoconfigure.jackson does not exist",
+                        lines(sample, 16, 16, 18, 18, 30, 31, 35, 41)),
+                new BuildError(
+                        COMPILE,
+                        "src/main/java/demo/JacksonConfig.java",
+                        17,
+                        5,
+                        "class Jackson2ObjectMapperBuilderCustomizer",
+                        "cannot find symbol",
+                        lines(sample, 19, 21, 32, 34)));
+    }
+
+    @Test
+    void jackson3PatchWithADifferentCompileError() {
+        String sample = "jackson3-new-error.txt";
+
+        assertThat(parse(sample)).containsExactly(
+                new BuildError(
+                        COMPILE,
+                        "src/main/java/demo/JacksonConfig.java",
+                        5,
+                        54,
+                        "class Jackson3ObjectMapperBuilderCustomizer",
+                        "cannot find symbol",
+                        lines(sample, 16, 16, 18, 20, 32, 35, 39, 45)),
+                new BuildError(
+                        COMPILE,
+                        "src/main/java/demo/JacksonConfig.java",
+                        17,
+                        5,
+                        "class Jackson3ObjectMapperBuilderCustomizer",
+                        "cannot find symbol",
+                        lines(sample, 21, 23, 36, 38)));
+    }
+
     // --- test failures
+
+    @Test
+    void jackson3TestFailureWithAMultiLineAssertJMessage() {
+        String sample = "jackson3-tests-fail.txt";
+
+        // AssertJ's message has blank lines in it; the block still runs to the app frame at line 54.
+        assertThat(parse(sample)).containsExactly(new BuildError(
+                TEST,
+                "demo/OrderJsonServiceTest.java",
+                26,
+                null,
+                "demo.OrderJsonServiceTest#usesTheAppsJacksonSettings",
+                "java.lang.AssertionError: Expecting actual: "
+                        + "\"{\"id\":7,\"placedOn\":\"2026-12-01\",\"total\":\"3.00 USD\",\"note\":null}\" "
+                        + "not to contain: \"note\"",
+                lines(sample, 45, 54, 79, 80, 87, 87, 95, 105)));
+    }
 
     @Test
     void redTests() {

@@ -1,0 +1,105 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< dev.ferryman.fixtures:jackson3 >-------------------
+[INFO] Building jackson3 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jackson3 ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jackson3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jackson3 ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jackson3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ jackson3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running demo.OrderJsonServiceTest
+11:38:33.143 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [demo.OrderJsonServiceTest]: OrderJsonServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:38:33.187 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration demo.DemoApplication for test class demo.OrderJsonServiceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-02T11:38:33.339Z  INFO 64 --- [           main] demo.OrderJsonServiceTest                : Starting OrderJsonServiceTest using Java 21.0.10 with PID 64 (started by ferryman in /work)
+2026-12-02T11:38:33.358Z  INFO 64 --- [           main] demo.OrderJsonServiceTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T11:38:33.780Z  INFO 64 --- [           main] demo.OrderJsonServiceTest                : Started OrderJsonServiceTest in 0.54 seconds (process running for 0.949)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.071 s <<< FAILURE! -- in demo.OrderJsonServiceTest
+[ERROR] demo.OrderJsonServiceTest.usesTheAppsJacksonSettings -- Time elapsed: 0.362 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "{"id":7,"placedOn":"2026-12-01","total":"3.00 USD","note":null}"
+not to contain:
+  "note"
+
+	at demo.OrderJsonServiceTest.usesTheAppsJacksonSettings(OrderJsonServiceTest.java:26)
+
+[INFO] Running demo.OrderControllerTest
+2026-12-02T11:38:34.153Z  INFO 64 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [demo.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T11:38:34.157Z  INFO 64 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration demo.DemoApplication for test class demo.OrderControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-02T11:38:34.174Z  INFO 64 --- [           main] demo.OrderControllerTest                 : Starting OrderControllerTest using Java 21.0.10 with PID 64 (started by ferryman in /work)
+2026-12-02T11:38:34.174Z  INFO 64 --- [           main] demo.OrderControllerTest                 : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T11:38:34.290Z  INFO 64 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T11:38:34.291Z  INFO 64 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T11:38:34.291Z  INFO 64 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T11:38:34.296Z  INFO 64 --- [           main] demo.OrderControllerTest                 : Started OrderControllerTest in 0.136 seconds (process running for 1.465)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 s -- in demo.OrderControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrderJsonServiceTest.usesTheAppsJacksonSettings:26 
+Expecting actual:
+  "{"id":7,"placedOn":"2026-12-01","total":"3.00 USD","note":null}"
+not to contain:
+  "note"
+
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.335 s
+[INFO] Finished at: 2026-12-02T11:38:34Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jackson3: There are test failures.
+[ERROR] 
+[ERROR] See /work/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
