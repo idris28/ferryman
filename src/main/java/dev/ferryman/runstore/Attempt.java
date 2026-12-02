@@ -20,6 +20,7 @@ import java.util.Objects;
  * @param model        the model that answered
  * @param costUsd      what the call cost
  * @param timestamp    ISO-8601 instant
+ * @param flags        things the report should highlight, e.g. {@value #FIXES_TEST_FAILURE}
  */
 public record Attempt(
         String runId,
@@ -36,10 +37,22 @@ public record Attempt(
         long inputTokens,
         long outputTokens,
         BigDecimal costUsd,
-        String timestamp) {
+        String timestamp,
+        List<String> flags) {
 
     public static final String CLASSIFY = "classify";
     public static final String FIX = "fix";
+
+    /** A main-code patch made to fix a test failure: the reviewer should check the test was right to fail. */
+    public static final String FIXES_TEST_FAILURE = "made to fix a test failure";
+
+    /** An attempt without flags. */
+    public Attempt(String runId, int number, String step, String errorKey, String failureClass,
+            List<String> filesSent, String diff, String why, Outcome outcome, String detail, String model,
+            long inputTokens, long outputTokens, BigDecimal costUsd, String timestamp) {
+        this(runId, number, step, errorKey, failureClass, filesSent, diff, why, outcome, detail, model, inputTokens,
+                outputTokens, costUsd, timestamp, List.of());
+    }
 
     public enum Outcome {
         /** The classifier answered. */
@@ -52,6 +65,8 @@ public record Attempt(
         NO_PATCH,
         /** The patch touched files it may not edit. */
         REJECTED_SCOPE,
+        /** The patch made a pom.xml change the edit policy doesn't allow. */
+        REJECTED_BUILD_EDIT,
         /** The patch removed or weakened a test. */
         REJECTED_TEST_GUARD,
         /** git apply --check refused the patch. */
@@ -77,6 +92,7 @@ public record Attempt(
         Objects.requireNonNull(model, "model");
         Objects.requireNonNull(costUsd, "costUsd");
         Objects.requireNonNull(timestamp, "timestamp");
+        flags = flags == null ? List.of() : List.copyOf(flags);
     }
 
     /** A fix attempt that was not kept: shown to the model as an earlier failed attempt. */

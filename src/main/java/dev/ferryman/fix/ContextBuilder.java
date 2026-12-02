@@ -42,30 +42,76 @@ public final class ContextBuilder {
 
     private final Path project;
     private final RunStore runStore;
+    private final EditPolicy policy;
     private final JavaParser parser =
             new JavaParser(new ParserConfiguration().setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21));
 
     /** @param project the Maven project folder in the worktree */
-    public ContextBuilder(Path project, RunStore runStore) {
+    public ContextBuilder(Path project, RunStore runStore, EditPolicy policy) {
         this.project = Objects.requireNonNull(project, "project");
         this.runStore = Objects.requireNonNull(runStore, "runStore");
+        this.policy = Objects.requireNonNull(policy, "policy");
     }
 
+    /**
+     * Compile and other errors: the failing file is editable, the project types it uses are read-only. Test
+     * failures: the fix usually belongs in main code, so the test file and the main-code files it uses are all
+     * editable (test-file changes still have to pass {@link TestGuard}). pom.xml is added when the policy allows.
+     * Files the policy forbids are left out of the editable set; .env files are never sent.
+     */
     public FixContext build(BuildError error, FailureClass failureClass) {
         List<Path> sourceRoots = sourceRoots();
-        Map<String, String> editable = new LinkedHashMap<>();
+        Set<String> editable = new LinkedHashSet<>();
+        Set<String> related = new LinkedHashSet<>();
         Optional<String> failingFile = failingFile(error, sourceRoots);
-        failingFile.ifPresent(file -> editable.put(file, read(file)));
-        if (failureClass.pomEditAllowed() && Files.isRegularFile(project.resolve(POM))) {
-            editable.putIfAbsent(POM, read(POM));
+        failingFile.ifPresent(editable::add);
+
+        if (error.kind() == BuildError.Kind.TEST) {
+            Optional<String> testFile = testClassFile(error, sourceRoots);
+            testFile.ifPresent(editable::add);
+            Optional<String> origin = testFile.or(() -> failingFile.filter(file -> file.endsWith(".java")));
+            origin.ifPresent(file -> {
+                for (String used : relatedFiles(file, error, sourceRoots)) {
+                    if (isMainCode(used) && editable.stream().filter(this::isMainCode).count() < MAX_RELATED_FILES) {
+                        editable.add(used);
+                    } else if (!editable.contains(used)) {
+                        related.add(used);
+                    }
+                }
+            });
+        } else {
+            failingFile.filter(file -> file.endsWith(".java")).ifPresent(file ->
+                    related.addAll(relatedFiles(file, error, sourceRoots)));
         }
 
-        Map<String, String> related = new LinkedHashMap<>();
-        failingFile.filter(file -> file.endsWith(".java")).ifPresent(file ->
-                relatedFiles(file, error, sourceRoots).forEach(path -> related.put(path, read(path))));
+        editable.removeIf(file -> policy.refusal(file).isPresent() || !EditPolicy.maySend(file));
+        related.removeIf(file -> editable.contains(file) || !EditPolicy.maySend(file));
+        if (policy.pomEditable(failureClass) && Files.isRegularFile(project.resolve(POM))) {
+            editable.add(POM);
+        }
 
         String errorKey = ErrorIdentity.of(error);
-        return new FixContext(error, errorKey, failureClass, editable, related, runStore.failedFixesFor(errorKey));
+        return new FixContext(error, errorKey, failureClass, contents(editable), contents(related),
+                runStore.failedFixesFor(errorKey), policy.pomRule(failureClass));
+    }
+
+    private Map<String, String> contents(Set<String> files) {
+        Map<String, String> contents = new LinkedHashMap<>();
+        files.forEach(file -> contents.put(file, read(file)));
+        return contents;
+    }
+
+    private boolean isMainCode(String path) {
+        return path.contains("src/main/");
+    }
+
+    private Optional<String> testClassFile(BuildError error, List<Path> sourceRoots) {
+        if (error.symbol() == null) {
+            return Optional.empty();
+        }
+        String className = error.symbol().split("#", 2)[0];
+        String outer = className.contains("$") ? className.substring(0, className.indexOf('$')) : className;
+        return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots);
     }
 
     /** Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side. */
@@ -104,10 +150,8 @@ public final class ContextBuilder {
                 return inRoot;
             }
         }
-        if (error.kind() == BuildError.Kind.TEST && error.symbol() != null) {
-            String className = error.symbol().split("#", 2)[0];
-            String outer = className.contains("$") ? className.substring(0, className.indexOf('$')) : className;
-            return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots);
+        if (error.kind() == BuildError.Kind.TEST) {
+            return testClassFile(error, sourceRoots);
         }
         return Optional.empty();
     }

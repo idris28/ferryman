@@ -41,7 +41,7 @@ public final class FixAgent {
                 "error_json", PromptValues.errorJson(context.error()),
                 "class_guidance", context.failureClass().section(),
                 "editable_files", PromptValues.files(context.editableFiles()),
-                "pom_edit_rule", context.failureClass().pomRule(),
+                "pom_edit_rule", context.pomRule(),
                 "related_files", PromptValues.files(context.relatedFiles()),
                 "previous_attempts", previousAttempts(context)));
         return new ModelRequest(prompt, ModelRequest.Effort.HIGH, MAX_TOKENS);

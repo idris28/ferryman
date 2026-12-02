@@ -59,7 +59,7 @@ class Jackson3LiveTest {
         FixLoop loop = new FixLoop(sandbox, recording(new AnthropicModelClient(), recordings),
                 FailureClasses.bundled(), tempDir.resolve("runs"));
         FixTarget target = new FixTarget(GitRepository.open(worktree), "", List.of(plan.repository().commonGitDir()));
-        FixLoopResult result = loop.run(target, Duration.ofMinutes(15), MAX_COST, System.out::println);
+        FixLoopResult result = loop.run(target, new FixOptions(Duration.ofMinutes(15), MAX_COST, false), System.out::println);
         System.out.println("Result: " + result);
 
         assertThat(result.outcome()).as(result.toString()).isEqualTo(FixLoopResult.Outcome.GREEN);

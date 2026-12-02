@@ -97,8 +97,12 @@ class PatchVerifierTest {
     }
 
     private Verification verify(String diff) {
-        return verifier.verify(target, diff, ALLOWED, before, "Stage 2: fix JACKSON_3 in JacksonConfig.java",
+        return verifier.verify(target, diff, new PatchVerifier.Scope(ALLOWED, new EditPolicy(false), jackson3()), before, "Stage 2: fix JACKSON_3 in JacksonConfig.java",
                 Duration.ofMinutes(1));
+    }
+
+    private static FailureClasses.FailureClass jackson3() {
+        return FailureClasses.bundled().get("JACKSON_3").orElseThrow();
     }
 
     private long builds() throws IOException {
@@ -175,7 +179,7 @@ class PatchVerifierTest {
         Verification verification = verify(money);
 
         assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_SCOPE);
-        assertThat(verification.detail()).isEqualTo("patch edits files it may not change: src/main/java/demo/Money.java");
+        assertThat(verification.detail()).isEqualTo("patch edits files it was not offered: src/main/java/demo/Money.java");
         assertThat(builds()).isZero();
     }
 
@@ -190,7 +194,8 @@ class PatchVerifierTest {
                 +    @Disabled("Jackson 3")
                 """;
 
-        Verification verification = verifier.verify(target, disable, allowed, before, "x", Duration.ofMinutes(1));
+        Verification verification = verifier.verify(target, disable,
+                new PatchVerifier.Scope(allowed, new EditPolicy(false), jackson3()), before, "x", Duration.ofMinutes(1));
 
         assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_TEST_GUARD);
         assertThat(builds()).isZero();

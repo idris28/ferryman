@@ -35,7 +35,7 @@ class ContextBuilderTest {
     void setUp() throws IOException {
         project = copy(Path.of("src/test/projects/jackson3"), tempDir.resolve("jackson3"));
         runStore = RunStore.create(tempDir.resolve("runs"));
-        builder = new ContextBuilder(project, runStore);
+        builder = new ContextBuilder(project, runStore, new EditPolicy(false));
     }
 
     private static List<BuildError> errors(String sample) throws IOException {
@@ -75,17 +75,48 @@ class ContextBuilderTest {
     }
 
     @Test
-    void testFailureUsesTheFileOfTheFirstAppFrame() throws IOException {
+    void testFailureOffersTheTestAndTheMainCodeItUses() throws IOException {
         BuildError failure = errors("jackson3-tests-fail.txt").get(0);
 
         FixContext context = builder.build(failure, failureClass("JACKSON_3"));
 
-        assertThat(context.editableFiles().keySet())
-                .containsExactly("src/test/java/demo/OrderJsonServiceTest.java", "pom.xml");
-        assertThat(context.relatedFiles().keySet()).containsExactly(
+        // The fix for a failing test usually belongs in main code; test-file changes must pass TestGuard.
+        assertThat(context.editableFiles().keySet()).containsExactly(
+                "src/test/java/demo/OrderJsonServiceTest.java",
                 "src/main/java/demo/OrderJsonService.java",
                 "src/main/java/demo/Order.java",
-                "src/main/java/demo/Money.java");
+                "src/main/java/demo/Money.java",
+                "pom.xml");
+        assertThat(context.relatedFiles()).isEmpty();
+        assertThat(context.pomRule()).startsWith("Only these changes: add a spring-boot-starter-* dependency");
+    }
+
+    @Test
+    void neverOffersTestResourcesWithoutTheFlagOrEnvFilesAtAll() throws IOException {
+        Files.createDirectories(project.resolve("src/test/resources"));
+        Files.writeString(project.resolve("src/test/resources/expected.json"), "{}");
+        Files.writeString(project.resolve(".env"), "DB_PASSWORD=hunter2");
+        BuildError inResources = new BuildError(BuildError.Kind.OTHER, "src/test/resources/expected.json", 1, 1,
+                null, "x", "x");
+        BuildError inEnv = new BuildError(BuildError.Kind.OTHER, ".env", 1, 1, null, "x", "x");
+
+        assertThat(builder.build(inResources, failureClass("UNKNOWN")).editableFiles()).isEmpty();
+        assertThat(builder.build(inEnv, failureClass("UNKNOWN")).filesSent()).isEmpty();
+
+        ContextBuilder withFlag = new ContextBuilder(project, runStore, new EditPolicy(true));
+        assertThat(withFlag.build(inResources, failureClass("UNKNOWN")).editableFiles().keySet())
+                .containsExactly("src/test/resources/expected.json", "pom.xml");
+        assertThat(withFlag.build(inEnv, failureClass("UNKNOWN")).filesSent()).doesNotContain(".env");
+    }
+
+    @Test
+    void theFlagOffersThePomForEveryClass() throws IOException {
+        ContextBuilder withFlag = new ContextBuilder(project, runStore, new EditPolicy(true));
+
+        FixContext context = withFlag.build(errors("jackson3-after-recipe.txt").get(0), failureClass("SPRING_SECURITY_7"));
+
+        assertThat(context.editableFiles().keySet()).contains("pom.xml");
+        assertThat(context.pomRule()).startsWith("Any build change (--allow-build-edits is on)");
     }
 
     @Test

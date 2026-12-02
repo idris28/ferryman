@@ -4,6 +4,7 @@ import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.BaselineRunner;
 import dev.ferryman.baseline.MavenBaselineRunner;
 import dev.ferryman.fix.FixLoopResult;
+import dev.ferryman.fix.FixOptions;
 import dev.ferryman.fix.FixStage;
 import dev.ferryman.fix.FixTarget;
 import dev.ferryman.git.DiffStats;
@@ -87,8 +88,22 @@ public final class RunCommand implements Callable<Integer> {
             description = "Maximum US$ to spend on model calls in the fix loop (default: ${DEFAULT-VALUE}).")
     BigDecimal maxCost;
 
+    @Option(
+            names = "--allow-build-edits",
+            description = {
+                "Let the fix loop make wider build changes: any pom.xml change (plugins, profiles, ...),",
+                ".github/ and src/test/resources/. Without it, pom.xml changes are limited to adding a",
+                "spring-boot-starter-*, removing spring-boot-jackson2 and dependency versions. Skipping or",
+                "weakening tests, .mvn/ and .env files are refused either way."
+            })
+    boolean allowBuildEdits;
+
     public BigDecimal maxCost() {
         return maxCost;
+    }
+
+    public boolean allowBuildEdits() {
+        return allowBuildEdits;
     }
 
     public Path projectPath() {
@@ -175,7 +190,7 @@ public final class RunCommand implements Callable<Integer> {
                     GitRepository.open(stage.worktree()),
                     plan.projectPath().toString(),
                     List.of(plan.repository().commonGitDir()));
-            FixLoopResult result = fixStage.run(target, timeout, maxCost, line -> {
+            FixLoopResult result = fixStage.run(target, new FixOptions(timeout, maxCost, allowBuildEdits), line -> {
                 out.println("  " + line);
                 out.flush();
             });

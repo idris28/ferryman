@@ -41,7 +41,8 @@ class FixAgentTest {
         editable.put("src/main/java/demo/JacksonConfig.java", "package demo;\n\nclass JacksonConfig {\n}\n");
         editable.put("pom.xml", "<project/>\n");
         return new FixContext(ERROR, "key", classes.get("JACKSON_3").orElseThrow(), editable,
-                Map.of("src/main/java/demo/Money.java", "record Money() {}\n"), previous);
+                Map.of("src/main/java/demo/Money.java", "record Money() {}\n"), previous,
+                "remove `spring-boot-jackson2` once unused");
     }
 
     @Test

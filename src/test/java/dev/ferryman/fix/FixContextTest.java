@@ -21,7 +21,7 @@ class FixContextTest {
         editable.put("pom.xml", "<project/>");
 
         FixContext context = new FixContext(ERROR, "key", FailureClasses.bundled().unknown(), editable,
-                Map.of("B.java", "class B {}"), List.of());
+                Map.of("B.java", "class B {}"), List.of(), "None");
 
         assertThat(context.allowedFiles()).containsExactly("A.java", "pom.xml");
         assertThat(context.filesSent()).containsExactly("A.java", "pom.xml", "B.java");
@@ -30,7 +30,7 @@ class FixContextTest {
     @Test
     void mapsAreReadOnlyCopies() {
         Map<String, String> editable = new LinkedHashMap<>(Map.of("A.java", "x"));
-        FixContext context = new FixContext(ERROR, "key", FailureClasses.bundled().unknown(), editable, Map.of(), List.of());
+        FixContext context = new FixContext(ERROR, "key", FailureClasses.bundled().unknown(), editable, Map.of(), List.of(), "None");
 
         editable.put("B.java", "y");
 

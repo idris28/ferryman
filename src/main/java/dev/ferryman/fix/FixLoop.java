@@ -71,8 +71,8 @@ public final class FixLoop implements FixStage {
     }
 
     @Override
-    public FixLoopResult run(FixTarget target, Duration timeout, BigDecimal maxCost, Consumer<String> progress) {
-        return new Run(target, timeout, new CostBudget(maxCost), progress).run();
+    public FixLoopResult run(FixTarget target, FixOptions options, Consumer<String> progress) {
+        return new Run(target, options, progress).run();
     }
 
     /** One run of the loop, with its own state. */
@@ -81,6 +81,7 @@ public final class FixLoop implements FixStage {
         private final FixTarget target;
         private final Duration timeout;
         private final CostBudget budget;
+        private final EditPolicy policy;
         private final Consumer<String> progress;
         private final RunStore store = RunStore.create(runStoreRoot);
         private final PatchVerifier verifier;
@@ -94,14 +95,15 @@ public final class FixLoop implements FixStage {
         private final List<String> reported = new ArrayList<>();
         private int calls;
 
-        Run(FixTarget target, Duration timeout, CostBudget budget, Consumer<String> progress) {
+        Run(FixTarget target, FixOptions options, Consumer<String> progress) {
             this.target = target;
-            this.timeout = timeout;
-            this.budget = budget;
+            this.timeout = options.timeout();
+            this.budget = new CostBudget(options.maxCost());
+            this.policy = new EditPolicy(options.allowBuildEdits());
             this.progress = progress;
             MavenErrorParser parser = new MavenErrorParser(MavenErrorParser.SANDBOX_ROOT, appPackages(target.project()));
             this.verifier = new PatchVerifier(sandbox, parser);
-            this.contexts = new ContextBuilder(target.project(), store);
+            this.contexts = new ContextBuilder(target.project(), store, policy);
         }
 
         FixLoopResult run() {
@@ -219,16 +221,24 @@ public final class FixLoop implements FixStage {
                 return Optional.empty();
             }
             Proposal.Patch patch = (Proposal.Patch) proposal;
-            Verification verification = verifier.verify(target, patch.diff(), context.allowedFiles(), current,
-                    commitMessage(failureClass, error, patch.why()), timeout);
+            List<String> flags = fixesTestWithMainCode(error, patch.diff())
+                    ? List.of(Attempt.FIXES_TEST_FAILURE)
+                    : List.of();
+            Verification verification = verifier.verify(target, patch.diff(),
+                    new PatchVerifier.Scope(context.allowedFiles(), policy, failureClass), current,
+                    commitMessage(failureClass, error, patch.why(), flags), timeout);
             record(Attempt.FIX, key, failureClass.name(), context.filesSent(), patch.diff(), patch.why(),
-                    verification.outcome(), verification.detail(), reply.get());
+                    verification.outcome(), verification.detail(), reply.get(), flags);
             progress.accept(prefix + " -> " + verification.outcome() + ": " + firstLine(verification.detail())
                     + " (" + money(reply.get().costUsd()) + ", total " + money(budget.spent()) + ")");
+            if (verification.outcome() == Outcome.BLOCKED) {
+                return block(key, label, verification.detail());
+            }
             if (!verification.kept()) {
                 return Optional.empty();
             }
-            kept.add(failureClass.name() + " " + label + ": " + (patch.why().isEmpty() ? "(no WHY line)" : patch.why()));
+            kept.add(failureClass.name() + " " + label + ": " + (patch.why().isEmpty() ? "(no WHY line)" : patch.why())
+                    + flags.stream().map(flag -> " [" + flag + "]").reduce("", String::concat));
             return verification.after();
         }
 
@@ -256,18 +266,33 @@ public final class FixLoop implements FixStage {
 
         private void record(String step, String key, String failureClass, List<String> files, String diff, String why,
                 Outcome outcome, String detail, ModelReply reply) {
-            store.record(new Attempt(store.runId(), calls, step, key, failureClass, files, diff, why, outcome, detail,
-                    reply.model(), reply.usage().input() + reply.usage().cacheWrite() + reply.usage().cacheRead(),
-                    reply.usage().output(), reply.costUsd(), store.now()));
+            record(step, key, failureClass, files, diff, why, outcome, detail, reply, List.of());
         }
 
-        private String commitMessage(FailureClass failureClass, BuildError error, String why) {
+        private void record(String step, String key, String failureClass, List<String> files, String diff, String why,
+                Outcome outcome, String detail, ModelReply reply, List<String> flags) {
+            store.record(new Attempt(store.runId(), calls, step, key, failureClass, files, diff, why, outcome, detail,
+                    reply.model(), reply.usage().input() + reply.usage().cacheWrite() + reply.usage().cacheRead(),
+                    reply.usage().output(), reply.costUsd(), store.now(), flags));
+        }
+
+        private String commitMessage(FailureClass failureClass, BuildError error, String why, List<String> flags) {
             String file = error.file() == null ? "build" : Path.of(error.file()).getFileName().toString();
             return "Stage 2: fix " + failureClass.name() + " in " + file + "\n\n"
                     + (why.isEmpty() ? "" : why + "\n\n")
                     + "Error: " + PatchVerifier.describe(List.of(error)) + "\n"
+                    + flags.stream().map(flag -> "Note: " + flag + "\n").reduce("", String::concat)
                     + "Generated by Ferryman (run " + store.runId() + ", call " + calls + ").\n";
         }
+    }
+
+    /** A test failed and the patch changes code outside src/test/: the report should point the reviewer at it. */
+    static boolean fixesTestWithMainCode(BuildError error, String diff) {
+        if (error.kind() != BuildError.Kind.TEST) {
+            return false;
+        }
+        PatchRules.Result files = PatchRules.files(PatchRules.normalize(diff));
+        return files.files().stream().anyMatch(file -> !file.contains("src/test/"));
     }
 
     /**

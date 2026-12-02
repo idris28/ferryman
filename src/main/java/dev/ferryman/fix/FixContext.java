@@ -22,6 +22,7 @@ import java.util.Set;
  *                         (includes pom.xml when the class allows pom edits)
  * @param relatedFiles     path -> content of project files the failing file uses; read-only
  * @param previousAttempts earlier fix attempts for this error that were not kept
+ * @param pomRule          what the agent may change in pom.xml, from {@link EditPolicy#pomRule}
  */
 public record FixContext(
         BuildError error,
@@ -29,7 +30,8 @@ public record FixContext(
         FailureClass failureClass,
         Map<String, String> editableFiles,
         Map<String, String> relatedFiles,
-        List<Attempt> previousAttempts) {
+        List<Attempt> previousAttempts,
+        String pomRule) {
 
     public FixContext {
         Objects.requireNonNull(error, "error");
@@ -38,6 +40,7 @@ public record FixContext(
         editableFiles = Collections.unmodifiableMap(new LinkedHashMap<>(editableFiles));
         relatedFiles = Collections.unmodifiableMap(new LinkedHashMap<>(relatedFiles));
         previousAttempts = List.copyOf(previousAttempts);
+        Objects.requireNonNull(pomRule, "pomRule");
     }
 
     /** Paths a patch may touch. */

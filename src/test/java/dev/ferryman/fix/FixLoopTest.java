@@ -88,7 +88,7 @@ class FixLoopTest {
 
     private FixLoopResult run(String maxCost) {
         FixTarget target = new FixTarget(GitRepository.open(project), "", List.of());
-        return loop.run(target, Duration.ofMinutes(1), new BigDecimal(maxCost), progress::add);
+        return loop.run(target, new FixOptions(Duration.ofMinutes(1), new BigDecimal(maxCost), false), progress::add);
     }
 
     @Test
@@ -231,6 +231,20 @@ class FixLoopTest {
         Files.createDirectories(split.resolve("src/main/java/net/b"));
         Files.writeString(split.resolve("src/main/java/net/b/B.java"), "");
         assertThat(FixLoop.appPackages(split)).containsExactly("net", "org");
+    }
+
+    @Test
+    void flagsMainCodePatchesForTestFailures() {
+        dev.ferryman.errors.BuildError testFailure = new dev.ferryman.errors.BuildError(
+                dev.ferryman.errors.BuildError.Kind.TEST, null, null, null, "demo.ATest#a", "x", "x");
+        dev.ferryman.errors.BuildError compile = new dev.ferryman.errors.BuildError(
+                dev.ferryman.errors.BuildError.Kind.COMPILE, "A.java", 1, 1, null, "x", "x");
+        String mainPatch = "--- a/src/main/java/demo/A.java\n+++ b/src/main/java/demo/A.java\n@@ -1 +1 @@\n-a\n+b\n";
+        String testPatch = "--- a/src/test/java/demo/ATest.java\n+++ b/src/test/java/demo/ATest.java\n@@ -1 +1 @@\n-a\n+b\n";
+
+        assertThat(FixLoop.fixesTestWithMainCode(testFailure, mainPatch)).isTrue();
+        assertThat(FixLoop.fixesTestWithMainCode(testFailure, testPatch)).isFalse();
+        assertThat(FixLoop.fixesTestWithMainCode(compile, mainPatch)).isFalse();
     }
 
     @Test

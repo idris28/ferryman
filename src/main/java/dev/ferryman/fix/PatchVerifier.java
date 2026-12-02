@@ -46,14 +46,29 @@ public final class PatchVerifier {
     }
 
     /**
-     * @param allowedFiles  paths relative to the project the patch may modify
+     * What a patch may touch.
+     *
+     * @param allowedFiles paths relative to the project that were offered as editable
+     * @param edits        the edit policy of this run
+     * @param failureClass the class of the error being fixed (decides e.g. whether versions may change)
+     */
+    public record Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass) {
+
+        public Scope {
+            allowedFiles = Set.copyOf(allowedFiles);
+            Objects.requireNonNull(edits, "edits");
+            Objects.requireNonNull(failureClass, "failureClass");
+        }
+    }
+
+    /**
      * @param before        the build the patch should improve on
      * @param commitMessage used when the patch is kept
      */
     public Verification verify(
             FixTarget target,
             String diff,
-            Set<String> allowedFiles,
+            Scope scope,
             BuildOutcome before,
             String commitMessage,
             Duration timeout) {
@@ -63,10 +78,16 @@ public final class PatchVerifier {
         if (files.rejection().isPresent()) {
             return Verification.rejected(Outcome.REJECTED_SCOPE, files.rejection().get());
         }
-        List<String> outside = files.files().stream().filter(file -> !allowedFiles.contains(file)).toList();
+        for (String file : files.files()) {
+            Optional<String> refusal = scope.edits().refusal(file);
+            if (refusal.isPresent()) {
+                return Verification.rejected(Outcome.REJECTED_SCOPE, refusal.get());
+            }
+        }
+        List<String> outside = files.files().stream().filter(file -> !scope.allowedFiles().contains(file)).toList();
         if (!outside.isEmpty()) {
             return Verification.rejected(Outcome.REJECTED_SCOPE,
-                    "patch edits files it may not change: " + String.join(", ", outside));
+                    "patch edits files it was not offered: " + String.join(", ", outside));
         }
         Optional<String> weakened = PatchRules.weakensATest(patch);
         if (weakened.isPresent()) {

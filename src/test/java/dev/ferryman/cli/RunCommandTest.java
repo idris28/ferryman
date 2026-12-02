@@ -96,8 +96,9 @@ class RunCommandTest {
     private Supplier<FixLoopResult> fixRun = () -> fixResult(FixLoopResult.Outcome.GREEN, "build is green");
     private final List<FixTarget> fixTargets = new ArrayList<>();
 
-    private final FixStage fixStage = (target, timeout, maxCost, progress) -> {
-        calls.add("fix " + timeout + " $" + maxCost.toPlainString());
+    private final FixStage fixStage = (target, options, progress) -> {
+        calls.add("fix " + options.timeout() + " $" + options.maxCost().toPlainString()
+                + (options.allowBuildEdits() ? " build-edits" : ""));
         fixTargets.add(target);
         progress.accept("[1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.01)");
         return fixRun.get();
@@ -334,6 +335,15 @@ class RunCommandTest {
 
         assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_MODEL_ERROR);
         assertThat(err.toString()).contains("Model error: No usable Anthropic credentials");
+    }
+
+    @Test
+    void passesAllowBuildEditsToTheFixLoop() {
+        assertThat(parse(project.toString()).allowBuildEdits()).isFalse();
+
+        execute(returning(green(3)), "--allow-build-edits", project.toString());
+
+        assertThat(calls).contains("fix PT15M $3.00 build-edits");
     }
 
     @Test
