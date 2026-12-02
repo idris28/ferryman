@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
+import dev.ferryman.report.RunFacts;
 import dev.ferryman.rewrite.RecipeStage;
 import dev.ferryman.rewrite.RecipeStagePlan;
 import dev.ferryman.rewrite.RecipeStageResult;
@@ -100,6 +101,11 @@ class RunCommandTest {
         calls.add("fix " + options.timeout() + " $" + options.maxCost().toPlainString()
                 + (options.allowBuildEdits() ? " build-edits" : ""));
         fixTargets.add(target);
+        try {
+            Files.createDirectories(tempDir.resolve("runs/20261202-120000-abcd"));
+        } catch (IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
         progress.accept("[1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.01)");
         return fixRun.get();
     };
@@ -298,6 +304,41 @@ class RunCommandTest {
                 .contains("Result: GREEN - build is green; 1 patch(es) kept, 0 blocked; 6 model call(s), US$0.43")
                 .contains("  Kept: JACKSON_3 COMPILE JacksonConfig.java:5: renamed customizer")
                 .contains("  Every attempt: " + tempDir.resolve("runs/20261202-120000-abcd/attempts.jsonl"));
+    }
+
+    @Test
+    void savesTheRunFactsNextToTheAttempts() {
+        stageRun = () -> RecipeStageResult.success(project, plan.branch(), "abc1234", Optional.of("def5678"),
+                        new DiffStats(List.of(new DiffStats.FileChange("pom.xml", 3, 3, false))), List.of())
+                .withVersions(Optional.of("3.5.6"), Optional.of("4.2.0"));
+
+        execute(returning(green(3)), project.toString());
+
+        RunFacts facts = RunFacts.read(tempDir.resolve("runs/20261202-120000-abcd"));
+        assertThat(facts.runId()).isEqualTo("20261202-120000-abcd");
+        assertThat(facts.projectPath()).isEmpty();
+        assertThat(facts.branch()).isEqualTo("ferryman/boot4");
+        assertThat(facts.fromVersion()).isEqualTo("3.5.6");
+        assertThat(facts.toVersion()).isEqualTo("4.2.0");
+        assertThat(facts.testsBefore()).isEqualTo(new TestSummary(3, 0, 0, 0));
+        assertThat(facts.testsAfter()).isNull();
+        assertThat(facts.recipeChanges()).containsExactly(new DiffStats.FileChange("pom.xml", 3, 3, false));
+        assertThat(facts.outcome()).isEqualTo("GREEN");
+        assertThat(facts.stopReason()).isEqualTo("build is green");
+        assertThat(out.toString()).doesNotContain("Could not save");
+    }
+
+    @Test
+    void aRunFactsProblemDoesNotFailTheRun() throws IOException {
+        fixRun = () -> {
+            FixLoopResult result = fixResult(FixLoopResult.Outcome.GREEN, "build is green");
+            return new FixLoopResult(result.outcome(), result.stopReason(), result.kept(), result.blocked(),
+                    result.reported(), result.remaining(), result.modelCalls(), result.costUsd(),
+                    tempDir.resolve("no-such-run"));
+        };
+
+        assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(out.toString()).contains("Could not save the run facts");
     }
 
     @Test
