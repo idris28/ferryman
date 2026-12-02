@@ -6,7 +6,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.BaselineRunner;
 import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.fix.FixLoopResult;
+import dev.ferryman.fix.FixStage;
+import dev.ferryman.fix.FixTarget;
 import dev.ferryman.git.DiffStats;
+import dev.ferryman.llm.ModelException;
+import java.math.BigDecimal;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
@@ -57,8 +62,9 @@ class RunCommandTest {
         project = TestRepos.create(tempDir.resolve("My Drive/petclinic"));
         plan = new RecipeStagePlan(
                 GitRepository.open(project), Path.of(""), project.resolveSibling("petclinic-ferryman"), "ferryman/boot4");
+        // The test repo stands in for the worktree, so stage 2 can open it.
         stageRun = () -> RecipeStageResult.success(
-                plan.worktreeFolder(),
+                project,
                 plan.branch(),
                 "abc1234",
                 Optional.of("def5678"),
@@ -86,14 +92,36 @@ class RunCommandTest {
         }
     };
 
+    /** What the fake fix stage returns; defaults to green after one kept patch. */
+    private Supplier<FixLoopResult> fixRun = () -> fixResult(FixLoopResult.Outcome.GREEN, "build is green");
+    private final List<FixTarget> fixTargets = new ArrayList<>();
+
+    private final FixStage fixStage = (target, timeout, maxCost, progress) -> {
+        calls.add("fix " + timeout + " $" + maxCost.toPlainString());
+        fixTargets.add(target);
+        progress.accept("[1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.01)");
+        return fixRun.get();
+    };
+
+    private FixLoopResult fixResult(FixLoopResult.Outcome outcome, String stopReason) {
+        boolean green = outcome == FixLoopResult.Outcome.GREEN;
+        return new FixLoopResult(outcome, stopReason,
+                outcome == FixLoopResult.Outcome.BLOCKED ? List.of() : List.of("JACKSON_3 COMPILE JacksonConfig.java:5: renamed customizer"),
+                green ? List.of() : List.of("TEST OrderJsonServiceTest.java:26: no kept fix after 4 attempts"),
+                List.of(),
+                green ? List.of() : List.of(new dev.ferryman.errors.BuildError(dev.ferryman.errors.BuildError.Kind.TEST,
+                        "demo/OrderJsonServiceTest.java", 26, null, "demo.OrderJsonServiceTest#x", "boom", "x")),
+                6, new BigDecimal("0.4321"), tempDir.resolve("runs/20261202-120000-abcd"));
+    }
+
     private RunCommand parse(String... args) {
-        RunCommand command = new RunCommand(NOT_CALLED, stage);
+        RunCommand command = new RunCommand(NOT_CALLED, stage, fixStage);
         new CommandLine(command).parseArgs(args);
         return command;
     }
 
     private int execute(BaselineRunner baseline, String... args) {
-        CommandLine cli = new CommandLine(new RunCommand(baseline, stage));
+        CommandLine cli = new CommandLine(new RunCommand(baseline, stage, fixStage));
         cli.setOut(new PrintWriter(out));
         cli.setErr(new PrintWriter(err));
         return cli.execute(args);
@@ -253,18 +281,69 @@ class RunCommandTest {
     }
 
     @Test
-    void runsStage1AfterAGreenBaselineAndPrintsTheDiff() {
+    void runsStage1ThenTheFixLoopAndEndsGreen() {
         int exit = execute(returning(green(3)), "--timeout", "5m", project.toString());
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
-        assertThat(calls).containsExactly("prepare", "baseline " + project + " PT5M", "stage PT5M");
+        assertThat(calls).containsExactly("prepare", "baseline " + project + " PT5M", "stage PT5M", "fix PT5M $3.00");
         assertThat(out.toString())
                 .contains("Stage 1: OpenRewrite recipe (new branch ferryman/boot4, your checkout is not touched)")
                 .contains("  Parent spring-boot-starter-parent 4.0.10 -> 4.2.0")
                 .contains("  Diff: 2 files changed, +3 -3")
                 .contains("    pom.xml +3 -3")
                 .contains("    src/main/resources/logo.png (binary)")
-                .contains("AI fixes) are not implemented yet");
+                .contains("Stage 2: fix loop (budget US$3.00, model calls are billed)")
+                .contains("  [1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.01)")
+                .contains("Result: GREEN - build is green; 1 patch(es) kept, 0 blocked; 6 model call(s), US$0.43")
+                .contains("  Kept: JACKSON_3 COMPILE JacksonConfig.java:5: renamed customizer")
+                .contains("  Every attempt: " + tempDir.resolve("runs/20261202-120000-abcd/attempts.jsonl"));
+    }
+
+    @Test
+    void fixesInTheWorktreeWithTheMainGitFolderMounted() throws IOException {
+        execute(returning(green(3)), project.toString());
+        Path realProject = project.toRealPath();
+
+        assertThat(fixTargets).singleElement().satisfies(target -> {
+            assertThat(target.repository().root()).isEqualTo(realProject);
+            assertThat(target.projectDir()).isEmpty();
+            assertThat(target.readOnlyMounts()).containsExactly(plan.repository().commonGitDir());
+        });
+    }
+
+    @Test
+    void errorsLeftAfterTheFixLoopExitWithSeven() {
+        fixRun = () -> fixResult(FixLoopResult.Outcome.PARTIAL, "every remaining error is blocked or reported");
+
+        int exit = execute(returning(green(3)), "--max-cost", "1.5", project.toString());
+
+        assertThat(exit).isEqualTo(RunCommand.EXIT_ERRORS_LEFT);
+        assertThat(calls).contains("fix PT15M $1.5");
+        assertThat(out.toString())
+                .contains("Result: PARTIAL - every remaining error is blocked or reported")
+                .contains("  Blocked: TEST OrderJsonServiceTest.java:26: no kept fix after 4 attempts")
+                .contains("  Still failing: 1 error(s)");
+    }
+
+    @Test
+    void modelProblemsExitWithSix() {
+        fixRun = () -> {
+            throw new ModelException("No usable Anthropic credentials. Set ANTHROPIC_API_KEY or run 'ant auth login'.",
+                    new RuntimeException());
+        };
+
+        assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_MODEL_ERROR);
+        assertThat(err.toString()).contains("Model error: No usable Anthropic credentials");
+    }
+
+    @Test
+    void maxCostDefaultsToThreeDollarsAndMustBePositive() {
+        assertThat(parse(project.toString()).maxCost()).isEqualByComparingTo("3.00");
+        assertThat(parse("--max-cost=0.5", project.toString()).maxCost()).isEqualByComparingTo("0.5");
+
+        assertThat(execute(NOT_CALLED, "--max-cost", "0", project.toString())).isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("--max-cost must be greater than zero");
+        assertThat(execute(NOT_CALLED, "--max-cost", "cheap", project.toString())).isEqualTo(CommandLine.ExitCode.USAGE);
     }
 
     @Test

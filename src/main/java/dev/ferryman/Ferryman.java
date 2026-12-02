@@ -2,7 +2,11 @@ package dev.ferryman;
 
 import dev.ferryman.baseline.MavenBaselineRunner;
 import dev.ferryman.cli.RunCommand;
+import dev.ferryman.fix.FailureClasses;
+import dev.ferryman.fix.FixLoop;
+import dev.ferryman.llm.AnthropicModelClient;
 import dev.ferryman.rewrite.OpenRewriteStage;
+import dev.ferryman.runstore.RunStore;
 import dev.ferryman.sandbox.SandboxConfig;
 import dev.ferryman.sandbox.SandboxRunner;
 import picocli.CommandLine;
@@ -31,8 +35,10 @@ public final class Ferryman implements Runnable {
     /** Builds the command line with all subcommands wired to their real dependencies. */
     public static CommandLine newCommandLine() {
         SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
+        FixLoop fixLoop = new FixLoop(
+                sandbox, new AnthropicModelClient(), FailureClasses.bundled(), RunStore.defaultRoot());
         return new CommandLine(new Ferryman())
-                .addSubcommand(new RunCommand(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox)));
+                .addSubcommand(new RunCommand(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox), fixLoop));
     }
 
     @Override

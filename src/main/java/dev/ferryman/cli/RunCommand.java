@@ -3,8 +3,15 @@ package dev.ferryman.cli;
 import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.BaselineRunner;
 import dev.ferryman.baseline.MavenBaselineRunner;
+import dev.ferryman.fix.FixLoopResult;
+import dev.ferryman.fix.FixStage;
+import dev.ferryman.fix.FixTarget;
 import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
+import dev.ferryman.git.GitRepository;
+import dev.ferryman.llm.ModelException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import dev.ferryman.rewrite.RecipeStage;
 import dev.ferryman.rewrite.RecipeStagePlan;
 import dev.ferryman.rewrite.RecipeStageResult;
@@ -25,23 +32,26 @@ import picocli.CommandLine.ParameterException;
 import picocli.CommandLine.Spec;
 
 /**
- * {@code ferryman run <projectPath> [--baseline-only] [--timeout 15m]}.
+ * {@code ferryman run <projectPath> [--baseline-only] [--timeout 15m] [--max-cost 3.00]}.
  */
 @Command(
         name = "run",
         mixinStandardHelpOptions = true,
         description = {
             "Builds the project in the sandbox to get a baseline, then upgrades it on a new branch",
-            "(ferryman/boot4) in a separate worktree folder next to the repository."
+            "(ferryman/boot4) in a separate worktree folder next to the repository: first the",
+            "OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost)."
         },
         exitCodeListHeading = "%nExit codes:%n",
         exitCodeList = {
-            "0:Done (baseline green, stage 1 committed)",
+            "0:Done: the upgraded build is green (or --baseline-only and the baseline is green)",
             "1:Baseline build is red",
             "2:Invalid arguments",
             "3:Sandbox (Docker) problem",
             "4:Refused: not a git repository, uncommitted changes, or branch ferryman/boot4 exists",
-            "5:Stage 1 (OpenRewrite) failed"
+            "5:Stage 1 (OpenRewrite) failed",
+            "6:Model problem: no Anthropic credentials or the API failed",
+            "7:Fix loop ended with errors left (partial or blocked)"
         })
 public final class RunCommand implements Callable<Integer> {
 
@@ -50,6 +60,8 @@ public final class RunCommand implements Callable<Integer> {
     public static final int EXIT_SANDBOX_ERROR = 3;
     public static final int EXIT_REFUSED = 4;
     public static final int EXIT_STAGE_FAILED = 5;
+    public static final int EXIT_MODEL_ERROR = 6;
+    public static final int EXIT_ERRORS_LEFT = 7;
 
     @Spec
     CommandSpec spec;
@@ -68,6 +80,17 @@ public final class RunCommand implements Callable<Integer> {
             description = "Maximum time for one sandbox build, e.g. 90s, 15m, 1h (default: ${DEFAULT-VALUE}).")
     Duration timeout;
 
+    @Option(
+            names = "--max-cost",
+            paramLabel = "<usd>",
+            defaultValue = "3.00",
+            description = "Maximum US$ to spend on model calls in the fix loop (default: ${DEFAULT-VALUE}).")
+    BigDecimal maxCost;
+
+    public BigDecimal maxCost() {
+        return maxCost;
+    }
+
     public Path projectPath() {
         return projectPath;
     }
@@ -85,15 +108,20 @@ public final class RunCommand implements Callable<Integer> {
 
     private final BaselineRunner baselineRunner;
     private final RecipeStage recipeStage;
+    private final FixStage fixStage;
 
-    public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage) {
+    public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage, FixStage fixStage) {
         this.baselineRunner = Objects.requireNonNull(baselineRunner, "baselineRunner");
         this.recipeStage = Objects.requireNonNull(recipeStage, "recipeStage");
+        this.fixStage = Objects.requireNonNull(fixStage, "fixStage");
     }
 
     @Override
     public Integer call() {
         Path project = validatedProject();
+        if (maxCost.signum() <= 0) {
+            throw new ParameterException(spec.commandLine(), "--max-cost must be greater than zero");
+        }
         PrintWriter out = spec.commandLine().getOut();
         PrintWriter err = spec.commandLine().getErr();
         out.printf("Project: %s%n", project);
@@ -140,9 +168,24 @@ public final class RunCommand implements Callable<Integer> {
                 return EXIT_STAGE_FAILED;
             }
             printDiff(out, stage.diff());
-            out.println("Next stages (AI fixes) are not implemented yet.");
+
+            out.printf("Stage 2: fix loop (budget US$%s, model calls are billed)%n", maxCost.toPlainString());
             out.flush();
-            return EXIT_GREEN;
+            FixTarget target = new FixTarget(
+                    GitRepository.open(stage.worktree()),
+                    plan.projectPath().toString(),
+                    List.of(plan.repository().commonGitDir()));
+            FixLoopResult result = fixStage.run(target, timeout, maxCost, line -> {
+                out.println("  " + line);
+                out.flush();
+            });
+            printFixResult(out, result);
+            out.flush();
+            return result.outcome() == FixLoopResult.Outcome.GREEN ? EXIT_GREEN : EXIT_ERRORS_LEFT;
+        } catch (ModelException e) {
+            err.println("Model error: " + e.getMessage());
+            err.flush();
+            return EXIT_MODEL_ERROR;
         } catch (SandboxException e) {
             err.println("Sandbox error: " + e.getMessage());
             err.flush();
@@ -152,6 +195,19 @@ public final class RunCommand implements Callable<Integer> {
             err.flush();
             return EXIT_STAGE_FAILED;
         }
+    }
+
+    static void printFixResult(PrintWriter out, FixLoopResult result) {
+        out.printf("Result: %s - %s; %d patch(es) kept, %d blocked; %d model call(s), US$%s%n",
+                result.outcome(), result.stopReason(), result.kept().size(), result.blocked().size(),
+                result.modelCalls(), result.costUsd().setScale(2, RoundingMode.HALF_UP).toPlainString());
+        result.kept().forEach(line -> out.println("  Kept: " + line));
+        result.blocked().forEach(line -> out.println("  Blocked: " + line));
+        result.reported().forEach(line -> out.println("  Environment (not patched): " + line));
+        if (!result.remaining().isEmpty()) {
+            out.printf("  Still failing: %d error(s)%n", result.remaining().size());
+        }
+        out.println("  Every attempt: " + result.runDir().resolve("attempts.jsonl"));
     }
 
     private static void printDiff(PrintWriter out, DiffStats diff) {
