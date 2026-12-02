@@ -26,7 +26,9 @@ class RunFactsTest {
                 List.of("src/main/java/demo/SecurityConfig.java"),
                 "PARTIAL", "every remaining error is blocked or reported",
                 List.of("TEST PlatformTest.java:14: model says a person must decide: ..."),
-                List.of("TEST DbTest.java: Connection refused"), 1);
+                List.of("TEST DbTest.java: Connection refused"), 1,
+                List.of(new RecipeTestChecks.Check("src/test/java/demo/ATest.java",
+                        RecipeTestChecks.Check.Status.UNCHANGED, "")));
     }
 
     @Test
@@ -49,6 +51,7 @@ class RunFactsTest {
                 """);
 
         assertThat(RunFacts.read(tempDir).fromVersion()).isNull();
+        assertThat(RunFacts.read(tempDir).recipeTestChecks()).isEmpty();
     }
 
     @Test
