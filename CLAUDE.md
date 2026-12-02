@@ -12,3 +12,4 @@ It runs OpenRewrite first, then an AI fix loop on what's still broken.
 - Every public class gets a unit test. Use saved real Maven output as test data.
 - Small commits with clear messages. Don't change files outside the current task.
 - Before coding, show me a short plan and wait for my OK.
+- Do not add Co-Authored-By or "Generated with Claude Code" lines to commits or PR descriptions.
