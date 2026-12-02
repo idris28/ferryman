@@ -61,6 +61,7 @@ public final class FixLoop implements FixStage {
     private final ErrorGrouper grouper = new ErrorGrouper();
     private final Classifier classifier;
     private final FixAgent agent = new FixAgent();
+    private final SecretMasker masker = new SecretMasker();
 
     public FixLoop(SandboxRunner sandbox, ModelClient model, FailureClasses classes, Path runStoreRoot) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
@@ -196,7 +197,11 @@ public final class FixLoop implements FixStage {
             }
             FixContext context = contexts.build(error, failureClass);
             if (context.editableFiles().isEmpty()) {
-                return block(key, label, "no project file to edit for this error");
+                return block(key, label, "no project file to edit for this error"
+                        + (policy.allowBuildEdits() ? "" : " (some files need --allow-build-edits)"));
+            }
+            if (context.secretsMasked() > 0) {
+                progress.accept("    masked " + context.secretsMasked() + " secret(s) in the files sent");
             }
 
             Optional<ModelReply> reply = send(agent.request(context));
@@ -242,8 +247,16 @@ public final class FixLoop implements FixStage {
             return verification.after();
         }
 
-        /** Sends a request if its worst case fits the budget; empty when it doesn't. */
-        private Optional<ModelReply> send(ModelRequest request) {
+        /**
+         * Masks anything credential-like in the whole prompt (build logs, earlier diffs), then sends it if its worst
+         * case fits the budget; empty when it doesn't.
+         */
+        private Optional<ModelReply> send(ModelRequest unmasked) {
+            SecretMasker.Masked masked = masker.maskText(unmasked.prompt());
+            if (masked.count() > 0) {
+                progress.accept("    masked " + masked.count() + " secret(s) in the prompt");
+            }
+            ModelRequest request = new ModelRequest(masked.text(), unmasked.effort(), unmasked.maxTokens());
             BigDecimal worstCase = Pricing.maxCost(
                     AnthropicModelClient.MODEL, Pricing.estimateTokens(request.prompt()), request.maxTokens());
             if (!budget.canAfford(worstCase)) {

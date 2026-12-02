@@ -209,6 +209,26 @@ class PatchVerifierTest {
     }
 
     @Test
+    void aPatchTouchingAMaskedLineIsBlocked() throws IOException {
+        String secret = """
+                --- a/src/main/resources/application.properties
+                +++ b/src/main/resources/application.properties
+                @@ -1,1 +1,1 @@
+                -spring.datasource.password=<MASKED_SECRET>
+                +spring.datasource.password=<MASKED_SECRET>
+                +spring.datasource.hikari.maximum-pool-size=5
+                """;
+
+        Verification verification = verifier.verify(target, secret,
+                new PatchVerifier.Scope(Set.of("src/main/resources/application.properties"), new EditPolicy(false),
+                        jackson3()), before, "x", Duration.ofMinutes(1));
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.BLOCKED);
+        assertThat(verification.detail()).isEqualTo("line contains a secret: src/main/resources/application.properties");
+        assertThat(builds()).isZero();
+    }
+
+    @Test
     void refusesMavenConfigEvenWithTheFlag() throws IOException {
         String skip = "--- a/.mvn/maven.config\n+++ b/.mvn/maven.config\n@@ -1 +1 @@\n--ntp\n+-DskipTests\n";
 

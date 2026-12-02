@@ -110,6 +110,22 @@ class ContextBuilderTest {
     }
 
     @Test
+    void masksSecretsInTheFilesItSends() throws IOException {
+        Files.createDirectories(project.resolve("src/main/resources"));
+        Files.writeString(project.resolve("src/main/resources/application.properties"),
+                "spring.datasource.password=hunter2\nserver.port=8080\n");
+        BuildError inProperties = new BuildError(BuildError.Kind.OTHER, "src/main/resources/application.properties",
+                1, 1, null, "x", "x");
+
+        FixContext context = builder.build(inProperties, failureClass("PROPERTY_RENAMED"));
+
+        assertThat(context.secretsMasked()).isEqualTo(1);
+        assertThat(context.editableFiles().get("src/main/resources/application.properties"))
+                .isEqualTo("spring.datasource.password=<MASKED_SECRET>\nserver.port=8080\n");
+        assertThat(builder.sourceExcerpt(inProperties)).contains("<MASKED_SECRET>").doesNotContain("hunter2");
+    }
+
+    @Test
     void theFlagOffersThePomForEveryClass() throws IOException {
         ContextBuilder withFlag = new ContextBuilder(project, runStore, new EditPolicy(true));
 

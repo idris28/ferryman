@@ -23,6 +23,7 @@ import java.util.Set;
  * @param relatedFiles     path -> content of project files the failing file uses; read-only
  * @param previousAttempts earlier fix attempts for this error that were not kept
  * @param pomRule          what the agent may change in pom.xml, from {@link EditPolicy#pomRule}
+ * @param secretsMasked    how many values {@link SecretMasker} replaced in the file contents
  */
 public record FixContext(
         BuildError error,
@@ -31,7 +32,14 @@ public record FixContext(
         Map<String, String> editableFiles,
         Map<String, String> relatedFiles,
         List<Attempt> previousAttempts,
-        String pomRule) {
+        String pomRule,
+        int secretsMasked) {
+
+    /** A context whose files held no secrets. */
+    public FixContext(BuildError error, String errorKey, FailureClass failureClass, Map<String, String> editableFiles,
+            Map<String, String> relatedFiles, List<Attempt> previousAttempts, String pomRule) {
+        this(error, errorKey, failureClass, editableFiles, relatedFiles, previousAttempts, pomRule, 0);
+    }
 
     public FixContext {
         Objects.requireNonNull(error, "error");

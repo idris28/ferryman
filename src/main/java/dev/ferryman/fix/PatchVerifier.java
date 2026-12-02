@@ -82,6 +82,11 @@ public final class PatchVerifier {
             Duration timeout) {
         String patch = PatchRules.normalize(diff);
 
+        Optional<String> secret = secretLine(patch);
+        if (secret.isPresent()) {
+            return Verification.rejected(Outcome.BLOCKED, "line contains a secret: " + secret.get());
+        }
+
         PatchRules.Result files = PatchRules.files(patch);
         if (files.rejection().isPresent()) {
             return Verification.rejected(Outcome.REJECTED_SCOPE, files.rejection().get());
@@ -121,6 +126,23 @@ public final class PatchVerifier {
                 commitMessage, OpenRewriteStage.AUTHOR_NAME, OpenRewriteStage.AUTHOR_EMAIL,
                 OpenRewriteStage.COMMIT_EXCLUSIONS);
         return new Verification(Outcome.KEPT, verdict.detail(), Optional.of(after), commit);
+    }
+
+    /**
+     * The model only ever saw {@link SecretMasker#PLACEHOLDER} where a secret is. A patch line containing it touches
+     * a secret's line: applying it would either fail or write the placeholder into the code. A person has to make
+     * that change. Returns the file it is in.
+     */
+    static Optional<String> secretLine(String patch) {
+        String file = "";
+        for (String line : patch.split("\n")) {
+            if (line.startsWith("+++ ")) {
+                file = line.substring(4).strip().replaceFirst("^b/", "");
+            } else if (line.contains(SecretMasker.PLACEHOLDER)) {
+                return Optional.of(file.isEmpty() ? "(unknown file)" : file);
+            }
+        }
+        return Optional.empty();
     }
 
     /** Checks the applied change of each test source against its committed version. */

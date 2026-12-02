@@ -43,6 +43,7 @@ public final class ContextBuilder {
     private final Path project;
     private final RunStore runStore;
     private final EditPolicy policy;
+    private final SecretMasker masker = new SecretMasker();
     private final JavaParser parser =
             new JavaParser(new ParserConfiguration().setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_21));
 
@@ -91,13 +92,19 @@ public final class ContextBuilder {
         }
 
         String errorKey = ErrorIdentity.of(error);
-        return new FixContext(error, errorKey, failureClass, contents(editable), contents(related),
-                runStore.failedFixesFor(errorKey), policy.pomRule(failureClass));
+        int[] masked = {0};
+        return new FixContext(error, errorKey, failureClass, contents(editable, masked), contents(related, masked),
+                runStore.failedFixesFor(errorKey), policy.pomRule(failureClass), masked[0]);
     }
 
-    private Map<String, String> contents(Set<String> files) {
+    /** File contents as sent to the model: secrets masked. */
+    private Map<String, String> contents(Set<String> files, int[] masked) {
         Map<String, String> contents = new LinkedHashMap<>();
-        files.forEach(file -> contents.put(file, read(file)));
+        for (String file : files) {
+            SecretMasker.Masked text = masker.maskFile(file, read(file));
+            masked[0] += text.count();
+            contents.put(file, text.text());
+        }
         return contents;
     }
 
@@ -116,11 +123,11 @@ public final class ContextBuilder {
 
     /** Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side. */
     public String sourceExcerpt(BuildError error) {
-        Optional<String> file = failingFile(error, sourceRoots());
+        Optional<String> file = failingFile(error, sourceRoots()).filter(EditPolicy::maySend);
         if (file.isEmpty()) {
             return "(no source file for this error)";
         }
-        List<String> lines = read(file.get()).lines().toList();
+        List<String> lines = masker.maskFile(file.get(), read(file.get())).text().lines().toList();
         int center = error.line() == null ? 1 : Math.min(Math.max(error.line(), 1), Math.max(lines.size(), 1));
         int from = Math.max(1, center - EXCERPT_RADIUS);
         int to = Math.min(lines.size(), center + EXCERPT_RADIUS);
