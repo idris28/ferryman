@@ -44,4 +44,22 @@ class RecipeStageResultTest {
 
         assertThat(result.log()).containsExactly("one");
     }
+
+    @Test
+    void versionsAndFormatterChangesAreAddedWithoutChangingTheRest() {
+        DiffStats formatted = new DiffStats(List.of(new DiffStats.FileChange("src/main/java/A.java", 2, 1, false)));
+        RecipeStageResult result = RecipeStageResult.success(
+                Path.of("/wt"), "b", "abc", Optional.of("def"), new DiffStats(List.of()), List.of("x"));
+
+        RecipeStageResult full = result.withVersions(Optional.of("3.5.6"), Optional.of("4.2.0"))
+                .withFormatterDiff(formatted);
+
+        assertThat(result.fromVersion()).isEmpty();
+        assertThat(result.formatterDiff().isEmpty()).isTrue();
+        assertThat(full.fromVersion()).contains("3.5.6");
+        assertThat(full.toVersion()).contains("4.2.0");
+        assertThat(full.formatterDiff()).isEqualTo(formatted);
+        assertThat(full.commit()).contains("def");
+        assertThat(full.log()).containsExactly("x");
+    }
 }

@@ -1,11 +1,14 @@
 package dev.ferryman.fix;
 
+import dev.ferryman.baseline.SurefireSummaryParser;
+import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.errors.BuildError;
 import dev.ferryman.errors.MavenErrorParser;
 import dev.ferryman.sandbox.SandboxResult;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -14,8 +17,10 @@ import java.util.Set;
  *
  * @param reached build phases that ran, so an error in a later phase isn't "new" when the earlier build
  *                never got that far
+ * @param tests   Surefire/Failsafe test counts, or empty when no tests reported
  */
-public record BuildOutcome(List<BuildError> errors, boolean green, boolean timedOut, Set<Phase> reached) {
+public record BuildOutcome(
+        List<BuildError> errors, boolean green, boolean timedOut, Set<Phase> reached, Optional<TestSummary> tests) {
 
     /** The parts of a Maven build that errors come from, in the order they run. */
     public enum Phase {
@@ -30,6 +35,12 @@ public record BuildOutcome(List<BuildError> errors, boolean green, boolean timed
         errors = List.copyOf(errors);
         reached = Set.copyOf(reached);
         Objects.requireNonNull(reached, "reached");
+        Objects.requireNonNull(tests, "tests");
+    }
+
+    /** A build without test counts. */
+    public BuildOutcome(List<BuildError> errors, boolean green, boolean timedOut, Set<Phase> reached) {
+        this(errors, green, timedOut, reached, Optional.empty());
     }
 
     public static BuildOutcome of(SandboxResult build, MavenErrorParser parser) {
@@ -44,7 +55,8 @@ public record BuildOutcome(List<BuildError> errors, boolean green, boolean timed
         if (build.succeeded()) {
             reached.addAll(EnumSet.allOf(Phase.class));
         }
-        return new BuildOutcome(parser.parse(output), build.succeeded(), build.timedOut(), reached);
+        return new BuildOutcome(parser.parse(output), build.succeeded(), build.timedOut(), reached,
+                new SurefireSummaryParser().parse(output));
     }
 
     /** Which phase an error belongs to. */

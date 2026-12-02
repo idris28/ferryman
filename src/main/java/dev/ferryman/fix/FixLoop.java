@@ -147,7 +147,7 @@ public final class FixLoop implements FixStage {
                     ? FixLoopResult.Outcome.GREEN
                     : kept.isEmpty() ? FixLoopResult.Outcome.BLOCKED : FixLoopResult.Outcome.PARTIAL;
             return new FixLoopResult(outcome, stopReason, kept, blocked, reported, current.errors(), calls,
-                    budget.spent(), store.dir());
+                    budget.spent(), store.dir(), current.tests());
         }
 
         /**
