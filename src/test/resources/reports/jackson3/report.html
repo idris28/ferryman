@@ -32,7 +32,27 @@ em { color: var(--muted); }
 <h1>Ferryman migration report</h1>
 <p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
 <h2>Summary</h2>
-<p><em>Summary not available: no summary was recorded for this run</em></p>
+<p><strong>Outcome: GREEN.</strong> The upgrade from Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> stopped because the build is green: 2 of 2 tests passed before and after, with 0 errors left.</p>
+<p><strong>What changed</strong></p>
+<ul>
+<li><strong>recipe:</strong> 5 files (+17/−13): <code>pom.xml</code>, <code>src/main/java/demo/JacksonConfig.java</code>, <code>src/main/java/demo/MoneySerializer.java</code>, <code>src/main/java/demo/OrderJsonService.java</code>, <code>src/test/java/demo/OrderControllerTest.java</code></li>
+<li><strong>formatter:</strong> 0 files</li>
+<li><strong>JACKSON_3:</strong> 1 file (+5/−3), <code>src/main/java/demo/JacksonConfig.java</code>. This fixed a compile error. Boot 4 replaces <code>Jackson2ObjectMapperBuilderCustomizer</code> with <code>JsonMapperBuilderCustomizer</code> (<code>org.springframework.boot.jackson.autoconfigure</code>). NON_NULL inclusion is kept via <code>changeDefaultPropertyInclusion</code>. It took 1 attempt and cost $0.0469.</li>
+</ul>
+<p>Total model use was 2 calls costing $0.057.</p>
+<p><strong>Decisions to make</strong></p>
+<ul>
+<li><input type="checkbox" disabled> Confirm that the <code>JsonMapperBuilderCustomizer</code> rewrite in <code>JacksonConfig.java</code> serializes the same way as before, including NON_NULL inclusion. The run data does not show whether the 2 tests cover this.</li>
+<li><input type="checkbox" disabled> Decide whether 2 tests give enough coverage of the JSON changes in <code>MoneySerializer.java</code> and <code>OrderJsonService.java</code> to merge.</li>
+<li><input type="checkbox" disabled> Accept or revise the recipe&#39;s edits to <code>src/test/java/demo/OrderControllerTest.java</code>.</li>
+</ul>
+<p><strong>Environment issues:</strong> None reported.</p>
+<p><strong>Look closely at</strong></p>
+<ul>
+<li><code>pom.xml</code> (changed by recipe): check the dependency and version changes for the Boot 4.2.0 upgrade.</li>
+<li><code>src/test/java/demo/OrderControllerTest.java</code> (changed by recipe): a passing test that was modified during the upgrade may have been changed in what it asserts. Make sure it still checks the original behaviour.</li>
+<li>No security-related changes were reported.</li>
+</ul>
 <h2>Look closely</h2>
 <p>Read these changes line by line before merging.</p>
 <h3>pom.xml</h3>

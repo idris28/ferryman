@@ -2,6 +2,27 @@
 
 Outcome: **PARTIAL** (every remaining error is blocked or reported). The build is not green yet: see "Needs a decision" below.
 
+**Outcome: PARTIAL.** The upgrade from Spring Boot 3.5.6 to 4.2.0 compiles, but the run stopped because the one remaining error needs a person to decide. Tests went from 1 run with 0 failures to 1 run with 1 failure.
+
+### What changed
+- **recipe:** 1 file (`pom.xml`), +2 / −2 lines.
+- **formatter:** no changes.
+- **JACKSON_3:** 1 file (`src/main/java/demo/JacksonConfig.java`), +4 / −3 lines. Boot 4 moved Jackson auto-config to `org.springframework.boot.jackson.autoconfigure`. The fix uses `JsonMapperBuilderCustomizer` with `changeDefaultPropertyInclusion` to keep the Jackson 2 NON_NULL value and content behaviour. It was fixed on the first attempt.
+
+### Decisions needed
+`PlatformTest.java:24` fails. This guard test pins the certified Spring Boot major version. Making it pass by overriding `app.platform.supported-major` would only change what the test checks. Choose one:
+- [ ] Certify Boot 4 and update `supported-major` to 4 in test config.
+- [ ] Retire the guard test.
+- [ ] Roll back the upgrade.
+
+### Environment issues
+None found.
+
+### Look closely
+- **`pom.xml`:** changed by the recipe. Check the version and dependency edits.
+- **`JacksonConfig.java`:** the claim that NON_NULL behaviour is preserved is not confirmed by any test. The only test in the suite is `PlatformTest`, so serialization output should be checked by hand.
+- **Security and tests:** no security configuration or test files were modified.
+
 ### What changed
 
 - OpenRewrite recipe: 1 file, +2 -2
