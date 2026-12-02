@@ -1,5 +1,6 @@
 # UpgradeBench apps. `ferryman bench` upgrades each app at its pinned commit, in a fresh clone,
-# never pushing anything. Candidates are in bench/candidates.md; entries are added once picked.
+# never pushing anything. Chosen 2026-12-03 from bench/candidates.md (the suggested pick): 20 apps,
+# 8 small, 9 medium, 3 large; 5 heldout.
 #
 # Fields:
 #   id                     lowercase slug; also the results folder name
@@ -26,4 +27,163 @@
 #     heldout: false
 #     notes: "Custom ObjectMapper and a SecurityFilterChain"
 
-apps: []
+apps:
+  - id: spring-jwt
+    repo: https://github.com/murraco/spring-boot-jwt
+    commit: 72b5b8a24db42cdc514c9f6870f046d7039aada9
+    size: small
+    features: [web, security, jpa, validation]
+    heldout: false
+    notes: "SecurityFilterChain with a JWT filter; no upstream upgrade (unassisted)."
+  - id: cron-validator
+    repo: https://github.com/syedhisham41/cron-validator
+    commit: 8ee5a8b08fe872e3d6fa6d8ab31bb8cffd8aff22
+    size: small
+    features: [web, thymeleaf, amqp, quartz, actuator]
+    heldout: false
+    notes: "Small app with 91 tests; no upstream upgrade."
+  - id: kfz
+    repo: https://github.com/MDecker-MobileComputing/Maven_SpringBoot_KfzUnterscheidungszeichen
+    commit: 4e8a4b975298dfcd25bb5d15818c93d77b877490
+    size: small
+    features: [web]
+    upstream_boot4_commit: ecc9ce711479d7e209cf45280706c532260a1a64
+    heldout: true
+    notes: "Small REST app with MockMvc tests; the upstream upgrade is a merge commit, pinned to its first parent."
+  - id: oebs-fullmakt
+    repo: https://github.com/navikt/oebs-fullmakt-godkjenning
+    commit: 99541419a98e80029fb07ff3191f211a48c18eea
+    size: small
+    features: [web, jpa, jackson, actuator]
+    upstream_boot4_commit: 43915a8b9408013e78bf65385821c9ed551d4236
+    heldout: false
+    notes: "Jackson2ObjectMapperBuilderCustomizer bean (JacksonConfig). Upstream upgrade is a Dependabot parent bump. Same template as navikt oebs-digihot-api and oebs-api-ve."
+  - id: messaging-lib
+    repo: https://github.com/OHSU-OCTRI/messaging-lib
+    commit: 9e1cd0e4dec1fabe6580fc23319e7746dc066565
+    size: small
+    features: [mail, jackson]
+    upstream_boot4_commit: 879d631410ade0a759252c44b0a47258f1333aff
+    heldout: false
+    notes: "Library: StdDeserializer registered via SimpleModule (TwilioHelper)."
+  - id: ebsconet
+    repo: https://github.com/folio-org/mod-ebsconet
+    commit: 6a426e8b442123cd365a43566c55130613f8d658
+    size: small
+    features: [web, jpa, cache, validation, actuator]
+    upstream_boot4_commit: c8b789c8cdccb600055a5f83416819940738f6ee
+    heldout: true
+    notes: "FOLIO module with OpenAPI codegen and WireMock tests; hand-written upstream upgrade (PR #120)."
+  - id: emerald
+    repo: https://github.com/RomanGulevatiy/emerald
+    commit: 9cc70f652aad2d984142d9fa294d821f4e81cc7e
+    size: small
+    features: [web, jpa, redis, jdbc, validation, actuator, security]
+    heldout: false
+    notes: "SecurityFilterChain; no upstream upgrade."
+  - id: banking-system
+    repo: https://github.com/Muhaimin-Mukammel/Banking-System
+    commit: 8baa8b53471d906ef448be0999e954824910fd12
+    size: small
+    features: [web, jpa, redis, flyway, validation, security]
+    heldout: false
+    exclude_tests: [BankingSystemApplicationTests]
+    notes: "SecurityFilterChain. BankingSystemApplicationTests.contextLoads needs PostgreSQL on localhost, so it is left out (1 of 11 test classes)."
+  - id: petclinic-rest
+    repo: https://github.com/spring-petclinic/spring-petclinic-rest
+    commit: 5030c754f15df05d07335bed2e5b61a5f6f40d1f
+    size: medium
+    features: [web, jpa, jdbc, security, validation, cache, aop, actuator]
+    upstream_boot4_commit: d8026bb5bcc58145b95a66a7f8e7694f0fae142f
+    heldout: false
+    notes: "REST + Security + MapStruct/OpenAPI codegen; upstream upgrade PR #289."
+  - id: promregator
+    repo: https://github.com/promregator/promregator
+    commit: b603f9738f1ec73bcc561f889d9b2e000abba2b2
+    size: medium
+    features: [web, security, thymeleaf, actuator, cache]
+    upstream_boot4_commit: d4fcb9b881a5a6f7343b42cac304317cd50d0302
+    heldout: false
+    notes: "Production tool with 200 tests; upstream upgrade is a merge of a spring-boot-4 branch."
+  - id: netzgrafik
+    repo: https://github.com/OpenRailAssociation/netzgrafik-editor-backend
+    commit: 1c28eef554b2bf1c191de786630b80348e5202fc
+    size: medium
+    features: [web, jooq, security, oauth2-resource-server, actuator, flyway]
+    upstream_boot4_commit: 7a502d05040c21b90121c5692f603afdd350588c
+    heldout: true
+    notes: "jOOQ + OAuth2 resource server; upstream went straight to 4.1 in a Dependabot bump."
+  - id: swim-dispatch
+    repo: https://github.com/it-at-m/swim
+    commit: 5372925fff94edf2ab5d90cdea4d0cca60d8c201
+    module: dispatch-service
+    size: medium
+    features: [web, jpa, mail, actuator, messaging, spring-cloud]
+    upstream_boot4_commit: 20c2985fe312f593c90b3bc65581c620a745a0ea
+    heldout: true
+    notes: "Spring Cloud Stream (Kafka test binder): the Spring Cloud release train has to move too."
+  - id: jag-scss
+    repo: https://github.com/bcgov/jag-scss
+    commit: bf3c24163569d0b31a461bdd9a3c0325ab0d6b8a
+    size: medium
+    features: [web, soap, actuator, security, jackson]
+    upstream_boot4_commit: 99d35ab85ad72b26f06fa250817ec0bf12dab8de
+    heldout: false
+    notes: "Primary ObjectMapper bean with a SimpleModule of Instant (de)serializers; SecurityFilterChain. Same bcgov template as pcss-criminal."
+  - id: pcss-criminal
+    repo: https://github.com/bcgov/jag-pcss-criminal
+    commit: 95b2d3418850294194f0b85a3a6b885413736e8e
+    size: medium
+    features: [soap, security, jackson]
+    upstream_boot4_commit: a0ebb0106562d9cbd0c4f33b44e1dfdd8e7c629d
+    heldout: false
+    notes: "SecurityFilterChain with AntPathRequestMatcher (removed in Security 7); ObjectMapper bean with Instant (de)serializers. Same bcgov template as jag-scss; upstream upgrade landed 2026-12-01."
+  - id: efm-kosmos
+    repo: https://github.com/felleslosninger/efm-kosmos
+    commit: e7cec5efc21a7ce93e2a6f7a50b5c78ceef7d59a
+    size: medium
+    features: [webflux, mail, validation]
+    upstream_boot4_commit: 1872e7275c658902e907a4ccb14b284304cd13ce
+    heldout: false
+    notes: "WebFlux app; hand-written upstream upgrade (PR #200)."
+  - id: octri-auth
+    repo: https://github.com/OHSU-OCTRI/authentication-lib
+    commit: ac35befc671c7544fc49e11dc8cb5efc98bde2e2
+    size: medium
+    features: [security, saml2, jpa, mustache, mail, validation, actuator]
+    upstream_boot4_commit: 84d7c9ff59ec2eb61f660d9bf1de5fa862417ce3
+    heldout: false
+    notes: "Library: form login + SAML2 SecurityFilterChain; upstream upgrade PR #108."
+  - id: student-mgmt
+    repo: https://github.com/SagarKirtakar/student-management-system
+    commit: 54c07dfae80ae595dc10ff49f71949346afde8f9
+    size: medium
+    features: [web, jpa, validation, security]
+    heldout: false
+    exclude_tests: [StudentManagementSystemApplicationTests]
+    notes: "SecurityFilterChain. StudentManagementSystemApplicationTests.contextLoads needs MySQL on localhost, so it is left out (1 of 9 test classes)."
+  - id: basta
+    repo: https://github.com/navikt/basta
+    commit: 78df1c157e2c63744d7af033611c15aec32d80d5
+    size: large
+    features: [web, jpa, security, jackson]
+    upstream_boot4_commit: d8bdb50594122794cc6c61d79ee14081fc209eb3
+    heldout: false
+    exclude_tests: [DatabaseScriptsTest]
+    notes: "Jackson customisation and SecurityFilterChain. DatabaseScriptsTest needs Docker (Testcontainers), so it is left out (1 of 43 test classes)."
+  - id: spring-addons
+    repo: https://github.com/ch4mpy/spring-addons
+    commit: 46328ef28cd46041e5982a09ce731d11d0ef1556
+    size: large
+    features: [security, oauth2, web, webflux, jpa, thymeleaf, cache, aop, actuator]
+    upstream_boot4_commit: d3ba8dc63aed1cfd2ee561c1f206eb4c41c22183
+    heldout: false
+    notes: "Multi-module library + samples (33 poms): servlet and reactive security. Upstream first moved to 4.0.0-M1."
+  - id: hawkbit
+    repo: https://github.com/eclipse-hawkbit/hawkbit
+    commit: 23cd368e00985d578067b3f4e198fb23c8b58a95
+    size: large
+    features: [web, jpa, hateoas, security, oauth2, validation, jackson]
+    upstream_boot4_commit: 1be473b22c50e913aeb2d24e29e66a93b98c21cf
+    heldout: true
+    notes: "Very large (51 poms, 1830 tests): custom JsonDeserializer, several SecurityFilterChains. Build takes about 10 minutes."
