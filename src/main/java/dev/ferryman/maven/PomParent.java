@@ -7,8 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -29,7 +27,7 @@ public record PomParent(String groupId, String artifactId, String version) {
     /** Reads the parent of {@code pom}; empty when the pom has no (complete) parent. */
     public static Optional<PomParent> read(Path pom) {
         try (InputStream in = Files.newInputStream(pom)) {
-            Element project = factory().newDocumentBuilder().parse(in).getDocumentElement();
+            Element project = Xml.secureFactory().newDocumentBuilder().parse(in).getDocumentElement();
             Element parent = child(project, "parent");
             if (parent == null) {
                 return Optional.empty();
@@ -55,18 +53,6 @@ public record PomParent(String groupId, String artifactId, String version) {
     /** {@code groupId:artifactId:version} */
     public String coordinates() {
         return groupId + ":" + artifactId + ":" + version;
-    }
-
-    private static DocumentBuilderFactory factory() throws ParserConfigurationException {
-        // Target projects are untrusted input: no DTDs, no external entities.
-        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        factory.setExpandEntityReferences(false);
-        factory.setNamespaceAware(true);
-        return factory;
     }
 
     private static Element child(Element parent, String name) {

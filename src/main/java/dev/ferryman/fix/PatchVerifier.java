@@ -40,6 +40,7 @@ public final class PatchVerifier {
     private final SandboxRunner sandbox;
     private final MavenErrorParser parser;
     private final TestGuard testGuard = new TestGuard();
+    private final PomGuard pomGuard = new PomGuard();
 
     public PatchVerifier(SandboxRunner sandbox, MavenErrorParser parser) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
@@ -126,6 +127,16 @@ public final class PatchVerifier {
     private Optional<Verification> guard(FixTarget target, List<String> files, Scope scope) {
         for (String file : files) {
             String inRepo = target.projectDir().isEmpty() ? file : target.projectDir() + "/" + file;
+            if (file.equals(EditPolicy.POM) || file.endsWith("/" + EditPolicy.POM)) {
+                Optional<String> before = target.repository().show("HEAD", inRepo);
+                if (before.isPresent()) {
+                    Optional<PomGuard.Violation> violation = pomGuard.check(file, before.get(),
+                            read(target.project().resolve(file)), scope.edits(), scope.failureClass());
+                    if (violation.isPresent()) {
+                        return Optional.of(Verification.rejected(violation.get().outcome(), violation.get().reason()));
+                    }
+                }
+            }
             if (TestGuard.isTestSource(file)) {
                 Optional<String> before = target.repository().show("HEAD", inRepo);
                 if (before.isPresent()) {
