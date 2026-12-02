@@ -70,6 +70,19 @@ class ReportGeneratorTest {
     }
 
     @Test
+    void aRecipeOnlyReportHasNoSummaryAndMakesNoCall() throws IOException {
+        Path dir = runDir("jackson3");
+        SummaryWriter never = new SummaryWriter(request -> {
+            throw new AssertionError("no model call expected");
+        });
+
+        ReportGenerator.Report report = new ReportGenerator(never).generateWithoutModel(dir, "recipe-only run");
+
+        assertThat(Files.readString(report.markdown())).contains("_Summary not available: recipe-only run_");
+        assertThat(Files.readAllLines(dir.resolve("attempts.jsonl"))).hasSize(2);
+    }
+
+    @Test
     void failsClearlyWithoutRunFacts() {
         assertThatThrownBy(() -> new ReportGenerator(replying("x")).generate(tempDir, BigDecimal.ONE))
                 .isInstanceOf(UncheckedIOException.class)

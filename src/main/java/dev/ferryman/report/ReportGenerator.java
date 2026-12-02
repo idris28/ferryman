@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * Writes the migration report of a finished run into its run folder ({@code ~/.ferryman/runs/<run-id>/}), never
@@ -35,9 +36,18 @@ public final class ReportGenerator {
      * @throws UncheckedIOException when the run folder can't be read or the report can't be written
      */
     public Report generate(Path runDir, BigDecimal budgetLeft) {
-        RunFacts run = RunFacts.read(runDir);
         RunStore store = RunStore.open(runDir);
-        Summary summary = summaries.write(ReportFacts.from(run, store.attempts()), budgetLeft, store);
+        return generate(runDir, store, facts -> summaries.write(facts, budgetLeft, store));
+    }
+
+    /** The report of a run that may not call the model (recipe-only): no summary, for the given reason. */
+    public Report generateWithoutModel(Path runDir, String reason) {
+        return generate(runDir, RunStore.open(runDir), facts -> Summary.unavailable(reason));
+    }
+
+    private Report generate(Path runDir, RunStore store, Function<ReportFacts, Summary> summarise) {
+        RunFacts run = RunFacts.read(runDir);
+        Summary summary = summarise.apply(ReportFacts.from(run, store.attempts()));
         // Read the attempts again so the summary call itself is in the model calls and cost.
         ReportFacts facts = ReportFacts.from(run, store.attempts());
 

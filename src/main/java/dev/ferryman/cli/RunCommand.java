@@ -6,13 +6,12 @@ import dev.ferryman.baseline.MavenBaselineRunner;
 import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.fix.FixOptions;
 import dev.ferryman.fix.FixStage;
-import dev.ferryman.fix.FixTarget;
 import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
-import dev.ferryman.git.GitRepository;
 import dev.ferryman.llm.ModelException;
 import dev.ferryman.report.ReportGenerator;
-import dev.ferryman.report.RunFacts;
+import dev.ferryman.upgrade.UpgradePipeline;
+import dev.ferryman.upgrade.UpgradeResult;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import dev.ferryman.rewrite.RecipeStage;
@@ -21,14 +20,11 @@ import dev.ferryman.rewrite.RecipeStageResult;
 import dev.ferryman.rewrite.StageRefusedException;
 import dev.ferryman.sandbox.SandboxException;
 import java.io.PrintWriter;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.Callable;
-import java.util.function.Supplier;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
@@ -126,17 +122,11 @@ public final class RunCommand implements Callable<Integer> {
     /** Lines of build output shown when the baseline is red. */
     static final int OUTPUT_TAIL_LINES = 40;
 
-    private final BaselineRunner baselineRunner;
-    private final RecipeStage recipeStage;
-    private final FixStage fixStage;
-    private final ReportGenerator reports;
+    private final UpgradePipeline pipeline;
 
     public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage, FixStage fixStage,
             ReportGenerator reports) {
-        this.baselineRunner = Objects.requireNonNull(baselineRunner, "baselineRunner");
-        this.recipeStage = Objects.requireNonNull(recipeStage, "recipeStage");
-        this.fixStage = Objects.requireNonNull(fixStage, "fixStage");
-        this.reports = Objects.requireNonNull(reports, "reports");
+        this.pipeline = new UpgradePipeline(baselineRunner, recipeStage, fixStage, reports);
     }
 
     @Override
@@ -153,7 +143,7 @@ public final class RunCommand implements Callable<Integer> {
         RecipeStagePlan plan = null;
         if (!baselineOnly) {
             try {
-                plan = recipeStage.prepare(project);
+                plan = pipeline.prepare(project);
             } catch (StageRefusedException e) {
                 err.println("Refusing to run: " + e.getMessage());
                 err.flush();
@@ -166,7 +156,7 @@ public final class RunCommand implements Callable<Integer> {
         out.flush();
 
         try {
-            BaselineResult baseline = baselineRunner.run(project, timeout);
+            BaselineResult baseline = pipeline.baseline(project, timeout);
             out.println(describe(baseline));
             if (!baseline.green()) {
                 out.printf("--- last %d lines of build output ---%n", OUTPUT_TAIL_LINES);
@@ -182,32 +172,13 @@ public final class RunCommand implements Callable<Integer> {
 
             out.printf("Stage 1: OpenRewrite recipe (new branch %s, your checkout is not touched)%n", plan.branch());
             out.flush();
-            RecipeStageResult stage = recipeStage.run(plan, timeout);
-            stage.log().forEach(line -> out.println("  " + line));
-            if (!stage.succeeded()) {
-                out.printf("--- last %d lines of %s output ---%n", OUTPUT_TAIL_LINES, stage.failedStep());
-                out.println(tail(stage.failedOutput(), OUTPUT_TAIL_LINES));
-                out.flush();
+            UpgradeResult result = pipeline.upgrade(plan, baseline,
+                    new FixOptions(timeout, maxCost, allowBuildEdits), new ConsoleEvents(out));
+            if (!result.stage().succeeded()) {
                 return EXIT_STAGE_FAILED;
             }
-            printDiff(out, stage.diff());
-
-            out.printf("Stage 2: fix loop (budget US$%s, model calls are billed)%n", maxCost.toPlainString());
             out.flush();
-            FixTarget target = new FixTarget(
-                    GitRepository.open(stage.worktree()),
-                    plan.projectPath().toString(),
-                    List.of(plan.repository().commonGitDir()));
-            FixLoopResult result = fixStage.run(target, new FixOptions(timeout, maxCost, allowBuildEdits), line -> {
-                out.println("  " + line);
-                out.flush();
-            });
-            printFixResult(out, result);
-            RecipeStagePlan stagePlan = plan;
-            saveFacts(out, () -> RunFacts.of(stagePlan, baseline, stage, result), result.runDir());
-            writeReport(out, result.runDir(), maxCost.subtract(result.costUsd()));
-            out.flush();
-            return result.outcome() == FixLoopResult.Outcome.GREEN ? EXIT_GREEN : EXIT_ERRORS_LEFT;
+            return result.green() ? EXIT_GREEN : EXIT_ERRORS_LEFT;
         } catch (ModelException e) {
             err.println("Model error: " + e.getMessage());
             err.flush();
@@ -223,29 +194,57 @@ public final class RunCommand implements Callable<Integer> {
         }
     }
 
-    private static void saveFacts(PrintWriter out, Supplier<RunFacts> facts, Path runDir) {
-        // A report problem must not turn a finished upgrade into a failed run.
-        try {
-            facts.get().write(runDir);
-        } catch (UncheckedIOException e) {
-            out.println("  Could not save the run facts: " + e.getMessage());
-        }
-    }
+    /** The console output of {@code ferryman run}. */
+    private record ConsoleEvents(PrintWriter out) implements UpgradePipeline.Events {
 
-    /** The report goes into the run folder, never into the project. A report problem doesn't fail the run. */
-    private void writeReport(PrintWriter out, Path runDir, BigDecimal budgetLeft) {
-        out.println("Report: writing it (one model call for the summary, billed, within --max-cost)");
-        out.flush();
-        try {
-            ReportGenerator.Report report = reports.generate(runDir, budgetLeft);
+        @Override
+        public void stage1Done(RecipeStageResult stage) {
+            stage.log().forEach(line -> out.println("  " + line));
+            if (!stage.succeeded()) {
+                out.printf("--- last %d lines of %s output ---%n", OUTPUT_TAIL_LINES, stage.failedStep());
+                out.println(tail(stage.failedOutput(), OUTPUT_TAIL_LINES));
+                out.flush();
+                return;
+            }
+            printDiff(out, stage.diff());
+        }
+
+        @Override
+        public void fixLoopStarting(FixOptions options) {
+            out.printf("Stage 2: fix loop (budget US$%s, model calls are billed)%n", options.maxCost().toPlainString());
+            out.flush();
+        }
+
+        @Override
+        public void fixLoopProgress(String line) {
+            out.println("  " + line);
+            out.flush();
+        }
+
+        @Override
+        public void fixLoopDone(FixLoopResult result) {
+            printFixResult(out, result);
+        }
+
+        @Override
+        public void reportStarting() {
+            out.println("Report: writing it (one model call for the summary, billed, within --max-cost)");
+            out.flush();
+        }
+
+        @Override
+        public void reportDone(ReportGenerator.Report report) {
             if (report.summary().unavailable() != null) {
                 out.println("  Written without the summary: " + report.summary().unavailable());
             }
             out.println("  Report: " + report.markdown());
             out.println("  Report (HTML): " + report.html());
             out.println("  Pull-request description: " + report.prBody());
-        } catch (RuntimeException e) {
-            out.println("  Could not write the report: " + e.getMessage());
+        }
+
+        @Override
+        public void problem(String message) {
+            out.println("  " + message);
         }
     }
 
