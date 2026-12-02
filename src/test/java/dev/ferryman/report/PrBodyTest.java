@@ -37,6 +37,7 @@ class PrBodyTest {
 
         assertThat(body).contains("Outcome: **GREEN** (build is green).\n\n### What changed")
                 .doesNotContain("budget")
-                .contains("- [ ] Test file: `src/test/java/demo/OrderControllerTest.java` (recipe)");
+                .contains("- [ ] Test file: `src/test/java/demo/OrderControllerTest.java`: recipe; assertions unchanged "
+                        + "(checked by TestGuard)\n");
     }
 }

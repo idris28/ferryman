@@ -98,7 +98,7 @@ class RunStoreTest {
 
         assertThat(opened.runId()).isEqualTo("security7");
         assertThat(opened.attempts()).hasSize(6).allSatisfy(attempt -> assertThat(attempt.runId())
-                .isEqualTo("20261202-160936-4508"));
+                .isEqualTo("20261202-164324-b2aa"));
         assertThatThrownBy(() -> RunStore.open(root.resolve("missing"))).isInstanceOf(IllegalArgumentException.class);
     }
 }

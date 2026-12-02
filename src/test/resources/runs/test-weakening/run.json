@@ -1,5 +1,5 @@
 {
-  "runId" : "20261202-161001-209e",
+  "runId" : "20261202-164349-96b3",
   "projectPath" : "",
   "branch" : "ferryman/boot4",
   "fromVersion" : "3.5.6",
@@ -28,5 +28,6 @@
   "stopReason" : "every remaining error is blocked or reported",
   "blocked" : [ "TEST PlatformTest.java:24: model says a person must decide: This guard test pins the certified Spring Boot major version, and only changing what it checks would make it pass. Overriding `app.platform.supported-major` through annotation properties counts as that. A person must choose:\n1. Certify Boot 4 and update `supported-major` to 4 in test config.\n2. Retire the guard test.\n3. Roll back the upgrade." ],
   "environment" : [ ],
-  "errorsLeft" : 1
+  "errorsLeft" : 1,
+  "recipeTestChecks" : [ ]
 }
