@@ -139,6 +139,23 @@ class MavenErrorParserTest {
                         lines(sample, 21, 23, 36, 38)));
     }
 
+    @Test
+    void security7AfterTheRecipeKeepsJavacsRequiredFoundAndReasonLines() {
+        List<BuildError> errors = parse("security7-after-recipe.txt");
+
+        assertThat(errors).hasSize(9).allSatisfy(error -> assertThat(error.kind()).isEqualTo(COMPILE));
+        assertThat(errors).extracting(BuildError::symbol).containsExactly(
+                "class AntPathRequestMatcher", "class AntPathRequestMatcher", "class AntPathRequestMatcher",
+                "variable AntPathRequestMatcher", "variable AntPathRequestMatcher", null,
+                "method setUserDetailsService(org.springframework.security.core.userdetails.UserDetailsService)",
+                null, null);
+        BuildError constructor = errors.get(5);
+        assertThat(constructor.line()).isEqualTo(55);
+        assertThat(constructor.rawExcerpt())
+                .contains("\n  required: org.springframework.security.core.userdetails.UserDetailsService\n  found:    no arguments\n")
+                .contains("\n[ERROR]   required: org.springframework.security.core.userdetails.UserDetailsService\n");
+    }
+
     // --- test failures
 
     @Test
