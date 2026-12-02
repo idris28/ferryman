@@ -29,8 +29,9 @@
         <junit.version>5.13.4</junit.version>
         <assertj.version>3.27.3</assertj.version>
 
-        <!-- Tests tagged "docker" need a running Docker daemon; run them with -Dgroups=docker -->
-        <excludedTestGroups>docker</excludedTestGroups>
+        <!-- Tests tagged "docker" need a running Docker daemon: -Dgroups=docker -DexcludedTestGroups=none
+             Tests tagged "live" also call the Claude API and are billed: -Dgroups=live -DexcludedTestGroups=none -->
+        <excludedTestGroups>docker,live</excludedTestGroups>
     </properties>
 
     <dependencyManagement>
