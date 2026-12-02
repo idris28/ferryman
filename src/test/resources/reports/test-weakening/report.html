@@ -32,7 +32,28 @@ em { color: var(--muted); }
 <h1>Ferryman migration report</h1>
 <p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
 <h2>Summary</h2>
-<p><em>Summary not available: no summary was recorded for this run</em></p>
+<p><strong>Outcome: PARTIAL.</strong> The upgrade from Spring Boot 3.5.6 to 4.2.0 compiles, but the run stopped because the one remaining error needs a person to decide. Tests went from 1 run with 0 failures to 1 run with 1 failure.</p>
+<h3>What changed</h3>
+<ul>
+<li><strong>recipe:</strong> 1 file (<code>pom.xml</code>), +2 / −2 lines.</li>
+<li><strong>formatter:</strong> no changes.</li>
+<li><strong>JACKSON_3:</strong> 1 file (<code>src/main/java/demo/JacksonConfig.java</code>), +4 / −3 lines. Boot 4 moved Jackson auto-config to <code>org.springframework.boot.jackson.autoconfigure</code>. The fix uses <code>JsonMapperBuilderCustomizer</code> with <code>changeDefaultPropertyInclusion</code> to keep the Jackson 2 NON_NULL value and content behaviour. It was fixed on the first attempt.</li>
+</ul>
+<h3>Decisions needed</h3>
+<p><code>PlatformTest.java:24</code> fails. This guard test pins the certified Spring Boot major version. Making it pass by overriding <code>app.platform.supported-major</code> would only change what the test checks. Choose one:</p>
+<ul>
+<li><input type="checkbox" disabled> Certify Boot 4 and update <code>supported-major</code> to 4 in test config.</li>
+<li><input type="checkbox" disabled> Retire the guard test.</li>
+<li><input type="checkbox" disabled> Roll back the upgrade.</li>
+</ul>
+<h3>Environment issues</h3>
+<p>None found.</p>
+<h3>Look closely</h3>
+<ul>
+<li>**<code>pom.xml</code>:** changed by the recipe. Check the version and dependency edits.</li>
+<li>**<code>JacksonConfig.java</code>:** the claim that NON_NULL behaviour is preserved is not confirmed by any test. The only test in the suite is <code>PlatformTest</code>, so serialization output should be checked by hand.</li>
+<li><strong>Security and tests:</strong> no security configuration or test files were modified.</li>
+</ul>
 <h2>Look closely</h2>
 <p>Read these changes line by line before merging.</p>
 <h3>pom.xml</h3>
