@@ -6,9 +6,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
 import dev.ferryman.llm.AnthropicModelClient;
-import dev.ferryman.llm.ModelClient;
-import dev.ferryman.llm.ModelReply;
-import dev.ferryman.llm.ModelRequest;
 import dev.ferryman.rewrite.OpenRewriteStage;
 import dev.ferryman.rewrite.RecipeStagePlan;
 import dev.ferryman.rewrite.RecipeStageResult;
@@ -21,7 +18,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -56,7 +52,7 @@ class Jackson3LiveTest {
         Path worktree = stage1.worktree();
 
         Path recordings = Files.createDirectories(Path.of("target/live-recordings"));
-        FixLoop loop = new FixLoop(sandbox, recording(new AnthropicModelClient(), recordings),
+        FixLoop loop = new FixLoop(sandbox, new RecordingModelClient(new AnthropicModelClient(), recordings),
                 FailureClasses.bundled(), tempDir.resolve("runs"));
         FixTarget target = new FixTarget(GitRepository.open(worktree), "", List.of(plan.repository().commonGitDir()));
         FixLoopResult result = loop.run(target, new FixOptions(Duration.ofMinutes(15), MAX_COST, false), System.out::println);
@@ -94,22 +90,5 @@ class Jackson3LiveTest {
                             || line.contains("import com.fasterxml.jackson.databind."))
                     .toList();
         }
-    }
-
-    private static ModelClient recording(ModelClient client, Path dir) {
-        AtomicInteger counter = new AtomicInteger();
-        return (ModelRequest request) -> {
-            ModelReply reply = client.send(request);
-            int n = counter.incrementAndGet();
-            try {
-                Files.writeString(dir.resolve(String.format("%02d-prompt.md", n)), request.prompt());
-                Files.writeString(dir.resolve(String.format("%02d-reply.txt", n)),
-                        "model: " + reply.model() + "\nstop: " + reply.stopReason() + "\nusage: " + reply.usage()
-                                + "\ncost: " + reply.costUsd() + "\n---\n" + reply.text());
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
-            return reply;
-        };
     }
 }
