@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.errors.BuildError;
 import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.runstore.Attempt;
 import dev.ferryman.upgrade.UpgradeResult;
@@ -21,7 +22,7 @@ import java.util.TreeMap;
 /**
  * One app in one mode of a benchmark run, saved as {@code bench/results/<date>/<app>/<mode>/run.json}.
  *
- * @param compiles            the last build got to the tests (or was green); null when nothing was built
+ * @param compiles            see {@link #compiles(FixLoopResult)}; null when nothing was built
  * @param testsBefore         tests executed (run minus skipped) on the baseline, or null
  * @param testsAfter          tests executed in the last build, or null
  * @param failuresAfter       failures plus errors in the last build, or null
@@ -132,7 +133,7 @@ public record BenchResult(
                 .filter(attempt -> attempt.outcome() == Attempt.Outcome.CLASSIFIED || attempt.step().equals(Attempt.FORMAT))
                 .forEach(attempt -> classified.merge(attempt.failureClass(), 1, Integer::sum));
         return new BenchResult(app.id(), mode, app.heldout(), outcome(fix),
-                fix.outcome() == FixLoopResult.Outcome.GREEN || fix.tests().isPresent(),
+                compiles(fix),
                 before,
                 fix.tests().map(BenchResult::executed).orElse(null),
                 fix.tests().map(tests -> tests.failures() + tests.errors()).orElse(null),
@@ -160,6 +161,18 @@ public record BenchResult(
         return new BenchResult(app.id(), mode, app.heldout(), outcome, null, testsBefore, null, null, 0, Map.of(), 0,
                 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail, app.excludeTests(), Map.of(), List.of(),
                 List.of());
+    }
+
+    /**
+     * The upgraded app compiles: the build was green, or it got to the tests with no compile or dependency error
+     * left. In a multi-module build some modules can run their tests while another doesn't compile.
+     */
+    static boolean compiles(FixLoopResult fix) {
+        if (fix.outcome() == FixLoopResult.Outcome.GREEN) {
+            return true;
+        }
+        return fix.tests().isPresent() && fix.remaining().stream().noneMatch(error ->
+                error.kind() == BuildError.Kind.COMPILE || error.kind() == BuildError.Kind.DEPENDENCY);
     }
 
     /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */

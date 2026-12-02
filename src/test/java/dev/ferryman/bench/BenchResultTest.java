@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.ferryman.baseline.BaselineResult;
+import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.bench.BenchResult.Mode;
+import dev.ferryman.errors.BuildError;
 import dev.ferryman.bench.BenchResult.Outcome;
 import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.git.DiffStats;
@@ -158,6 +160,22 @@ class BenchResultTest {
                 .replace("\"outcome\" : \"GREEN\"", "\"outcome\" : \"BLOCKED\""));
 
         assertThat(BenchResult.read(dir).outcome()).isEqualTo(Outcome.RED);
+    }
+
+    @Test
+    void aModuleThatRanTestsDoesNotMakeABuildWithCompileErrorsCompile() {
+        BuildError compile = new BuildError(BuildError.Kind.COMPILE, "a/A.java", 1, 1, "x", "cannot find symbol", "x");
+        BuildError test = new BuildError(BuildError.Kind.TEST, "a/ATest.java", 1, null, "a.ATest#t", "boom", "x");
+        Optional<TestSummary> sixTests = Optional.of(new TestSummary(6, 0, 0, 0));
+
+        assertThat(BenchResult.compiles(fix(List.of(compile), sixTests))).isFalse();
+        assertThat(BenchResult.compiles(fix(List.of(test), sixTests))).isTrue();
+        assertThat(BenchResult.compiles(fix(List.of(test), Optional.empty()))).isFalse();
+    }
+
+    private FixLoopResult fix(List<BuildError> remaining, Optional<TestSummary> tests) {
+        return new FixLoopResult(FixLoopResult.Outcome.BLOCKED, "x", List.of(), List.of(), List.of(), remaining, 0,
+                BigDecimal.ZERO, tempDir, tests);
     }
 
     @Test
