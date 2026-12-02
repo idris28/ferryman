@@ -16,7 +16,7 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 | `ENVIRONMENT` | Nobody: report only | No | No | seen (petclinic errors 0 and 2) |
 | `FORMATTING` | Project formatter, no AI | No | Yes (formatter only) | seen (petclinic error 1) |
 | `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves) |
-| `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | expected |
+| `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | seen (jackson3 fixture) |
 | `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | expected |
 | `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | expected |
 | `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected |
@@ -120,15 +120,21 @@ classes it has no rule for.
 
 ## JACKSON_3
 
-Spring Boot 4 uses Jackson 3. The default recipe takes the cautious route: it adds the
-`spring-boot-jackson2` compatibility module and leaves Jackson 2 code in place. The build
-may be green, but the app still depends on deprecated Jackson 2 support. Ferryman's goal
-is the full move, then removing the shim.
+Spring Boot 4 uses Jackson 3. The recipe (rewrite-spring 6.37.1) migrates most Jackson 2
+code itself: `com.fasterxml.jackson.core`/`.databind` imports move to `tools.jackson`,
+`JsonSerializer` becomes `ValueSerializer`, `JsonProcessingException` becomes
+`JacksonException`. It does **not** add the `spring-boot-jackson2` compatibility module,
+and it leaves Spring Boot's Jackson 2 integration classes such as
+`Jackson2ObjectMapperBuilderCustomizer` alone, so the build is red after the recipe.
+Ferryman's goal is the full move. If a project already has the `spring-boot-jackson2`
+shim, remove it once no Jackson 2 code is left.
 
 **Signals**
-- After the shim is removed: `package com.fasterxml.jackson.databind does not exist`,
-  `package com.fasterxml.jackson.core does not exist`
+- `package org.springframework.boot.autoconfigure.jackson does not exist`
 - `cannot find symbol: class Jackson2ObjectMapperBuilderCustomizer`
+- `package com.fasterxml.jackson.databind does not exist`,
+  `package com.fasterxml.jackson.core does not exist` (code the recipe didn't rewrite,
+  or after removing the shim)
 - Context failures: `No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper'`
 - Tests that compare JSON output fail because a Jackson 3 default changed
 
@@ -153,9 +159,13 @@ is the full move, then removing the shim.
 - When no `com.fasterxml.jackson.core` or `.databind` imports remain, remove the
   `spring-boot-jackson2` dependency and rebuild.
 
-**Evidence**: expected (Spring's Jackson 3 announcement; JHU port notes describe the
-recipe leaving the shim). Check exact Boot 4 class and package names against the API docs
-on the first real run. Fixture: `fixtures/jackson3`.
+**Evidence**: seen in the `jackson3` fixture (first Docker run, recipe 6.37.1, Boot 4.2.0):
+the recipe migrated `MoneySerializer` and `OrderJsonService` and the `SimpleModule` import,
+and left two compile errors in `JacksonConfig` (the missing
+`org.springframework.boot.autoconfigure.jackson` package and
+`Jackson2ObjectMapperBuilderCustomizer`). The guidance above is still from Spring's
+Jackson 3 announcement; check it against the Boot 4.2 API docs. Fixture:
+`src/test/projects/jackson3`.
 
 ---
 
