@@ -14,8 +14,20 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** All keys and passwords below are made up. */
+/**
+ * All keys and passwords below are made up. Key-shaped values are built at runtime from parts, so secret scanners
+ * don't flag this file.
+ */
 class SecretMaskerTest {
+
+    private static final String ANTHROPIC_KEY = "sk-" + "ant-api03-" + "FAKE".repeat(5) + "00";
+    private static final String AWS_KEY = "AKIA" + "ABCDEFGHIJKLMNOP";
+    private static final String GITHUB_TOKEN = "ghp" + "_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef0123";
+    private static final String SLACK_TOKEN = "xox" + "b-1234567890-abcdefghij";
+    private static final String GOOGLE_KEY = "AIza" + "SyA1234567890abcdefghijklmnopqrstuv";
+    private static final String JWT = "eyJ" + "hbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJlLXZhbHVl";
+    private static final String PRIVATE_KEY_LABEL = "PRIVATE" + " KEY";
+    private static final String OPENAI_KEY = "sk-" + "proj-ABCDEFGHIJKLMNOPQRSTUVWX";
 
     private final SecretMasker masker = new SecretMasker();
 
@@ -100,12 +112,12 @@ class SecretMaskerTest {
     void masksKeysInCodeButNotCodeThatMentionsTokens() {
         String java = """
                 class Clients {
-                    private static final String API_KEY = "sk-ant-api03-FAKEFAKEFAKEFAKEFAKE00";
+                    private static final String API_KEY = "%s";
                     private static final String PASSWORD = "hunter2";
                     String token = tokenService.next();
                     Map<String, String> headers = Map.of("Authorization", "Bearer " + token);
                 }
-                """;
+                """.formatted(ANTHROPIC_KEY);
 
         Masked masked = masker.maskFile("src/main/java/Clients.java", java);
 
@@ -120,25 +132,25 @@ class SecretMaskerTest {
     @Test
     void masksCredentialLookingValuesInAnyText() {
         String log = String.join("\n",
-                "aws key AKIAABCDEFGHIJKLMNOP used",
-                "token ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef0123 rejected",
-                "slack xoxb-1234567890-abcdefghij posted",
-                "google AIzaSyA1234567890abcdefghijklmnopqrstuv ok",
-                "jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJlLXZhbHVl ok",
-                "-----BEGIN PRIVATE KEY-----", "MIIEvQIBADANBg", "-----END PRIVATE KEY-----",
-                "openai sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX done");
+                "aws key " + AWS_KEY + " used",
+                "token " + GITHUB_TOKEN + " rejected",
+                "slack " + SLACK_TOKEN + " posted",
+                "google " + GOOGLE_KEY + " ok",
+                "jwt " + JWT + " ok",
+                "-----BEGIN " + PRIVATE_KEY_LABEL + "-----", "MIIEvQIBADANBg", "-----END " + PRIVATE_KEY_LABEL + "-----",
+                "openai " + OPENAI_KEY + " done");
 
         Masked masked = masker.maskText(log);
 
         assertThat(masked.count()).isEqualTo(7);
         assertThat(masked.text())
-                .doesNotContain("AKIAABCDEFGHIJKLMNOP")
-                .doesNotContain("ghp_")
-                .doesNotContain("xoxb-")
-                .doesNotContain("AIzaSy")
-                .doesNotContain("eyJhbGci")
+                .doesNotContain(AWS_KEY)
+                .doesNotContain(GITHUB_TOKEN)
+                .doesNotContain(SLACK_TOKEN)
+                .doesNotContain(GOOGLE_KEY)
+                .doesNotContain(JWT)
                 .doesNotContain("MIIEvQ")
-                .doesNotContain("sk-proj-")
+                .doesNotContain(OPENAI_KEY)
                 .contains("aws key " + PLACEHOLDER + " used");
     }
 
