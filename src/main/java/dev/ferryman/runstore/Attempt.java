@@ -42,6 +42,8 @@ public record Attempt(
 
     public static final String CLASSIFY = "classify";
     public static final String FIX = "fix";
+    /** The project formatter run for a formatting error; no model involved. */
+    public static final String FORMAT = "format";
 
     /** A main-code patch made to fix a test failure: the reviewer should check the test was right to fail. */
     public static final String FIXES_TEST_FAILURE = "made to fix a test failure";

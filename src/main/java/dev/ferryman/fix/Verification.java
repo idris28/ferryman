@@ -28,4 +28,8 @@ public record Verification(Outcome outcome, String detail, Optional<BuildOutcome
     static Verification rejected(Outcome outcome, String detail) {
         return new Verification(outcome, detail, Optional.empty(), Optional.empty());
     }
+
+    Verification withDetail(String newDetail) {
+        return new Verification(outcome, newDetail, after, commit);
+    }
 }

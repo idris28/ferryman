@@ -35,4 +35,15 @@ class FixTargetAndVerificationTest {
         assertThat(Verification.rejected(Outcome.APPLY_FAILED, "patch failed").kept()).isFalse();
         assertThat(Verification.rejected(Outcome.APPLY_FAILED, "patch failed").after()).isEmpty();
     }
+
+    @Test
+    void detailCanBeExtendedKeepingTheRest() {
+        Verification kept = new Verification(Outcome.KEPT, "build is green", Optional.empty(), Optional.of("abc"));
+
+        Verification noted = kept.withDetail("build is green; formatter failed (exit 1)");
+
+        assertThat(noted.detail()).isEqualTo("build is green; formatter failed (exit 1)");
+        assertThat(noted.commit()).contains("abc");
+        assertThat(noted.outcome()).isEqualTo(Outcome.KEPT);
+    }
 }
