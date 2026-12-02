@@ -56,8 +56,8 @@ public final class PrBody {
             facts.lookClosely().forEach(item ->
                     byConcern.computeIfAbsent(item.concern(), c -> new java.util.ArrayList<>()).add(item));
             byConcern.forEach((concern, items) -> items.forEach(item -> md.append("- [ ] ").append(concern.title())
-                    .append(": `").append(item.file()).append("` (").append(String.join(", ", item.changedBy()))
-                    .append(")\n")));
+                    .append(": `").append(item.file()).append("`: ").append(String.join(", ", item.changedBy()))
+                    .append("\n")));
             md.append("\n");
         }
 

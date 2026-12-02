@@ -32,32 +32,11 @@ em { color: var(--muted); }
 <h1>Ferryman migration report</h1>
 <p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
 <h2>Summary</h2>
-<p><strong>Outcome:</strong> GREEN. The upgrade from Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> ends with 0 compile errors, and 3/3 tests pass, the same as before the upgrade.</p>
-<p><strong>What changed</strong></p>
+<p>The run finished GREEN, upgrading Spring Boot from 3.5.6 to 4.2.0, and stopped because the build is green; all 3 tests passed both before and after the upgrade. The recipe changed 4 files. Three model patches then fixed Spring Security 7 compile errors in <code>SecurityConfig.java</code> and <code>SignedInUserAuthorizationManager.java</code>. The most important check is the matcher swap in <code>src/main/java/demo/SecurityConfig.java</code>, where <code>AntPathRequestMatcher</code> was replaced with <code>PathPatternRequestMatcher</code>. The patch says patterns, rule order and access rules are unchanged, but this file controls who can reach which paths, and only 3 tests cover the result.</p>
+<p>Worth a second look:</p>
 <ul>
-<li><strong>recipe:</strong> 4 files (+21/−16): <code>pom.xml</code>, <code>SecurityConfig.java</code>, <code>SignedInUserAuthorizationManager.java</code>, <code>SecurityRulesTest.java</code></li>
-<li><strong>formatter:</strong> no changes</li>
-<li><strong>SPRING_SECURITY_7:</strong> 3 patches across 2 files:
-<ul>
-<li><code>SecurityConfig.java</code> (+4/−4): replaced the removed <code>AntPathRequestMatcher</code> with <code>PathPatternRequestMatcher</code>.</li>
-<li><code>SecurityConfig.java</code> (+1/−2): the <code>UserDetailsService</code> is now passed to the constructor, since the no-arg constructor and <code>setUserDetailsService</code> were removed.</li>
-<li><code>SignedInUserAuthorizationManager.java</code> (+1/−1): the <code>authorize</code> signature now takes <code>Supplier&lt;? extends Authentication&gt;</code>.</li>
-</ul>
-</li>
-</ul>
-<p><strong>Decisions for you</strong></p>
-<ul>
-<li><input type="checkbox" disabled> Confirm that <code>PathPatternRequestMatcher</code> matches the same requests as the old <code>AntPathRequestMatcher</code> patterns. The patch claims access is not widened. The suite has only 3 tests, so this has not been tested.</li>
-<li><input type="checkbox" disabled> Confirm that the recipe&#39;s edits to <code>SecurityRulesTest.java</code> keep the original assertions intact.</li>
-<li><input type="checkbox" disabled> Approve the dependency changes in <code>pom.xml</code>.</li>
-</ul>
-<p><strong>Environment issues:</strong> None found.</p>
-<p><strong>Look closely at</strong></p>
-<ul>
-<li>**<code>SecurityConfig.java</code>** (security): changed by the recipe plus patches 2 and 4. It defines request matching and authentication wiring.</li>
-<li>**<code>SignedInUserAuthorizationManager.java</code>** (security): changed by the recipe plus patch 6. This is access-decision logic.</li>
-<li>**<code>SecurityRulesTest.java</code>** (security, test file): changed by the recipe. A modified test could hide a behaviour change. Check that it still tests the same rules.</li>
-<li>**<code>pom.xml</code>**: changed by the recipe. Check the version bumps and any added or removed dependencies.</li>
+<li>In <code>SignedInUserAuthorizationManager.java</code>, <code>authorize</code> now takes <code>Supplier&lt;? extends Authentication&gt;</code> so it overrides the Security 7 method again; confirm that the access logic inside it is untouched.</li>
+<li>The recipe changed <code>src/test/java/demo/SecurityRulesTest.java</code>, and TestGuard reports its assertions unchanged, so a diff check is enough to confirm the tests still check the same rules.</li>
 </ul>
 <h2>Look closely</h2>
 <p>Read these changes line by line before merging.</p>
@@ -76,7 +55,7 @@ em { color: var(--muted); }
 <h3>Test file</h3>
 <p>Check that every test still checks what it did before.</p>
 <ul>
-<li><code>src/test/java/demo/SecurityRulesTest.java</code>: recipe</li>
+<li><code>src/test/java/demo/SecurityRulesTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
 </ul>
 <h2>Decisions for you</h2>
 <p>None.</p>
@@ -130,7 +109,7 @@ em { color: var(--muted); }
 </table>
 <p>16016 input and 3190 output tokens.</p>
 <hr>
-<p>Run <code>20261202-160936-4508</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+<p>Run <code>20261202-164324-b2aa</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
 </main>
 </body>
 </html>

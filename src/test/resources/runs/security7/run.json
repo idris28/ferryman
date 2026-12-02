@@ -1,5 +1,5 @@
 {
-  "runId" : "20261202-160936-4508",
+  "runId" : "20261202-164324-b2aa",
   "projectPath" : "",
   "branch" : "ferryman/boot4",
   "fromVersion" : "3.5.6",
@@ -43,5 +43,10 @@
   "stopReason" : "build is green",
   "blocked" : [ ],
   "environment" : [ ],
-  "errorsLeft" : 0
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/demo/SecurityRulesTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
 }

@@ -1,5 +1,5 @@
 {
-  "runId" : "20261202-160911-0e60",
+  "runId" : "20261202-164258-fc3d",
   "projectPath" : "",
   "branch" : "ferryman/boot4",
   "fromVersion" : "3.5.6",
@@ -48,5 +48,10 @@
   "stopReason" : "build is green",
   "blocked" : [ ],
   "environment" : [ ],
-  "errorsLeft" : 0
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/demo/OrderControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
 }

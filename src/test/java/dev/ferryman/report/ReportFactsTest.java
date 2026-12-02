@@ -51,7 +51,8 @@ class ReportFactsTest {
                         List.of("recipe", "patch (call 6, SPRING_SECURITY_7)")),
                 new LookClosely(Concern.SECURITY, "src/test/java/demo/SecurityRulesTest.java", List.of("recipe")),
                 new LookClosely(Concern.POM, "pom.xml", List.of("recipe")),
-                new LookClosely(Concern.TEST_FILE, "src/test/java/demo/SecurityRulesTest.java", List.of("recipe")));
+                new LookClosely(Concern.TEST_FILE, "src/test/java/demo/SecurityRulesTest.java",
+                        List.of("recipe; assertions unchanged (checked by TestGuard)")));
     }
 
     @Test
@@ -87,7 +88,8 @@ class ReportFactsTest {
         assertThat(facts.blocked()).isEmpty();
         assertThat(facts.lookClosely()).containsExactly(
                 new LookClosely(Concern.POM, "pom.xml", List.of("recipe")),
-                new LookClosely(Concern.TEST_FILE, "src/test/java/demo/OrderControllerTest.java", List.of("recipe")));
+                new LookClosely(Concern.TEST_FILE, "src/test/java/demo/OrderControllerTest.java",
+                        List.of("recipe; assertions unchanged (checked by TestGuard)")));
     }
 
     @Test
