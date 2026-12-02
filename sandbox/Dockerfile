@@ -6,6 +6,10 @@ FROM maven:3.9.12-eclipse-temurin-21
 
 # Shared Maven cache. Ferryman mounts a named volume here; on first use Docker copies
 # this folder (and its ownership) into the empty volume, so the non-root user can write to it.
+# Maven itself (and in-process plugins like OpenRewrite) may use 60% of the container's memory; the JVM default of 25%
+# runs out on large projects (hawkbit's recipe: "Java heap space" at about 1 GB of a 4 GB container). The rest is left
+# for Surefire's forked test JVMs.
+ENV MAVEN_OPTS="-XX:MaxRAMPercentage=60.0"
 # File locks let parallel builds (ferryman bench --parallel) share the cache without corrupting it.
 ENV MAVEN_ARGS="-Dmaven.repo.local=/m2/repository -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav"
 
