@@ -29,6 +29,7 @@ import java.util.TreeMap;
  * @param keptByClass         kept patches per failure class ({@code FORMATTING} for the formatter)
  * @param upstream            comparison with the maintainers' Boot 4 upgrade, or null
  * @param detail              why the run stopped, or what went wrong
+ * @param excludedTests       tests left out of every build of this app (from {@code exclude_tests})
  */
 public record BenchResult(
         String app,
@@ -47,7 +48,8 @@ public record BenchResult(
         BigDecimal costUsd,
         long wallClockSeconds,
         UpstreamComparison upstream,
-        String detail) {
+        String detail,
+        List<String> excludedTests) {
 
     public static final String FILE = "run.json";
 
@@ -88,6 +90,7 @@ public record BenchResult(
         keptByClass = keptByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(keptByClass));
         Objects.requireNonNull(costUsd, "costUsd");
         detail = detail == null ? "" : detail;
+        excludedTests = excludedTests == null ? List.of() : List.copyOf(excludedTests);
     }
 
     /** A run that got through stage 1 and 2. */
@@ -97,7 +100,7 @@ public record BenchResult(
         if (upgrade.fix().isEmpty()) {
             return new BenchResult(app.id(), mode, app.heldout(), Outcome.BLOCKED, false, before, null, null, 0,
                     Map.of(), 0, 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), upstream,
-                    "stage 1 failed: " + upgrade.stage().failedStep());
+                    "stage 1 failed: " + upgrade.stage().failedStep(), app.excludeTests());
         }
         FixLoopResult fix = upgrade.fix().get();
         Map<String, Integer> kept = new TreeMap<>();
@@ -118,7 +121,8 @@ public record BenchResult(
                 calls.stream().map(Attempt::costUsd).reduce(BigDecimal.ZERO, BigDecimal::add),
                 wallClock.toSeconds(),
                 upstream,
-                fix.stopReason());
+                fix.stopReason(),
+                app.excludeTests());
     }
 
     /** A run that never got to the upgrade: red baseline or an environment problem. */
@@ -128,7 +132,7 @@ public record BenchResult(
             throw new IllegalArgumentException("Only BASELINE_RED and ENV_FAILURE runs fail before the upgrade");
         }
         return new BenchResult(app.id(), mode, app.heldout(), outcome, null, testsBefore, null, null, 0, Map.of(), 0,
-                0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail);
+                0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail, app.excludeTests());
     }
 
     /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */

@@ -50,6 +50,7 @@ class BenchRunnerTest {
     private final List<String> progress = Collections.synchronizedList(new ArrayList<>());
     private final List<Boolean> fixUsedModel = Collections.synchronizedList(new ArrayList<>());
     private BaselineResult baseline;
+    private final List<String> pipelinesFor = Collections.synchronizedList(new ArrayList<>());
 
     @BeforeEach
     void setUp() throws IOException {
@@ -106,7 +107,10 @@ class BenchRunnerTest {
     }
 
     private BenchRunner runner() {
-        return new BenchRunner(this::pipeline, new GitClones("git", tempDir.resolve("cache")), tempDir.resolve("work"));
+        return new BenchRunner((app, root) -> {
+            pipelinesFor.add(app.id() + " " + app.excludeTests());
+            return pipeline(root);
+        }, new GitClones("git", tempDir.resolve("cache")), tempDir.resolve("work"));
     }
 
     private BenchRunner.Options options(Mode... modes) {
@@ -141,6 +145,18 @@ class BenchRunnerTest {
         assertThat(progress).contains("[one] baseline green, 4 test(s) executed", "[two/full] GREEN (build is green)");
         // The user's repository is never touched.
         assertThat(GitRepository.open(origin).head()).isEqualTo(pinned);
+    }
+
+    @Test
+    void buildsEachAppsPipelinesWithItsExcludedTests() {
+        BenchApp app = new BenchApp("ex", "file://" + origin, pinned, "", BenchApp.Size.SMALL, List.of(), null, false,
+                "", List.of("DatabaseScriptsTest"));
+
+        BenchSummary summary = runner().run(List.of(app), options(Mode.FULL), results, progress::add);
+
+        assertThat(pipelinesFor).containsExactly("ex [DatabaseScriptsTest]", "ex [DatabaseScriptsTest]");
+        assertThat(summary.results().get(0).excludedTests()).containsExactly("DatabaseScriptsTest");
+        assertThat(progress).contains("[ex] baseline (leaving out DatabaseScriptsTest)");
     }
 
     @Test

@@ -48,12 +48,14 @@ class AppListTest {
                     upstream_boot4_commit: %s
                     heldout: true
                     notes: "Has a custom ObjectMapper"
+                    exclude_tests: [DatabaseScriptsTest, "**/*ContainerIT.java"]
                 """.formatted(SHA, SHA2));
 
         BenchApp app = AppList.read(file).apps().get(0);
 
         assertThat(app).isEqualTo(new BenchApp("shop-api", "https://github.com/example/shop.git", SHA, "services/api",
-                BenchApp.Size.MEDIUM, List.of("jackson", "security", "jpa"), SHA2, true, "Has a custom ObjectMapper"));
+                BenchApp.Size.MEDIUM, List.of("jackson", "security", "jpa"), SHA2, true, "Has a custom ObjectMapper",
+                List.of("DatabaseScriptsTest", "**/*ContainerIT.java")));
         assertThat(app.upstream()).contains(SHA2);
     }
 
@@ -64,6 +66,7 @@ class AppListTest {
         assertThat(app.module()).isEmpty();
         assertThat(app.upstream()).isEmpty();
         assertThat(app.notes()).isEmpty();
+        assertThat(app.excludeTests()).isEmpty();
     }
 
     /** Each row: the app's fields separated by ";" (indented by the test), then the expected message. */
@@ -76,7 +79,8 @@ class AppListTest {
         "id: x; repo: https://github.com/e/x; commit: SHA; upstream_boot4_commit: SHA; size: small | must differ from commit",
         "id: x; repo: https://github.com/e/x; commit: SHA; size: small; module: ../other | module must be a path inside",
         "id: x; repo: https://github.com/e/x; commit: SHA | size must be small, medium or large",
-        "id: x; repo: https://github.com/e/x; commit: SHA; size: small; features: [Web App] | feature 'Web App'"
+        "id: x; repo: https://github.com/e/x; commit: SHA; size: small; features: [Web App] | feature 'Web App'",
+        "id: x; repo: https://github.com/e/x; commit: SHA; size: small; exclude_tests: ['A Test'] | exclude_tests: Not a test class"
     })
     void namesTheAppAndTheWrongField(String fields, String message) throws IOException {
         String[] lines = fields.replace("SHA", SHA).split(";\\s*");

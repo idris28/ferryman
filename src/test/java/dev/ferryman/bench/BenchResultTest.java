@@ -123,6 +123,17 @@ class BenchResultTest {
     }
 
     @Test
+    void recordsTheTestsTheAppLeavesOut() {
+        BenchApp app = new BenchApp("basta", "https://github.com/navikt/basta", SECURITY7.commit(), "",
+                BenchApp.Size.LARGE, List.of(), null, false, "needs Docker", List.of("DatabaseScriptsTest"));
+
+        assertThat(BenchResult.of(app, Mode.FULL, upgrade("security7"), List.of(), Duration.ZERO, null).excludedTests())
+                .containsExactly("DatabaseScriptsTest");
+        assertThat(BenchResult.failed(app, Mode.FULL, Outcome.BASELINE_RED, 1, "red", Duration.ZERO).excludedTests())
+                .containsExactly("DatabaseScriptsTest");
+    }
+
+    @Test
     void failedRunsHaveNoBuildFacts() {
         BenchResult red = BenchResult.failed(SECURITY7, Mode.FULL, Outcome.BASELINE_RED, 3, "1 test fails",
                 Duration.ofSeconds(40));

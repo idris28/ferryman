@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import dev.ferryman.sandbox.SandboxConfig;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,6 +30,7 @@ import java.util.regex.Pattern;
  *     upstream_boot4_commit: ...      # optional
  *     heldout: false
  *     notes: "..."
+ *     exclude_tests: [DatabaseScriptsTest]   # optional: tests needing Docker or a service
  * </pre>
  *
  * Unknown keys are errors, so a typo can't silently drop a setting.
@@ -97,6 +99,11 @@ public final class AppList {
         require(app.size() != null, where, "size must be small, medium or large");
         require(!app.module().startsWith("/") && !Path.of(app.module()).normalize().startsWith(".."), where,
                 "module must be a path inside the repository");
+        try {
+            SandboxConfig.defaults().withExcludedTests(app.excludeTests());
+        } catch (IllegalArgumentException e) {
+            require(false, where, "exclude_tests: " + e.getMessage());
+        }
         for (String feature : app.features()) {
             require(feature != null && FEATURE.matcher(feature).matches(), where,
                     "feature '" + feature + "' must be a lowercase slug");

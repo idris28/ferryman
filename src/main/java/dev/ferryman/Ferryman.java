@@ -47,8 +47,12 @@ public final class Ferryman implements Runnable {
         FixLoop fixLoop = new FixLoop(sandbox, model, classes, RunStore.defaultRoot());
         ReportGenerator reports = new ReportGenerator(new SummaryWriter(model));
         BenchRunner bench = new BenchRunner(
-                runStoreRoot -> new UpgradePipeline(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox),
-                        new FixLoop(sandbox, model, classes, runStoreRoot), reports),
+                (app, runStoreRoot) -> {
+                    SandboxRunner appSandbox =
+                            new SandboxRunner(SandboxConfig.defaults().withExcludedTests(app.excludeTests()));
+                    return new UpgradePipeline(new MavenBaselineRunner(appSandbox), new OpenRewriteStage(appSandbox),
+                            new FixLoop(appSandbox, model, classes, runStoreRoot), reports);
+                },
                 new GitClones("git", GitClones.defaultCache()),
                 BenchRunner.defaultWorkRoot());
         return new CommandLine(new Ferryman())

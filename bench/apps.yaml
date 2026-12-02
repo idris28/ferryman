@@ -12,6 +12,9 @@
 #   upstream_boot4_commit  the maintainers' own Boot 4 upgrade, if there is one
 #   heldout                true: never used while tuning prompts or guidance; reported separately
 #   notes                  why the app is in the bench, what to watch for
+#   exclude_tests          optional: test classes the sandbox can't run (they need Docker/Testcontainers or a
+#                          service), left out of every build of the app, baseline included; class names or
+#                          Surefire patterns. Say why in notes.
 #
 # Example:
 #   - id: example-api

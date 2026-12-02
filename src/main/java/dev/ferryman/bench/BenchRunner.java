@@ -44,10 +44,13 @@ import java.util.function.Consumer;
  */
 public final class BenchRunner {
 
-    /** Builds the pipeline for one mode; the fix loop writes its run store under {@code runStoreRoot}. */
+    /**
+     * Builds the pipeline for one app and mode (its sandbox leaves out the app's {@code exclude_tests}); the fix loop
+     * writes its run store under {@code runStoreRoot}.
+     */
     @FunctionalInterface
     public interface Pipelines {
-        UpgradePipeline create(Path runStoreRoot);
+        UpgradePipeline create(BenchApp app, Path runStoreRoot);
     }
 
     /**
@@ -130,13 +133,14 @@ public final class BenchRunner {
         Path work = workRoot.resolve(results.getFileName().toString()).resolve(app.id());
         Path appResults = results.resolve(app.id());
         List<Mode> modes = List.of(Mode.values()).stream().filter(options.modes()::contains).toList();
-        out.accept("[" + app.id() + "] baseline");
+        out.accept("[" + app.id() + "] baseline" + (app.excludeTests().isEmpty() ? ""
+                : " (leaving out " + String.join(", ", app.excludeTests()) + ")"));
 
         long start = System.nanoTime();
         BaselineResult baseline;
         try {
             Path project = clones.checkout(app, work.resolve("baseline"));
-            baseline = pipelines.create(work.resolve("baseline-runs")).baseline(project, options.timeout());
+            baseline = pipelines.create(app, work.resolve("baseline-runs")).baseline(project, options.timeout());
             writeLog(appResults.resolve("logs/baseline.log"), baseline.build().stdout());
         } catch (RuntimeException e) {
             String detail = "clone or baseline failed: " + message(e);
@@ -175,7 +179,7 @@ public final class BenchRunner {
         out.accept(label + "starting");
         try {
             Path project = clones.checkout(app, work.resolve(mode.folder()));
-            UpgradePipeline pipeline = pipelines.create(work.resolve(mode.folder() + "-runs"));
+            UpgradePipeline pipeline = pipelines.create(app, work.resolve(mode.folder() + "-runs"));
             RecipeStagePlan plan = pipeline.prepare(project);
             FixOptions fixOptions = mode == Mode.FULL
                     ? new FixOptions(options.timeout(), options.maxCost(), false)

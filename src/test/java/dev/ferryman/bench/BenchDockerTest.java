@@ -73,7 +73,7 @@ class BenchDockerTest {
                 """.formatted(jackson3, jackson3Pinned, upstream, weakening, GitRepository.open(weakening).head()));
 
         SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
-        BenchRunner runner = new BenchRunner(runStoreRoot -> {
+        BenchRunner runner = new BenchRunner((benchApp, runStoreRoot) -> {
             // <work>/<date>/<app>/<mode>-runs: each app plays back its own recorded replies.
             String app = runStoreRoot.getParent().getFileName().toString();
             ModelClient model = playback(app);
