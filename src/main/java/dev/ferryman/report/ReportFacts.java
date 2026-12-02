@@ -86,12 +86,14 @@ public record ReportFacts(
      * @param failureClass the class it was fixed as ({@code FORMATTING} for the project formatter)
      * @param error        the error it fixed, e.g. {@code COMPILE SecurityConfig.java}
      * @param files        files the patch changed, relative to the repository (empty for the formatter)
+     * @param added        lines the patch added (0 for the formatter, whose changes aren't recorded)
+     * @param deleted      lines the patch deleted
      * @param why          the patch's WHY line
      * @param attempts     fix attempts on this error, including the kept one
      * @param call         the model call that wrote it (0 for the formatter)
      */
-    public record KeptPatch(String failureClass, String error, List<String> files, String why, int attempts,
-            int call, BigDecimal costUsd, List<String> flags) {
+    public record KeptPatch(String failureClass, String error, List<String> files, int added, int deleted, String why,
+            int attempts, int call, BigDecimal costUsd, List<String> flags) {
 
         public KeptPatch {
             files = List.copyOf(files);
@@ -188,6 +190,8 @@ public record ReportFacts(
                         attempt.failureClass(),
                         errorLabel(attempt.errorKey()),
                         diffFiles(attempt.diff()).stream().map(run::inRepository).toList(),
+                        diffLines(attempt.diff(), '+'),
+                        diffLines(attempt.diff(), '-'),
                         attempt.why(),
                         fixKept ? tries.getOrDefault(attempt.errorKey(), 1) : 1,
                         fixKept ? attempt.number() : 0,
@@ -223,6 +227,13 @@ public record ReportFacts(
             }
         }
         return List.copyOf(files);
+    }
+
+    /** Added ({@code '+'}) or deleted ({@code '-'}) lines of a unified diff, without the file headers. */
+    static int diffLines(String diff, char sign) {
+        String header = sign == '+' ? "+++ " : "--- ";
+        return (int) diff.lines().filter(line -> line.startsWith(String.valueOf(sign)) && !line.startsWith(header))
+                .count();
     }
 
     private static String path(String header) {

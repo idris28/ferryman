@@ -36,6 +36,8 @@ class ReportFactsTest {
         });
         assertThat(facts.kept().get(0).files()).containsExactly("src/main/java/demo/SecurityConfig.java");
         assertThat(facts.kept().get(0).call()).isEqualTo(2);
+        assertThat(facts.kept()).extracting(ReportFacts.KeptPatch::added).containsExactly(4, 1, 1);
+        assertThat(facts.kept()).extracting(ReportFacts.KeptPatch::deleted).containsExactly(4, 2, 1);
         assertThat(facts.kept().get(0).why()).startsWith("Security 7 removed AntPathRequestMatcher.");
 
         assertThat(facts.model().calls()).isEqualTo(6);
