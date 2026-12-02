@@ -39,8 +39,8 @@ import java.util.function.Consumer;
  *
  * <p>Results go to {@code <results>/<app>/<mode>/}: {@code run.json} ({@link BenchResult}), the report files,
  * {@code attempts.jsonl}, {@code run-facts.json} and {@code logs/}; the baseline log is in
- * {@code <results>/<app>/logs/}. {@code <results>/summary.json} is rewritten after every app, so a stopped run still
- * has one.
+ * {@code <results>/<app>/logs/}. {@code <results>/summary.json} is rewritten as each mode finishes, so a stopped
+ * run still has one. An app's folder appears when its baseline is done; its entries follow as its modes finish.
  */
 public final class BenchRunner {
 
@@ -114,13 +114,14 @@ public final class BenchRunner {
         try {
             List<Future<?>> running = new ArrayList<>();
             for (BenchApp app : apps) {
-                running.add(pool.submit(() -> {
-                    List<BenchResult> appResults = runApp(app, options, results, work, out);
+                // summary.json is rewritten as each mode finishes, so it always matches the result folders.
+                Consumer<BenchResult> done = result -> {
                     synchronized (all) {
-                        all.addAll(appResults);
+                        all.add(result);
                         BenchSummary.of(date, all).write(results);
                     }
-                }));
+                };
+                running.add(pool.submit(() -> runApp(app, options, results, work, out, done)));
             }
             for (Future<?> future : running) {
                 future.get();
@@ -138,8 +139,8 @@ public final class BenchRunner {
         return summary;
     }
 
-    private List<BenchResult> runApp(BenchApp app, Options options, Path results, Path runWork,
-            Consumer<String> out) {
+    private void runApp(BenchApp app, Options options, Path results, Path runWork, Consumer<String> out,
+            Consumer<BenchResult> done) {
         Path work = runWork.resolve(app.id());
         Path appResults = results.resolve(app.id());
         List<Mode> modes = List.of(Mode.values()).stream().filter(options.modes()::contains).toList();
@@ -155,8 +156,9 @@ public final class BenchRunner {
         } catch (RuntimeException e) {
             String detail = "clone or baseline failed: " + message(e);
             out.accept("[" + app.id() + "] ENV_FAILURE: " + detail);
-            return modes.stream().map(mode -> write(appResults, BenchResult.failed(app, mode, Outcome.ENV_FAILURE,
-                    null, detail, since(start)))).toList();
+            modes.forEach(mode -> done.accept(write(appResults, BenchResult.failed(app, mode, Outcome.ENV_FAILURE,
+                    null, detail, since(start)))));
+            return;
         }
         Integer testsBefore = baseline.tests().map(BenchResult::executed).orElse(null);
         if (!baseline.green()) {
@@ -166,16 +168,15 @@ public final class BenchRunner {
                             + baseline.tests().map(t -> ", " + t.failures() + " failure(s), " + t.errors() + " error(s)")
                                     .orElse(", no test results");
             out.accept("[" + app.id() + "] " + outcome + ": " + detail);
-            return modes.stream().map(mode -> write(appResults,
-                    BenchResult.failed(app, mode, outcome, testsBefore, detail, since(start)))).toList();
+            modes.forEach(mode -> done.accept(write(appResults,
+                    BenchResult.failed(app, mode, outcome, testsBefore, detail, since(start)))));
+            return;
         }
         out.accept("[" + app.id() + "] baseline green, " + testsBefore + " test(s) executed");
 
-        List<BenchResult> appResultList = new ArrayList<>();
         for (Mode mode : modes) {
-            appResultList.add(write(appResults, runMode(app, mode, baseline, options, work, appResults, out)));
+            done.accept(write(appResults, runMode(app, mode, baseline, options, work, appResults, out)));
         }
-        return appResultList;
     }
 
     /** Results already in {@code results}/summary.json that this run doesn't redo. */

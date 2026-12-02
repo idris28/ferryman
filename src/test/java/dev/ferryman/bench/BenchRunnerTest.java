@@ -124,9 +124,9 @@ class BenchRunnerTest {
 
         assertThat(summary.results()).extracting(BenchResult::app, BenchResult::mode, BenchResult::outcome)
                 .containsExactly(
-                        org.assertj.core.groups.Tuple.tuple("one", Mode.RECIPE_ONLY, Outcome.BLOCKED),
+                        org.assertj.core.groups.Tuple.tuple("one", Mode.RECIPE_ONLY, Outcome.RED),
                         org.assertj.core.groups.Tuple.tuple("one", Mode.FULL, Outcome.GREEN),
-                        org.assertj.core.groups.Tuple.tuple("two", Mode.RECIPE_ONLY, Outcome.BLOCKED),
+                        org.assertj.core.groups.Tuple.tuple("two", Mode.RECIPE_ONLY, Outcome.RED),
                         org.assertj.core.groups.Tuple.tuple("two", Mode.FULL, Outcome.GREEN));
         assertThat(fixUsedModel).containsExactlyInAnyOrder(false, true, false, true);
         assertThat(summary.results().get(1).testsBefore()).isEqualTo(4);
