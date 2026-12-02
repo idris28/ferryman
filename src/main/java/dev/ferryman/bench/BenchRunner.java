@@ -1,0 +1,274 @@
+package dev.ferryman.bench;
+
+import dev.ferryman.baseline.BaselineResult;
+import dev.ferryman.bench.BenchResult.Mode;
+import dev.ferryman.bench.BenchResult.Outcome;
+import dev.ferryman.fix.FixLoopResult;
+import dev.ferryman.fix.FixOptions;
+import dev.ferryman.git.GitRepository;
+import dev.ferryman.report.ReportGenerator;
+import dev.ferryman.report.RunFacts;
+import dev.ferryman.rewrite.RecipeStagePlan;
+import dev.ferryman.rewrite.RecipeStageResult;
+import dev.ferryman.runstore.Attempt;
+import dev.ferryman.runstore.RunStore;
+import dev.ferryman.upgrade.UpgradePipeline;
+import dev.ferryman.upgrade.UpgradeResult;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.function.Consumer;
+
+/**
+ * Runs the benchmark: for each app, a clone at the pinned commit, one baseline, then each mode in its own fresh
+ * clone, exactly like {@code ferryman run} (worktree, branch {@code ferryman/boot4}, nothing pushed). Apps run in
+ * parallel, modes of one app one after the other.
+ *
+ * <p>Results go to {@code <results>/<app>/<mode>/}: {@code run.json} ({@link BenchResult}), the report files,
+ * {@code attempts.jsonl}, {@code run-facts.json} and {@code logs/}; the baseline log is in
+ * {@code <results>/<app>/logs/}. {@code <results>/summary.json} is rewritten after every app, so a stopped run still
+ * has one.
+ */
+public final class BenchRunner {
+
+    /** Builds the pipeline for one mode; the fix loop writes its run store under {@code runStoreRoot}. */
+    @FunctionalInterface
+    public interface Pipelines {
+        UpgradePipeline create(Path runStoreRoot);
+    }
+
+    /**
+     * @param maxCost  per app, for the full mode
+     * @param parallel apps at a time
+     */
+    public record Options(Set<Mode> modes, BigDecimal maxCost, Duration timeout, int parallel) {
+
+        public Options {
+            modes = Set.copyOf(modes);
+            if (modes.isEmpty()) {
+                throw new IllegalArgumentException("No mode to run");
+            }
+            Objects.requireNonNull(maxCost, "maxCost");
+            Objects.requireNonNull(timeout, "timeout");
+            if (parallel < 1) {
+                throw new IllegalArgumentException("parallel must be at least 1");
+            }
+        }
+    }
+
+    private static final List<String> REPORT_FILES = List.of(
+            ReportGenerator.MARKDOWN, ReportGenerator.HTML, ReportGenerator.PR_BODY, "attempts.jsonl");
+
+    private final Pipelines pipelines;
+    private final GitClones clones;
+    private final Path workRoot;
+
+    /**
+     * @param workRoot where the clones go ({@code <workRoot>/<results folder>/<app>/...}); never the results folder
+     */
+    public BenchRunner(Pipelines pipelines, GitClones clones, Path workRoot) {
+        this.pipelines = Objects.requireNonNull(pipelines, "pipelines");
+        this.clones = Objects.requireNonNull(clones, "clones");
+        this.workRoot = Objects.requireNonNull(workRoot, "workRoot");
+    }
+
+    /** {@code ~/.ferryman/bench-work} */
+    public static Path defaultWorkRoot() {
+        return Path.of(System.getProperty("user.home"), ".ferryman", "bench-work");
+    }
+
+    public BenchSummary run(List<BenchApp> apps, Options options, Path results, Consumer<String> progress) {
+        Consumer<String> out = line -> {
+            synchronized (progress) {
+                progress.accept(line);
+            }
+        };
+        List<BenchResult> all = Collections.synchronizedList(new ArrayList<>());
+        String date = results.getFileName().toString();
+        ExecutorService pool = Executors.newFixedThreadPool(options.parallel());
+        try {
+            List<Future<?>> running = new ArrayList<>();
+            for (BenchApp app : apps) {
+                running.add(pool.submit(() -> {
+                    List<BenchResult> appResults = runApp(app, options, results, out);
+                    synchronized (all) {
+                        all.addAll(appResults);
+                        BenchSummary.of(date, all).write(results);
+                    }
+                }));
+            }
+            for (Future<?> future : running) {
+                future.get();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Benchmark interrupted", e);
+        } catch (ExecutionException e) {
+            throw new IllegalStateException("Benchmark failed: " + e.getCause().getMessage(), e.getCause());
+        } finally {
+            pool.shutdownNow();
+        }
+        BenchSummary summary = BenchSummary.of(date, all);
+        summary.write(results);
+        return summary;
+    }
+
+    private List<BenchResult> runApp(BenchApp app, Options options, Path results, Consumer<String> out) {
+        Path work = workRoot.resolve(results.getFileName().toString()).resolve(app.id());
+        Path appResults = results.resolve(app.id());
+        List<Mode> modes = List.of(Mode.values()).stream().filter(options.modes()::contains).toList();
+        out.accept("[" + app.id() + "] baseline");
+
+        long start = System.nanoTime();
+        BaselineResult baseline;
+        try {
+            Path project = clones.checkout(app, work.resolve("baseline"));
+            baseline = pipelines.create(work.resolve("baseline-runs")).baseline(project, options.timeout());
+            writeLog(appResults.resolve("logs/baseline.log"), baseline.build().stdout());
+        } catch (RuntimeException e) {
+            String detail = "clone or baseline failed: " + message(e);
+            out.accept("[" + app.id() + "] ENV_FAILURE: " + detail);
+            return modes.stream().map(mode -> write(appResults, BenchResult.failed(app, mode, Outcome.ENV_FAILURE,
+                    null, detail, since(start)))).toList();
+        }
+        Integer testsBefore = baseline.tests().map(BenchResult::executed).orElse(null);
+        if (!baseline.green()) {
+            Outcome outcome = baseline.build().timedOut() ? Outcome.ENV_FAILURE : Outcome.BASELINE_RED;
+            String detail = baseline.build().timedOut() ? "the baseline build timed out"
+                    : "baseline red: mvn exit code " + baseline.build().exitCode()
+                            + baseline.tests().map(t -> ", " + t.failures() + " failure(s), " + t.errors() + " error(s)")
+                                    .orElse(", no test results");
+            out.accept("[" + app.id() + "] " + outcome + ": " + detail);
+            return modes.stream().map(mode -> write(appResults,
+                    BenchResult.failed(app, mode, outcome, testsBefore, detail, since(start)))).toList();
+        }
+        out.accept("[" + app.id() + "] baseline green, " + testsBefore + " test(s) executed");
+
+        List<BenchResult> appResultList = new ArrayList<>();
+        for (Mode mode : modes) {
+            appResultList.add(write(appResults, runMode(app, mode, baseline, options, work, appResults, out)));
+        }
+        return appResultList;
+    }
+
+    private BenchResult runMode(BenchApp app, Mode mode, BaselineResult baseline, Options options, Path work,
+            Path appResults, Consumer<String> out) {
+        String label = "[" + app.id() + "/" + mode.folder() + "] ";
+        Path modeResults = appResults.resolve(mode.folder());
+        List<String> stage1Log = new ArrayList<>();
+        List<String> progressLog = new ArrayList<>();
+        Integer testsBefore = baseline.tests().map(BenchResult::executed).orElse(null);
+        long start = System.nanoTime();
+        out.accept(label + "starting");
+        try {
+            Path project = clones.checkout(app, work.resolve(mode.folder()));
+            UpgradePipeline pipeline = pipelines.create(work.resolve(mode.folder() + "-runs"));
+            RecipeStagePlan plan = pipeline.prepare(project);
+            FixOptions fixOptions = mode == Mode.FULL
+                    ? new FixOptions(options.timeout(), options.maxCost(), false)
+                    : FixOptions.recipeOnly(options.timeout());
+            UpgradeResult upgrade = pipeline.upgrade(plan, baseline, fixOptions, new UpgradePipeline.Events() {
+                @Override
+                public void stage1Done(RecipeStageResult stage) {
+                    stage1Log.addAll(stage.log());
+                    if (!stage.succeeded()) {
+                        stage1Log.add("--- " + stage.failedStep() + " output ---");
+                        stage1Log.add(stage.failedOutput());
+                    }
+                }
+
+                @Override
+                public void fixLoopProgress(String line) {
+                    progressLog.add(line);
+                    out.accept(label + line);
+                }
+
+                @Override
+                public void problem(String message) {
+                    progressLog.add(message);
+                    out.accept(label + message);
+                }
+            });
+            List<Attempt> attempts = upgrade.fix().map(fix -> RunStore.open(fix.runDir()).attempts()).orElse(List.of());
+            UpstreamComparison upstream = upstream(app, upgrade, progressLog);
+            BenchResult result = BenchResult.of(app, mode, upgrade, attempts, since(start), upstream);
+            upgrade.fix().map(FixLoopResult::runDir).ifPresent(runDir -> copyRunFiles(runDir, modeResults));
+            out.accept(label + result.outcome() + " (" + result.detail() + ")");
+            return result;
+        } catch (RuntimeException e) {
+            String detail = message(e);
+            progressLog.add("ENV_FAILURE: " + detail);
+            out.accept(label + "ENV_FAILURE: " + detail);
+            return BenchResult.failed(app, mode, Outcome.ENV_FAILURE, testsBefore, detail, since(start));
+        } finally {
+            writeLog(modeResults.resolve("logs/stage1.log"), String.join("\n", stage1Log));
+            writeLog(modeResults.resolve("logs/progress.log"), String.join("\n", progressLog));
+        }
+    }
+
+    /** Ferryman's branch next to the maintainers' upgrade, when the app has one and stage 1 ran. */
+    private static UpstreamComparison upstream(BenchApp app, UpgradeResult upgrade, List<String> log) {
+        if (app.upstream().isEmpty() || !upgrade.stage().succeeded()) {
+            return null;
+        }
+        try {
+            GitRepository worktree = GitRepository.open(upgrade.stage().worktree());
+            return UpstreamComparison.of(worktree, app.commit(), worktree.head(), app.upstream().get());
+        } catch (RuntimeException e) {
+            log.add("Could not compare with upstream: " + message(e));
+            return null;
+        }
+    }
+
+    private static void copyRunFiles(Path runDir, Path modeResults) {
+        try {
+            Files.createDirectories(modeResults);
+            for (String file : REPORT_FILES) {
+                if (Files.exists(runDir.resolve(file))) {
+                    Files.copy(runDir.resolve(file), modeResults.resolve(file), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            if (Files.exists(runDir.resolve(RunFacts.FILE))) {
+                Files.copy(runDir.resolve(RunFacts.FILE), modeResults.resolve("run-facts.json"),
+                        StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not copy the run files to " + modeResults, e);
+        }
+    }
+
+    private static BenchResult write(Path appResults, BenchResult result) {
+        result.write(appResults.resolve(result.mode().folder()));
+        return result;
+    }
+
+    private static void writeLog(Path file, String text) {
+        try {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, text.endsWith("\n") || text.isEmpty() ? text : text + "\n");
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not write " + file, e);
+        }
+    }
+
+    private static Duration since(long startNanos) {
+        return Duration.ofNanos(System.nanoTime() - startNanos);
+    }
+
+    private static String message(RuntimeException e) {
+        return e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : e.getMessage().strip());
+    }
+}
