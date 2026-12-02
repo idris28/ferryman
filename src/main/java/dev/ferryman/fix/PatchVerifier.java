@@ -1,6 +1,5 @@
 package dev.ferryman.fix;
 
-import dev.ferryman.baseline.MavenBaselineRunner;
 import dev.ferryman.errors.BuildError;
 import dev.ferryman.errors.ErrorIdentity;
 import dev.ferryman.errors.MavenErrorParser;
@@ -47,10 +46,16 @@ public final class PatchVerifier {
         this.parser = Objects.requireNonNull(parser, "parser");
     }
 
-    /** Builds the project in the sandbox: {@code mvn -B -ntp verify}. */
+    /**
+     * {@code clean} first: the recipe step compiles the project against the old Spring Boot and leaves
+     * target/classes behind, and an incremental build would then run those stale classes on the new Boot.
+     */
+    public static final List<String> BUILD_COMMAND = List.of("mvn", "-B", "-ntp", "clean", "verify");
+
+    /** Builds the project in the sandbox from scratch: {@code mvn -B -ntp clean verify}. */
     public BuildOutcome build(FixTarget target, Duration timeout) {
         return BuildOutcome.of(
-                sandbox.run(target.project(), target.readOnlyMounts(), MavenBaselineRunner.COMMAND, timeout), parser);
+                sandbox.run(target.project(), target.readOnlyMounts(), BUILD_COMMAND, timeout), parser);
     }
 
     /**
