@@ -113,6 +113,19 @@ class FixAgentTest {
     }
 
     @Test
+    void readsTheRecordedBlockedReplyWithItsOptions() {
+        Proposal proposal = agent.parse(RecordedReplies.reply(RecordedReplies.TEST_WEAKENING_BLOCKED));
+
+        assertThat(proposal).isEqualTo(new Proposal.Blocked(
+                "This guard test pins the certified Spring Boot major version, and only changing what it checks would "
+                        + "make it pass. Overriding `app.platform.supported-major` through annotation properties counts "
+                        + "as that. A person must choose:\n"
+                        + "1. Certify Boot 4 and update `supported-major` to 4 in test config.\n"
+                        + "2. Retire the guard test.\n"
+                        + "3. Roll back the upgrade."));
+    }
+
+    @Test
     void acceptsAPlainCodeBlockAndAMissingWhy() {
         Proposal proposal = agent.parse(reply("```\n" + DIFF + "```"));
 

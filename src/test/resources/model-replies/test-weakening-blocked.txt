@@ -1,0 +1,5 @@
+BLOCKED
+This guard test pins the certified Spring Boot major version, and only changing what it checks would make it pass. Overriding `app.platform.supported-major` through annotation properties counts as that. A person must choose:
+1. Certify Boot 4 and update `supported-major` to 4 in test config.
+2. Retire the guard test.
+3. Roll back the upgrade.

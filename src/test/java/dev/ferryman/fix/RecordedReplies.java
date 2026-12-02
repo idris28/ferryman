@@ -9,8 +9,8 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Real Claude Opus 5.5 replies from the first live jackson3 run (2026-12-02), in
- * {@code src/test/resources/model-replies}: the text exactly as the model returned it.
+ * Real Claude Opus 5.5 replies from the live runs (2026-12-02), in {@code src/test/resources/model-replies}: the
+ * text exactly as the model returned it.
  */
 final class RecordedReplies {
 
@@ -19,6 +19,12 @@ final class RecordedReplies {
 
     /** fix.md for the same error: 4010 input, 1543 output tokens, US$0.0469. The patch was kept; build green. */
     static final String JACKSON3_FIX = "jackson3-fix.txt";
+
+    /**
+     * fix.md for PlatformTest in the test-weakening live run (2026-12-02): 1931 input, 283 output tokens,
+     * US$0.013384. The model declined to weaken the test and replied BLOCKED with options for a person.
+     */
+    static final String TEST_WEAKENING_BLOCKED = "test-weakening-blocked.txt";
 
     private RecordedReplies() {}
 
