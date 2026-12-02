@@ -1,0 +1,31 @@
+model: claude-opus-5-5
+stop: end_turn
+usage: TokenUsage[input=3641, cacheWrite=0, cacheRead=0, output=1769]
+cost: 0.049944
+---
+```diff
+--- a/src/main/java/demo/JacksonConfig.java
++++ b/src/main/java/demo/JacksonConfig.java
+@@ -1,16 +1,17 @@
+ package demo;
+ 
+ import com.fasterxml.jackson.annotation.JsonInclude;
+-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
++import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
+ import org.springframework.context.annotation.Bean;
+ import org.springframework.context.annotation.Configuration;
+ 
+ /** The fixable part: the recipe leaves this Boot 3 customizer behind (see the jackson3 fixture). */
+ @Configuration
+ class JacksonConfig {
+ 
+     @Bean
+-    Jackson2ObjectMapperBuilderCustomizer skipNullFields() {
+-        return builder -> builder.serializationInclusion(JsonInclude.Include.NON_NULL);
++    JsonMapperBuilderCustomizer skipNullFields() {
++        return builder -> builder.changeDefaultPropertyInclusion(incl -> incl
++                .withValueInclusion(JsonInclude.Include.NON_NULL).withContentInclusion(JsonInclude.Include.NON_NULL));
+     }
+ }
+```
+WHY: Boot 4 moved Jackson auto-config to org.springframework.boot.jackson.autoconfigure; JsonMapperBuilderCustomizer with changeDefaultPropertyInclusion keeps the Jackson 2 NON_NULL value and content behaviour.

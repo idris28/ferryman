@@ -1,0 +1,21 @@
+model: claude-opus-5-5
+stop: end_turn
+usage: TokenUsage[input=3536, cacheWrite=0, cacheRead=0, output=443]
+cost: 0.023004
+---
+```diff
+diff --git a/src/main/java/demo/SecurityConfig.java b/src/main/java/demo/SecurityConfig.java
+--- a/src/main/java/demo/SecurityConfig.java
++++ b/src/main/java/demo/SecurityConfig.java
+@@ -52,8 +52,7 @@ class SecurityConfig {
+ 
+     @Bean
+     DaoAuthenticationProvider authenticationProvider(UserDetailsService users, PasswordEncoder encoder) {
+-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+-        provider.setUserDetailsService(users);
++        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
+         provider.setPasswordEncoder(encoder);
+         return provider;
+     }
+```
+WHY: Spring Security 7 removed the no-arg constructor and setUserDetailsService. The UserDetailsService is now passed to the constructor, so behaviour is unchanged.

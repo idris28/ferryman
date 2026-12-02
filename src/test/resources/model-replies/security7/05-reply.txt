@@ -1,0 +1,6 @@
+model: claude-opus-5-5
+stop: end_turn
+usage: TokenUsage[input=2423, cacheWrite=0, cacheRead=0, output=233]
+cost: 0.014352
+---
+{"class": "SPRING_SECURITY_7", "confidence": 0.8, "reason": "Spring Security 7 changed AuthorizationManager.authorize signature to Supplier<? extends Authentication>; implementation no longer overrides."}

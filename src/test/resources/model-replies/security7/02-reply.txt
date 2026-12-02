@@ -1,0 +1,34 @@
+model: claude-opus-5-5
+stop: end_turn
+usage: TokenUsage[input=3336, cacheWrite=0, cacheRead=0, output=1557]
+cost: 0.044484
+---
+```diff
+diff --git a/src/main/java/demo/SecurityConfig.java b/src/main/java/demo/SecurityConfig.java
+--- a/src/main/java/demo/SecurityConfig.java
++++ b/src/main/java/demo/SecurityConfig.java
+@@ -13,7 +13,7 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+ import org.springframework.security.crypto.password.PasswordEncoder;
+ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+ import org.springframework.security.web.SecurityFilterChain;
+-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
++import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+ 
+ /**
+  * Written the Spring Security 5/6 way: the non-lambda DSL with .and() chains, AntPathRequestMatcher, a custom
+@@ -28,10 +28,10 @@ class SecurityConfig {
+     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+         http
+                 .authorizeHttpRequests(requests -> requests
+-                        .requestMatchers(new AntPathRequestMatcher("/public")).permitAll()
+-                        .requestMatchers(AntPathRequestMatcher.antMatcher("/admin"), AntPathRequestMatcher.antMatcher("/admin/**"))
++                        .requestMatchers(PathPatternRequestMatcher.withDefaults().matcher("/public")).permitAll()
++                        .requestMatchers(PathPatternRequestMatcher.withDefaults().matcher("/admin"), PathPatternRequestMatcher.withDefaults().matcher("/admin/**"))
+                         .hasRole("ADMIN")
+-                        .requestMatchers(new AntPathRequestMatcher("/account")).access(new SignedInUserAuthorizationManager())
++                        .requestMatchers(PathPatternRequestMatcher.withDefaults().matcher("/account")).access(new SignedInUserAuthorizationManager())
+                         .anyRequest().authenticated())
+                 .httpBasic(withDefaults())
+                 .csrf(csrf -> csrf.disable());
+```
+WHY: Security 7 removed AntPathRequestMatcher. PathPatternRequestMatcher keeps the same patterns, rule order and access rules, so access is not widened.

@@ -1,0 +1,52 @@
+{
+  "runId" : "20261202-160911-0e60",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.6",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 2,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 2,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 7,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/demo/JacksonConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/demo/MoneySerializer.java",
+    "added" : 5,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/demo/OrderJsonService.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/demo/OrderControllerTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0
+}
