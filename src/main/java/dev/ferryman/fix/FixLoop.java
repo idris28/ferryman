@@ -246,7 +246,7 @@ public final class FixLoop implements FixStage {
                     ? List.of(Attempt.FIXES_TEST_FAILURE)
                     : List.of();
             Verification verification = verifier.verify(target, patch.diff(),
-                    new PatchVerifier.Scope(context.allowedFiles(), policy, failureClass), current,
+                    new PatchVerifier.Scope(context.allowedFiles(), policy, failureClass, key), current,
                     commitMessage(failureClass, error, patch.why(), flags), timeout);
             record(Attempt.FIX, key, failureClass.name(), context.filesSent(), patch.diff(), patch.why(),
                     verification.outcome(), verification.detail(), reply.get(), flags);

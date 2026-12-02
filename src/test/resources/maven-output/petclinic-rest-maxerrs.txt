@@ -1,0 +1,1421 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------< org.springframework.samples:spring-petclinic-rest >----------
+[INFO] Building spring-petclinic-rest 3.4.3
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ spring-petclinic-rest ---
+[INFO] Deleting /work/target
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java) @ spring-petclinic-rest ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-maven) @ spring-petclinic-rest ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ spring-petclinic-rest ---
+[INFO] argLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/work/target/jacoco.exec,excludes=**/org/springframework/samples/petclinic/rest/dto/**:**/org/springframework/samples/petclinic/rest/api/**
+[INFO] 
+[INFO] --- openapi-generator:7.18.0:generate (default) @ spring-petclinic-rest ---
+[INFO] Generating with dryRun=false
+[INFO] Output directory (/work/target/generated-sources/openapi) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[INFO] OpenAPI Generator: spring (server)
+[INFO] Generator 'spring' is considered stable.
+[INFO] ----------------------------------
+[INFO] Environment variable JAVA_POST_PROCESS_FILE not defined so the Java code may not be properly formatted. To define it, try 'export JAVA_POST_PROCESS_FILE="/usr/local/bin/clang-format -i"' (Linux/Mac)
+[INFO] NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[INFO] Invoker Package Name, originally not set, is now derived from api package name: org.springframework.samples.petclinic.rest
+[INFO] Processing operation failingRequest
+[INFO] Processing operation listOwners
+[INFO] Processing operation addOwner
+[INFO] Processing operation getOwner
+[INFO] Processing operation updateOwner
+[INFO] Processing operation deleteOwner
+[INFO] Processing operation addPetToOwner
+[INFO] Processing operation getOwnersPet
+[INFO] Processing operation updateOwnersPet
+[INFO] Processing operation addVisitToOwner
+[INFO] Processing operation listPetTypes
+[INFO] Processing operation addPetType
+[INFO] Processing operation getPetType
+[INFO] Processing operation updatePetType
+[INFO] Processing operation deletePetType
+[INFO] Processing operation listPets
+[INFO] Processing operation getPet
+[INFO] Processing operation updatePet
+[INFO] Processing operation deletePet
+[INFO] Processing operation listVisits
+[INFO] Processing operation addVisit
+[INFO] Processing operation getVisit
+[INFO] Processing operation updateVisit
+[INFO] Processing operation deleteVisit
+[INFO] Processing operation listSpecialties
+[INFO] Processing operation addSpecialty
+[INFO] Processing operation getSpecialty
+[INFO] Processing operation updateSpecialty
+[INFO] Processing operation deleteSpecialty
+[INFO] Processing operation listVets
+[INFO] Processing operation addVet
+[INFO] Processing operation getVet
+[INFO] Processing operation updateVet
+[INFO] Processing operation deleteVet
+[INFO] Processing operation addUser
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java
+[WARNING] No application/json content media type found in response. Response examples can currently only be generated for application/json media type.
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java
+[INFO] Skipping generation of Webhooks.
+[INFO] writing file /work/target/generated-sources/openapi/pom.xml
+[INFO] writing file /work/target/generated-sources/openapi/README.md
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/ApiUtil.java
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator-ignore
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator/VERSION
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donation to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (add-source) @ spring-petclinic-rest ---
+[INFO] Source directory: /work/target/generated-sources/openapi/src/main/java added.
+[INFO] 
+[INFO] --- spring-boot:4.2.0:build-info (default) @ spring-petclinic-rest ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ spring-petclinic-rest ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] Copying 15 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ spring-petclinic-rest ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 107 source files with javac [forked debug parameters release 17] to target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[29,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[25,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[24,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[32,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[25,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[12,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[19,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[27,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[13,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[13,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[20,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[28,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[14,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[25,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[25,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[25,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[29,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[39,17] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[112,30] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[132,16] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[136,30] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[29,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[29,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[37,17] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[46,64] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[92,41] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[112,16] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[116,36] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[37,17] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[48,58] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[95,35] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[115,16] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[119,36] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[12,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[19,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[27,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[13,1] package javax.validation.constraints does not exist
+[ERROR] /work/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java:[26,50] package org.springframework.orm.hibernate5.support does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[36,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[41,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[43,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[37,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[37,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[31,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[36,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[38,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[32,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[37,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[37,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[37,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[31,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[36,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[38,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[32,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/ApiUtil.java:[5,26] package javax.servlet.http does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[29,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[34,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[36,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[30,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[24,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[32,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[29,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,67] cannot find symbol
+  symbol:   class Size
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,71] cannot find symbol
+  symbol:   class Size
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[102,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[102,13] cannot find symbol
+  symbol:   class Size
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[122,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[122,13] cannot find symbol
+  symbol:   class Size
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,43] cannot find symbol
+  symbol:   class Size
+  location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[44,4] cannot find symbol
+  symbol:   class Valid
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,67] cannot find symbol
+  symbol:   class Size
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,71] cannot find symbol
+  symbol:   class Size
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[112,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[112,13] cannot find symbol
+  symbol:   class Size
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[132,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[132,13] cannot find symbol
+  symbol:   class Size
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,4] cannot find symbol
+  symbol:   class NotNull
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,13] cannot find symbol
+  symbol:   class Pattern
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,43] cannot find symbol
+  symbol:   class Size
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[173,4] cannot find symbol
+  symbol:   class Min
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[201,4] cannot find symbol
+  symbol:   class Valid
+  location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[46,4] cannot find symbol
+  symbol:   class Valid
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[73,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[73,13] cannot find symbol
+  symbol:   class Size
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[93,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[93,13] cannot find symbol
+  symbol:   class Valid
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[113,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[113,13] cannot find symbol
+  symbol:   class Valid
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[134,4] cannot find symbol
+  symbol:   class Min
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[155,4] cannot find symbol
+  symbol:   class Min
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[183,4] cannot find symbol
+  symbol:   class Valid
+  location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[61,4] cannot find symbol
+  symbol:   class Valid
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[81,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[81,13] cannot find symbol
+  symbol:   class Size
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[102,4] cannot find symbol
+  symbol:   class Min
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[123,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[123,13] cannot find symbol
+  symbol:   class Min
+  location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[53,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[53,13] cannot find symbol
+  symbol:   class Size
+  location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[74,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[74,13] cannot find symbol
+  symbol:   class Min
+  location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[60,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[60,13] cannot find symbol
+  symbol:   class Size
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[80,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[80,13] cannot find symbol
+  symbol:   class Valid
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[100,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[100,13] cannot find symbol
+  symbol:   class Valid
+  location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[50,4] cannot find symbol
+  symbol:   class NotNull
+  location: class PetTypeFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[50,13] cannot find symbol
+  symbol:   class Size
+  location: class PetTypeFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[54,4] cannot find symbol
+  symbol:   class Min
+  location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[74,4] cannot find symbol
+  symbol:   class NotNull
+  location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[74,13] cannot find symbol
+  symbol:   class Size
+  location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[38,4] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[61,4] cannot find symbol
+  symbol:   class NotNull
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[61,13] cannot find symbol
+  symbol:   class Size
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[81,4] cannot find symbol
+  symbol:   class Size
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[129,4] cannot find symbol
+  symbol:   class Valid
+  location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[50,4] cannot find symbol
+  symbol:   class NotNull
+  location: class RoleDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[50,13] cannot find symbol
+  symbol:   class Size
+  location: class RoleDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[36,4] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,13] cannot find symbol
+  symbol:   class Pattern
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,67] cannot find symbol
+  symbol:   class Size
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,13] cannot find symbol
+  symbol:   class Pattern
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,71] cannot find symbol
+  symbol:   class Size
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[109,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[109,13] cannot find symbol
+  symbol:   class Valid
+  location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[36,4] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,13] cannot find symbol
+  symbol:   class Pattern
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,67] cannot find symbol
+  symbol:   class Size
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,13] cannot find symbol
+  symbol:   class Pattern
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,71] cannot find symbol
+  symbol:   class Size
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[112,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[112,13] cannot find symbol
+  symbol:   class Valid
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[133,4] cannot find symbol
+  symbol:   class Min
+  location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[55,4] cannot find symbol
+  symbol:   class Valid
+  location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[75,4] cannot find symbol
+  symbol:   class NotNull
+  location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[75,13] cannot find symbol
+  symbol:   class Size
+  location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[86,94] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[151,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[151,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[152,106] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[223,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[223,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[224,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[224,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[225,114] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[295,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[295,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[365,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[365,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[436,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[436,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[437,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[437,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[499,92] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[559,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[559,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[560,125] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[629,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[629,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[630,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[630,19] cannot find symbol
+  symbol:   class Min
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[631,117] cannot find symbol
+  symbol:   class Valid
+  location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[85,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[85,19] cannot find symbol
+  symbol:   class Min
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[155,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[155,19] cannot find symbol
+  symbol:   class Min
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[278,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[278,19] cannot find symbol
+  symbol:   class Min
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[279,80] cannot find symbol
+  symbol:   class Valid
+  location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[87,95] cannot find symbol
+  symbol:   class Valid
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[157,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[157,19] cannot find symbol
+  symbol:   class Min
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[227,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[227,19] cannot find symbol
+  symbol:   class Min
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[350,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[350,19] cannot find symbol
+  symbol:   class Min
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[351,89] cannot find symbol
+  symbol:   class Valid
+  location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[86,92] cannot find symbol
+  symbol:   class Valid
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[156,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[156,19] cannot find symbol
+  symbol:   class Min
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[226,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[226,19] cannot find symbol
+  symbol:   class Min
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[349,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[349,19] cannot find symbol
+  symbol:   class Min
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[350,86] cannot find symbol
+  symbol:   class Valid
+  location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[86,82] cannot find symbol
+  symbol:   class Valid
+  location: interface UsersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[86,80] cannot find symbol
+  symbol:   class Valid
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[156,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[156,19] cannot find symbol
+  symbol:   class Min
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[226,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[226,19] cannot find symbol
+  symbol:   class Min
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[349,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[349,19] cannot find symbol
+  symbol:   class Min
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[350,80] cannot find symbol
+  symbol:   class Valid
+  location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[87,84] cannot find symbol
+  symbol:   class Valid
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[157,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[157,19] cannot find symbol
+  symbol:   class Min
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[227,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[227,19] cannot find symbol
+  symbol:   class Min
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[350,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[350,19] cannot find symbol
+  symbol:   class Min
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[351,90] cannot find symbol
+  symbol:   class Valid
+  location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[46,4] cannot find symbol
+  symbol:   class Valid
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[74,4] cannot find symbol
+  symbol:   class Valid
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[116,4] cannot find symbol
+  symbol:   class Min
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[116,22] cannot find symbol
+  symbol:   class Max
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[156,4] cannot find symbol
+  symbol:   class Valid
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[184,4] cannot find symbol
+  symbol:   class NotNull
+  location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[184,13] cannot find symbol
+  symbol:   class Valid
+  location: class ProblemDetailDto
+[INFO] 270 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.875 s
+[INFO] Finished at: 2026-12-02T22:39:26Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project spring-petclinic-rest: Compilation failure: Compilation failure: 
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[29,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[25,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[24,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[32,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[25,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[12,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[19,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[27,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[13,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[13,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[20,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[28,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[14,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[25,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[25,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[25,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[29,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[39,17] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[112,30] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[132,16] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[136,30] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[29,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[14,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[21,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[29,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[37,17] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[46,64] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[92,41] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[112,16] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[116,36] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[37,17] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[48,58] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[95,35] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[115,16] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[119,36] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[15,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[12,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[19,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[27,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[13,1] package javax.validation.constraints does not exist
+[ERROR] /work/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java:[26,50] package org.springframework.orm.hibernate5.support does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[36,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[41,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[43,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[37,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[37,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[31,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[36,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[38,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[32,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[37,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[37,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[30,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[35,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[37,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[31,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[31,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[36,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[38,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[32,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/ApiUtil.java:[5,26] package javax.servlet.http does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[29,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[34,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[36,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OopsApi.java:[30,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[24,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[32,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[10,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[17,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[29,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ValidationMessageDto.java:[11,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[62,67] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[82,71] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[102,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[102,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[122,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[122,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerFieldsDto.java:[142,43] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[44,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[72,67] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[92,71] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[112,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[112,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[132,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[132,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[152,43] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[173,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/OwnerDto.java:[201,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class OwnerDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[46,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[73,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[73,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[93,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[93,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[113,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[113,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[134,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[155,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetDto.java:[183,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[61,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[81,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[81,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[102,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[123,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitDto.java:[123,13] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class VisitDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[53,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[53,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[74,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeDto.java:[74,13] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class PetTypeDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[60,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[60,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[80,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[80,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[100,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetFieldsDto.java:[100,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class PetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[50,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class PetTypeFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/PetTypeFieldsDto.java:[50,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class PetTypeFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[54,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[74,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/SpecialtyDto.java:[74,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class SpecialtyDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[38,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[61,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[61,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[81,4] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/UserDto.java:[129,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class UserDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[50,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class RoleDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/RoleDto.java:[50,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class RoleDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[36,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[61,67] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[81,71] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[109,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetFieldsDto.java:[109,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[36,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[64,67] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[84,71] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[112,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[112,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VetDto.java:[133,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class VetDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[55,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[75,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/VisitFieldsDto.java:[75,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class VisitFieldsDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[86,94] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[151,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[151,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[152,106] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[223,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[223,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[224,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[224,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[225,114] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[295,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[295,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[365,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[365,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[436,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[436,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[437,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[437,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[499,92] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[559,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[559,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[560,125] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[629,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[629,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[630,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[630,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/OwnersApi.java:[631,117] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface OwnersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[85,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[85,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[155,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[155,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[278,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[278,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PetsApi.java:[279,80] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface PetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[87,95] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[157,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[157,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[227,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[227,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[350,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[350,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/PettypesApi.java:[351,89] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface PettypesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[86,92] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[156,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[156,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[226,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[226,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[349,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[349,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/SpecialtiesApi.java:[350,86] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface SpecialtiesApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/UsersApi.java:[86,82] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface UsersApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[86,80] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[156,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[156,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[226,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[226,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[349,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[349,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VetsApi.java:[350,80] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface VetsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[87,84] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[157,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[157,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[227,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[227,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[350,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[350,19] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/api/VisitsApi.java:[351,90] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface VisitsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[46,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[74,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[116,4] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[116,22] cannot find symbol
+[ERROR]   symbol:   class Max
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[156,4] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[184,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class ProblemDetailDto
+[ERROR] /work/target/generated-sources/openapi/src/main/java/org/springframework/samples/petclinic/rest/dto/ProblemDetailDto.java:[184,13] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class ProblemDetailDto
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

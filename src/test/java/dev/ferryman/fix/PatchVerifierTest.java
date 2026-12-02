@@ -284,6 +284,7 @@ class PatchVerifierTest {
 
         assertThat(outcome.errors()).hasSize(2);
         assertThat(outcome.green()).isFalse();
-        assertThat(docker.calls()).anySatisfy(call -> assertThat(call).endsWith(" mvn -B -ntp clean verify"));
+        assertThat(docker.calls()).anySatisfy(call -> assertThat(call)
+                .endsWith(" mvn -B -ntp -Dmaven.compiler.fork=true clean verify"));
     }
 }

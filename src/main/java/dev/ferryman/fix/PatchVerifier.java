@@ -14,11 +14,17 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -41,6 +47,8 @@ public final class PatchVerifier {
     private final SandboxRunner sandbox;
     private final MavenErrorParser parser;
     private final Optional<ProjectFormatter> formatter;
+    private static final Pattern ARTIFACT_ID = Pattern.compile("<artifactId>([^<]+)</artifactId>");
+
     private final TestGuard testGuard = new TestGuard();
     private final PomGuard pomGuard = new PomGuard();
 
@@ -62,8 +70,11 @@ public final class PatchVerifier {
     /**
      * {@code clean} first: the recipe step compiles the project against the old Spring Boot and leaves
      * target/classes behind, and an incremental build would then run those stale classes on the new Boot.
+     * javac is forked so it picks up {@code JDK_JAVAC_OPTIONS=-Xmaxerrs 10000} from the sandbox image and reports
+     * every error, not just the first 100.
      */
-    public static final List<String> BUILD_COMMAND = List.of("mvn", "-B", "-ntp", "clean", "verify");
+    public static final List<String> BUILD_COMMAND =
+            List.of("mvn", "-B", "-ntp", "-Dmaven.compiler.fork=true", "clean", "verify");
 
     /** Builds the project in the sandbox from scratch: {@code mvn -B -ntp clean verify}. */
     public BuildOutcome build(FixTarget target, Duration timeout) {
@@ -77,13 +88,21 @@ public final class PatchVerifier {
      * @param allowedFiles paths relative to the project that were offered as editable
      * @param edits        the edit policy of this run
      * @param failureClass the class of the error being fixed (decides e.g. whether versions may change)
+     * @param targetError  identity of the error the patch is for ({@code ErrorIdentity}); it must go away. Null when
+     *                     any error going away is enough.
      */
-    public record Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass) {
+    public record Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass,
+            String targetError) {
 
         public Scope {
             allowedFiles = Set.copyOf(allowedFiles);
             Objects.requireNonNull(edits, "edits");
             Objects.requireNonNull(failureClass, "failureClass");
+        }
+
+        /** A scope without a targeted error: any error going away counts. */
+        public Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass) {
+            this(allowedFiles, edits, failureClass, null);
         }
     }
 
@@ -136,7 +155,7 @@ public final class PatchVerifier {
 
         // Formatting is part of the patch: kept and committed with it, or undone with it.
         String formatted = formatter.map(f -> format(f, target, timeout)).orElse("");
-        Verification verdict = rebuild(target, before, commitMessage, timeout);
+        Verification verdict = rebuild(target, before, scope.targetError(), commitMessage, timeout);
         return formatted.isEmpty() ? verdict : verdict.withDetail(verdict.detail() + "; " + formatted);
     }
 
@@ -153,7 +172,7 @@ public final class PatchVerifier {
             return Verification.rejected(Outcome.NOT_IMPROVED, "the formatter changed nothing"
                     + (formatted.isEmpty() ? "" : "; " + formatted));
         }
-        return rebuild(target, before, commitMessage, timeout);
+        return rebuild(target, before, null, commitMessage, timeout);
     }
 
     /** Runs the formatter's apply goal; returns a note when it failed (the rebuild will show what's wrong). */
@@ -164,9 +183,10 @@ public final class PatchVerifier {
     }
 
     /** Rebuilds, then commits the working tree if it is better than {@code before}, otherwise undoes it. */
-    private Verification rebuild(FixTarget target, BuildOutcome before, String commitMessage, Duration timeout) {
+    private Verification rebuild(FixTarget target, BuildOutcome before, String targetError, String commitMessage,
+            Duration timeout) {
         BuildOutcome after = build(target, timeout);
-        Verification verdict = judge(before, after);
+        Verification verdict = judge(before, after, targetError, modules(target.project()));
         if (!verdict.kept()) {
             target.repository().resetHard();
             return verdict;
@@ -229,18 +249,45 @@ public final class PatchVerifier {
         }
     }
 
-    /** Compares two builds by error identity. */
+    /** Compares two builds by error identity, without module information or a targeted error. */
     static Verification judge(BuildOutcome before, BuildOutcome after) {
+        return judge(before, after, null, file -> Optional.empty());
+    }
+
+    /**
+     * Compares two builds by error identity.
+     *
+     * <p>javac stops before it reaches some files when others have errors (an unresolved import stops the whole
+     * module), so fixing one file can show errors that were there all along. A compile error that wasn't there
+     * before is <em>revealed</em>, not new, when its file had no errors before and its module hadn't compiled. It
+     * is new when its module compiled before (so the file compiled), or when its file already had other errors (so
+     * javac had reached it). Other new errors count when the earlier build reached their phase.
+     *
+     * @param targetError identity of the error the patch is for; it must be gone. Null: any error going away counts
+     * @param moduleOf    the artifactId of the module a project file belongs to, if known
+     */
+    static Verification judge(BuildOutcome before, BuildOutcome after, String targetError,
+            Function<String, Optional<String>> moduleOf) {
         if (after.timedOut()) {
             return new Verification(Outcome.NOT_IMPROVED, "the rebuild timed out", Optional.of(after), Optional.empty());
         }
         Set<String> beforeKeys = keys(before.errors());
         Set<String> afterKeys = keys(after.errors());
+        Set<String> filesWithErrors = before.errors().stream().map(BuildError::file).filter(Objects::nonNull)
+                .collect(Collectors.toSet());
 
-        List<BuildError> newErrors = after.errors().stream()
-                .filter(error -> !beforeKeys.contains(ErrorIdentity.of(error)))
-                .filter(error -> before.reachedPhase(BuildOutcome.phaseOf(error)))
-                .toList();
+        List<BuildError> newErrors = new ArrayList<>();
+        List<BuildError> revealed = new ArrayList<>();
+        for (BuildError error : after.errors()) {
+            if (beforeKeys.contains(ErrorIdentity.of(error))) {
+                continue;
+            }
+            if (isRevealed(error, before, filesWithErrors, moduleOf)) {
+                revealed.add(error);
+            } else if (before.reachedPhase(BuildOutcome.phaseOf(error))) {
+                newErrors.add(error);
+            }
+        }
         long fixed = beforeKeys.stream().filter(key -> !afterKeys.contains(key)).count();
 
         if (after.green()) {
@@ -250,12 +297,53 @@ public final class PatchVerifier {
             return new Verification(Outcome.NEW_ERRORS, "new errors:\n" + describe(newErrors), Optional.of(after),
                     Optional.empty());
         }
+        if (targetError != null && beforeKeys.contains(targetError) && afterKeys.contains(targetError)) {
+            return new Verification(Outcome.NOT_IMPROVED, "the targeted error is still there; errors now:\n"
+                    + describe(after.errors()), Optional.of(after), Optional.empty());
+        }
         if (fixed == 0) {
             return new Verification(Outcome.NOT_IMPROVED, "no error went away; still:\n" + describe(after.errors()),
                     Optional.of(after), Optional.empty());
         }
-        return new Verification(Outcome.KEPT, fixed + " error(s) fixed, " + after.errors().size() + " left",
-                Optional.of(after), Optional.empty());
+        return new Verification(Outcome.KEPT, fixed + " error(s) fixed, "
+                + (revealed.isEmpty() ? "" : revealed.size() + " revealed (javac hadn't reached them), ")
+                + after.errors().size() + " left", Optional.of(after), Optional.empty());
+    }
+
+    private static boolean isRevealed(BuildError error, BuildOutcome before, Set<String> filesWithErrors,
+            Function<String, Optional<String>> moduleOf) {
+        if (error.kind() != BuildError.Kind.COMPILE || error.file() == null || filesWithErrors.contains(error.file())) {
+            return false;
+        }
+        Optional<String> module = moduleOf.apply(error.file());
+        if (module.isEmpty()) {
+            return false;
+        }
+        String step = error.file().contains("src/test/") ? module.get() + ":test" : module.get();
+        return !before.compiled().contains(step);
+    }
+
+    /** The artifactId of the module a project file is in, read from that module's pom.xml. */
+    static Function<String, Optional<String>> modules(Path project) {
+        Map<String, Optional<String>> cache = new HashMap<>();
+        return file -> {
+            int src = file.indexOf("src/");
+            if (src < 0) {
+                return Optional.empty();
+            }
+            String moduleDir = file.substring(0, src);
+            return cache.computeIfAbsent(moduleDir, dir -> artifactId(project.resolve(dir).resolve("pom.xml")));
+        };
+    }
+
+    /** The project's own artifactId (not the parent's). */
+    static Optional<String> artifactId(Path pom) {
+        if (!Files.isRegularFile(pom)) {
+            return Optional.empty();
+        }
+        String xml = read(pom).replaceAll("(?s)<!--.*?-->", "").replaceAll("(?s)<parent>.*?</parent>", "");
+        Matcher matcher = ARTIFACT_ID.matcher(xml);
+        return matcher.find() ? Optional.of(matcher.group(1).strip()) : Optional.empty();
     }
 
     private static Set<String> keys(List<BuildError> errors) {

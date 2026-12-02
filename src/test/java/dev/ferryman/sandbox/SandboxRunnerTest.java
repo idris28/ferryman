@@ -114,6 +114,13 @@ class SandboxRunnerTest {
     }
 
     @Test
+    void theImageLetsForkedJavacReportEveryError() throws Exception {
+        // PatchVerifier.BUILD_COMMAND forks javac so this applies (javac's default is 100 errors).
+        assertThat(java.nio.file.Files.readString(Path.of("sandbox/Dockerfile")))
+                .contains("ENV JDK_JAVAC_OPTIONS=\"-Xmaxerrs 10000\"");
+    }
+
+    @Test
     void quotesMountSourcesContainingCommasOrQuotes() {
         assertThat(SandboxRunner.csvField("source=/a b")).isEqualTo("source=/a b");
         assertThat(SandboxRunner.csvField("source=/a,b")).isEqualTo("\"source=/a,b\"");

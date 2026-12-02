@@ -10,6 +10,8 @@ FROM maven:3.9.12-eclipse-temurin-21
 # runs out on large projects (hawkbit's recipe: "Java heap space" at about 1 GB of a 4 GB container). The rest is left
 # for Surefire's forked test JVMs.
 ENV MAVEN_OPTS="-XX:MaxRAMPercentage=60.0"
+# Forked javac (the fix loop builds with -Dmaven.compiler.fork=true) reports every error, not just the first 100.
+ENV JDK_JAVAC_OPTIONS="-Xmaxerrs 10000"
 # File locks let parallel builds (ferryman bench --parallel) share the cache without corrupting it.
 ENV MAVEN_ARGS="-Dmaven.repo.local=/m2/repository -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav"
 
