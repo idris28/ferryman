@@ -27,7 +27,8 @@ import picocli.CommandLine;
 
 /**
  * spring-petclinic at the last commit on Spring Boot 3.5.6, upgraded end to end with the real {@code ferryman run}.
- * Expected: GREEN on 4.2.0 with the same tests as the baseline, from the recipe and the formatter alone - no AI
+ * Expected: GREEN on 4.2.0 with the same number of tests executed as the baseline, from the recipe and the
+ * formatter alone - no AI
  * patches and no model calls. A US$0.50 cap limits the cost if the fix loop does call the model (the test fails
  * then).
  *
@@ -87,9 +88,12 @@ class PetclinicLiveTest {
 
         Matcher baseline = BASELINE.matcher(console);
         assertThat(baseline.find()).as("baseline line in:\n" + console).isTrue();
+        // Compare tests actually executed (run - skipped): Boot 3.5.6 doesn't count the Docker-only
+        // PostgresIntegrationTests at all (0 run), Boot 4.2 counts them as 2 run, 2 skipped. Recorded:
+        // baseline 56 run / 2 skipped, upgraded 58 run / 4 skipped, 54 executed in both.
         TestSummary upgraded = testsOf(worktree, GitRepository.open(project).commonGitDir());
-        assertThat(upgraded.testsRun()).isEqualTo(Integer.parseInt(baseline.group(1)));
-        assertThat(upgraded.skipped()).isEqualTo(Integer.parseInt(baseline.group(2)));
+        int executedBefore = Integer.parseInt(baseline.group(1)) - Integer.parseInt(baseline.group(2));
+        assertThat(upgraded.testsRun() - upgraded.skipped()).as("tests executed").isEqualTo(executedBefore);
         assertThat(upgraded.failures() + upgraded.errors()).isZero();
         assertThat(git(project, "branch", "--show-current").strip()).isEqualTo("main");
     }
