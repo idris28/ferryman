@@ -1,5 +1,46 @@
 # UpgradeBench candidates: Spring Boot 3.5 -> 4.x (Maven)
 
+Two search rounds (2026-12-02 and 03) checked about 105 repos; every candidate's baseline ran in the Ferryman sandbox
+(JDK 21, Maven 3.9, no Docker, no npm). Pinned commits, Boot versions, licences and several upgrade commits were
+spot-checked with the GitHub API. The three "with test excludes" apps were re-checked with `ferryman bench`'s own
+`exclude_tests` (recipe-only, no model calls): all baselines green (basta 286 tests executed, banking-system 60,
+student-mgmt 122), and the recipe leaves compile errors in each (13, 1, 2).
+
+## Suggested pick: 20 apps, 5 heldout
+
+A starting point for your choice, not a decision. Mix: 8 small, 9 medium, 3 large (only 3 large apps qualified).
+Jackson customisation: 6 (oebs-fullmakt, messaging-lib, jag-scss, pcss-criminal, basta, hawkbit; jag-scss and
+pcss-criminal share one bcgov template). Security config: 13. Upstream Boot 4 commit: 15.
+Left out: petclinic and petclinic-ai (petclinic is the development fixture), the second and third navikt OEBS and
+the other bcgov repos (same templates), and the libraries common-lib, nplusone-guard and hi-sql.
+
+| id | size | features | upstream | exclude_tests | suggested heldout |
+|---|---|---|---|---|---|
+| spring-jwt | small | security, jpa | none | | |
+| cron-validator | small | web, thymeleaf, amqp, quartz | none | | |
+| kfz | small | web | yes (merge) | | yes |
+| oebs-fullmakt | small | jackson (Jackson2ObjectMapperBuilderCustomizer), jpa | yes (Dependabot) | | |
+| messaging-lib | small | jackson (StdDeserializer module); library | yes | | |
+| ebsconet | small | web, jpa, cache, OpenAPI codegen (FOLIO) | yes | | yes |
+| emerald | small | security | none | | |
+| banking-system | small | security, jpa, redis, Flyway | none | BankingSystemApplicationTests | |
+| petclinic-rest | medium | security, jpa, codegen | yes | | |
+| promregator | medium | security, thymeleaf | yes | | |
+| netzgrafik | medium | security, oauth2 resource server, jOOQ | yes (Dependabot) | | yes |
+| swim-dispatch | medium | messaging (Spring Cloud Stream), jpa | yes | | yes |
+| jag-scss | medium | jackson, security, SOAP | yes | | |
+| pcss-criminal | medium | jackson, security (AntPathRequestMatcher) | yes | | |
+| efm-kosmos | medium | webflux, mail | yes | | |
+| octri-auth | medium | security; library | yes | | |
+| student-mgmt | medium | security, jpa | none | StudentManagementSystemApplicationTests | |
+| basta | large | jackson, security, jpa | yes | DatabaseScriptsTest | |
+| spring-addons | large | security (servlet + reactive); library + samples | yes (milestone) | | |
+| hawkbit | large | jackson, security, jpa | yes | | yes |
+
+Pinned commits and details are in the round tables below. Kept as two rounds so each says how it was searched.
+
+## Round 1
+
 For choosing the apps in `bench/apps.yaml`. Pinned commits, Boot versions and licences were spot-checked with the
 GitHub API (petclinic, promregator, swim, spring-jwt, hawkbit); upgrade commits for petclinic, swim and hawkbit too.
 
@@ -12,7 +53,7 @@ commit is its first parent (still 3.5.x), unless noted.
 Result: **9 qualifying candidates** (target was 25-30). I stopped after checking about 45 repos in depth (more than the ~35 cap),
 because most failed for sandbox reasons (Java 22-25, Testcontainers, private/SNAPSHOT deps, npm). See notes at the end.
 
-## Qualifying candidates
+### Qualifying candidates
 
 | id | repo | licence | pinned commit (3.5.x) | module path | size (Java LOC) | features | upstream Boot 4 commit | baseline (run / fail / skip / time) | why it fits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -32,7 +73,7 @@ because most failed for sandbox reasons (Java 22-25, Testcontainers, private/SNA
 - Spring Security config (SecurityFilterChain / SecurityWebFilterChain): **6** (petclinic-rest, promregator, spring-jwt, netzgrafik, spring-addons, hawkbit).
 - With an upstream Boot 4 commit: **8** (all except spring-jwt).
 
-## Rejected repos
+### Rejected repos
 
 | repo | licence | pinned / checked commit | reason |
 |---|---|---|---|
@@ -81,7 +122,7 @@ because most failed for sandbox reasons (Java 22-25, Testcontainers, private/SNA
 | spring-petclinic/spring-petclinic-data-jdbc, spring-petclinic/spring-petclinic-microservices, wimdeblauwe/error-handling-spring-boot-starter, danvega/resttemplate-to-restclient, sivaprasadreddy/spring-blog-api, danvega/beansprout, stephen-masters/buspass-ws | various | - | No 3.5.x parent anywhere in the root pom's first-parent history (went from <= 3.4 to 4.x, or other build layout). |
 | devondragon/SpringUserFramework, Netflix/genie, zapek/Xeres, mnbenefits/shiba and similar | - | - | Gradle or no Boot parent in a pom. |
 
-## Notes and uncertainties
+### Notes and uncertainties
 - **Sandbox constraints dominate rejections.** Sandbox JDK is 21 (projects on Java 22/24/25 fail at compile), Maven is 3.x (Maven 4 POMs fail),
   Testcontainers has no Docker, and `npm install` does not work. Maven Central downloads do work.
 - **Jackson coverage is weak (1 of 9).** Several Jackson-heavy repos (navikt/basta, piratusss/Teryt, FAIRDataPoint, EduCore, jhipster) failed for
@@ -94,3 +135,115 @@ because most failed for sandbox reasons (Java 22-25, Testcontainers, private/SNA
 - hugoalves-dev/SpringBoot-JobApplyTracker and terrestris/shogun failed with context-load errors. The ferryman log keeps only the last 40 lines,
   so the root cause (probably Testcontainers) is a guess.
 - Nothing was pushed or opened upstream.
+
+## Round 2
+
+Researched 2026-12-03. Same method as round 1 (`bench/candidates.md`): every baseline was run with
+`ferryman run --baseline-only --timeout 20m <module>` (sandbox `mvn -B -ntp verify`, JDK 21, no Docker, no npm).
+LOC = lines of all `*.java` under `src/` (main + test) of the module path. "Upstream Boot 4 commit" = first commit on
+the default branch's first-parent history whose pom moved `spring-boot-starter-parent` from 3.5.x to 4.x; the pinned
+commit is its first parent. "none" = the default branch is still on 3.5.x; pinned to the latest commit that changed the pom.
+Size: small < 3,000 LOC, medium 3,000-20,000, large > 20,000.
+Repos already listed in round 1 were skipped. About 60 repos were checked in depth (cloned and inspected), 44 baselines run.
+
+Exclude runs ("qualifies with test excludes") were verified by committing, on a local throw-away branch of a scratch
+clone, a `.mvn/maven.config` with `-Dsurefire.excludesFile=/work/.mvn/bench-excludes.txt` (lines like
+`**/DatabaseScriptsTest.java`), then re-running the baseline. This keeps surefire's default includes, so the counts match
+what a per-app surefire exclude list will give. Nothing was pushed.
+
+### (a) Qualifying candidates (baseline GREEN as-is)
+
+| id | repo | licence | pinned commit (3.5.x) | module path | size (Java LOC) | features | upstream Boot 4 commit | baseline (run / fail / skip / time) | why it fits |
+|---|---|---|---|---|---|---|---|---|---|
+| cron-validator | https://github.com/syedhisham41/cron-validator | MIT | 8ee5a8b08fe872e3d6fa6d8ab31bb8cffd8aff22 (3.5.8, HEAD) | . | small, 1,705 | web, thymeleaf, amqp, quartz, actuator | none | GREEN 91 / 0 / 0 / 8s | Small app with many fast tests; AMQP + Quartz starters. |
+| kfz | https://github.com/MDecker-MobileComputing/Maven_SpringBoot_KfzUnterscheidungszeichen | BSD-3-Clause | 4e8a4b975298dfcd25bb5d15818c93d77b877490 (3.5.8) | . | small, 1,240 | web only (REST), MockMvc tests | ecc9ce711479d7e209cf45280706c532260a1a64 (-> 4.0.6; a merge commit, the pin is its first parent) | GREEN 32 / 0 / 0 / 9s | Smallest web app; good smoke case with a reference upgrade. |
+| oebs-fullmakt | https://github.com/navikt/oebs-fullmakt-godkjenning | MIT | 99541419a98e80029fb07ff3191f211a48c18eea (3.5.9) | . | small, 1,516 | web, data-jpa, actuator; **Jackson: `Jackson2ObjectMapperBuilderCustomizer` @Bean in `JacksonConfig`** (disables `ACCEPT_SINGLE_VALUE_AS_ARRAY`, sets time zone) | 43915a8b9408013e78bf65385821c9ed551d4236 (-> 4.0.6, Dependabot bump) | GREEN 42 / 0 / 0 / 9s | Small real government service with the Jackson 2 customizer that Boot 4 renames (`JsonMapperBuilderCustomizer`). |
+| oebs-digihot | https://github.com/navikt/oebs-digihot-api | MIT | 6800b156fae7eeb0203c090b899170ae094101a6 (3.5.9) | . | small, 2,695 | web, data-jpa, actuator; **Jackson: same `Jackson2ObjectMapperBuilderCustomizer` @Bean as oebs-fullmakt** | 9dc2280dc8bfc24ff9fc19183f99a03295df9b0f (-> 4.0.6, Dependabot bump) | GREEN 79 / 0 / 0 / 21s | Same team/template as oebs-fullmakt but bigger; pick one of the two if you want to avoid near-duplicates. |
+| messaging-lib | https://github.com/OHSU-OCTRI/messaging-lib | BSD-3-Clause | 9e1cd0e4dec1fabe6580fc23319e7746dc066565 (3.5.16) | . | small, 2,314 | mail, Twilio SDK; **Jackson: `TwilioPhoneNumberDeserializer extends StdDeserializer<PhoneNumber>`, registered via `SimpleModule` on an ObjectMapper in `TwilioHelper`** | 879d631410ade0a759252c44b0a47258f1333aff (-> 4.0.9, PR #52) | GREEN 46 / 0 / 0 / 6s | Custom deserializer that must move to Jackson 3 (`tools.jackson`) types. It is a library (auto-config), not an app. |
+| ebsconet | https://github.com/folio-org/mod-ebsconet | Apache-2.0 | 6a426e8b442123cd365a43566c55130613f8d658 (3.5.6) | . | small, 2,250 | web, data-jpa, cache, validation, actuator, folio-spring-base, OpenAPI generator, WireMock tests | c8b789c8cdccb600055a5f83416819940738f6ee (-> 4.0.2, "[MODEBSNET-93]: Upgrade module to SpringBoot4.0", PR #120) | GREEN 56 / 0 / 0 / 1m 4s | Hand-written upstream upgrade PR; the only FOLIO module whose pre-upgrade commit still resolves (others need folio-spring-base 10.0.0-SNAPSHOT). |
+| emerald | https://github.com/RomanGulevatiy/emerald | MIT | 9cc70f652aad2d984142d9fa294d821f4e81cc7e (3.5.14, HEAD) | . | small, 2,065 | web, data-jpa, data-redis, jdbc, validation, actuator, **security (SecurityFilterChain)** | none | GREEN 28 / 0 / 0 / 9s | Small Security app (only 4 test classes, 28 tests). |
+| kf-app-eai | https://github.com/it-at-m/kf-app-eai | MIT | 478b5f3a4fa41c38e8b2ee8d7c19dc332024b252 (3.5.5, HEAD) | . | small, 2,394 | web, data-jdbc, data-jpa, actuator, **security + oauth2-resource-server (SecurityFilterChain)** | none | GREEN 13 / 0 / 0 / 13s | City of Munich service; resource-server Security in a small app. |
+| common-lib | https://github.com/OHSU-OCTRI/common-lib | BSD-3-Clause | 5a58776684b7a26d0c30142a10c71f90b3411fcf (3.5.16) | . | medium (borderline), 3,001 | web, data-jpa, mustache, validation; direct `new ObjectMapper()` only | c4a8bf7276e1fc7d023a42a56bff1fc89f60aed2 (-> 4.0.9, "Upgrade to Spring Boot 4 and Java 21", PR #66) | GREEN 49 / 0 / 0 / 9s | Library with a hand-written upstream upgrade; 1 line over the small limit. |
+| jag-scss | https://github.com/bcgov/jag-scss | Apache-2.0 | bf3c24163569d0b31a461bdd9a3c0325ab0d6b8a (3.5.15) | . (root, 2 poms) | medium, 3,122 | web, web-services (SOAP), actuator, **security (SecurityFilterChain)**; **Jackson: `@Primary ObjectMapper` @Bean in `SoapConfig` with a `SimpleModule` registering custom `InstantSerializer`/`InstantDeserializer` (extend `JsonSerializer`/`JsonDeserializer`), used by a custom `MappingJackson2HttpMessageConverter`** | 99d35ab85ad72b26f06fa250817ec0bf12dab8de (-> 4.1.1, merge of PR #156) | GREEN 44 / 0 / 0 / 19s | Best Jackson case found: custom mapper bean + (de)serializers + message converter, plus Security. |
+| pcss-criminal | https://github.com/bcgov/jag-pcss-criminal | Apache-2.0 | 95b2d3418850294194f0b85a3a6b885413736e8e (3.5.12) | . (root, 5 poms) | medium, 7,338 | same template as jag-scss: SOAP, **SecurityFilterChain using `AntPathRequestMatcher`** (removed in Security 7), **Jackson: ObjectMapper @Bean + SimpleModule with Instant (de)serializers** | a0ebb0106562d9cbd0c4f33b44e1dfdd8e7c629d (-> 4.0.10, merge of PR #267, 2026-12-01) | GREEN 77 / 0 / 0 / 17s | Multi-module; adds the `AntPathRequestMatcher` removal. Same template as jag-scss. |
+| oebs-api-ve | https://github.com/navikt/oebs-api-ve | MIT | 1672b7f661f19717949a548280e09157c7584f74 (3.5.9) | . | medium, 4,038 | web, webflux, data-jpa, actuator; **Jackson: same `Jackson2ObjectMapperBuilderCustomizer` as oebs-fullmakt** | a1cf2968ca242e72b8ae356044a0432344d9c80d (-> 4.0.6, Dependabot bump) | GREEN 86 / 0 / 0 / 22s | Third member of the navikt OEBS family; medium-size variant. |
+| personhendelse-oebs | https://github.com/navikt/personhendelse-consumer-oebs | MIT | 4693b57698a67191f62bae192d731307068ba0b8 (3.5.9) | . | medium, 5,167 | web, data-jpa, quartz, actuator; Kafka consumer | b24a0423aa9175f810bc8a9fc895eaa2b5d869e1 (-> 4.1.0, Dependabot bump) | GREEN 148 / 0 / 0 / 40s | Kafka + Quartz service, many tests, straight to 4.1. |
+| tilsagnsbrev | https://github.com/navikt/tiltak-tilsagnsbrev | MIT | c583ded0d9cf482b84a6b3d2778cf49f45ecdc5b (3.5.9, HEAD) | . | medium, 4,041 | web, data-jpa, aop, cache, validation, actuator; direct ObjectMapper use | none | GREEN 69 / 0 / 16 / 1m 8s | 16 tests are skipped by the project itself (`@Disabled`), not by the sandbox. |
+| efm-kosmos | https://github.com/felleslosninger/efm-kosmos | BSD-3-Clause | e7cec5efc21a7ce93e2a6f7a50b5c78ceef7d59a (3.5.16) | . | medium, 4,395 | webflux, mail, validation, json; YAML ObjectMapper (no bean customisation) | 1872e7275c658902e907a4ccb14b284304cd13ce (-> 4.1.1, "Oppgradera Kosmos til Spring Boot 4", PR #200) | GREEN 100 / 0 / 1 / 46s | Reactive (WebFlux) app with a hand-written upstream upgrade. |
+| nplusone-guard | https://github.com/laipan009/nplusone-guard-spring-boot-starter | MIT | 0cb633d8f9181e933ae44f415ea5673167b80b37 (3.5.16, HEAD) | . | medium, 3,644 | Boot starter (auto-config) on data-jpa/Hibernate, web | none | GREEN 211 / 0 / 0 / 12s | Auto-configuration library touching Hibernate internals (Hibernate 7 in Boot 4). |
+| feedback-viewer | https://github.com/cds-snc/dto-feedback-viewer | MIT | 6591ad2f507f3f65711bc9e4a9c091c25af5c523 (3.5.16, HEAD) | . | medium, 10,471 | web, thymeleaf, data-jpa, data-mongodb (mocked in tests), cache, validation, actuator, **security (SecurityFilterChain)** | none | GREEN 72 / 0 / 0 / 9s | Government of Canada app; Security + Mongo + JPA. |
+| hi-sql | https://github.com/babyblue94520/hi-sql | Apache-2.0 | 46abf7d9c7cf55721587655ad9b45d9b3b4de1e9 (3.5.16, HEAD) | . | medium, 9,030 | library on jdbc + data-jpa (H2 tests) | none | GREEN 163 / 0 / 0 / 52s | SQL helper library; JPA/Hibernate API surface. |
+| octri-auth | https://github.com/OHSU-OCTRI/authentication-lib | BSD-3-Clause | ac35befc671c7544fc49e11dc8cb5efc98bde2e2 (3.5.16) | . (root, 3 poms) | medium, 11,916 | **security (SecurityFilterChain, form login + SAML2)**, data-jpa, mustache, mail, validation, actuator | 84d7c9ff59ec2eb61f660d9bf1de5fa862417ce3 (-> 4.0.9, "Upgrade to Spring Boot 4 and Java 21", PR #108) | GREEN 88 / 0 / 0 / 53s | Heavy Security (SAML) library + sample app with a hand-written upstream upgrade. |
+
+Same-template alternates (bcgov "jag" SOAP services; all GREEN, all with the Jackson ObjectMapper bean + Instant (de)serializers;
+no upstream Boot 4 commit). Use at most one or two of these besides jag-scss / pcss-criminal, they are near-duplicates:
+
+| id | repo | licence | pinned commit | module path | size (Java LOC) | features | upstream | baseline |
+|---|---|---|---|---|---|---|---|---|
+| jag-ccd | https://github.com/bcgov/jag-ccd | Apache-2.0 | 716cd28ad78836b20be39730ea9234794f92a21d (3.5.0, HEAD) | . (7 poms) | medium, 6,285 | SOAP, SecurityFilterChain, Jackson mapper bean + Instant (de)serializers | none | GREEN 75 / 0 / 0 / 19s |
+| jag-jci | https://github.com/bcgov/jag-jci | Apache-2.0 | c6133801c4f5c6b098f63b2ccec71b0334b066b6 (3.5.14, HEAD) | . (10 poms) | medium, 8,289 | same | none | GREEN 87 / 0 / 0 / 21s |
+| jag-icon-2 | https://github.com/bcgov/jag-icon-2 | Apache-2.0 | 25cad817d70dc82848b501e7716b63be164e0c55 (3.5.16, HEAD) | . (11 poms) | medium, 12,189 | same + amqp | none | GREEN 125 / 0 / 0 / 57s |
+| jag-cmsint-pac | https://github.com/bcgov/jag-cmsint-pac | Apache-2.0 | e171663dcbb66ad66ef37a060319a0fa4e137683 (3.5.16, HEAD) | . (6 poms) | medium, 3,618 | SOAP, amqp, Instant (de)serializers + custom Jackson message converter on a RestTemplate; no Security | none | GREEN 68 / 0 / 0 / 15s |
+
+#### Counts (main table, 19 rows; alternates not counted)
+- By size: **small 8** (cron-validator, kfz, oebs-fullmakt, oebs-digihot, messaging-lib, ebsconet, emerald, kf-app-eai), **medium 11**, large 0.
+- Real Jackson customisation: **6** (oebs-fullmakt, oebs-digihot, oebs-api-ve [customizer bean, one template], messaging-lib [StdDeserializer + SimpleModule], jag-scss, pcss-criminal [ObjectMapper bean + SimpleModule + (de)serializers]); 4 distinct patterns/families. +4 more in the bcgov alternates, +basta and biking2 below.
+- Spring Security (SecurityFilterChain): **6** (emerald, kf-app-eai, jag-scss, pcss-criminal, feedback-viewer, octri-auth). +3 in the bcgov alternates, +all 3 rows of the excludes table.
+- With an upstream Boot 4 commit: **12** (kfz, oebs-fullmakt, oebs-digihot, messaging-lib, ebsconet, common-lib, jag-scss, pcss-criminal, oebs-api-ve, personhendelse-oebs, efm-kosmos, octri-auth). Not Dependabot bumps: ebsconet, messaging-lib, common-lib, efm-kosmos, octri-auth, jag-scss, pcss-criminal, kfz.
+
+### (b) Qualifies with test excludes
+
+| id | repo | licence | pinned commit (3.5.x) | module path | size (Java LOC) | features | upstream Boot 4 commit | baseline as-is | exclude | baseline with exclude (verified) | why it fits |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| basta | https://github.com/navikt/basta | MIT | 78df1c157e2c63744d7af033611c15aec32d80d5 | . | large, ~23,000 (round 1 figure) | web, data-jpa, security (SecurityFilterChain), Jackson customisation (round 1) | d8bdb50594122794cc6c61d79ee14081fc209eb3 | RED 289 / 0 fail / 1 err / 2 skip | `DatabaseScriptsTest` (no.nav.aura.basta.persistence.DatabaseScriptsTest) - Testcontainers, "Could not find a valid Docker environment". 1 of 43 test classes (2%). | **GREEN 288 / 0 / 2 / 2m 4s** | Large Jackson + Security app with upstream upgrade; closest round-1 miss. |
+| banking-system | https://github.com/Muhaimin-Mukammel/Banking-System | Apache-2.0 | 8baa8b53471d906ef448be0999e954824910fd12 (3.5.16, HEAD) | . | small, 2,934 | web, data-jpa, data-redis, Flyway, validation, **security (SecurityFilterChain)** | none | RED 61 / 0 / 1 / 0 | `BankingSystemApplicationTests` - `contextLoads` needs PostgreSQL on localhost:5332 (Flyway). 1 of 11 classes (9%). | **GREEN 60 / 0 / 0 / 7s** | Small Security app. |
+| student-mgmt | https://github.com/SagarKirtakar/student-management-system | Apache-2.0 | 54c07dfae80ae595dc10ff49f71949346afde8f9 (3.5.16, HEAD) | . | medium, 6,334 | web, data-jpa, validation, **security (SecurityFilterChain)** | none | RED 123 / 0 / 1 / 0 | `StudentManagementSystemApplicationTests` - `contextLoads` needs MySQL on localhost:3306. 1 of 9 classes (11%). | **GREEN 122 / 0 / 0 / 7s** | Security app with many unit tests. |
+
+#### Round-1 repos re-examined
+- **navikt/basta**: qualifies with excludes (above).
+- **piratusss/Teryt** (80af37df48501c6f1da8186dbe94b3e1efb84b7d): does **not** qualify. 17 of 29 test classes fail (59%): all 16 `*TestIT` classes extend Testcontainers base class `BaseIT`, and `BorderControllerTest` also touches `BaseIT`. Only 48 of 138 tests pass.
+
+### (c) Rejected repos
+
+| repo | licence | pinned / checked commit | reason |
+|---|---|---|---|
+| https://github.com/michael-simons/biking2 | Apache-2.0 | b4f3c1a9a88a5c8ae025e2de6801a7584778446b (3.5.7) | Near miss (Jackson customizer bean + Security, 12,963 LOC). RED 132 run / 11 err: `TracksControllerTest` needs the `gpsbabel` binary. Excluding it is **not enough**: then the JaCoCo coverage check fails, and with `-Djacoco.skip=true` the jQAssistant plugin (embedded Neo4j) fails. GREEN (124 tests) only with `TracksControllerTest` excluded plus `-Djacoco.skip=true -Djqassistant.skip=true`. Usable only if the bench allows extra skip properties. |
+| https://github.com/pig-mesh/excel-spring-boot-starter | Apache-2.0 | 77fef698b353f44c62882291a4072e25b9b01ffb (upgrade 8fc8ddf9166f637d340b7e31ef551b29082fbfc5) | GREEN 6 / 0 / 0 / 6s, but only 6 tests, and the upstream upgrade also swaps the Excel engine (EasyExcel -> Apache Fesod), so the reference diff is not a pure Boot upgrade. Keep as a weak spare. |
+| https://github.com/RomanGulevatiy/team-sprint | Apache-2.0 | 57869cbe5cc32b08515a1c370e1a80814316c5e9 | RED 55 / 3 err: contextLoads needs a DB, and `UserServiceImplTest` is broken (NPE, unverified account) - real test bugs. |
+| https://github.com/erdkash1/Ecommerce | MIT | ba846f621bcf7b18eb883a6ee318091663bee089 | RED 18 / 9 err: contextLoads (DB/Redis) + `SwaggerUITest` needs Selenium browser; 2 of 6 classes (33%). |
+| https://github.com/navikt/veilarbdirigent | MIT | 6965ce965e53b2df3b00659a03a5fbab810f3375 (upgrade 118a1403) | RED 12 / 1 err: `TaskRepositoryTest` needs embedded-postgres binaries; 1 of 5 classes (20% > 15%), and only 11 tests would remain. |
+| https://github.com/navikt/veilarboppgave | MIT | 444ab983d16a23cab59bf91b1d3f637883aa7395 (upgrade 84c4f1e1) | RED 25 / 4 err: 3 classes use Testcontainers `PostgresContainer` (20%). |
+| https://github.com/e-gov/GovSSO-EndUserSelfService | MIT | a82a228ad99282f0984f5a9edb033d3e710adbc7 | RED 18 / 4 err: tests need generated keystores (`session.localhost.keystore.p12`) from a setup script. |
+| https://github.com/e-gov/GovSSO-Session | MIT | b917ebf3b024a9f01d97c2f3be68e51081f7c607 (upgrade a5871bdd25267ca88b81fc390a9ce0ed6c278f0c) | RED 123 / 23 err / 34 skip: same missing generated keystores; 22 of 45 classes. |
+| https://github.com/e-gov/TARA-GovSSO-InProxy | MIT | ff4df1996815943cf2308b65567946fa75b6c101 | RED 33 / 19 err: same keystore issue. |
+| https://github.com/e-gov/eIDAS-SpecificProxyService | MIT | b3493584eae3218892d05098416de637af05714b | `eu.eidas:eidas-commons:2.8.2` not on Maven Central. |
+| https://github.com/folio-org/mod-mosaic | Apache-2.0 | 0077dc0e17ce63b52f591028de582834bb7ab3a6 | Unresolvable `folio-spring-base:10.0.0-SNAPSHOT` (had a custom ObjectMapper @Bean). |
+| https://github.com/folio-org/edge-dematic | Apache-2.0 | e2204bd70dad75a64dff2528571470bae3c5fb30 | Same SNAPSHOT dependency. |
+| https://github.com/folio-org/mod-notes | Apache-2.0 | 645e10c6d5874d098f254c732738828ba936893e | Same SNAPSHOT dependencies (folio-spring-base, folio-spring-cql). Other FOLIO modules in the search had no 3.5.x commit or Testcontainers. |
+| https://github.com/felleslosninger/efm-common | BSD-3-Clause | 72e8672ac36402938cbac7982e836189634f98b4 | Dependency from GitHub Packages (401). Had strong Jackson (custom Module, serializers). |
+| https://github.com/bcgov/jag-pcss-common | Apache-2.0 | 58202936d2acab64d34c9e50558295774feb9169 | RED 58 / 5 err: `ReportsControllerTests` needs env var `BASIC_AUTH_USER`; the module failure also stops later modules. |
+| https://github.com/openanalytics/shinyproxy | Apache-2.0 | 2ca140d91a3c20be97f0c0486ef1adf795baa8dd | RED 44 / 7 fail / 6 err: 7 of 11 test classes need a container backend (Docker). |
+| https://github.com/navikt/dokdistdpo | MIT | 39cbfa367b0543919d5aaef96f41e51e41ade4c8 | maven-toolchains-plugin requires JDK 25. |
+| https://github.com/userwanyong/codefreex | MIT | 7165bc66729a9b356cfee532ab775b23a9405512 | Private dependency `cn.wanyj.auth:auth-service-api:1.1` (had a Jackson customizer + SimpleModule). |
+| https://github.com/kalayciburak/auth-service | MIT | b0d44c89ec4110340fa0a1430bb8441fb34aec7b | Unresolvable `common-jpa-package:0.0.1-SNAPSHOT`. |
+| https://github.com/rahilsh/hotel-booking | Apache-2.0 | 300f46d2ebbc6e16ad2b4a9b0cb8cbcbbf9e6ee4 | No tests at the 3.5 commit. |
+| yixinforu/ops-mind-agent, Mahasivam/ocpp_csms, fendoudebb/LiteNote, yangxj96/spectra-admin | Apache-2.0 / MIT | inspected at last 3.5.x commit | 0-1 real test classes (too few tests). |
+| keveon/spring-data-jpa-demo, isopropylcyanide/Jwt-Spring-Security-JPA, jay-zhao1/mini-database-migration-service-java, yaseenmahdi/service-operations-platform, Goal651/vynqtalk-server | Apache-2.0 / MIT | inspected, not run | 3-5 small test files (< 410 test LOC); low test value. Not run for time. |
+| Erudika/scoold | Apache-2.0 | be64344eca76a3dada7b539958e6b8d236a3aef1 | 19.6k LOC with 6 test files; not run. |
+| sdrahnea/file-management-system, kairav7220/library-management-system-java, souzacef/payflow-guard, Shintesu/training-dashboard, joschonarth/spring-fit, OmarNizam/software-engineers-api-mcp, DiegoaARM/trackinvest-account-service, Kavin1129/homecloud, GoldenOwlAsia/java-template, EcjTn/room-booking-api, hyeonsangjeon/vertx-embedded-springboot, Dongmyung378/Event-Website, CaioLeo01/StockLite, wimdeblauwe/htmx-spring-boot, uct8086/java-harness, RoX-orion/im, tuanhiep/infra, Ahmed-Manai/User-Management-MS, rfresh2/2b2t.vc-discord, navikt/oebs-melosys-api, navikt/oebs-mainmanager-api, navikt/oebs-omada-api, e-gov/OCSP-CRL-Fallback, folio-org edge-caiasoft/edge-common-spring/edge-inn-reach/edge-fqm/mod-password-validator, swedenconnect/ca-signservice | various allowed | - | No 3.5.x parent in the root pom's first-parent history (went from <= 3.4 straight to 4.x). |
+| Many code-search hits (e.g. HouXinyv/MeowDraw, yzcheng90/x-springboot, yuyuanweb/*, 1Panel-dev/CordysCRM, lamarios/SpendSpentSpent, wultra/powerauth-server, open-eid/SiVa) | none / GPL / AGPL / EUPL / NOASSERTION | - | Licence not in the allowed list. |
+
+### Notes and uncertainties
+- **Near-duplicate families.** navikt OEBS (oebs-fullmakt, oebs-digihot, oebs-api-ve) share the same `JacksonConfig`; bcgov jag-* share the
+  same SOAP/Security/Jackson template. Counting each family once, the distinct Jackson-customisation cases are 3 in the main
+  table (OEBS customizer, messaging-lib deserializer, bcgov mapper bean + serializers), plus basta (excludes table).
+- The navikt OEBS and personhendelse upgrades are Dependabot parent bumps that compiled as-is upstream, so their reference diffs are
+  tiny (they may also be easy cases for ferryman). The hand-written upgrades are listed in the counts.
+- jag-scss's upstream commit is a merge of a "vulnerabilities spring update" PR; pcss-criminal's upgrade landed 2026-12-01 (very recent).
+- kfz's upgrade commit is a merge commit; the pin is its first parent (3.5.8).
+- messaging-lib, common-lib, octri-auth, nplusone-guard and hi-sql are libraries/starters rather than apps.
+- tilsagnsbrev's 16 skipped tests and efm-kosmos's 1 skip are `@Disabled` in the project; I did not inspect each.
+- The exclude verification uses `surefire.excludesFile` (and `failsafe.excludesFile`) pointing at `/work/...`, which assumes the
+  sandbox mounts the module at `/work`. The bench's own exclude mechanism may differ; counts should match.
+- The GitHub core API quota ran low mid-run; searches after that were limited to repos already found. The data above was all
+  collected before or without the API (git clones).
