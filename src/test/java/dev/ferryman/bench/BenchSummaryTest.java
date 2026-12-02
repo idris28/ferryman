@@ -43,6 +43,8 @@ class BenchSummaryTest {
         assertThat(tuning.greenRate()).isEqualTo(1.0);
         assertThat(tuning.compileRate()).isEqualTo(1.0);
         assertThat(tuning.keptByClass()).isEqualTo(Map.of("SPRING_SECURITY_7", 3));
+        assertThat(summary.totals().get("full").get("all").classifiedByClass())
+                .isEqualTo(Map.of("SPRING_SECURITY_7", 3, "JACKSON_3", 1, "UNKNOWN", 1));
         assertThat(tuning.costUsd()).isEqualByComparingTo("0.127864");
         assertThat(tuning.wallClockSeconds()).isEqualTo(120);
 

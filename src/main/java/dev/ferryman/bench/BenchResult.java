@@ -30,6 +30,10 @@ import java.util.TreeMap;
  * @param upstream            comparison with the maintainers' Boot 4 upgrade, or null
  * @param detail              why the run stopped, or what went wrong
  * @param excludedTests       tests left out of every build of this app (from {@code exclude_tests})
+ * @param classifiedByClass   error groups per failure class, as the classifier put them ({@code FORMATTING} for
+ *                            errors the project formatter handled)
+ * @param blocked             errors a person must decide on, with the reason
+ * @param environment         environment problems the fix loop reported and didn't patch
  */
 public record BenchResult(
         String app,
@@ -49,7 +53,10 @@ public record BenchResult(
         long wallClockSeconds,
         UpstreamComparison upstream,
         String detail,
-        List<String> excludedTests) {
+        List<String> excludedTests,
+        Map<String, Integer> classifiedByClass,
+        List<String> blocked,
+        List<String> environment) {
 
     public static final String FILE = "run.json";
 
@@ -91,6 +98,9 @@ public record BenchResult(
         Objects.requireNonNull(costUsd, "costUsd");
         detail = detail == null ? "" : detail;
         excludedTests = excludedTests == null ? List.of() : List.copyOf(excludedTests);
+        classifiedByClass = classifiedByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(classifiedByClass));
+        blocked = blocked == null ? List.of() : List.copyOf(blocked);
+        environment = environment == null ? List.of() : List.copyOf(environment);
     }
 
     /** A run that got through stage 1 and 2. */
@@ -100,7 +110,8 @@ public record BenchResult(
         if (upgrade.fix().isEmpty()) {
             return new BenchResult(app.id(), mode, app.heldout(), Outcome.BLOCKED, false, before, null, null, 0,
                     Map.of(), 0, 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), upstream,
-                    "stage 1 failed: " + upgrade.stage().failedStep(), app.excludeTests());
+                    "stage 1 failed: " + upgrade.stage().failedStep(), app.excludeTests(), Map.of(), List.of(),
+                    List.of());
         }
         FixLoopResult fix = upgrade.fix().get();
         Map<String, Integer> kept = new TreeMap<>();
@@ -108,6 +119,10 @@ public record BenchResult(
                 .filter(attempt -> attempt.outcome() == Attempt.Outcome.KEPT)
                 .forEach(attempt -> kept.merge(attempt.failureClass(), 1, Integer::sum));
         List<Attempt> calls = attempts.stream().filter(attempt -> !attempt.step().equals(Attempt.FORMAT)).toList();
+        Map<String, Integer> classified = new TreeMap<>();
+        attempts.stream()
+                .filter(attempt -> attempt.outcome() == Attempt.Outcome.CLASSIFIED || attempt.step().equals(Attempt.FORMAT))
+                .forEach(attempt -> classified.merge(attempt.failureClass(), 1, Integer::sum));
         return new BenchResult(app.id(), mode, app.heldout(), outcome(fix),
                 fix.outcome() == FixLoopResult.Outcome.GREEN || fix.tests().isPresent(),
                 before,
@@ -122,7 +137,10 @@ public record BenchResult(
                 wallClock.toSeconds(),
                 upstream,
                 fix.stopReason(),
-                app.excludeTests());
+                app.excludeTests(),
+                classified,
+                fix.blocked(),
+                fix.reported());
     }
 
     /** A run that never got to the upgrade: red baseline or an environment problem. */
@@ -132,7 +150,8 @@ public record BenchResult(
             throw new IllegalArgumentException("Only BASELINE_RED and ENV_FAILURE runs fail before the upgrade");
         }
         return new BenchResult(app.id(), mode, app.heldout(), outcome, null, testsBefore, null, null, 0, Map.of(), 0,
-                0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail, app.excludeTests());
+                0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail, app.excludeTests(), Map.of(), List.of(),
+                List.of());
     }
 
     /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */

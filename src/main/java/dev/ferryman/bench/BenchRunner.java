@@ -80,7 +80,8 @@ public final class BenchRunner {
     private final Path workRoot;
 
     /**
-     * @param workRoot where the clones go ({@code <workRoot>/<results folder>/<app>/...}); never the results folder
+     * @param workRoot where the clones go ({@code <workRoot>/<results folder>-<random>/<app>/...}, new for every run);
+     *                 never the results folder
      */
     public BenchRunner(Pipelines pipelines, GitClones clones, Path workRoot) {
         this.pipelines = Objects.requireNonNull(pipelines, "pipelines");
@@ -99,14 +100,22 @@ public final class BenchRunner {
                 progress.accept(line);
             }
         };
-        List<BenchResult> all = Collections.synchronizedList(new ArrayList<>());
         String date = results.getFileName().toString();
+        // Adding to an earlier run's folder: keep its results, except the app/mode pairs run again now.
+        List<BenchResult> all = Collections.synchronizedList(new ArrayList<>(earlier(results, apps, options)));
+        Path work;
+        try {
+            Files.createDirectories(workRoot);
+            work = Files.createTempDirectory(workRoot, date + "-");
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not create a work folder in " + workRoot, e);
+        }
         ExecutorService pool = Executors.newFixedThreadPool(options.parallel());
         try {
             List<Future<?>> running = new ArrayList<>();
             for (BenchApp app : apps) {
                 running.add(pool.submit(() -> {
-                    List<BenchResult> appResults = runApp(app, options, results, out);
+                    List<BenchResult> appResults = runApp(app, options, results, work, out);
                     synchronized (all) {
                         all.addAll(appResults);
                         BenchSummary.of(date, all).write(results);
@@ -129,8 +138,9 @@ public final class BenchRunner {
         return summary;
     }
 
-    private List<BenchResult> runApp(BenchApp app, Options options, Path results, Consumer<String> out) {
-        Path work = workRoot.resolve(results.getFileName().toString()).resolve(app.id());
+    private List<BenchResult> runApp(BenchApp app, Options options, Path results, Path runWork,
+            Consumer<String> out) {
+        Path work = runWork.resolve(app.id());
         Path appResults = results.resolve(app.id());
         List<Mode> modes = List.of(Mode.values()).stream().filter(options.modes()::contains).toList();
         out.accept("[" + app.id() + "] baseline" + (app.excludeTests().isEmpty() ? ""
@@ -166,6 +176,18 @@ public final class BenchRunner {
             appResultList.add(write(appResults, runMode(app, mode, baseline, options, work, appResults, out)));
         }
         return appResultList;
+    }
+
+    /** Results already in {@code results}/summary.json that this run doesn't redo. */
+    static List<BenchResult> earlier(Path results, List<BenchApp> apps, Options options) {
+        if (!Files.exists(results.resolve(BenchSummary.FILE))) {
+            return List.of();
+        }
+        Set<String> rerun = new java.util.HashSet<>();
+        apps.forEach(app -> options.modes().forEach(mode -> rerun.add(app.id() + "/" + mode)));
+        return BenchSummary.read(results).results().stream()
+                .filter(result -> !rerun.contains(result.app() + "/" + result.mode()))
+                .toList();
     }
 
     private BenchResult runMode(BenchApp app, Mode mode, BaselineResult baseline, Options options, Path work,

@@ -117,6 +117,11 @@ public final class BenchCommand implements Callable<Integer> {
             description = "Where the dated results folder goes (default: ${DEFAULT-VALUE}).")
     Path resultsRoot;
 
+    @Option(names = "--into", paramLabel = "<folder>",
+            description = {"Add to an earlier run's results folder instead of a new dated one: its other results are",
+                "kept, the apps and modes run now are replaced (e.g. full mode after a recipe-only run)."})
+    Path into;
+
     /** For the Docker test, which uses fixture repositories. */
     @Option(names = "--allow-local-repos", hidden = true)
     boolean allowLocalRepos;
@@ -157,7 +162,10 @@ public final class BenchCommand implements Callable<Integer> {
             return 0;
         }
         Set<Mode> modes = mode.modes();
-        Path results = resultsFolder(resultsRoot, LocalDate.now(clock));
+        Path results = into != null ? into : resultsFolder(resultsRoot, LocalDate.now(clock));
+        if (into != null && !Files.isRegularFile(into.resolve(BenchSummary.FILE))) {
+            throw new ParameterException(spec.commandLine(), "--into: no " + BenchSummary.FILE + " in " + into);
+        }
         out.printf("UpgradeBench: %d app(s) (%s), mode %s, %d at a time%n", apps.size(),
                 String.join(", ", apps.stream().map(BenchApp::id).toList()), mode, parallel);
         if (modes.contains(Mode.FULL)) {

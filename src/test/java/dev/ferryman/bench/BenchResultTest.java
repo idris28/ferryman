@@ -76,6 +76,8 @@ class BenchResultTest {
         assertThat(result.costUsd()).isEqualByComparingTo("0.127864");
         assertThat(result.wallClockSeconds()).isEqualTo(95);
         assertThat(result.detail()).isEqualTo("build is green");
+        assertThat(result.classifiedByClass()).isEqualTo(Map.of("SPRING_SECURITY_7", 3));
+        assertThat(result.blocked()).isEmpty();
     }
 
     @Test
@@ -89,6 +91,8 @@ class BenchResultTest {
         assertThat(result.failuresAfter()).isEqualTo(1);
         assertThat(result.keptByClass()).isEqualTo(Map.of("JACKSON_3", 1));
         assertThat(result.testGuardRejections()).isZero();
+        assertThat(result.classifiedByClass()).isEqualTo(Map.of("JACKSON_3", 1, "UNKNOWN", 1));
+        assertThat(result.blocked()).singleElement().asString().startsWith("TEST PlatformTest.java:24: model says");
     }
 
     @Test
@@ -103,6 +107,7 @@ class BenchResultTest {
 
         assertThat(result.testGuardRejections()).isEqualTo(2);
         assertThat(result.keptByClass()).isEqualTo(Map.of("FORMATTING", 1));
+        assertThat(result.classifiedByClass()).isEqualTo(Map.of("FORMATTING", 1));
         assertThat(result.modelCalls()).isEqualTo(2);
     }
 

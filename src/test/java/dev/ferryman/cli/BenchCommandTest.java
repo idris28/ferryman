@@ -144,6 +144,18 @@ class BenchCommandTest {
     }
 
     @Test
+    void addsToAnEarlierResultsFolderWithInto() throws IOException {
+        Path earlier = Files.createDirectories(tempDir.resolve("r/2026-12-01"));
+        BenchSummary.of("2026-12-01", List.of()).write(earlier);
+
+        assertThat(execute("--into", earlier.toString(), "--mode", "full")).isZero();
+        assertThat(results).isEqualTo(earlier);
+
+        assertThat(execute("--into", tempDir.resolve("r/nothing-here").toString())).isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("--into: no summary.json in");
+    }
+
+    @Test
     void neverOverwritesAnEarlierResultsFolder() throws IOException {
         Files.createDirectories(tempDir.resolve("2026-12-02"));
         Files.createDirectories(tempDir.resolve("2026-12-02-2"));

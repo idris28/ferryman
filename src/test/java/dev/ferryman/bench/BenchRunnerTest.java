@@ -160,6 +160,23 @@ class BenchRunnerTest {
     }
 
     @Test
+    void addsToAnEarlierRunKeepingWhatIsNotRunAgain() {
+        BenchRunner runner = runner();
+        runner.run(List.of(app("one", false), app("two", false)), options(Mode.RECIPE_ONLY), results, progress::add);
+
+        BenchSummary summary = runner.run(List.of(app("one", false)), options(Mode.FULL), results, progress::add);
+
+        assertThat(summary.results()).extracting(BenchResult::app, BenchResult::mode).containsExactly(
+                org.assertj.core.groups.Tuple.tuple("one", Mode.RECIPE_ONLY),
+                org.assertj.core.groups.Tuple.tuple("one", Mode.FULL),
+                org.assertj.core.groups.Tuple.tuple("two", Mode.RECIPE_ONLY));
+        assertThat(BenchSummary.read(results)).isEqualTo(summary);
+
+        BenchSummary again = runner.run(List.of(app("two", false)), options(Mode.RECIPE_ONLY), results, progress::add);
+        assertThat(again.results()).hasSize(3);
+    }
+
+    @Test
     void aRedBaselineSkipsBothModes() {
         baseline = new BaselineResult(BaselineResult.Status.RED, Optional.of(new TestSummary(6, 2, 0, 0)),
                 new SandboxResult(1, "[ERROR] Tests run: 6, Failures: 2", "", false, Duration.ofSeconds(1)));

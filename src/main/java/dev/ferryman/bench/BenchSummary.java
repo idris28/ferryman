@@ -54,6 +54,7 @@ public record BenchSummary(String date, List<BenchResult> results, Map<String, M
             Double compileRate,
             int testGuardRejections,
             Map<String, Integer> keptByClass,
+            Map<String, Integer> classifiedByClass,
             int modelCalls,
             long inputTokens,
             long outputTokens,
@@ -66,9 +67,12 @@ public record BenchSummary(String date, List<BenchResult> results, Map<String, M
                 outcomes.put(outcome, 0);
             }
             Map<String, Integer> kept = new TreeMap<>();
+            Map<String, Integer> classified = new TreeMap<>();
             results.forEach(result -> {
                 outcomes.merge(result.outcome(), 1, Integer::sum);
                 result.keptByClass().forEach((failureClass, count) -> kept.merge(failureClass, count, Integer::sum));
+                result.classifiedByClass().forEach((failureClass, count) ->
+                        classified.merge(failureClass, count, Integer::sum));
             });
             List<BenchResult> upgraded = results.stream()
                     .filter(result -> result.outcome() != Outcome.BASELINE_RED)
@@ -84,6 +88,7 @@ public record BenchSummary(String date, List<BenchResult> results, Map<String, M
                     upgraded.isEmpty() ? null : (double) compiling / upgraded.size(),
                     results.stream().mapToInt(BenchResult::testGuardRejections).sum(),
                     kept,
+                    classified,
                     results.stream().mapToInt(BenchResult::modelCalls).sum(),
                     results.stream().mapToLong(BenchResult::inputTokens).sum(),
                     results.stream().mapToLong(BenchResult::outputTokens).sum(),
