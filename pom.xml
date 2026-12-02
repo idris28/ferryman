@@ -95,6 +95,14 @@
                     <include>Dockerfile</include>
                 </includes>
             </resource>
+            <!-- The classifier, fix and report prompts read the failure classes at run time -->
+            <resource>
+                <directory>docs</directory>
+                <targetPath>docs</targetPath>
+                <includes>
+                    <include>failure-classes.md</include>
+                </includes>
+            </resource>
         </resources>
 
         <plugins>
