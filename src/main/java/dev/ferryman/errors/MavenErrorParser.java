@@ -28,7 +28,7 @@ public final class MavenErrorParser {
 
     // javac
     private static final Pattern JAVAC = Pattern.compile("^\\[ERROR\\] (.+?\\.java):\\[(\\d+),(\\d+)\\] (.*)$");
-    private static final Pattern JAVAC_DETAIL = Pattern.compile("^(?:\\[ERROR\\])?\\s{2,}(symbol|location):\\s+(.*)$");
+    private static final Pattern JAVAC_DETAIL = Pattern.compile("^(?:\\[ERROR\\])?\\s{2,}(symbol|location|required|found|reason):\\s+(.*)$");
     private static final Pattern MISSING_PACKAGE = Pattern.compile("^package (\\S+) does not exist$");
     private static final String COMPILATION_ERROR_HEADER = "[ERROR] COMPILATION ERROR";
 
