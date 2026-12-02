@@ -1,5 +1,6 @@
 package dev.ferryman.cli;
 
+import static dev.ferryman.git.TestRepos.git;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -10,12 +11,16 @@ import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.fix.FixStage;
 import dev.ferryman.fix.FixTarget;
 import dev.ferryman.git.DiffStats;
-import dev.ferryman.llm.ModelException;
 import java.math.BigDecimal;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
+import dev.ferryman.llm.ModelException;
+import dev.ferryman.llm.ModelReply;
+import dev.ferryman.llm.TokenUsage;
+import dev.ferryman.report.ReportGenerator;
 import dev.ferryman.report.RunFacts;
+import dev.ferryman.report.SummaryWriter;
 import dev.ferryman.rewrite.RecipeStage;
 import dev.ferryman.rewrite.RecipeStagePlan;
 import dev.ferryman.rewrite.RecipeStageResult;
@@ -121,14 +126,28 @@ class RunCommandTest {
                 6, new BigDecimal("0.4321"), tempDir.resolve("runs/20261202-120000-abcd"));
     }
 
+    /** What the fake model answers for the report summary; null makes the call fail. */
+    private String summaryReply = "GREEN: Spring Boot 4.0.10 to 4.2.0.";
+
+    private ReportGenerator reports() {
+        return new ReportGenerator(new SummaryWriter(request -> {
+            calls.add("summary");
+            if (summaryReply == null) {
+                throw new ModelException("no ANTHROPIC_API_KEY", null);
+            }
+            return new ModelReply(summaryReply, "claude-opus-5-5", "end_turn", new TokenUsage(3000, 0, 0, 100),
+                    new BigDecimal("0.014"));
+        }));
+    }
+
     private RunCommand parse(String... args) {
-        RunCommand command = new RunCommand(NOT_CALLED, stage, fixStage);
+        RunCommand command = new RunCommand(NOT_CALLED, stage, fixStage, reports());
         new CommandLine(command).parseArgs(args);
         return command;
     }
 
     private int execute(BaselineRunner baseline, String... args) {
-        CommandLine cli = new CommandLine(new RunCommand(baseline, stage, fixStage));
+        CommandLine cli = new CommandLine(new RunCommand(baseline, stage, fixStage, reports()));
         cli.setOut(new PrintWriter(out));
         cli.setErr(new PrintWriter(err));
         return cli.execute(args);
@@ -292,7 +311,8 @@ class RunCommandTest {
         int exit = execute(returning(green(3)), "--timeout", "5m", project.toString());
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
-        assertThat(calls).containsExactly("prepare", "baseline " + project + " PT5M", "stage PT5M", "fix PT5M $3.00");
+        assertThat(calls).containsExactly(
+                "prepare", "baseline " + project + " PT5M", "stage PT5M", "fix PT5M $3.00", "summary");
         assertThat(out.toString())
                 .contains("Stage 1: OpenRewrite recipe (new branch ferryman/boot4, your checkout is not touched)")
                 .contains("  Parent spring-boot-starter-parent 4.0.10 -> 4.2.0")
@@ -329,6 +349,36 @@ class RunCommandTest {
     }
 
     @Test
+    void writesTheReportIntoTheRunFolderAndPrintsWhereItIs() throws IOException {
+        int exit = execute(returning(green(3)), project.toString());
+
+        Path runDir = tempDir.resolve("runs/20261202-120000-abcd");
+        assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(calls).endsWith("fix PT15M $3.00", "summary");
+        assertThat(out.toString())
+                .contains("Report: writing it (one model call for the summary, billed, within --max-cost)")
+                .contains("  Report: " + runDir.resolve("report.md"))
+                .contains("  Report (HTML): " + runDir.resolve("report.html"))
+                .contains("  Pull-request description: " + runDir.resolve("pr-body.md"))
+                .doesNotContain("without the summary");
+        assertThat(Files.readString(runDir.resolve("report.md"))).contains("GREEN: Spring Boot 4.0.10 to 4.2.0.");
+        assertThat(runDir.resolve("report.html")).exists();
+        assertThat(runDir.resolve("pr-body.md")).exists();
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+    }
+
+    @Test
+    void writesTheReportWithoutSummaryWhenTheModelFails() {
+        summaryReply = null;
+        fixRun = () -> fixResult(FixLoopResult.Outcome.PARTIAL, "every remaining error is blocked or reported");
+
+        assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_ERRORS_LEFT);
+        assertThat(out.toString())
+                .contains("  Written without the summary: the model call failed: no ANTHROPIC_API_KEY")
+                .contains("  Report: ");
+    }
+
+    @Test
     void aRunFactsProblemDoesNotFailTheRun() throws IOException {
         fixRun = () -> {
             FixLoopResult result = fixResult(FixLoopResult.Outcome.GREEN, "build is green");
@@ -338,7 +388,7 @@ class RunCommandTest {
         };
 
         assertThat(execute(returning(green(3)), project.toString())).isEqualTo(RunCommand.EXIT_GREEN);
-        assertThat(out.toString()).contains("Could not save the run facts");
+        assertThat(out.toString()).contains("Could not save the run facts").contains("Could not write the report");
     }
 
     @Test

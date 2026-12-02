@@ -11,6 +11,7 @@ import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.llm.ModelException;
+import dev.ferryman.report.ReportGenerator;
 import dev.ferryman.report.RunFacts;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -44,7 +45,8 @@ import picocli.CommandLine.Spec;
         description = {
             "Builds the project in the sandbox to get a baseline, then upgrades it on a new branch",
             "(ferryman/boot4) in a separate worktree folder next to the repository: first the",
-            "OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost)."
+            "OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost).",
+            "The report (report.md, report.html, pr-body.md) goes to ~/.ferryman/runs/<run-id>/, not into the project."
         },
         exitCodeListHeading = "%nExit codes:%n",
         exitCodeList = {
@@ -127,11 +129,14 @@ public final class RunCommand implements Callable<Integer> {
     private final BaselineRunner baselineRunner;
     private final RecipeStage recipeStage;
     private final FixStage fixStage;
+    private final ReportGenerator reports;
 
-    public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage, FixStage fixStage) {
+    public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage, FixStage fixStage,
+            ReportGenerator reports) {
         this.baselineRunner = Objects.requireNonNull(baselineRunner, "baselineRunner");
         this.recipeStage = Objects.requireNonNull(recipeStage, "recipeStage");
         this.fixStage = Objects.requireNonNull(fixStage, "fixStage");
+        this.reports = Objects.requireNonNull(reports, "reports");
     }
 
     @Override
@@ -200,6 +205,7 @@ public final class RunCommand implements Callable<Integer> {
             printFixResult(out, result);
             RecipeStagePlan stagePlan = plan;
             saveFacts(out, () -> RunFacts.of(stagePlan, baseline, stage, result), result.runDir());
+            writeReport(out, result.runDir(), maxCost.subtract(result.costUsd()));
             out.flush();
             return result.outcome() == FixLoopResult.Outcome.GREEN ? EXIT_GREEN : EXIT_ERRORS_LEFT;
         } catch (ModelException e) {
@@ -223,6 +229,23 @@ public final class RunCommand implements Callable<Integer> {
             facts.get().write(runDir);
         } catch (UncheckedIOException e) {
             out.println("  Could not save the run facts: " + e.getMessage());
+        }
+    }
+
+    /** The report goes into the run folder, never into the project. A report problem doesn't fail the run. */
+    private void writeReport(PrintWriter out, Path runDir, BigDecimal budgetLeft) {
+        out.println("Report: writing it (one model call for the summary, billed, within --max-cost)");
+        out.flush();
+        try {
+            ReportGenerator.Report report = reports.generate(runDir, budgetLeft);
+            if (report.summary().unavailable() != null) {
+                out.println("  Written without the summary: " + report.summary().unavailable());
+            }
+            out.println("  Report: " + report.markdown());
+            out.println("  Report (HTML): " + report.html());
+            out.println("  Pull-request description: " + report.prBody());
+        } catch (RuntimeException e) {
+            out.println("  Could not write the report: " + e.getMessage());
         }
     }
 
