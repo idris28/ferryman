@@ -154,6 +154,47 @@ class GitRepositoryTest {
     }
 
     @Test
+    void checksAndAppliesAPatchAndResetsIt() throws IOException {
+        String patch = """
+                --- a/pom.xml
+                +++ b/pom.xml
+                @@ -1,1 +1,1 @@
+                -<project/>
+                +<project>changed</project>
+                """;
+
+        assertThat(repo.apply(patch, "", true)).isEmpty();
+        assertThat(Files.readString(folder.resolve("pom.xml"))).isEqualTo("<project/>\n");
+
+        assertThat(repo.apply(patch, "", false)).isEmpty();
+        assertThat(Files.readString(folder.resolve("pom.xml"))).isEqualTo("<project>changed</project>\n");
+
+        repo.resetHard();
+        assertThat(Files.readString(folder.resolve("pom.xml"))).isEqualTo("<project/>\n");
+    }
+
+    @Test
+    void explainsAPatchThatDoesNotApply() {
+        String patch = "--- a/pom.xml\n+++ b/pom.xml\n@@ -1,1 +1,1 @@\n-<something else/>\n+<project/>\n";
+
+        assertThat(repo.apply(patch, "", true)).hasValueSatisfying(reason -> assertThat(reason).contains("patch failed"));
+    }
+
+    @Test
+    void appliesInsideASubfolder() throws IOException {
+        Path module = Files.createDirectories(folder.resolve("services/api"));
+        Files.writeString(module.resolve("pom.xml"), "<project/>\n");
+        git(folder, "add", "--all");
+        git(folder, "commit", "--quiet", "-m", "api");
+        String patch = "--- a/pom.xml\n+++ b/pom.xml\n@@ -1,1 +1,1 @@\n-<project/>\n+<project>api</project>\n";
+
+        assertThat(repo.apply(patch, "services/api", false)).isEmpty();
+
+        assertThat(Files.readString(module.resolve("pom.xml"))).isEqualTo("<project>api</project>\n");
+        assertThat(Files.readString(folder.resolve("pom.xml"))).isEqualTo("<project/>\n");
+    }
+
+    @Test
     void reportsDiffStatsBetweenCommits() throws IOException {
         String before = repo.head();
         Files.writeString(folder.resolve("pom.xml"), "<project>\n  <version>4.2.0</version>\n</project>\n");

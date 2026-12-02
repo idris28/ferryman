@@ -119,6 +119,32 @@ public final class GitRepository {
         return Optional.of(head());
     }
 
+    /**
+     * Applies a unified diff to the working tree. Models often get hunk line counts wrong ({@code --recount}) and
+     * sometimes send hunks without context lines ({@code --unidiff-zero}); every removed line must still match
+     * the file exactly. With {@code checkOnly} nothing changes.
+     *
+     * @param directory prefix for the paths in the patch, relative to the repository root; empty for none
+     * @return empty on success, otherwise git's explanation
+     */
+    public Optional<String> apply(String patch, String directory, boolean checkOnly) {
+        List<String> args = new ArrayList<>(List.of("apply", "--recount", "--unidiff-zero", "--whitespace=nowarn"));
+        if (checkOnly) {
+            args.add("--check");
+        }
+        if (!directory.isEmpty()) {
+            args.add("--directory=" + directory);
+        }
+        args.add("-");
+        ProcessResult result = run(git, root, prefixed(args), patch);
+        return result.succeeded() ? Optional.empty() : Optional.of(result.stderr().strip());
+    }
+
+    /** Throws away every change to tracked files ({@code git reset --hard HEAD}). */
+    public void resetHard() {
+        check(List.of("reset", "--hard", "--quiet", "HEAD"));
+    }
+
     /** {@code git diff --numstat} between two commits. */
     public DiffStats diffStats(String from, String to) {
         return DiffStats.parseNumstat(check(List.of("diff", "--numstat", "--no-renames", from, to)));

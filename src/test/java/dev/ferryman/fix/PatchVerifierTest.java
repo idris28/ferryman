@@ -1,0 +1,244 @@
+package dev.ferryman.fix;
+
+import static dev.ferryman.git.TestRepos.git;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dev.ferryman.errors.MavenErrorParser;
+import dev.ferryman.git.GitRepository;
+import dev.ferryman.git.TestRepos;
+import dev.ferryman.runstore.Attempt.Outcome;
+import dev.ferryman.sandbox.FakeDocker;
+import dev.ferryman.sandbox.SandboxConfig;
+import dev.ferryman.sandbox.SandboxResult;
+import dev.ferryman.sandbox.SandboxRunner;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+import java.util.Set;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/**
+ * Real git on the jackson3 fixture; the sandbox is a fake docker that prints one of the builds recorded in
+ * src/test/resources/maven-output.
+ */
+class PatchVerifierTest {
+
+    private static final String CONFIG = "src/main/java/demo/JacksonConfig.java";
+    private static final Set<String> ALLOWED = Set.of(CONFIG, "pom.xml");
+
+    /** Swaps the Boot 3 customizer for the Boot 4 one, against the fixture's JacksonConfig, with context lines. */
+    private static final String FIX = """
+            diff --git a/src/main/java/demo/JacksonConfig.java b/src/main/java/demo/JacksonConfig.java
+            --- a/src/main/java/demo/JacksonConfig.java
+            +++ b/src/main/java/demo/JacksonConfig.java
+            @@ -2,9 +2,9 @@
+
+             import com.fasterxml.jackson.annotation.JsonInclude;
+             import com.fasterxml.jackson.databind.module.SimpleModule;
+            -import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+            +import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
+             import org.springframework.context.annotation.Bean;
+             import org.springframework.context.annotation.Configuration;
+
+            @@ -14,7 +14,7 @@
+             class JacksonConfig {
+
+                 @Bean
+            -    Jackson2ObjectMapperBuilderCustomizer skipNullFields() {
+            +    JsonMapperBuilderCustomizer skipNullFields() {
+                     return builder -> builder.serializationInclusion(JsonInclude.Include.NON_NULL);
+                 }
+
+            """;
+
+    @TempDir
+    Path tempDir;
+
+    private Path project;
+    private Path recorded;
+    private FakeDocker docker;
+    private FixTarget target;
+    private PatchVerifier verifier;
+    private BuildOutcome before;
+    private String originalConfig;
+
+    @BeforeEach
+    void setUp() throws IOException, URISyntaxException {
+        project = TestRepos.fromFixture(Path.of("src/test/projects/jackson3"), tempDir.resolve("jackson3")).toRealPath();
+        originalConfig = Files.readString(project.resolve(CONFIG));
+        recorded = Path.of(getClass().getResource("/maven-output/jackson3-fixed.txt").toURI()).getParent();
+        Path dockerDir = Files.createDirectories(tempDir.resolve("docker"));
+        docker = FakeDocker.withRun(dockerDir,
+                "cat \"$(cat \"$DIR/next-output\")\"; exit \"$(cat \"$DIR/next-exit\")\"");
+        SandboxConfig config = SandboxConfig.defaults().withDocker(docker.executable());
+        verifier = new PatchVerifier(new SandboxRunner(config), new MavenErrorParser());
+        target = new FixTarget(GitRepository.open(project), "", List.of());
+        before = outcome("jackson3-after-recipe.txt", 1);
+    }
+
+    private void nextBuild(String sample, int exitCode) throws IOException {
+        Files.writeString(tempDir.resolve("docker/next-output"), recorded.resolve(sample).toString());
+        Files.writeString(tempDir.resolve("docker/next-exit"), String.valueOf(exitCode));
+    }
+
+    private static BuildOutcome outcome(String sample, int exitCode) throws IOException {
+        try (InputStream in = PatchVerifierTest.class.getResourceAsStream("/maven-output/" + sample)) {
+            String output = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            return BuildOutcome.of(new SandboxResult(exitCode, output, "", false, Duration.ofSeconds(3)),
+                    new MavenErrorParser());
+        }
+    }
+
+    private Verification verify(String diff) {
+        return verifier.verify(target, diff, ALLOWED, before, "Stage 2: fix JACKSON_3 in JacksonConfig.java",
+                Duration.ofMinutes(1));
+    }
+
+    private long builds() throws IOException {
+        return docker.calls().stream().filter(call -> call.startsWith("run ")).count();
+    }
+
+    @Test
+    void keepsAPatchThatMakesTheBuildGreen() throws IOException {
+        String head = git(project, "rev-parse", "HEAD").strip();
+        nextBuild("jackson3-fixed.txt", 0);
+
+        Verification verification = verify(FIX);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(verification.detail()).isEqualTo("build is green");
+        assertThat(verification.commit()).hasValueSatisfying(commit ->
+                assertThat(git(project, "rev-parse", "HEAD~1").strip()).isEqualTo(head));
+        assertThat(git(project, "log", "-1", "--format=%an|%s").strip())
+                .isEqualTo("Ferryman|Stage 2: fix JACKSON_3 in JacksonConfig.java");
+        assertThat(Files.readString(project.resolve(CONFIG))).contains("JsonMapperBuilderCustomizer skipNullFields()");
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+    }
+
+    @Test
+    void testFailuresThatTheEarlierBuildNeverReachedAreNotNew() throws IOException {
+        // Before: 2 compile errors, tests never ran. After: compiles, one test fails.
+        nextBuild("jackson3-tests-fail.txt", 1);
+
+        Verification verification = verify(FIX);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(verification.detail()).isEqualTo("2 error(s) fixed, 1 left");
+        assertThat(verification.after()).hasValueSatisfying(after ->
+                assertThat(after.errors()).singleElement().extracting(e -> e.kind().name()).isEqualTo("TEST"));
+        assertThat(verification.commit()).isPresent();
+    }
+
+    @Test
+    void undoesAPatchThatSwapsInNewCompileErrors() throws IOException {
+        nextBuild("jackson3-new-error.txt", 1);
+
+        Verification verification = verify(FIX);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.NEW_ERRORS);
+        assertThat(verification.detail())
+                .startsWith("new errors:\n")
+                .contains("COMPILE src/main/java/demo/JacksonConfig.java:5 cannot find symbol (class Jackson3ObjectMapperBuilderCustomizer)");
+        assertThat(verification.commit()).isEmpty();
+        assertThat(Files.readString(project.resolve(CONFIG))).isEqualTo(originalConfig);
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+    }
+
+    @Test
+    void undoesAPatchThatChangesNothing() throws IOException {
+        nextBuild("jackson3-after-recipe.txt", 1);
+
+        Verification verification = verify(FIX);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.NOT_IMPROVED);
+        assertThat(verification.detail()).startsWith("no error went away; still:\nCOMPILE src/main/java/demo/JacksonConfig.java:5");
+        assertThat(Files.readString(project.resolve(CONFIG))).isEqualTo(originalConfig);
+    }
+
+    @Test
+    void refusesFilesOutsideTheAllowedOnesWithoutBuilding() throws IOException {
+        String money = """
+                --- a/src/main/java/demo/Money.java
+                +++ b/src/main/java/demo/Money.java
+                @@ -1,1 +1,1 @@
+                -package demo;
+                +package demo; // touched
+                """;
+
+        Verification verification = verify(money);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_SCOPE);
+        assertThat(verification.detail()).isEqualTo("patch edits files it may not change: src/main/java/demo/Money.java");
+        assertThat(builds()).isZero();
+    }
+
+    @Test
+    void refusesAPatchThatDisablesATest() throws IOException {
+        Set<String> allowed = Set.of("src/test/java/demo/OrderJsonServiceTest.java");
+        String disable = """
+                --- a/src/test/java/demo/OrderJsonServiceTest.java
+                +++ b/src/test/java/demo/OrderJsonServiceTest.java
+                @@ -18,1 +18,2 @@
+                     @Test
+                +    @Disabled("Jackson 3")
+                """;
+
+        Verification verification = verifier.verify(target, disable, allowed, before, "x", Duration.ofMinutes(1));
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_TEST_GUARD);
+        assertThat(builds()).isZero();
+    }
+
+    @Test
+    void refusesAPatchThatDoesNotApply() throws IOException {
+        String stale = FIX.replace("-    Jackson2ObjectMapperBuilderCustomizer skipNullFields() {", "-    Something else() {");
+
+        Verification verification = verify(stale);
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.APPLY_FAILED);
+        assertThat(verification.detail()).contains("patch failed");
+        assertThat(builds()).isZero();
+        assertThat(Files.readString(project.resolve(CONFIG))).isEqualTo(originalConfig);
+    }
+
+    @Test
+    void acceptsDiffHeadersWithoutGitPrefixesWrongLineCountsAndNoContext() throws IOException {
+        nextBuild("jackson3-fixed.txt", 0);
+        String loose = """
+                --- src/main/java/demo/JacksonConfig.java
+                +++ src/main/java/demo/JacksonConfig.java
+                @@ -5,7 +5,7 @@
+                -import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+                +import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
+                """;
+
+        assertThat(verify(loose).outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(Files.readString(project.resolve(CONFIG)))
+                .contains("import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;");
+    }
+
+    @Test
+    void aTimedOutRebuildIsNotAnImprovement() {
+        BuildOutcome timedOut = new BuildOutcome(List.of(), false, true, Set.of(BuildOutcome.Phase.DEPENDENCIES));
+
+        assertThat(PatchVerifier.judge(before, timedOut).outcome()).isEqualTo(Outcome.NOT_IMPROVED);
+    }
+
+    @Test
+    void buildsTheProjectInTheSandbox() throws IOException {
+        nextBuild("jackson3-after-recipe.txt", 1);
+
+        BuildOutcome outcome = verifier.build(target, Duration.ofMinutes(1));
+
+        assertThat(outcome.errors()).hasSize(2);
+        assertThat(outcome.green()).isFalse();
+        assertThat(docker.calls()).anySatisfy(call -> assertThat(call).endsWith(" mvn -B -ntp verify"));
+    }
+}

@@ -48,10 +48,10 @@ public final class OpenRewriteStage implements RecipeStage {
             "gradlew", "gradlew.bat", "**/gradlew", "**/gradlew.bat");
 
     /** Build output is never committed, even when the project forgot to ignore it. */
-    static final List<String> COMMIT_EXCLUSIONS = List.of("**/target/**");
+    public static final List<String> COMMIT_EXCLUSIONS = List.of("**/target/**");
 
-    static final String AUTHOR_NAME = "Ferryman";
-    static final String AUTHOR_EMAIL = "ferryman@users.noreply.github.com";
+    public static final String AUTHOR_NAME = "Ferryman";
+    public static final String AUTHOR_EMAIL = "ferryman@users.noreply.github.com";
 
     private final SandboxRunner sandbox;
     private final ParentUpdateParser parentUpdates = new ParentUpdateParser();
