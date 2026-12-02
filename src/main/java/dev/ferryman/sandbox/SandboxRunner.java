@@ -1,6 +1,8 @@
 package dev.ferryman.sandbox;
 
 import dev.ferryman.process.ProcessResult;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -20,6 +22,13 @@ public final class SandboxRunner {
     public static final String WORKDIR = "/work";
     public static final String CACHE_DIR = "/m2";
 
+    /** MAVEN_ARGS as set in the image's Dockerfile; repeated when Ferryman adds to it. */
+    static final String IMAGE_MAVEN_ARGS = "-Dmaven.repo.local=/m2/repository"
+            + " -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav";
+
+    /** Where the excluded-tests file is mounted; Surefire and Failsafe append its patterns to the project's. */
+    static final String EXCLUDES_FILE = "/ferryman/test-excludes.txt";
+
     /** {@code docker run} exits with 125 when Docker itself failed, before the command started. */
     static final int DOCKER_RUN_ERROR = 125;
 
@@ -27,6 +36,7 @@ public final class SandboxRunner {
 
     private final SandboxConfig config;
     private final SandboxImage image;
+    private Path excludesFile;
 
     public SandboxRunner(SandboxConfig config) {
         this(config, new SandboxImage(config));
@@ -99,9 +109,33 @@ public final class SandboxRunner {
             args.addAll(List.of(
                     "--mount", "type=bind," + csvField("source=" + path) + "," + csvField("target=" + path) + ",readonly"));
         }
+        if (!config.excludedTests().isEmpty()) {
+            String file = excludesFile().toString();
+            args.addAll(List.of(
+                    "--mount", "type=bind," + csvField("source=" + file) + ",target=" + EXCLUDES_FILE + ",readonly",
+                    "--env", "MAVEN_ARGS=" + IMAGE_MAVEN_ARGS
+                            + " -Dsurefire.excludesFile=" + EXCLUDES_FILE
+                            + " -Dfailsafe.excludesFile=" + EXCLUDES_FILE));
+        }
         args.addAll(List.of("--workdir", WORKDIR, imageName));
         args.addAll(command);
         return args;
+    }
+
+    /** The excluded tests as a Surefire excludes file, written once per runner. */
+    private synchronized Path excludesFile() {
+        if (excludesFile == null) {
+            try {
+                Path file = Files.createTempFile("ferryman-test-excludes", ".txt");
+                file.toFile().deleteOnExit();
+                Files.writeString(file, "# Left out by ferryman (tests the sandbox can't run)\n" + String.join("\n",
+                        config.excludedTests().stream().map(SandboxConfig::surefirePattern).toList()) + "\n");
+                excludesFile = file;
+            } catch (IOException e) {
+                throw new SandboxException("Could not write the excluded-tests file: " + e.getMessage());
+            }
+        }
+        return excludesFile;
     }
 
     /** Quotes a {@code --mount} field when needed; Docker parses the value as CSV. */

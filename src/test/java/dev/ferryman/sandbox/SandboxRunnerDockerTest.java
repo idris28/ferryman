@@ -48,4 +48,36 @@ class SandboxRunnerDockerTest {
         ps.waitFor();
         assertThat(running).isBlank();
     }
+
+    @Test
+    void leavesOutExcludedTestsOnTopOfTheProjectsOwnSettings() throws Exception {
+        Path project = tempDir.resolve("red-tests");
+        try (var files = Files.walk(Path.of("src/test/projects/red-tests"))) {
+            for (Path source : files.filter(Files::isRegularFile).toList()) {
+                Path target = project.resolve(Path.of("src/test/projects/red-tests").relativize(source).toString());
+                Files.createDirectories(target.getParent());
+                Files.copy(source, target);
+            }
+        }
+        Files.writeString(project.resolve("src/test/java/demo/PassingTest.java"), """
+                package demo;
+
+                import org.junit.jupiter.api.Test;
+
+                class PassingTest {
+                    @Test
+                    void passes() {}
+                }
+                """);
+        SandboxConfig config = SandboxConfig.defaults().withExcludedTests(List.of("demo.CalculatorTest"));
+
+        SandboxResult red = runner.run(project, List.of("mvn", "-B", "-ntp", "verify"), Duration.ofMinutes(10));
+        SandboxResult green = new SandboxRunner(config).run(project, List.of("mvn", "-B", "-ntp", "verify"),
+                Duration.ofMinutes(10));
+
+        assertThat(red.succeeded()).as(red.stdout()).isFalse();
+        assertThat(green.succeeded()).as(green.stdout()).isTrue();
+        assertThat(green.stdout()).contains("Tests run: 1, Failures: 0, Errors: 0, Skipped: 0")
+                .doesNotContain("CalculatorTest");
+    }
 }

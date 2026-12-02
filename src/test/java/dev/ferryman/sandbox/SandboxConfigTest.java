@@ -3,6 +3,7 @@ package dev.ferryman.sandbox;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class SandboxConfigTest {
@@ -31,5 +32,22 @@ class SandboxConfigTest {
                 .hasMessageContaining("cpus");
         assertThatThrownBy(() -> new SandboxConfig("docker", "2", "4g", null))
                 .isInstanceOf(NullPointerException.class);
+    }
+
+    @Test
+    void excludedTestsAreCheckedAndTurnedIntoSurefirePatterns() {
+        SandboxConfig config = SandboxConfig.defaults().withExcludedTests(List.of("FooTest"));
+
+        assertThat(config.excludedTests()).containsExactly("FooTest");
+        assertThat(config.withDocker("/opt/docker").excludedTests()).containsExactly("FooTest");
+        assertThat(SandboxConfig.defaults().excludedTests()).isEmpty();
+        assertThatThrownBy(() -> SandboxConfig.defaults().withExcludedTests(List.of("Foo Test; rm -rf")))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThat(SandboxConfig.surefirePattern("DatabaseScriptsTest")).isEqualTo("**/DatabaseScriptsTest.java");
+        assertThat(SandboxConfig.surefirePattern("no.nav.basta.DatabaseScriptsTest"))
+                .isEqualTo("**/no/nav/basta/DatabaseScriptsTest.java");
+        assertThat(SandboxConfig.surefirePattern("FooTest.java")).isEqualTo("**/FooTest.java");
+        assertThat(SandboxConfig.surefirePattern("**/*ContainerIT.java")).isEqualTo("**/*ContainerIT.java");
     }
 }

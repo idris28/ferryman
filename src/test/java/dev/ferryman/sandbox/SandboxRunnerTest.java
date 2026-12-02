@@ -85,6 +85,35 @@ class SandboxRunnerTest {
     }
 
     @Test
+    void passesExcludedTestsAsAReadOnlyExcludesFile() throws Exception {
+        SandboxConfig config = SandboxConfig.defaults().withExcludedTests(List.of("DatabaseScriptsTest", "**/*IT.java"));
+        SandboxRunner runner = new SandboxRunner(config, new SandboxImage(config, ""));
+
+        List<String> command = runner.dockerRunCommand("img", "c", project, MVN);
+
+        String mount = command.get(command.indexOf("--env") - 1);
+        assertThat(mount).startsWith("type=bind,source=").endsWith(",target=/ferryman/test-excludes.txt,readonly");
+        assertThat(command.get(command.indexOf("--env") + 1)).isEqualTo("MAVEN_ARGS=" + SandboxRunner.IMAGE_MAVEN_ARGS
+                + " -Dsurefire.excludesFile=/ferryman/test-excludes.txt -Dfailsafe.excludesFile=/ferryman/test-excludes.txt");
+        Path file = Path.of(mount.substring("type=bind,source=".length(), mount.indexOf(",target=")));
+        assertThat(java.nio.file.Files.readAllLines(file)).endsWith("**/DatabaseScriptsTest.java", "**/*IT.java");
+        assertThat(String.join(" ", command).indexOf("--env")).isLessThan(String.join(" ", command).indexOf(" img "));
+    }
+
+    @Test
+    void addsNothingWithoutExcludedTests() {
+        SandboxRunner runner = new SandboxRunner(SandboxConfig.defaults(), new SandboxImage(SandboxConfig.defaults(), ""));
+
+        assertThat(runner.dockerRunCommand("img", "c", project, MVN)).doesNotContain("--env");
+    }
+
+    @Test
+    void theRepeatedMavenArgsMatchTheDockerfile() throws Exception {
+        assertThat(java.nio.file.Files.readString(Path.of("sandbox/Dockerfile")))
+                .contains("ENV MAVEN_ARGS=\"" + SandboxRunner.IMAGE_MAVEN_ARGS + "\"");
+    }
+
+    @Test
     void quotesMountSourcesContainingCommasOrQuotes() {
         assertThat(SandboxRunner.csvField("source=/a b")).isEqualTo("source=/a b");
         assertThat(SandboxRunner.csvField("source=/a,b")).isEqualTo("\"source=/a,b\"");
