@@ -1,0 +1,163 @@
+package dev.ferryman.bench;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.fix.FixLoopResult;
+import dev.ferryman.runstore.Attempt;
+import dev.ferryman.upgrade.UpgradeResult;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
+
+/**
+ * One app in one mode of a benchmark run, saved as {@code bench/results/<date>/<app>/<mode>/run.json}.
+ *
+ * @param compiles            the last build got to the tests (or was green); null when nothing was built
+ * @param testsBefore         tests executed (run minus skipped) on the baseline, or null
+ * @param testsAfter          tests executed in the last build, or null
+ * @param failuresAfter       failures plus errors in the last build, or null
+ * @param testGuardRejections patches refused because they removed or weakened a test
+ * @param keptByClass         kept patches per failure class ({@code FORMATTING} for the formatter)
+ * @param upstream            comparison with the maintainers' Boot 4 upgrade, or null
+ * @param detail              why the run stopped, or what went wrong
+ */
+public record BenchResult(
+        String app,
+        Mode mode,
+        boolean heldout,
+        Outcome outcome,
+        Boolean compiles,
+        Integer testsBefore,
+        Integer testsAfter,
+        Integer failuresAfter,
+        int testGuardRejections,
+        Map<String, Integer> keptByClass,
+        int modelCalls,
+        long inputTokens,
+        long outputTokens,
+        BigDecimal costUsd,
+        long wallClockSeconds,
+        UpstreamComparison upstream,
+        String detail) {
+
+    public static final String FILE = "run.json";
+
+    private static final ObjectMapper JSON = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
+
+    public enum Mode {
+        /** Recipe and project formatter, no model. */
+        RECIPE_ONLY("recipe-only"),
+        /** Recipe, formatter and the fix loop. */
+        FULL("full");
+
+        private final String folder;
+
+        Mode(String folder) {
+            this.folder = folder;
+        }
+
+        /** The results folder and {@code --mode} value. */
+        public String folder() {
+            return folder;
+        }
+    }
+
+    public enum Outcome {
+        GREEN,
+        PARTIAL,
+        BLOCKED,
+        /** The untouched app doesn't build green in the sandbox. */
+        BASELINE_RED,
+        /** Clone, sandbox or timeout problems, or every error left is an environment problem. */
+        ENV_FAILURE
+    }
+
+    public BenchResult {
+        Objects.requireNonNull(app, "app");
+        Objects.requireNonNull(mode, "mode");
+        Objects.requireNonNull(outcome, "outcome");
+        keptByClass = keptByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(keptByClass));
+        Objects.requireNonNull(costUsd, "costUsd");
+        detail = detail == null ? "" : detail;
+    }
+
+    /** A run that got through stage 1 and 2. */
+    public static BenchResult of(BenchApp app, Mode mode, UpgradeResult upgrade, List<Attempt> attempts,
+            Duration wallClock, UpstreamComparison upstream) {
+        Integer before = upgrade.baseline().tests().map(BenchResult::executed).orElse(null);
+        if (upgrade.fix().isEmpty()) {
+            return new BenchResult(app.id(), mode, app.heldout(), Outcome.BLOCKED, false, before, null, null, 0,
+                    Map.of(), 0, 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), upstream,
+                    "stage 1 failed: " + upgrade.stage().failedStep());
+        }
+        FixLoopResult fix = upgrade.fix().get();
+        Map<String, Integer> kept = new TreeMap<>();
+        attempts.stream()
+                .filter(attempt -> attempt.outcome() == Attempt.Outcome.KEPT)
+                .forEach(attempt -> kept.merge(attempt.failureClass(), 1, Integer::sum));
+        List<Attempt> calls = attempts.stream().filter(attempt -> !attempt.step().equals(Attempt.FORMAT)).toList();
+        return new BenchResult(app.id(), mode, app.heldout(), outcome(fix),
+                fix.outcome() == FixLoopResult.Outcome.GREEN || fix.tests().isPresent(),
+                before,
+                fix.tests().map(BenchResult::executed).orElse(null),
+                fix.tests().map(tests -> tests.failures() + tests.errors()).orElse(null),
+                (int) attempts.stream().filter(a -> a.outcome() == Attempt.Outcome.REJECTED_TEST_GUARD).count(),
+                kept,
+                calls.size(),
+                calls.stream().mapToLong(Attempt::inputTokens).sum(),
+                calls.stream().mapToLong(Attempt::outputTokens).sum(),
+                calls.stream().map(Attempt::costUsd).reduce(BigDecimal.ZERO, BigDecimal::add),
+                wallClock.toSeconds(),
+                upstream,
+                fix.stopReason());
+    }
+
+    /** A run that never got to the upgrade: red baseline or an environment problem. */
+    public static BenchResult failed(BenchApp app, Mode mode, Outcome outcome, Integer testsBefore, String detail,
+            Duration wallClock) {
+        if (outcome != Outcome.BASELINE_RED && outcome != Outcome.ENV_FAILURE) {
+            throw new IllegalArgumentException("Only BASELINE_RED and ENV_FAILURE runs fail before the upgrade");
+        }
+        return new BenchResult(app.id(), mode, app.heldout(), outcome, null, testsBefore, null, null, 0, Map.of(), 0,
+                0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail);
+    }
+
+    /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */
+    static Outcome outcome(FixLoopResult fix) {
+        if (fix.outcome() != FixLoopResult.Outcome.GREEN && !fix.reported().isEmpty() && fix.blocked().isEmpty()
+                && fix.kept().isEmpty()) {
+            return Outcome.ENV_FAILURE;
+        }
+        return Outcome.valueOf(fix.outcome().name());
+    }
+
+    static int executed(TestSummary tests) {
+        return tests.testsRun() - tests.skipped();
+    }
+
+    public Path write(Path dir) {
+        try {
+            Files.createDirectories(dir);
+            return Files.writeString(dir.resolve(FILE), JSON.writeValueAsString(this) + "\n");
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not write " + dir.resolve(FILE), e);
+        }
+    }
+
+    public static BenchResult read(Path dir) {
+        try {
+            return JSON.readValue(Files.readString(dir.resolve(FILE)), BenchResult.class);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not read " + dir.resolve(FILE), e);
+        }
+    }
+}
