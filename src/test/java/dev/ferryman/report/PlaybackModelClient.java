@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  * Plays back the replies a live run recorded ({@code model-replies/<run>/NN-reply.txt}, written by
  * RecordingModelClient), in order, with their real model, usage and cost. The prompts are ignored.
  */
-final class PlaybackModelClient implements ModelClient {
+public final class PlaybackModelClient implements ModelClient {
 
     private static final Pattern USAGE = Pattern.compile(
             "TokenUsage\\[input=(\\d+), cacheWrite=(\\d+), cacheRead=(\\d+), output=(\\d+)]");
@@ -26,7 +26,7 @@ final class PlaybackModelClient implements ModelClient {
     private final String run;
     private final List<ModelRequest> requests = new ArrayList<>();
 
-    PlaybackModelClient(String run) {
+    public PlaybackModelClient(String run) {
         this.run = run;
     }
 
@@ -36,13 +36,21 @@ final class PlaybackModelClient implements ModelClient {
         return reply(run, requests.size());
     }
 
-    int calls() {
+    public int calls() {
         return requests.size();
     }
 
     /** The recorded reply {@code number} (1-based) of a run. */
     static ModelReply reply(String run, int number) {
-        String name = String.format("/model-replies/%s/%02d-reply.txt", run, number);
+        return recorded(String.format("/model-replies/%s/%02d-reply.txt", run, number));
+    }
+
+    /** The recorded report summary of a run. */
+    public static ModelReply summary(String run) {
+        return recorded("/model-replies/" + run + "/report-reply.txt");
+    }
+
+    private static ModelReply recorded(String name) {
         String recorded;
         try (InputStream in = PlaybackModelClient.class.getResourceAsStream(name)) {
             if (in == null) {
