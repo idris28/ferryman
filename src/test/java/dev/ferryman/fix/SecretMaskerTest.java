@@ -13,6 +13,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * All keys and passwords below are made up. Key-shaped values are built at runtime from parts, so secret scanners
@@ -152,6 +154,41 @@ class SecretMaskerTest {
                 .doesNotContain("MIIEvQ")
                 .doesNotContain(OPENAI_KEY)
                 .contains("aws key " + PLACEHOLDER + " used");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "snakeyaml.version, false", "keycloak.url, false", "monkey.count, false", "tokenizer.mode, false",
+        "api-key, true", "jwt.secret, true", "keystore-password, true", "apiKey, true", "API_KEY, true",
+        "client_credentials, true", "dbPassword, true", "accesstoken, true", "app.apikey, true",
+        "spring.security.token, true", "'\"client-secret\"', true"})
+    void secretNamesMatchWholeNameParts(String name, boolean secret) {
+        assertThat(SecretMasker.isSecretName(name)).as(name).isEqualTo(secret);
+    }
+
+    @Test
+    void versionAndUrlPropertiesWhoseNamesContainKeyStayUnmasked() {
+        // jag-scss in the first bench run: <snakeyaml.version> was masked, so every pom patch was blocked.
+        String pom = """
+                <properties>
+                  <snakeyaml.version>2.0</snakeyaml.version>
+                  <keycloak.url>https://auth.example.org</keycloak.url>
+                  <monkey.count>3</monkey.count>
+                  <keystore-password>changeit</keystore-password>
+                </properties>
+                """;
+
+        Masked masked = masker.maskFile("pom.xml", pom);
+
+        assertThat(masked.count()).isEqualTo(1);
+        assertThat(masked.text()).contains("<snakeyaml.version>2.0</snakeyaml.version>")
+                .contains("<keycloak.url>https://auth.example.org</keycloak.url>")
+                .contains("<monkey.count>3</monkey.count>")
+                .contains("<keystore-password>" + PLACEHOLDER + "</keystore-password>");
+        assertThat(masker.maskFile("application.properties", "snakeyaml.version=2.0\napi-key=abc\n").text())
+                .isEqualTo("snakeyaml.version=2.0\napi-key=" + PLACEHOLDER + "\n");
+        assertThat(masker.maskText("String monkeyName = \"bobo\"; String apiKey = \"abc123\";"))
+                .isEqualTo(new Masked("String monkeyName = \"bobo\"; String apiKey = \"" + PLACEHOLDER + "\";", 1));
     }
 
     @Test

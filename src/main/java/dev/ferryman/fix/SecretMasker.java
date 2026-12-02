@@ -2,6 +2,7 @@ package dev.ferryman.fix;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,7 +26,12 @@ public final class SecretMasker {
     /** Masked text and how many values were replaced. */
     public record Masked(String text, int count) {}
 
-    private static final Pattern SECRET_KEY = Pattern.compile("(?i).*(password|passwd|secret|token|key).*");
+    /** Name parts that mark a secret when a part equals them. */
+    private static final Set<String> SECRET_PARTS = Set.of("password", "secret", "token", "key", "apikey", "credentials");
+    /** Name parts that mark a secret when a part ends with them ({@code dbPassword}, {@code accesstoken}). Not "key":
+     * {@code monkey} isn't a secret. */
+    private static final List<String> SECRET_ENDINGS = List.of("password", "secret", "token", "apikey", "credentials");
+    private static final Pattern NAME_SEPARATORS = Pattern.compile("[._\\-\\s\"']+|(?<=[a-z0-9])(?=[A-Z])");
 
     private static final Pattern PROPERTY = Pattern.compile("^(\\s*)([^#!\\s=:][^=:]*?)(\\s*[=:]\\s*)(.*)$");
     private static final Pattern YAML = Pattern.compile("^(\\s*(?:-\\s+)?)([\\w.\\-\"']+)(\\s*:\\s+)(.+?)\\s*$");
@@ -45,9 +51,9 @@ public final class SecretMasker {
     /** {@code jdbc:postgresql://user:pass@host} - only the password part is masked. */
     private static final Pattern URL_CREDENTIALS =
             Pattern.compile("(\\b[a-z][a-z0-9+.\\-]*://[^\\s:/@\"']+:)([^\\s@/\"']+)@");
-    /** {@code apiKey = "..."}, {@code "password": "..."} in code and JSON. */
-    private static final Pattern QUOTED_ASSIGNMENT = Pattern.compile(
-            "(?i)(\\b[\\w.\\-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[\\w.\\-]*\"?\\s*[=:]\\s*\")([^\"]+)(\")");
+    /** {@code apiKey = "..."}, {@code "password": "..."} in code and JSON; the name is checked by {@link #isSecretName}. */
+    private static final Pattern QUOTED_ASSIGNMENT =
+            Pattern.compile("(\\b([\\w.\\-]+)\"?\\s*[=:]\\s*\")([^\"]+)(\")");
 
     /** Masks a file by its format, then masks credential-looking values anywhere in it. */
     public Masked maskFile(String path, String content) {
@@ -84,11 +90,11 @@ public final class SecretMasker {
             return Matcher.quoteReplacement(match.group(1) + PLACEHOLDER + "@");
         });
         result = QUOTED_ASSIGNMENT.matcher(result).replaceAll(match -> {
-            if (!isSecretValue(match.group(2))) {
+            if (!isSecretName(match.group(2)) || !isSecretValue(match.group(3))) {
                 return Matcher.quoteReplacement(match.group());
             }
             count[0]++;
-            return Matcher.quoteReplacement(match.group(1) + PLACEHOLDER + match.group(3));
+            return Matcher.quoteReplacement(match.group(1) + PLACEHOLDER + match.group(4));
         });
         return new Masked(result, count[0]);
     }
@@ -98,7 +104,7 @@ public final class SecretMasker {
         int count = 0;
         for (String text : content.split("\n", -1)) {
             Matcher matcher = line.matcher(text);
-            if (matcher.matches() && SECRET_KEY.matcher(matcher.group(2)).matches() && isSecretValue(matcher.group(4))) {
+            if (matcher.matches() && isSecretName(matcher.group(2)) && isSecretValue(matcher.group(4))) {
                 out.add(matcher.group(1) + matcher.group(2) + matcher.group(3) + PLACEHOLDER);
                 count++;
             } else {
@@ -111,13 +117,29 @@ public final class SecretMasker {
     private static Masked maskXml(String content) {
         int[] count = {0};
         String result = XML_ELEMENT.matcher(content).replaceAll(match -> {
-            if (!SECRET_KEY.matcher(match.group(1)).matches() || !isSecretValue(match.group(2))) {
+            if (!isSecretName(match.group(1)) || !isSecretValue(match.group(2))) {
                 return Matcher.quoteReplacement(match.group());
             }
             count[0]++;
             return Matcher.quoteReplacement("<" + match.group(1) + ">" + PLACEHOLDER + "</" + match.group(1) + ">");
         });
         return new Masked(result, count[0]);
+    }
+
+    /**
+     * A name like {@code api-key}, {@code jwt.secret}, {@code keystore-password} or {@code apiKey}: split on
+     * {@code . - _} and camelCase, it has a part that is password, secret, token, key, apikey or credentials, or
+     * ends with one of them other than key. {@code snakeyaml.version}, {@code keycloak.url} and {@code monkey.count}
+     * are not secrets.
+     */
+    static boolean isSecretName(String name) {
+        for (String part : NAME_SEPARATORS.split(name.strip())) {
+            String lower = part.toLowerCase(java.util.Locale.ROOT);
+            if (SECRET_PARTS.contains(lower) || SECRET_ENDINGS.stream().anyMatch(lower::endsWith)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Empty values, {@code ${...}} references, YAML block markers and placeholders are not secrets. */
