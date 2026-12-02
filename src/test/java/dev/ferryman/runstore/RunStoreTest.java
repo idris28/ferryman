@@ -89,4 +89,16 @@ class RunStoreTest {
     void defaultRootIsInTheHomeFolder() {
         assertThat(RunStore.defaultRoot().toString()).endsWith("/.ferryman/runs");
     }
+
+    @Test
+    void opensARecordedRunFolder() throws Exception {
+        Path recorded = Path.of(getClass().getResource("/runs/security7/attempts.jsonl").toURI()).getParent();
+
+        RunStore opened = RunStore.open(recorded);
+
+        assertThat(opened.runId()).isEqualTo("security7");
+        assertThat(opened.attempts()).hasSize(6).allSatisfy(attempt -> assertThat(attempt.runId())
+                .isEqualTo("20261202-160936-4508"));
+        assertThatThrownBy(() -> RunStore.open(root.resolve("missing"))).isInstanceOf(IllegalArgumentException.class);
+    }
 }
