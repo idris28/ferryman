@@ -16,6 +16,14 @@ class SummaryTest {
     }
 
     @Test
+    void dropsALeadingSummaryHeadingBecauseTheReportHasOne() {
+        assertThat(Summary.written("## Summary\n\n**Outcome: GREEN.**\n\n### What changed\n- x").text())
+                .isEqualTo("**Outcome: GREEN.**\n\n### What changed\n- x");
+        assertThat(Summary.written("# summary\nText").text()).isEqualTo("Text");
+        assertThat(Summary.written("Text\n## Summary\nmore").text()).isEqualTo("Text\n## Summary\nmore");
+    }
+
+    @Test
     void anUnavailableSummaryKeepsTheReason() {
         Summary summary = Summary.unavailable("the model call failed");
 
