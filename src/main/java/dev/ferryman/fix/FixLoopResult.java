@@ -1,10 +1,12 @@
 package dev.ferryman.fix;
 
+import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.errors.BuildError;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * How stage 2 ended.
@@ -18,6 +20,7 @@ import java.util.Objects;
  * @param modelCalls number of model calls made
  * @param costUsd    what the model calls cost
  * @param runDir     the run store folder with every attempt
+ * @param tests      test counts of the last build, or empty when it never got to the tests
  */
 public record FixLoopResult(
         Outcome outcome,
@@ -28,7 +31,8 @@ public record FixLoopResult(
         List<BuildError> remaining,
         int modelCalls,
         BigDecimal costUsd,
-        Path runDir) {
+        Path runDir,
+        Optional<TestSummary> tests) {
 
     public enum Outcome {
         GREEN,
@@ -45,5 +49,12 @@ public record FixLoopResult(
         remaining = List.copyOf(remaining);
         Objects.requireNonNull(costUsd, "costUsd");
         Objects.requireNonNull(runDir, "runDir");
+        Objects.requireNonNull(tests, "tests");
+    }
+
+    /** A result without test counts. */
+    public FixLoopResult(Outcome outcome, String stopReason, List<String> kept, List<String> blocked,
+            List<String> reported, List<BuildError> remaining, int modelCalls, BigDecimal costUsd, Path runDir) {
+        this(outcome, stopReason, kept, blocked, reported, remaining, modelCalls, costUsd, runDir, Optional.empty());
     }
 }

@@ -182,6 +182,9 @@ class OpenRewriteStageTest {
         assertThat(result.baseCommit()).isEqualTo(originalHead);
         assertThat(PomParent.read(worktree.resolve("pom.xml"))).map(PomParent::version).contains("4.2.0");
         assertThat(result.diff().files()).containsExactly(new DiffStats.FileChange("pom.xml", 1, 1, false));
+        assertThat(result.fromVersion()).contains("3.5.6");
+        assertThat(result.toVersion()).contains("4.2.0");
+        assertThat(result.formatterDiff().isEmpty()).isTrue();
         assertThat(result.log()).contains(
                 "Parent spring-boot-starter-parent 3.5.6 -> 4.0.10 (recipe)",
                 "Parent spring-boot-starter-parent 4.0.10 -> 4.2.0 (org.codehaus.mojo:versions-maven-plugin:2.25.3)");
@@ -256,6 +259,8 @@ class OpenRewriteStageTest {
         RecipeStageResult result = stage.run(stage.prepare(plain), Duration.ofMinutes(1));
 
         assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("Parent bump skipped"));
+        assertThat(result.fromVersion()).isEmpty();
+        assertThat(result.toVersion()).isEmpty();
         assertThat(docker.calls()).noneMatch(call -> call.contains("display-parent-updates"));
     }
 
@@ -291,6 +296,8 @@ class OpenRewriteStageTest {
                 .contains(",readonly"));
         // The stage 1 diff is still the recipe's own.
         assertThat(result.diff().files()).extracting(DiffStats.FileChange::path).containsExactly("pom.xml");
+        assertThat(result.formatterDiff().files())
+                .containsExactly(new DiffStats.FileChange("src/main/java/demo/Greeter.java", 1, 0, false));
     }
 
     @Test

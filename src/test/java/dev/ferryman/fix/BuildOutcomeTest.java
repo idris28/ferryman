@@ -2,6 +2,7 @@ package dev.ferryman.fix;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.errors.BuildError;
 import dev.ferryman.errors.MavenErrorParser;
 import dev.ferryman.fix.BuildOutcome.Phase;
@@ -31,6 +32,7 @@ class BuildOutcomeTest {
         assertThat(outcome.reached()).containsExactlyInAnyOrder(Phase.DEPENDENCIES, Phase.COMPILE);
         assertThat(outcome.reachedPhase(Phase.TEST)).isFalse();
         assertThat(outcome.reachedPhase(Phase.LATER)).isFalse();
+        assertThat(outcome.tests()).isEmpty();
     }
 
     @Test
@@ -48,6 +50,7 @@ class BuildOutcomeTest {
         assertThat(outcome.green()).isTrue();
         assertThat(outcome.errors()).isEmpty();
         assertThat(outcome.reached()).containsExactlyInAnyOrder(Phase.values());
+        assertThat(outcome.tests()).contains(new TestSummary(2, 0, 0, 0));
     }
 
     @Test

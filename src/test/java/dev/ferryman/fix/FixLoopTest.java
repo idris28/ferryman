@@ -3,6 +3,7 @@ package dev.ferryman.fix;
 import static dev.ferryman.git.TestRepos.git;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.ferryman.baseline.TestSummary;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
 import dev.ferryman.sandbox.FakeDocker;
@@ -106,6 +107,7 @@ class FixLoopTest {
         assertThat(result.modelCalls()).isEqualTo(2);
         assertThat(result.costUsd()).isEqualByComparingTo("0.10");
         assertThat(result.remaining()).isEmpty();
+        assertThat(result.tests()).contains(new TestSummary(2, 0, 0, 0));
         assertThat(git(project, "rev-parse", "HEAD~1").strip()).isEqualTo(head);
         assertThat(git(project, "log", "-1", "--format=%s").strip()).isEqualTo("Stage 2: fix JACKSON_3 in JacksonConfig.java");
         assertThat(model.requests.get(0).effort()).isEqualTo(dev.ferryman.llm.ModelRequest.Effort.LOW);
