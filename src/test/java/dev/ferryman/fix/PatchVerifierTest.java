@@ -184,20 +184,40 @@ class PatchVerifierTest {
     }
 
     @Test
-    void refusesAPatchThatDisablesATest() throws IOException {
-        Set<String> allowed = Set.of("src/test/java/demo/OrderJsonServiceTest.java");
+    void undoesAPatchThatDisablesATestWithoutBuilding() throws IOException {
+        String testFile = "src/test/java/demo/OrderJsonServiceTest.java";
+        String original = Files.readString(project.resolve(testFile));
         String disable = """
                 --- a/src/test/java/demo/OrderJsonServiceTest.java
                 +++ b/src/test/java/demo/OrderJsonServiceTest.java
-                @@ -18,1 +18,2 @@
+                @@ -18,3 +18,4 @@
+
                      @Test
                 +    @Disabled("Jackson 3")
+                     void usesTheAppsJacksonSettings() {
                 """;
 
         Verification verification = verifier.verify(target, disable,
-                new PatchVerifier.Scope(allowed, new EditPolicy(false), jackson3()), before, "x", Duration.ofMinutes(1));
+                new PatchVerifier.Scope(Set.of(testFile), new EditPolicy(false), jackson3()), before, "x",
+                Duration.ofMinutes(1));
 
         assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_TEST_GUARD);
+        assertThat(verification.detail()).contains("disables a test with OrderJsonServiceTest#usesTheAppsJacksonSettings()");
+        assertThat(builds()).isZero();
+        assertThat(Files.readString(project.resolve(testFile))).isEqualTo(original);
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+    }
+
+    @Test
+    void refusesMavenConfigEvenWithTheFlag() throws IOException {
+        String skip = "--- a/.mvn/maven.config\n+++ b/.mvn/maven.config\n@@ -1 +1 @@\n--ntp\n+-DskipTests\n";
+
+        Verification verification = verifier.verify(target, skip,
+                new PatchVerifier.Scope(Set.of(".mvn/maven.config"), new EditPolicy(true), jackson3()), before, "x",
+                Duration.ofMinutes(1));
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.REJECTED_SCOPE);
+        assertThat(verification.detail()).contains(".mvn/ is never edited");
         assertThat(builds()).isZero();
     }
 

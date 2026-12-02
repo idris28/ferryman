@@ -140,6 +140,12 @@ public final class GitRepository {
         return result.succeeded() ? Optional.empty() : Optional.of(result.stderr().strip());
     }
 
+    /** The content of {@code path} (relative to the repository root) at {@code revision}, or empty if it has none. */
+    public Optional<String> show(String revision, String path) {
+        ProcessResult result = git(List.of("show", revision + ":" + path));
+        return result.succeeded() ? Optional.of(result.stdout()) : Optional.empty();
+    }
+
     /** Throws away every change to tracked files ({@code git reset --hard HEAD}). */
     public void resetHard() {
         check(List.of("reset", "--hard", "--quiet", "HEAD"));

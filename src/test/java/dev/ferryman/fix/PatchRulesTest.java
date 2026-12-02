@@ -42,45 +42,8 @@ class PatchRulesTest {
         assertThat(rejection("just text\n")).contains("changes no files");
     }
 
-    @Test
-    void allowsImportAndTypeChangesInTests() {
-        String diff = """
-                --- a/src/test/java/demo/FooTest.java
-                +++ b/src/test/java/demo/FooTest.java
-                @@ -1,3 +1,3 @@
-                -import static org.assertj.core.api.Assertions.assertThat;
-                +import static org.assertj.core.api.Assertions.assertThat; // same
-                -import com.fasterxml.jackson.databind.ObjectMapper;
-                +import tools.jackson.databind.json.JsonMapper;
-                -    ObjectMapper mapper;
-                +    JsonMapper mapper;
-                """;
-
-        assertThat(PatchRules.weakensATest(diff)).isEmpty();
-    }
-
-    @Test
-    void refusesChangedAssertionsRemovedTestsAndDisabledTests() {
-        assertThat(PatchRules.weakensATest(testDiff("-        assertThat(json).doesNotContain(\"note\");\n")))
-                .hasValueSatisfying(reason -> assertThat(reason).contains("removes or changes a test line"));
-        assertThat(PatchRules.weakensATest(testDiff("-            .andExpect(status().isOk())\n"))).isPresent();
-        assertThat(PatchRules.weakensATest(testDiff("-    @Test\n"))).isPresent();
-        assertThat(PatchRules.weakensATest(testDiff("+    @Disabled(\"later\")\n")))
-                .hasValueSatisfying(reason -> assertThat(reason).contains("disables a test"));
-    }
-
-    @Test
-    void mainCodeIsNotGuarded() {
-        String diff = "--- a/src/main/java/A.java\n+++ b/src/main/java/A.java\n@@ -1 +1 @@\n-    assert x;\n";
-
-        assertThat(PatchRules.weakensATest(diff)).isEmpty();
-    }
-
     private static String rejection(String diff) {
         return PatchRules.files(diff).rejection().orElse("");
     }
 
-    private static String testDiff(String body) {
-        return "--- a/src/test/java/demo/FooTest.java\n+++ b/src/test/java/demo/FooTest.java\n@@ -1,1 +1,1 @@\n" + body;
-    }
 }

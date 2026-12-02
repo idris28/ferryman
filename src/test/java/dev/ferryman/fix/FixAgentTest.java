@@ -109,7 +109,7 @@ class FixAgentTest {
         PatchRules.Result files = PatchRules.files(PatchRules.normalize(patch.diff()));
         assertThat(files.rejection()).isEmpty();
         assertThat(files.files()).containsExactly("src/main/java/demo/JacksonConfig.java");
-        assertThat(PatchRules.weakensATest(patch.diff())).isEmpty();
+        assertThat(files.files()).noneMatch(TestGuard::isTestSource);
     }
 
     @Test

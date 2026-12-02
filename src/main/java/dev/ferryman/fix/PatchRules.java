@@ -9,14 +9,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Checks on a model's diff before it touches the worktree. The diff is untrusted input: it may only modify the
- * files the agent was told it may edit, and it may not weaken a test.
+ * Checks on a model's diff before it touches the worktree. The diff is untrusted input: it may only modify
+ * existing text files inside the project.
  */
 final class PatchRules {
 
     private static final Pattern DIFF_GIT = Pattern.compile("^diff --git (\\S+) (\\S+)$");
-    private static final Pattern TEST_STRENGTH = Pattern.compile("(?i)(assert|expect|verify\\(|@Test\\b|@ParameterizedTest)");
-    private static final Pattern TEST_DISABLED = Pattern.compile("@(Disabled|Ignore)\\b");
     private static final List<String> FORBIDDEN_HEADERS = List.of(
             "new file mode", "deleted file mode", "old mode", "new mode", "rename from", "rename to",
             "copy from", "copy to", "similarity index", "GIT binary patch", "Binary files");
@@ -75,34 +73,6 @@ final class PatchRules {
             return Result.rejected("patch changes no files");
         }
         return new Result(List.copyOf(files), Optional.empty());
-    }
-
-    /**
-     * In test files only imports, type names and annotations may change: a removed or changed line that asserts,
-     * expects, verifies or declares a test, or an added {@code @Disabled}/{@code @Ignore}, is refused.
-     */
-    static Optional<String> weakensATest(String diff) {
-        String file = null;
-        for (String line : diff.split("\n")) {
-            if (line.startsWith("+++ ")) {
-                file = strip(line.substring(4).strip(), "b/");
-                continue;
-            }
-            if (file == null || !file.contains("src/test/") || line.startsWith("--- ")) {
-                continue;
-            }
-            String code = line.length() > 1 ? line.substring(1).strip() : "";
-            if (code.startsWith("import ")) {
-                continue;
-            }
-            if (line.startsWith("-") && TEST_STRENGTH.matcher(code).find()) {
-                return Optional.of(file + ": removes or changes a test line: " + code);
-            }
-            if (line.startsWith("+") && TEST_DISABLED.matcher(code).find()) {
-                return Optional.of(file + ": disables a test: " + code);
-            }
-        }
-        return Optional.empty();
     }
 
     /** The files a diff changes, or why it is refused. */

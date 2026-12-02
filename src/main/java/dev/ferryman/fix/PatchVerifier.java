@@ -7,6 +7,11 @@ import dev.ferryman.errors.MavenErrorParser;
 import dev.ferryman.rewrite.OpenRewriteStage;
 import dev.ferryman.runstore.Attempt.Outcome;
 import dev.ferryman.sandbox.SandboxRunner;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -19,9 +24,10 @@ import java.util.stream.Collectors;
  * Decides whether a model's patch stays.
  *
  * <ol>
- *   <li>Only the allowed files, no new, deleted, renamed or binary files, no paths outside the project.</li>
- *   <li>In test files no assertion, expectation or {@code @Test} line removed or changed, no test disabled.</li>
+ *   <li>Only files that were offered and that the {@link EditPolicy} allows; no new, deleted, renamed or binary
+ *       files, no paths outside the project.</li>
  *   <li>{@code git apply --check}, then apply.</li>
+ *   <li>Every changed test source must pass {@link TestGuard}.</li>
  *   <li>Rebuild in the sandbox. Keep (commit) only if at least one error went away and no new error appeared.
  *       An error only counts as new if the earlier build already reached its phase: once compile errors are
  *       fixed, test failures can show up for the first time without the patch having caused them.</li>
@@ -33,6 +39,7 @@ public final class PatchVerifier {
 
     private final SandboxRunner sandbox;
     private final MavenErrorParser parser;
+    private final TestGuard testGuard = new TestGuard();
 
     public PatchVerifier(SandboxRunner sandbox, MavenErrorParser parser) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
@@ -89,11 +96,6 @@ public final class PatchVerifier {
             return Verification.rejected(Outcome.REJECTED_SCOPE,
                     "patch edits files it was not offered: " + String.join(", ", outside));
         }
-        Optional<String> weakened = PatchRules.weakensATest(patch);
-        if (weakened.isPresent()) {
-            return Verification.rejected(Outcome.REJECTED_TEST_GUARD, weakened.get());
-        }
-
         Optional<String> applyProblem = target.repository().apply(patch, target.projectDir(), true);
         if (applyProblem.isPresent()) {
             return Verification.rejected(Outcome.APPLY_FAILED, applyProblem.get());
@@ -101,6 +103,12 @@ public final class PatchVerifier {
         target.repository().apply(patch, target.projectDir(), false).ifPresent(problem -> {
             throw new IllegalStateException("git apply failed after --check passed: " + problem);
         });
+
+        Optional<Verification> guarded = guard(target, files.files(), scope);
+        if (guarded.isPresent()) {
+            target.repository().resetHard();
+            return guarded.get();
+        }
 
         BuildOutcome after = build(target, timeout);
         Verification verdict = judge(before, after);
@@ -112,6 +120,31 @@ public final class PatchVerifier {
                 commitMessage, OpenRewriteStage.AUTHOR_NAME, OpenRewriteStage.AUTHOR_EMAIL,
                 OpenRewriteStage.COMMIT_EXCLUSIONS);
         return new Verification(Outcome.KEPT, verdict.detail(), Optional.of(after), commit);
+    }
+
+    /** Checks the applied change of each test source against its committed version. */
+    private Optional<Verification> guard(FixTarget target, List<String> files, Scope scope) {
+        for (String file : files) {
+            String inRepo = target.projectDir().isEmpty() ? file : target.projectDir() + "/" + file;
+            if (TestGuard.isTestSource(file)) {
+                Optional<String> before = target.repository().show("HEAD", inRepo);
+                if (before.isPresent()) {
+                    Optional<String> weakened = testGuard.check(file, before.get(), read(target.project().resolve(file)));
+                    if (weakened.isPresent()) {
+                        return Optional.of(Verification.rejected(Outcome.REJECTED_TEST_GUARD, weakened.get()));
+                    }
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static String read(Path file) {
+        try {
+            return Files.readString(file, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Compares two builds by error identity. */
