@@ -47,6 +47,15 @@ class ClassifierTest {
     }
 
     @Test
+    void readsTheRecordedJackson3Answer() {
+        Classification answer = classifier.parse(RecordedReplies.reply(RecordedReplies.JACKSON3_CLASSIFY));
+
+        assertThat(answer).isEqualTo(new Classification("JACKSON_3", 0.97,
+                "Missing org.springframework.boot.autoconfigure.jackson package for "
+                        + "Jackson2ObjectMapperBuilderCustomizer; explicitly listed JACKSON_3 signal."));
+    }
+
+    @Test
     void toleratesTextAroundTheJson() {
         Classification answer = classifier.parse(reply(
                 "```json\n{\"class\": \"ENVIRONMENT\", \"confidence\": 0.7, \"reason\": \"failed on baseline\"}\n```",

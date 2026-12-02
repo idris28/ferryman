@@ -1,0 +1,1 @@
+{"class": "JACKSON_3", "confidence": 0.97, "reason": "Missing org.springframework.boot.autoconfigure.jackson package for Jackson2ObjectMapperBuilderCustomizer; explicitly listed JACKSON_3 signal."}

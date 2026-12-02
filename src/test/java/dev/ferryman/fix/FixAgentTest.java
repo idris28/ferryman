@@ -83,6 +83,35 @@ class FixAgentTest {
     }
 
     @Test
+    void readsTheRecordedJackson3Patch() {
+        Proposal proposal = agent.parse(RecordedReplies.reply(RecordedReplies.JACKSON3_FIX));
+
+        assertThat(proposal).isInstanceOfSatisfying(Proposal.Patch.class, patch -> {
+            assertThat(patch.diff())
+                    .startsWith("diff --git a/src/main/java/demo/JacksonConfig.java b/src/main/java/demo/JacksonConfig.java\n")
+                    .contains("-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;\n"
+                            + "+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;\n")
+                    .contains("+        return builder -> builder.changeDefaultPropertyInclusion(inclusion -> inclusion\n")
+                    .endsWith("     @Bean\n")
+                    .doesNotContain("```")
+                    .doesNotContain("WHY:");
+            assertThat(patch.why()).isEqualTo("Boot 4 replaces Jackson2ObjectMapperBuilderCustomizer with "
+                    + "JsonMapperBuilderCustomizer (org.springframework.boot.jackson.autoconfigure); NON_NULL inclusion "
+                    + "is kept via changeDefaultPropertyInclusion.");
+        });
+    }
+
+    @Test
+    void theRecordedPatchStaysWithinItsFileAndLeavesTestsAlone() {
+        Proposal.Patch patch = (Proposal.Patch) agent.parse(RecordedReplies.reply(RecordedReplies.JACKSON3_FIX));
+
+        PatchRules.Result files = PatchRules.files(PatchRules.normalize(patch.diff()));
+        assertThat(files.rejection()).isEmpty();
+        assertThat(files.files()).containsExactly("src/main/java/demo/JacksonConfig.java");
+        assertThat(PatchRules.weakensATest(patch.diff())).isEmpty();
+    }
+
+    @Test
     void acceptsAPlainCodeBlockAndAMissingWhy() {
         Proposal proposal = agent.parse(reply("```\n" + DIFF + "```"));
 
