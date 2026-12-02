@@ -70,4 +70,24 @@ class OpenRewriteStageDockerTest {
         assertThat(git(project, "status", "--porcelain")).isEmpty();
         assertThat(PomParent.read(project.resolve("pom.xml"))).map(PomParent::version).contains("3.5.6");
     }
+
+    @Test
+    void formatsWhatTheRecipeRewroteInStage1b() throws IOException {
+        // Like petclinic: the recipe renames @SpringBootTest properties, moves TestRestTemplate and adds an
+        // annotation, and its rewritten annotation no longer matches spring-javaformat.
+        Path project = TestRepos.fromFixture(
+                Path.of("src/test/projects/formatting-recipe"), tempDir.resolve("fmt")).toRealPath();
+
+        OpenRewriteStage stage = new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults()));
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
+
+        assertThat(result.succeeded()).as(String.join("\n", result.log())).isTrue();
+        Path worktree = result.worktree();
+        assertThat(git(worktree, "log", "--format=%s", "-2"))
+                .isEqualTo("Stage 1b: project formatter\nStage 1: OpenRewrite recipe\n");
+        assertThat(git(worktree, "show", "--name-only", "--format=", "HEAD").strip())
+                .isEqualTo("src/test/java/demo/GreeterIntegrationTests.java");
+        assertThat(Files.readString(worktree.resolve("src/test/java/demo/GreeterIntegrationTests.java")))
+                .contains("properties = { \"spring.web.error.include-message=ALWAYS\"");
+    }
 }

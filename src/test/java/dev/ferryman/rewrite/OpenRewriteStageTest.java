@@ -41,6 +41,11 @@ class OpenRewriteStageTest {
      * versions plugin did when the output in src/test/resources/stage1-output was recorded.
      */
     private FakeDocker docker(String onRecipe) throws IOException {
+        return docker(onRecipe, "echo 'no formatter expected'; exit 99");
+    }
+
+    /** @param onFormat shell for the project formatter's apply goal */
+    private FakeDocker docker(String onRecipe, String onFormat) throws IOException {
         String run = """
                 src=""
                 for a in "$@"; do
@@ -49,6 +54,7 @@ class OpenRewriteStageTest {
                   esac
                 done
                 case "$*" in
+                  *spring-javaformat-maven-plugin:apply*) %s ;;
                   *rewrite-maven-plugin*) %s ;;
                   *display-parent-updates*)
                     if grep -q '<version>4.2.0</version>' "$src/pom.xml"; then cat '%s/display-parent-updates-latest.txt';
@@ -57,7 +63,7 @@ class OpenRewriteStageTest {
                     sed -i.bak 's#<version>4.0.10</version>#<version>4.2.0</version>#' "$src/pom.xml" && rm "$src/pom.xml.bak"
                     cat '%s/update-parent.txt' ;;
                 esac
-                """.formatted(onRecipe, recorded, recorded, recorded);
+                """.formatted(onFormat, onRecipe, recorded, recorded, recorded);
         return FakeDocker.withRun(Files.createDirectories(tempDir.resolve("docker")), run);
     }
 
@@ -237,7 +243,7 @@ class OpenRewriteStageTest {
         assertThat(result.succeeded()).isTrue();
         assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("left the parent at 3.5.6"));
         assertThat(result.commit()).isEmpty();
-        assertThat(result.log()).last().asString().contains("Nothing to commit");
+        assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("Nothing to commit"));
         assertThat(docker.calls()).noneMatch(call -> call.contains("versions-maven-plugin"));
     }
 
@@ -251,5 +257,72 @@ class OpenRewriteStageTest {
 
         assertThat(result.log()).anySatisfy(line -> assertThat(line).contains("Parent bump skipped"));
         assertThat(docker.calls()).noneMatch(call -> call.contains("display-parent-updates"));
+    }
+
+    // --- Stage 1b: project formatter
+
+    private Path formattingProject() throws IOException {
+        return TestRepos.fromFixture(Path.of("src/test/projects/formatting"), tempDir.resolve("fmt")).toRealPath();
+    }
+
+    private String formatterOutput() {
+        return "cat '" + recorded.resolveSibling("maven-output").resolve("formatting-apply.txt") + "'";
+    }
+
+    @Test
+    void runsTheProjectFormatterAfterTheRecipeAndCommitsItSeparately() throws IOException {
+        Path project = formattingProject();
+        FakeDocker docker = docker(recipeBumpsParentTo4010(),
+                "printf '\\n' >> \"$src/src/main/java/demo/Greeter.java\"; " + formatterOutput());
+        OpenRewriteStage stage = stage(docker);
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isTrue();
+        Path worktree = result.worktree();
+        assertThat(git(worktree, "log", "--format=%s", "-2"))
+                .isEqualTo("Stage 1b: project formatter\nStage 1: OpenRewrite recipe\n");
+        assertThat(git(worktree, "show", "--name-only", "--format=", "HEAD").strip())
+                .isEqualTo("src/main/java/demo/Greeter.java");
+        assertThat(result.log()).last().asString()
+                .startsWith("Committed ").contains("\"Stage 1b: project formatter\" (1 file changed, +1 -0)");
+        assertThat(docker.calls()).anySatisfy(call -> assertThat(call)
+                .endsWith(" mvn -B -ntp io.spring.javaformat:spring-javaformat-maven-plugin:apply")
+                .contains(",readonly"));
+        // The stage 1 diff is still the recipe's own.
+        assertThat(result.diff().files()).extracting(DiffStats.FileChange::path).containsExactly("pom.xml");
+    }
+
+    @Test
+    void aFormatterThatChangesNothingCommitsNothing() throws IOException {
+        OpenRewriteStage stage = stage(docker(recipeBumpsParentTo4010(), formatterOutput()));
+
+        RecipeStageResult result = stage.run(stage.prepare(formattingProject()), Duration.ofMinutes(1));
+
+        assertThat(result.log()).last().asString().isEqualTo("Stage 1b: the project formatter changed nothing");
+        assertThat(git(result.worktree(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
+    }
+
+    @Test
+    void aFailingFormatterIsLoggedAndUndone() throws IOException {
+        OpenRewriteStage stage = stage(docker(recipeBumpsParentTo4010(),
+                "printf 'half-formatted\\n' >> \"$src/src/main/java/demo/Greeter.java\"; exit 1"));
+
+        RecipeStageResult result = stage.run(stage.prepare(formattingProject()), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isTrue();
+        assertThat(result.log()).last().asString()
+                .contains("spring-javaformat-maven-plugin:apply failed with exit code 1; continuing without it");
+        assertThat(git(result.worktree(), "status", "--porcelain")).isEmpty();
+        assertThat(git(result.worktree(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
+    }
+
+    @Test
+    void skipsStage1bWithoutAFormatter() throws IOException {
+        OpenRewriteStage stage = stage(docker(recipeBumpsParentTo4010()));
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.log()).last().asString().contains("Stage 1b skipped");
     }
 }
