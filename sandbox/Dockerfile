@@ -6,7 +6,8 @@ FROM maven:3.9.12-eclipse-temurin-21
 
 # Shared Maven cache. Ferryman mounts a named volume here; on first use Docker copies
 # this folder (and its ownership) into the empty volume, so the non-root user can write to it.
-ENV MAVEN_ARGS="-Dmaven.repo.local=/m2/repository"
+# File locks let parallel builds (ferryman bench --parallel) share the cache without corrupting it.
+ENV MAVEN_ARGS="-Dmaven.repo.local=/m2/repository -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav"
 
 RUN useradd --create-home --shell /bin/bash ferryman \
     && mkdir -p /m2/repository /work \
