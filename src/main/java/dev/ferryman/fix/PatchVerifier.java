@@ -3,8 +3,10 @@ package dev.ferryman.fix;
 import dev.ferryman.errors.BuildError;
 import dev.ferryman.errors.ErrorIdentity;
 import dev.ferryman.errors.MavenErrorParser;
+import dev.ferryman.format.ProjectFormatter;
 import dev.ferryman.rewrite.OpenRewriteStage;
 import dev.ferryman.runstore.Attempt.Outcome;
+import dev.ferryman.sandbox.SandboxResult;
 import dev.ferryman.sandbox.SandboxRunner;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -38,12 +40,23 @@ public final class PatchVerifier {
 
     private final SandboxRunner sandbox;
     private final MavenErrorParser parser;
+    private final Optional<ProjectFormatter> formatter;
     private final TestGuard testGuard = new TestGuard();
     private final PomGuard pomGuard = new PomGuard();
 
     public PatchVerifier(SandboxRunner sandbox, MavenErrorParser parser) {
+        this(sandbox, parser, Optional.empty());
+    }
+
+    /** @param formatter the project's formatter, run on every patch that passes the guards, before the rebuild */
+    public PatchVerifier(SandboxRunner sandbox, MavenErrorParser parser, Optional<ProjectFormatter> formatter) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
         this.parser = Objects.requireNonNull(parser, "parser");
+        this.formatter = Objects.requireNonNull(formatter, "formatter");
+    }
+
+    public Optional<ProjectFormatter> formatter() {
+        return formatter;
     }
 
     /**
@@ -121,6 +134,37 @@ public final class PatchVerifier {
             return guarded.get();
         }
 
+        // Formatting is part of the patch: kept and committed with it, or undone with it.
+        String formatted = formatter.map(f -> format(f, target, timeout)).orElse("");
+        Verification verdict = rebuild(target, before, commitMessage, timeout);
+        return formatted.isEmpty() ? verdict : verdict.withDetail(verdict.detail() + "; " + formatted);
+    }
+
+    /**
+     * For a formatting error (the project's formatter check failed): run the formatter, no AI, then rebuild and
+     * keep the result if it made things better.
+     */
+    public Verification formatOnly(FixTarget target, BuildOutcome before, String commitMessage, Duration timeout) {
+        if (formatter.isEmpty()) {
+            return Verification.rejected(Outcome.NOT_IMPROVED, "the project has no formatter Ferryman can run");
+        }
+        String formatted = format(formatter.get(), target, timeout);
+        if (target.repository().uncommittedChanges().isEmpty()) {
+            return Verification.rejected(Outcome.NOT_IMPROVED, "the formatter changed nothing"
+                    + (formatted.isEmpty() ? "" : "; " + formatted));
+        }
+        return rebuild(target, before, commitMessage, timeout);
+    }
+
+    /** Runs the formatter's apply goal; returns a note when it failed (the rebuild will show what's wrong). */
+    private String format(ProjectFormatter projectFormatter, FixTarget target, Duration timeout) {
+        SandboxResult run = sandbox.run(target.project(), target.readOnlyMounts(), projectFormatter.applyCommand(),
+                timeout);
+        return run.succeeded() ? "" : "formatter failed (exit " + run.exitCode() + ")";
+    }
+
+    /** Rebuilds, then commits the working tree if it is better than {@code before}, otherwise undoes it. */
+    private Verification rebuild(FixTarget target, BuildOutcome before, String commitMessage, Duration timeout) {
         BuildOutcome after = build(target, timeout);
         Verification verdict = judge(before, after);
         if (!verdict.kept()) {
