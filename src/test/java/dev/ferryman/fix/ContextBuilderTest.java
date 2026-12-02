@@ -133,6 +133,27 @@ class ContextBuilderTest {
     }
 
     @Test
+    void sourceExcerptMarksTheErrorLine() throws IOException {
+        String excerpt = builder.sourceExcerpt(errors("jackson3-after-recipe.txt").get(1));
+
+        assertThat(excerpt.lines().toList())
+                .first().isEqualTo("src/main/java/demo/JacksonConfig.java");
+        assertThat(excerpt)
+                .contains("\n   12 |  */\n   13 | @Configuration\n")
+                .contains("\n>  17 |     Jackson2ObjectMapperBuilderCustomizer skipNullFields() {\n")
+                .endsWith("\n   22 |     SimpleModule moneyModule() {")
+                .doesNotContain("  11 |")
+                .doesNotContain("  23 |");
+    }
+
+    @Test
+    void sourceExcerptWithoutFile() {
+        BuildError other = new BuildError(BuildError.Kind.OTHER, null, null, null, null, "boom", "x");
+
+        assertThat(builder.sourceExcerpt(other)).isEqualTo("(no source file for this error)");
+    }
+
+    @Test
     void findsSourceRootsOfModules() throws IOException {
         Files.createDirectories(project.resolve("core/src/main/java/demo"));
         Files.createDirectories(project.resolve("target/generated/src/main/java"));

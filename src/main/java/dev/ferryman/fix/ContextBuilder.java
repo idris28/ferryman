@@ -38,6 +38,7 @@ public final class ContextBuilder {
     static final String POM = "pom.xml";
 
     private static final int SOURCE_ROOT_SEARCH_DEPTH = 6;
+    static final int EXCERPT_RADIUS = 5;
 
     private final Path project;
     private final RunStore runStore;
@@ -65,6 +66,24 @@ public final class ContextBuilder {
 
         String errorKey = ErrorIdentity.of(error);
         return new FixContext(error, errorKey, failureClass, editable, related, runStore.failedFixesFor(errorKey));
+    }
+
+    /** Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side. */
+    public String sourceExcerpt(BuildError error) {
+        Optional<String> file = failingFile(error, sourceRoots());
+        if (file.isEmpty()) {
+            return "(no source file for this error)";
+        }
+        List<String> lines = read(file.get()).lines().toList();
+        int center = error.line() == null ? 1 : Math.min(Math.max(error.line(), 1), Math.max(lines.size(), 1));
+        int from = Math.max(1, center - EXCERPT_RADIUS);
+        int to = Math.min(lines.size(), center + EXCERPT_RADIUS);
+        StringBuilder text = new StringBuilder(file.get()).append('\n');
+        for (int line = from; line <= to; line++) {
+            text.append(String.format("%s%4d | %s%n", line == center && error.line() != null ? ">" : " ",
+                    line, lines.get(line - 1)));
+        }
+        return text.toString().stripTrailing();
     }
 
     /**
