@@ -1,0 +1,130 @@
+package dev.ferryman.bench;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+class AppListTest {
+
+    private static final String SHA = "0123456789abcdef0123456789abcdef01234567";
+    private static final String SHA2 = "89abcdef0123456789abcdef0123456789abcdef";
+
+    @TempDir
+    Path tempDir;
+
+    private Path write(String yaml) throws IOException {
+        return Files.writeString(tempDir.resolve("apps.yaml"), yaml);
+    }
+
+    private static String app(String id, String extra) {
+        return """
+                  - id: %s
+                    repo: https://github.com/example/%s
+                    commit: %s
+                    size: small
+                    features: [web, jackson]
+                    heldout: false
+                %s""".formatted(id, id, SHA, extra);
+    }
+
+    @Test
+    void readsEveryField() throws IOException {
+        Path file = write("""
+                apps:
+                  - id: shop-api
+                    repo: https://github.com/example/shop.git
+                    commit: %s
+                    module: services/api
+                    size: Medium
+                    features: [jackson, security, jpa]
+                    upstream_boot4_commit: %s
+                    heldout: true
+                    notes: "Has a custom ObjectMapper"
+                """.formatted(SHA, SHA2));
+
+        BenchApp app = AppList.read(file).apps().get(0);
+
+        assertThat(app).isEqualTo(new BenchApp("shop-api", "https://github.com/example/shop.git", SHA, "services/api",
+                BenchApp.Size.MEDIUM, List.of("jackson", "security", "jpa"), SHA2, true, "Has a custom ObjectMapper"));
+        assertThat(app.upstream()).contains(SHA2);
+    }
+
+    @Test
+    void optionalFieldsHaveDefaults() throws IOException {
+        BenchApp app = AppList.read(write("apps:\n" + app("a", ""))).apps().get(0);
+
+        assertThat(app.module()).isEmpty();
+        assertThat(app.upstream()).isEmpty();
+        assertThat(app.notes()).isEmpty();
+    }
+
+    /** Each row: the app's fields separated by ";" (indented by the test), then the expected message. */
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {
+        "id: Bad_Id; repo: https://github.com/e/x; commit: SHA; size: small | id must be a lowercase slug",
+        "id: x; repo: https://gitlab.com/e/x; commit: SHA; size: small | repo must be https://github.com",
+        "id: x; repo: file:///tmp/x; commit: SHA; size: small | repo must be https://github.com",
+        "id: x; repo: https://github.com/e/x; commit: abc123; size: small | commit must be a full 40-hex SHA",
+        "id: x; repo: https://github.com/e/x; commit: SHA; upstream_boot4_commit: SHA; size: small | must differ from commit",
+        "id: x; repo: https://github.com/e/x; commit: SHA; size: small; module: ../other | module must be a path inside",
+        "id: x; repo: https://github.com/e/x; commit: SHA | size must be small, medium or large",
+        "id: x; repo: https://github.com/e/x; commit: SHA; size: small; features: [Web App] | feature 'Web App'"
+    })
+    void namesTheAppAndTheWrongField(String fields, String message) throws IOException {
+        String[] lines = fields.replace("SHA", SHA).split(";\\s*");
+        StringBuilder yaml = new StringBuilder("apps:\n  - ").append(lines[0]).append("\n");
+        for (int i = 1; i < lines.length; i++) {
+            yaml.append("    ").append(lines[i]).append("\n");
+        }
+        Path file = write(yaml.toString());
+
+        assertThatThrownBy(() -> AppList.read(file))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith("apps.yaml, app 1")
+                .hasMessageContaining(message);
+    }
+
+    @Test
+    void rejectsDuplicateIdsUnknownKeysAndBadSizes() throws IOException {
+        assertThatThrownBy(() -> AppList.read(write("apps:\n" + app("a", "") + app("a", ""))))
+                .hasMessage("apps.yaml, app 2 (a): id is used twice");
+        assertThatThrownBy(() -> AppList.read(write("apps:\n" + app("a", "    heldOut: true\n"))))
+                .hasMessageContaining("heldOut");
+        assertThatThrownBy(() -> AppList.read(write("apps:\n" + app("a", "").replace("small", "huge"))))
+                .hasMessageContaining("huge");
+    }
+
+    @Test
+    void acceptsLocalRepositoriesOnlyWhenAsked() throws IOException {
+        Path file = write("apps:\n" + app("a", "").replace("https://github.com/example/a", "file:///tmp/fixture"));
+
+        assertThat(AppList.read(file, true).apps()).hasSize(1);
+        assertThatThrownBy(() -> AppList.read(file, false)).hasMessageContaining("repo must be");
+    }
+
+    @Test
+    void anEmptyFileHasNoApps() throws IOException {
+        assertThat(AppList.read(write("apps: []\n")).apps()).isEmpty();
+        assertThat(AppList.read(write("")).apps()).isEmpty();
+    }
+
+    @Test
+    void selectsOnlyTheNamedAppsAndCanSkipHeldoutOnes() throws IOException {
+        AppList list = AppList.read(write("apps:\n" + app("a", "") + app("b", "").replace("heldout: false", "heldout: true")
+                + app("c", "")));
+
+        assertThat(list.select(List.of(), false)).extracting(BenchApp::id).containsExactly("a", "b", "c");
+        assertThat(list.select(List.of(), true)).extracting(BenchApp::id).containsExactly("a", "c");
+        assertThat(list.select(List.of("c", "b"), false)).extracting(BenchApp::id).containsExactly("b", "c");
+        assertThat(list.select(List.of("b"), true)).isEmpty();
+        assertThatThrownBy(() -> list.select(List.of("zzz"), false)).hasMessage("No app 'zzz' in the app list");
+    }
+}
