@@ -1,0 +1,26 @@
+# UpgradeBench apps. `ferryman bench` upgrades each app at its pinned commit, in a fresh clone,
+# never pushing anything. Candidates are in bench/candidates.md; entries are added once picked.
+#
+# Fields:
+#   id                     lowercase slug; also the results folder name
+#   repo                   https://github.com/<owner>/<repo>
+#   commit                 full 40-hex SHA with spring-boot-starter-parent 3.5.x; when the app has an
+#                          upstream Boot 4 upgrade, the parent of that upgrade commit
+#   module                 the Maven project inside the repository; leave out for the root
+#   size                   small (<3k lines of Java) | medium (3k-20k) | large (>20k)
+#   features               e.g. [jackson, security, jpa, web, webflux, messaging, actuator, validation]
+#   upstream_boot4_commit  the maintainers' own Boot 4 upgrade, if there is one
+#   heldout                true: never used while tuning prompts or guidance; reported separately
+#   notes                  why the app is in the bench, what to watch for
+#
+# Example:
+#   - id: example-api
+#     repo: https://github.com/example/example-api
+#     commit: 0123456789abcdef0123456789abcdef01234567
+#     size: small
+#     features: [web, jackson, security]
+#     upstream_boot4_commit: 89abcdef0123456789abcdef0123456789abcdef
+#     heldout: false
+#     notes: "Custom ObjectMapper and a SecurityFilterChain"
+
+apps: []

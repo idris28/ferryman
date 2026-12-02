@@ -111,6 +111,11 @@ class AppListTest {
     }
 
     @Test
+    void theCommittedAppListReads() {
+        assertThat(AppList.read(Path.of("bench/apps.yaml")).apps()).allSatisfy(app -> assertThat(app.id()).isNotBlank());
+    }
+
+    @Test
     void anEmptyFileHasNoApps() throws IOException {
         assertThat(AppList.read(write("apps: []\n")).apps()).isEmpty();
         assertThat(AppList.read(write("")).apps()).isEmpty();
