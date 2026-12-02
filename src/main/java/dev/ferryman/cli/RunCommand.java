@@ -11,6 +11,8 @@ import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.llm.ModelException;
+import dev.ferryman.report.RunFacts;
+import dev.ferryman.report.SecurityFiles;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import dev.ferryman.rewrite.RecipeStage;
@@ -19,12 +21,14 @@ import dev.ferryman.rewrite.RecipeStageResult;
 import dev.ferryman.rewrite.StageRefusedException;
 import dev.ferryman.sandbox.SandboxException;
 import java.io.PrintWriter;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
+import java.util.function.Supplier;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
@@ -195,6 +199,8 @@ public final class RunCommand implements Callable<Integer> {
                 out.flush();
             });
             printFixResult(out, result);
+            RecipeStagePlan stagePlan = plan;
+            saveFacts(out, () -> facts(stagePlan, baseline, stage, result), result.runDir());
             out.flush();
             return result.outcome() == FixLoopResult.Outcome.GREEN ? EXIT_GREEN : EXIT_ERRORS_LEFT;
         } catch (ModelException e) {
@@ -209,6 +215,35 @@ public final class RunCommand implements Callable<Integer> {
             err.println("Git error: " + e.getMessage());
             err.flush();
             return EXIT_STAGE_FAILED;
+        }
+    }
+
+    /** Everything the report needs that isn't in attempts.jsonl. */
+    static RunFacts facts(RecipeStagePlan plan, BaselineResult baseline, RecipeStageResult stage, FixLoopResult result) {
+        return new RunFacts(
+                result.runDir().getFileName().toString(),
+                plan.projectPath().toString().replace('\\', '/'),
+                stage.branch(),
+                stage.fromVersion().orElse(null),
+                stage.toVersion().orElse(null),
+                baseline.tests().orElse(null),
+                result.tests().orElse(null),
+                stage.diff().files(),
+                stage.formatterDiff().files(),
+                SecurityFiles.in(stage.worktree()),
+                result.outcome().name(),
+                result.stopReason(),
+                result.blocked(),
+                result.reported(),
+                result.remaining().size());
+    }
+
+    private static void saveFacts(PrintWriter out, Supplier<RunFacts> facts, Path runDir) {
+        // A report problem must not turn a finished upgrade into a failed run.
+        try {
+            facts.get().write(runDir);
+        } catch (UncheckedIOException e) {
+            out.println("  Could not save the run facts: " + e.getMessage());
         }
     }
 
