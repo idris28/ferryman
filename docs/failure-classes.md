@@ -17,7 +17,7 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 | `FORMATTING` | Project formatter, no AI | No | Yes (formatter only) | seen (petclinic error 1) |
 | `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves) |
 | `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | seen (jackson3 fixture) |
-| `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | expected |
+| `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | seen (security7 fixture) |
 | `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | expected |
 | `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected |
 | `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | expected (`dependency-*.txt` samples) |
@@ -171,22 +171,47 @@ Jackson 3 announcement; check it against the Boot 4.2 API docs. Fixture:
 
 ## SPRING_SECURITY_7
 
-Spring Boot 4 uses Spring Security 7, which removes APIs deprecated in 6.x.
+Spring Boot 4 uses Spring Security 7, which removes APIs deprecated in 6.x. The recipe
+(rewrite-spring 6.37.1, "Migrate to Spring Security 7.0") already turns the non-lambda DSL
+and `.and()` chains into the lambda DSL, and renames `AuthorizationManager.check(...)` to
+`authorize(...)`. It leaves `AntPathRequestMatcher`, the `DaoAuthenticationProvider`
+constructor, and the `authorize` parameter type alone, so the build is red after the recipe.
 
 **Signals**
-- `cannot find symbol: method and()` on an `HttpSecurity` chain
-- `cannot find symbol: method authorizeRequests` or `antMatchers` / `mvcMatchers`
-- `WebSecurityConfigurerAdapter` not found (if the app skipped the 6.x migration)
+- `cannot find symbol: class AntPathRequestMatcher` (also `variable AntPathRequestMatcher`
+  for `AntPathRequestMatcher.antMatcher(...)`), location `org.springframework.security.web.util.matcher`
+- `constructor DaoAuthenticationProvider ... cannot be applied to given types`
+  (`required: ...UserDetailsService`, `found: no arguments`)
+- `cannot find symbol: method setUserDetailsService(...)` on a `DaoAuthenticationProvider`
+- `... is not abstract and does not override abstract method authorize(java.util.function.Supplier<? extends ...Authentication>, ...)`
+  together with `method does not override or implement a method from a supertype`
+- Not yet seen, because the recipe fixes them: `cannot find symbol: method and()`,
+  `authorizeRequests`, `antMatchers` / `mvcMatchers`, `WebSecurityConfigurerAdapter`
 
 **Guidance for the fix agent**
-- Use the lambda DSL: `http.authorizeHttpRequests(auth -> auth.requestMatchers(...).permitAll())`.
-- Replace `.and()` chains with separate lambda calls on `http`.
-- Replace `WebSecurityConfigurerAdapter` with a `SecurityFilterChain` `@Bean`.
+- `new AntPathRequestMatcher("/x")` and `AntPathRequestMatcher.antMatcher("/x")` →
+  `PathPatternRequestMatcher.withDefaults().matcher("/x")`
+  (`org.springframework.security.web.servlet.util.matcher`). Keep every pattern; a
+  `"/admin"` plus `"/admin/**"` pair stays a pair.
+- `new DaoAuthenticationProvider()` + `setUserDetailsService(users)` →
+  `new DaoAuthenticationProvider(users)`; keep `setPasswordEncoder(...)`.
+- A custom `AuthorizationManager<T>` must implement
+  `authorize(Supplier<? extends Authentication>, T)`. Change the parameter type only;
+  the decision logic stays the same.
+- If the recipe didn't run on a class: use the lambda DSL
+  (`http.authorizeHttpRequests(auth -> auth.requestMatchers(...).permitAll())`), replace
+  `.and()` chains with separate lambda calls on `http`, and replace
+  `WebSecurityConfigurerAdapter` with a `SecurityFilterChain` `@Bean`.
 - Keep the same rules in the same order. Security changes must not widen access; if
   unsure, reply `BLOCKED` and explain.
 
-**Evidence**: expected. The recipe includes "Migrate to Spring Security 7.0", so this
-class should only show up for code the recipe couldn't rewrite.
+**Evidence**: seen in the `security7` fixture (recipe 6.37.1, Boot 4.2.0). The recipe left
+9 compile errors: 5 for `AntPathRequestMatcher`, 2 for `DaoAuthenticationProvider`, 2 for
+`authorize`. The live fix loop (Claude Opus 5.5, `Security7LiveTest`) classified all three
+groups as this class and fixed each on the first attempt with the changes above: 6 model
+calls, US$0.13, build green. The 3 `SecurityRulesTest` assertions were unchanged, and a
+separate access check the model never saw passed: `/public` 200, `/account` 401, `/admin`
+403 for a USER. Fixture: `src/test/projects/security7`.
 
 ---
 
