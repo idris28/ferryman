@@ -65,6 +65,14 @@ public final class RunStore {
         return new RunStore(runId, dir, clock);
     }
 
+    /** An existing run folder, e.g. to read its attempts for the report. Its name is the run id. */
+    public static RunStore open(Path dir) {
+        if (!Files.isDirectory(dir)) {
+            throw new IllegalArgumentException("No run folder at " + dir);
+        }
+        return new RunStore(dir.getFileName().toString(), dir, Clock.systemUTC());
+    }
+
     public String runId() {
         return runId;
     }
