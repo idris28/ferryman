@@ -1,0 +1,14 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< dev.ferryman.fixtures:formatting >------------------
+[INFO] Building formatting 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-javaformat:0.0.47:apply (default-cli) @ formatting ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.300 s
+[INFO] Finished at: 2026-12-02T14:52:41Z
+[INFO] ------------------------------------------------------------------------
