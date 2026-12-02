@@ -1,0 +1,259 @@
+# Failure classes
+
+What can still be broken after the OpenRewrite Spring Boot 4 recipe has run, and how
+Ferryman handles each kind. The classifier, the fix prompt and the report all read
+this file, so keep the class names (`UPPER_SNAKE`) stable.
+
+**Evidence** says where we know a class from:
+- *seen*: hit in a real run (see `manual-run-01.md`, `upstream-petclinic-boot4.diff`)
+- *expected*: from migration guides; not yet seen in our own runs. Treat the guidance
+  as a starting point and correct it when a real run disagrees.
+
+## Summary
+
+| Class | Fixed by | pom.xml edits | Test-file edits | Evidence |
+| --- | --- | --- | --- | --- |
+| `ENVIRONMENT` | Nobody: report only | No | No | seen (petclinic errors 0 and 2) |
+| `FORMATTING` | Project formatter, no AI | No | Yes (formatter only) | seen (petclinic error 1) |
+| `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves) |
+| `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | expected |
+| `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | expected |
+| `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | expected |
+| `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected |
+| `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | expected (`dependency-*.txt` samples) |
+| `UNSUPPORTED_COMPONENT` | Human decision: `BLOCKED` | No | No | expected |
+| `UNKNOWN` | AI, then `BLOCKED` if it fails | No | No | — |
+
+Rules that apply to every class:
+- Never delete, disable (`@Disabled`) or weaken a test to make it pass.
+- Import changes and type renames in test files are allowed; changes to what a test
+  asserts are not.
+- Run the project formatter after every kept patch (see `FORMATTING`).
+
+---
+
+## ENVIRONMENT
+
+The build failed for a reason outside the code. Ferryman must never patch code for these.
+
+**Signals**
+- Recipe or build tries to download something and fails: `Failed to download`,
+  `Could not transfer artifact`, `Connection refused`, `UnknownHostException`
+- Ports and external services: `Address already in use`, `role "..." does not exist`,
+  `Connection to localhost:5432 refused`, `Could not find a valid Docker environment`
+- The same test also fails on the **baseline** run (pre-upgrade). This is the strongest signal.
+
+**Handling**
+- Mark the error `ENVIRONMENT` and report it; do not send it to the fix agent.
+- Recipe stage: exclude Gradle files for Maven-only projects
+  (`-Drewrite.exclusions=**/*.gradle,**/gradle/**,gradlew,gradlew.bat`).
+- Tests that need Docker Compose or Testcontainers run inside the sandbox, where no local
+  database can answer on the same port.
+
+**Seen**: petclinic error 0 (recipe tried to download `gradle-8.14.8-bin.zip`) and
+error 2 (local Postgres on 5432 answered instead of the Compose container).
+
+---
+
+## FORMATTING
+
+The recipe or a patch changed code layout (usually import order) and the project's
+formatter check fails. Maven stops here **before** compiling, so real compile errors
+stay hidden until this passes.
+
+**Signals**
+- `spring-javaformat ... validate ... Formatting violations found`
+- `spotless:check ... The following files had format violations`
+- Checkstyle import-order rules (`ImportOrder`, `CustomImportOrder`)
+
+**Handling (no AI)**
+- Detect the formatter from the pom: `spring-javaformat-maven-plugin` →
+  `mvn spring-javaformat:apply`; `spotless-maven-plugin` → `mvn spotless:apply`.
+- Run it after the recipe stage (commit as "Stage 1b: project formatter") and again
+  after every kept patch, before the rebuild.
+- Checkstyle has no auto-fix: send the error to the fix agent with the rule name.
+
+**Seen**: petclinic error 1, `CrashControllerIntegrationTests.java` after the recipe
+rewrote its imports.
+
+---
+
+## MODULE_RELOCATION
+
+Spring Boot 4 split the large `spring-boot-autoconfigure` jar into one module per
+technology. Many classes moved package, and some need a new starter on the classpath.
+Fixing the import alone is not enough when the class now lives in a module the project
+doesn't depend on yet.
+
+**Signals**
+- `package org.springframework.boot.<...> does not exist`
+- `cannot find symbol` where the symbol is a Spring Boot class
+- After the import is fixed: still `package ... does not exist` → the starter is missing
+
+**Handling**
+1. Look the old class up in the mapping table below (and `mappings/module-relocations.yaml`
+   once it exists). If found: rewrite the import and add the starter if listed. No AI.
+2. If not found: send to the fix agent with this guidance. Allow it to add one
+   `spring-boot-starter-*` dependency (no version: the parent manages it).
+3. Add every new mapping the AI finds to the table after a human checks it.
+
+**Mapping table**
+
+These come from the maintainers' petclinic upgrade, made on **4.0.0-M2**. Check each one
+against the 4.2 API docs; names changed between milestones and GA.
+
+| Old class (Boot 3) | New class (Boot 4) | Starter to add |
+| --- | --- | --- |
+| `org.springframework.boot.autoconfigure.cache.JCacheManagerCustomizer` | `org.springframework.boot.cache.autoconfigure.JCacheManagerCustomizer` | — |
+| `org.springframework.boot.web.client.RestTemplateBuilder` | `org.springframework.boot.restclient.RestTemplateBuilder` | `spring-boot-starter-restclient` |
+| `org.springframework.boot.test.web.server.LocalServerPort` | `org.springframework.boot.web.server.test.LocalServerPort` | — |
+| `org.springframework.boot.test.web.client.TestRestTemplate` | `org.springframework.boot.web.server.test.client.TestRestTemplate` | see `TEST_SUPPORT` |
+| `org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration` | `org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration` | — |
+| `org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration` | `org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration` | — |
+| `org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration` | `org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration` | — |
+
+**Seen**: all 7 in `upstream-petclinic-boot4.diff`. In our own run the recipe already
+fixed all of them, so expect this class mainly in code the recipe can't parse or in
+classes it has no rule for.
+
+---
+
+## JACKSON_3
+
+Spring Boot 4 uses Jackson 3. The default recipe takes the cautious route: it adds the
+`spring-boot-jackson2` compatibility module and leaves Jackson 2 code in place. The build
+may be green, but the app still depends on deprecated Jackson 2 support. Ferryman's goal
+is the full move, then removing the shim.
+
+**Signals**
+- After the shim is removed: `package com.fasterxml.jackson.databind does not exist`,
+  `package com.fasterxml.jackson.core does not exist`
+- `cannot find symbol: class Jackson2ObjectMapperBuilderCustomizer`
+- Context failures: `No qualifying bean of type 'com.fasterxml.jackson.databind.ObjectMapper'`
+- Tests that compare JSON output fail because a Jackson 3 default changed
+
+**Guidance for the fix agent**
+- Packages: `com.fasterxml.jackson.core` → `tools.jackson.core`,
+  `com.fasterxml.jackson.databind` → `tools.jackson.databind`.
+  **Annotations do not move**: keep `com.fasterxml.jackson.annotation.*`.
+- `Jackson2ObjectMapperBuilderCustomizer` → `JsonMapperBuilderCustomizer`
+  (builder methods differ; use `builder.enable(...)`, `builder.disable(...)`,
+  `builder.changeDefaultPropertyInclusion(...)`).
+- Prefer `JsonMapper` over `ObjectMapper` when injecting. Mappers are immutable: no
+  `configure(...)` or `registerModule(...)` on an existing mapper; use the builder or
+  `mapper.rebuild()`.
+- `JsonSerializer<T>` → `ValueSerializer<T>`, `JsonDeserializer<T>` → `ValueDeserializer<T>`,
+  `SerializerProvider` → `SerializationContext`, `DeserializationContext` keeps its name.
+- `JsonProcessingException` → `JacksonException`, which is unchecked. A `catch` for it can
+  stay; `throws IOException` on serializer methods should go.
+- `Module` beans → `JacksonModule` (for example `SimpleModule` from `tools.jackson.databind.module`).
+- `@JsonComponent` → `@JacksonComponent`.
+- If a test fails only because a default changed (for example property order), restore
+  the old behaviour in the mapper config. Never change what the test expects.
+- When no `com.fasterxml.jackson.core` or `.databind` imports remain, remove the
+  `spring-boot-jackson2` dependency and rebuild.
+
+**Evidence**: expected (Spring's Jackson 3 announcement; JHU port notes describe the
+recipe leaving the shim). Check exact Boot 4 class and package names against the API docs
+on the first real run. Fixture: `fixtures/jackson3`.
+
+---
+
+## SPRING_SECURITY_7
+
+Spring Boot 4 uses Spring Security 7, which removes APIs deprecated in 6.x.
+
+**Signals**
+- `cannot find symbol: method and()` on an `HttpSecurity` chain
+- `cannot find symbol: method authorizeRequests` or `antMatchers` / `mvcMatchers`
+- `WebSecurityConfigurerAdapter` not found (if the app skipped the 6.x migration)
+
+**Guidance for the fix agent**
+- Use the lambda DSL: `http.authorizeHttpRequests(auth -> auth.requestMatchers(...).permitAll())`.
+- Replace `.and()` chains with separate lambda calls on `http`.
+- Replace `WebSecurityConfigurerAdapter` with a `SecurityFilterChain` `@Bean`.
+- Keep the same rules in the same order. Security changes must not widen access; if
+  unsure, reply `BLOCKED` and explain.
+
+**Evidence**: expected. The recipe includes "Migrate to Spring Security 7.0", so this
+class should only show up for code the recipe couldn't rewrite.
+
+---
+
+## TEST_SUPPORT
+
+Test infrastructure moved or changed.
+
+**Signals**
+- `cannot find symbol: class MockBean` / `SpyBean`
+- `TestRestTemplate` or `WebTestClient` beans missing in `@SpringBootTest` tests
+- Testcontainers 2 package or artifact changes (`org.testcontainers.containers.*`)
+
+**Guidance**
+- `@MockBean` → `@MockitoBean`, `@SpyBean` → `@MockitoSpyBean`
+  (`org.springframework.test.context.bean.override.mockito`).
+- `TestRestTemplate` and similar test clients may need a test-scope starter and an
+  `@AutoConfigure...` annotation in Boot 4. Check the Boot 4 migration guide for the
+  exact names.
+- Imports and annotations only. Never change assertions.
+
+**Evidence**: expected. The recipe includes `@MockBean` replacement and
+"Migrate to testcontainers-java 2.x".
+
+---
+
+## PROPERTY_RENAMED
+
+Configuration keys in `application.properties` / `application.yml` were renamed or removed.
+
+**Signals**
+- Startup warnings, or tests failing because a setting no longer takes effect
+- Context failures naming a property
+
+**Handling**
+- Add `spring-boot-properties-migrator` (runtime scope) for one test run; it reports every
+  renamed or removed key at startup. Apply the renames, then remove the migrator.
+- Never change a property's value, only its key.
+
+**Evidence**: expected. The recipe includes "Migrate Spring Boot properties to 4.0".
+
+---
+
+## DEPENDENCY_VERSION
+
+A dependency is no longer managed by the Spring Boot 4 BOM, or a third-party library
+needs a Boot 4 compatible version.
+
+**Signals**
+- `'dependencies.dependency.version' for ... is missing`
+- `Could not find artifact ...` for a version that no longer exists
+- `NoSuchMethodError` / `ClassNotFoundException` at test time from a third-party library
+
+**Guidance**
+- Prefer removing a pinned version so the BOM manages it.
+- For third-party libraries (springdoc, mapstruct, etc.) move to the release line that
+  states Spring Boot 4 support. Change versions only.
+
+**Evidence**: expected; parser samples `dependency-not-found.txt` and
+`dependency-unmanaged-version.txt`.
+
+---
+
+## UNSUPPORTED_COMPONENT
+
+Something the app uses has no Spring Boot 4 equivalent, so a person must choose.
+
+**Signals**
+- Undertow (`spring-boot-starter-undertow`): not supported in Boot 4
+- Any removed integration with no replacement in the mapping table
+
+**Handling**: always `BLOCKED`. The report lists the options (for Undertow: Tomcat or
+Jetty) and the files involved. Ferryman never picks silently.
+
+---
+
+## UNKNOWN
+
+Nothing above matched. The classifier must answer `UNKNOWN` rather than guess.
+The fix agent gets the error without class guidance and a smaller attempt budget. If it
+fails, the error is `BLOCKED` and goes into the report as a candidate for a new class.
