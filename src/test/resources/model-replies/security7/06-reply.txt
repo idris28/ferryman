@@ -1,0 +1,20 @@
+model: claude-opus-5-5
+stop: end_turn
+usage: TokenUsage[input=2233, cacheWrite=0, cacheRead=0, output=625]
+cost: 0.021432
+---
+```diff
+diff --git a/src/main/java/demo/SignedInUserAuthorizationManager.java b/src/main/java/demo/SignedInUserAuthorizationManager.java
+--- a/src/main/java/demo/SignedInUserAuthorizationManager.java
++++ b/src/main/java/demo/SignedInUserAuthorizationManager.java
+@@ -12,7 +12,7 @@
+ class SignedInUserAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
+ 
+     @Override
+-    public AuthorizationDecision authorize(Supplier<Authentication> authentication, RequestAuthorizationContext context) {
++    public AuthorizationDecision authorize(Supplier<? extends Authentication> authentication, RequestAuthorizationContext context) {
+         Authentication current = authentication.get();
+         boolean signedIn = current != null && current.isAuthenticated()
+                 && !(current instanceof AnonymousAuthenticationToken);
+```
+WHY: Security 7's `authorize` takes `Supplier<? extends Authentication>`. Matching that signature makes the method an override again; the access logic is unchanged.

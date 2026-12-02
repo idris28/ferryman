@@ -4,8 +4,12 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import dev.ferryman.baseline.BaselineResult;
 import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.git.DiffStats.FileChange;
+import dev.ferryman.rewrite.RecipeStagePlan;
+import dev.ferryman.rewrite.RecipeStageResult;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
@@ -66,6 +70,27 @@ public record RunFacts(
         Objects.requireNonNull(stopReason, "stopReason");
         blocked = List.copyOf(blocked);
         environment = List.copyOf(environment);
+    }
+
+    /** Everything the report needs from a finished run that isn't in {@code attempts.jsonl}. */
+    public static RunFacts of(
+            RecipeStagePlan plan, BaselineResult baseline, RecipeStageResult stage, FixLoopResult result) {
+        return new RunFacts(
+                result.runDir().getFileName().toString(),
+                plan.projectPath().toString().replace('\\', '/'),
+                stage.branch(),
+                stage.fromVersion().orElse(null),
+                stage.toVersion().orElse(null),
+                baseline.tests().orElse(null),
+                result.tests().orElse(null),
+                stage.diff().files(),
+                stage.formatterDiff().files(),
+                SecurityFiles.in(stage.worktree()),
+                result.outcome().name(),
+                result.stopReason(),
+                result.blocked(),
+                result.reported(),
+                result.remaining().size());
     }
 
     /** Writes {@value #FILE} into the run folder. */

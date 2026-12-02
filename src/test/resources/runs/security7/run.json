@@ -1,0 +1,47 @@
+{
+  "runId" : "20261202-160936-4508",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.6",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 3,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 3,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 9,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/demo/SecurityConfig.java",
+    "added" : 10,
+    "deleted" : 10,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/demo/SignedInUserAuthorizationManager.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/demo/SecurityRulesTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/demo/SecurityConfig.java", "src/main/java/demo/SignedInUserAuthorizationManager.java", "src/test/java/demo/SecurityRulesTest.java" ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0
+}

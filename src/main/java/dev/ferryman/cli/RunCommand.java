@@ -12,7 +12,6 @@ import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.llm.ModelException;
 import dev.ferryman.report.RunFacts;
-import dev.ferryman.report.SecurityFiles;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import dev.ferryman.rewrite.RecipeStage;
@@ -200,7 +199,7 @@ public final class RunCommand implements Callable<Integer> {
             });
             printFixResult(out, result);
             RecipeStagePlan stagePlan = plan;
-            saveFacts(out, () -> facts(stagePlan, baseline, stage, result), result.runDir());
+            saveFacts(out, () -> RunFacts.of(stagePlan, baseline, stage, result), result.runDir());
             out.flush();
             return result.outcome() == FixLoopResult.Outcome.GREEN ? EXIT_GREEN : EXIT_ERRORS_LEFT;
         } catch (ModelException e) {
@@ -216,26 +215,6 @@ public final class RunCommand implements Callable<Integer> {
             err.flush();
             return EXIT_STAGE_FAILED;
         }
-    }
-
-    /** Everything the report needs that isn't in attempts.jsonl. */
-    static RunFacts facts(RecipeStagePlan plan, BaselineResult baseline, RecipeStageResult stage, FixLoopResult result) {
-        return new RunFacts(
-                result.runDir().getFileName().toString(),
-                plan.projectPath().toString().replace('\\', '/'),
-                stage.branch(),
-                stage.fromVersion().orElse(null),
-                stage.toVersion().orElse(null),
-                baseline.tests().orElse(null),
-                result.tests().orElse(null),
-                stage.diff().files(),
-                stage.formatterDiff().files(),
-                SecurityFiles.in(stage.worktree()),
-                result.outcome().name(),
-                result.stopReason(),
-                result.blocked(),
-                result.reported(),
-                result.remaining().size());
     }
 
     private static void saveFacts(PrintWriter out, Supplier<RunFacts> facts, Path runDir) {
