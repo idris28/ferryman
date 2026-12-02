@@ -9,7 +9,7 @@ import java.util.Objects;
  *
  * @param runId        the run this belongs to
  * @param number       1-based position in the run
- * @param step         {@code classify} or {@code fix}
+ * @param step         {@code classify}, {@code fix}, {@code format} or {@code report}
  * @param errorKey     identity of the error worked on (see {@code ErrorIdentity})
  * @param failureClass class the error was put in, or empty while classifying
  * @param filesSent    files whose content was in the prompt, relative to the project
@@ -44,6 +44,8 @@ public record Attempt(
     public static final String FIX = "fix";
     /** The project formatter run for a formatting error; no model involved. */
     public static final String FORMAT = "format";
+    /** The summary at the top of the migration report. */
+    public static final String REPORT = "report";
 
     /** A main-code patch made to fix a test failure: the reviewer should check the test was right to fail. */
     public static final String FIXES_TEST_FAILURE = "made to fix a test failure";
@@ -59,6 +61,8 @@ public record Attempt(
     public enum Outcome {
         /** The classifier answered. */
         CLASSIFIED,
+        /** The report summary was written. */
+        WRITTEN,
         /** The patch made things better and was committed. */
         KEPT,
         /** The model replied BLOCKED: a person must decide. */
