@@ -5,7 +5,9 @@ Ferryman handles each kind. The classifier, the fix prompt and the report all re
 this file, so keep the class names (`UPPER_SNAKE`) stable.
 
 **Evidence** says where we know a class from:
-- *seen*: hit in a real run (see `manual-run-01.md`, `upstream-petclinic-boot4.diff`)
+- *seen*: hit in a real run (see `manual-run-01.md`, `upstream-petclinic-boot4.diff`, and
+  UpgradeBench: `bench/results/2026-12-03`, summarised in
+  [Seen in UpgradeBench 2026-12-03](#seen-in-upgradebench-2026-12-03))
 - *expected*: from migration guides; not yet seen in our own runs. Treat the guidance
   as a starting point and correct it when a real run disagrees.
 
@@ -13,16 +15,16 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 
 | Class | Fixed by | pom.xml edits | Test-file edits | Evidence |
 | --- | --- | --- | --- | --- |
-| `ENVIRONMENT` | Nobody: report only | No | No | seen (petclinic errors 0 and 2) |
-| `FORMATTING` | Project formatter, no AI | No | Yes (formatter only) | seen (petclinic error 1) |
-| `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves) |
-| `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | seen (jackson3 fixture) |
-| `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | seen (security7 fixture) |
-| `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | expected |
-| `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected |
-| `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | expected (`dependency-*.txt` samples) |
-| `UNSUPPORTED_COMPONENT` | Human decision: `BLOCKED` | No | No | expected |
-| `UNKNOWN` | AI, then `BLOCKED` if it fails | No | No | — |
+| `ENVIRONMENT` | Nobody: report only | No | No | seen (petclinic errors 0 and 2; bench: 3 tests need Docker or a database) |
+| `FORMATTING` | Project formatter, no AI | No | Yes (formatter only) | seen (petclinic error 1; bench: spotless in 3 apps) |
+| `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves; bench: 19 groups, 8 apps, 10 kept) |
+| `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | seen (jackson3 fixture; bench: 19 groups, 7 apps, 11 kept) |
+| `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | seen (security7 fixture; bench: 11 groups, 4 apps, 11 kept) |
+| `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | seen once (bench: 1 group, 0 kept) |
+| `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected (not seen in bench) |
+| `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | seen (bench: 5 groups, 3 apps, 2 kept) |
+| `UNSUPPORTED_COMPONENT` | Human decision: `BLOCKED` | No | No | expected (not seen in bench) |
+| `UNKNOWN` | AI, then `BLOCKED` if it fails | No | No | seen (bench: 48 groups, 9 apps, 15 kept) |
 
 Rules that apply to every class:
 - Never delete, disable (`@Disabled`) or weaken a test to make it pass.
@@ -292,3 +294,112 @@ Jetty) and the files involved. Ferryman never picks silently.
 Nothing above matched. The classifier must answer `UNKNOWN` rather than guess.
 The fix agent gets the error without class guidance and a smaller attempt budget. If it
 fails, the error is `BLOCKED` and goes into the report as a candidate for a new class.
+
+---
+
+## Seen in UpgradeBench 2026-12-03
+
+Evidence from the first UpgradeBench run: 20 apps, Spring Boot 3.5 → 4.2.0, recipe
+rewrite-spring 6.37.1, fix loop with Claude Opus 5.5. Each app's `attempts.jsonl`, report and logs are in
+`bench/results/2026-12-03/<app>/full/`. Apps marked *(heldout)* are in the heldout group.
+
+**This section is not sent to the model.** `FailureClasses` reads only the summary table and the
+`## CLASS_NAME` sections, so nothing below changes the classifier or the fix prompt yet. Moving
+any of it into a class section changes the prompts. Moving anything learned from a heldout app
+also means those apps can no longer be heldout in a later run.
+
+"Kept" means the targeted error was gone and no new error appeared. "Green" means the app's
+whole build passed afterwards, which is the stronger check.
+
+### By class
+
+**`MODULE_RELOCATION`**: 19 groups in 8 apps, 10 patches kept. New moves, each used by a kept patch:
+
+| Old (Boot 3) | New (Boot 4) | Starter | Checked by |
+| --- | --- | --- | --- |
+| `org.springframework.boot.web.servlet.error.ErrorAttributes`, `DefaultErrorAttributes` | `org.springframework.boot.webmvc.error.*` | none (webmvc starter already there) | green: spring-jwt; kept: octri-auth |
+| `org.springframework.boot.env.EnvironmentPostProcessor` | `org.springframework.boot.EnvironmentPostProcessor` | none | kept: efm-kosmos |
+| `org.springframework.boot.autoconfigure.mustache.MustacheProperties` | `org.springframework.boot.mustache.autoconfigure.MustacheProperties` | `spring-boot-starter-mustache` | kept, app later green: octri-auth |
+| `org.springframework.boot.autoconfigure.jooq.DefaultConfigurationCustomizer` | `org.springframework.boot.jooq.autoconfigure.DefaultConfigurationCustomizer` | none (jooq starter already there) | kept: netzgrafik *(heldout)* |
+| `org.springframework.boot.actuate.autoconfigure.observation.web.servlet.WebMvcObservationAutoConfiguration` | `org.springframework.boot.webmvc.autoconfigure.WebMvcObservationAutoConfiguration` | `spring-boot-starter-webmvc` | kept: hawkbit *(heldout)* |
+| `org.springframework.amqp.rabbit.*` (no longer from the amqp starter) | unchanged | `spring-boot-starter-rabbitmq` | green: cron-validator |
+| Flyway auto-config, `org.springframework.boot.security.autoconfigure.*` (import already right, module missing) | unchanged | `spring-boot-starter-flyway` (test scope), `spring-boot-starter-security` | kept: hawkbit *(heldout)* |
+
+- New signal: the recipe often fixes the import but not the dependency, so the build says
+  `package org.springframework.boot.<tech>.autoconfigure does not exist` for an import that is
+  already correct. The fix is the starter, not the import (hawkbit, 2 cases).
+- In netzgrafik *(heldout)* the import was only used to exclude R2DBC auto-config. The kept fix
+  dropped the exclusion because the R2DBC module is no longer on the classpath; adding the starter
+  would have turned R2DBC back on.
+- Not solved: `HttpMessageConverters` (spring-addons; the model believes it was deprecated in 4.0
+  and removed in 4.2) and `ObservationProperties` / `RepositoryTagsProvider` (hawkbit *(heldout)*,
+  no kept fix before the app's budget ran out). Both need the 4.2 API docs, not memory.
+
+**`JACKSON_3`**: 19 groups in 7 apps, 11 patches kept.
+- Confirmed: `Jackson2ObjectMapperBuilderCustomizer` →
+  `org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer` (oebs-fullmakt, green).
+- New: `GenericJackson2JsonRedisSerializer` → `GenericJacksonJsonRedisSerializer`, and
+  `DefaultTyping` is a top-level type configured on the builder (banking-system).
+- New: `MappingJackson2HttpMessageConverter.getObjectMapper()` returns a Jackson 2 mapper; inject
+  Boot's Jackson 3 `JsonMapper` instead (octri-auth, green).
+- New: Jackson 3 `ObjectMapper` has no `getFactory()` or `getDeserializationContext()`; use
+  `createParser(...)` and the parser's `objectReadContext()` (messaging-lib).
+- New, and the main reason apps stop: **third-party libraries still on Jackson 2**. The recipe
+  rewrites every `ObjectMapper`/`JsonNode` import, including values passed to a library that
+  only takes Jackson 2 types: Twilio `Message.fromJson` (messaging-lib), zjsonpatch `JsonDiff`
+  (netzgrafik *(heldout)*), networknt json-schema (basta). Restoring the Jackson 2 import for
+  that call site was kept twice; passing a JSON string instead was kept once. Twilio also needs
+  Jackson 2's `jackson-datatype-jsr310`, which Boot 4 no longer brings in: blocked, needs a pom edit.
+- New: a Jackson 3 default changed what tests see. Enums are written with `toString()`, so
+  `HttpStatus` becomes `"404 NOT_FOUND"` (student-mgmt). The kept patch added a
+  `JsonMapperBuilderCustomizer` bean in a controller, which fixes one test class; the report flags
+  it. An app-wide setting would fix both test classes; the model listed it as an option but
+  couldn't edit config files.
+- The recipe left a `SimpleModule` call without its receiver (basta `RestClient`); kept fix.
+
+**`SPRING_SECURITY_7`**: 11 groups in 4 apps, all 11 kept.
+- Confirmed in real apps: `AntPathRequestMatcher` (pcss-criminal) and the `DaoAuthenticationProvider`
+  constructor (student-mgmt).
+- New: `OpenSaml4AuthenticationProvider` and its nested types → `OpenSaml5AuthenticationProvider`
+  (`ResponseToken`, `AssertionValidator.withDefaults()`); 7 groups in octri-auth, app green.
+- New: `createEvaluationContext(Supplier<Authentication>, ...)` overrides must take
+  `Supplier<? extends Authentication>`, like `authorize` (spring-addons, 2 kept).
+
+**`DEPENDENCY_VERSION`**: 5 groups in 3 apps, 2 kept.
+- Boot 4's BOM no longer manages Janino: `'dependencies.dependency.version' ... is missing`;
+  kept fix pinned 3.1.12 (efm-kosmos).
+- A pinned `log4j2.version` 2.17.1 fails to initialise on Boot 4; raised to 2.25.3, app green (jag-scss).
+- Blocked, because the fix is a pinned property: `netty.version` 4.1 vs Reactor Netty's need for
+  4.2 (`NoClassDefFoundError: io/netty/channel/MultiThreadIoEventLoopGroup`, efm-kosmos), and
+  `junit-jupiter.version` 5.12 vs Spring Framework 7's `SpringExtension` (`NoSuchMethodError`, basta).
+
+**`TEST_SUPPORT`**: 1 group, 0 kept. `@WebMvcTest` slices failed with no `CacheManager`
+because the app has `@EnableCaching` (banking-system). The classifier put the same symptom in
+`TEST_SUPPORT` once and `MODULE_RELOCATION` three times; none was fixed before the budget ran out.
+
+**`FORMATTING`**: spotless was found and run after each patch in hawkbit, pcss-criminal and
+swim-dispatch. In pcss-criminal it exited 1 after two kept patches, while the build was still red.
+
+**`ENVIRONMENT`**: no error group was classified as environment. 3 tests were left out up front
+because they need Docker or a database (banking-system, basta, student-mgmt; `exclude_tests` in
+`bench/apps.yaml`).
+
+**`PROPERTY_RENAMED`, `UNSUPPORTED_COMPONENT`**: not seen.
+
+### Candidates for new classes (from `UNKNOWN`)
+
+48 `UNKNOWN` groups in 9 apps, 15 kept. They cluster:
+
+| Candidate | Seen in | Signals | Outcome |
+| --- | --- | --- | --- |
+| Generated code on `javax.*` | ebsconet *(heldout)*, petclinic-rest | `package javax.validation does not exist` etc. in files under `target/generated-sources` (openapi-generator) | 0 kept; every one blocked. The fix is `useJakartaEe` / `useSpringBoot3` in the generator's pom config, so a person must allow pom edits |
+| Spring Framework 7 removals | basta, oebs-fullmakt, petclinic-rest | `org.springframework.orm.hibernate5` gone; `setUseTrailingSlashMatch` gone; one-argument `ContentCachingRequestWrapper` gone; `HttpHeaders` no longer a `MultiValueMap` (`entrySet()` → `headerSet()`) | 7 kept; oebs-fullmakt green |
+| Spring WS 5 | jag-scss, pcss-criminal | `cannot find symbol: class WsConfigurerAdapter` → implement `WsConfigurer` | 2 kept; jag-scss green |
+| Lost transitive dependency | banking-system, basta | `package org.checkerframework... / com.sun.xml.txw2.annotation does not exist` on stray imports | 4 kept, by removing the unused import |
+| Build plugin or code generator errors | pcss-criminal, promregator, ebsconet *(heldout)* | JAXB/xjc `Error while parsing schema(s)`, Kotlin plugin `Unknown -Xjsr305 mode`, OpenAPI `Illegal schema found` | 0 kept: no editable file without `--allow-build-edits` |
+| Hibernate 7 and Lombok | hawkbit *(heldout)* | `QuerySqmImpl` gone; Lombok `builderClassName cannot be "Builder"` | 2 kept |
+| Actuator API change | pcss-criminal | `HealthEndpoint.health()` returns `HealthDescriptor`; test stubbing must change | blocked: the test-file rule allows only imports and types |
+
+The first and the build-plugin rows, plus the pinned properties under `DEPENDENCY_VERSION`, are
+the same problem: the fix lives in `pom.xml` build configuration, which no class allows without
+`--allow-build-edits`. They account for most `BLOCKED` errors in this run.
