@@ -1,0 +1,30 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/pcss-criminal/full-runs/20261203-090225-4a8a
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 14 error(s) {COMPILE=3, OTHER=11}
+[1] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[2] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[3] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[4] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[5] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[6] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[7] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[8] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[9] classify COMPILE SecurityConfig.java:14 -> SPRING_SECURITY_7 (US$0.01)
+[10] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:14 (attempt 1/4) -> KEPT: 1 error(s) fixed, 13 left; formatter failed (exit 1) (US$0.04, total US$0.12)
+[11] classify COMPILE SoapConfig.java:40 -> UNKNOWN (US$0.01)
+[12] fix UNKNOWN COMPILE SoapConfig.java:40 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.05, total US$0.18)
+[13] fix UNKNOWN COMPILE SoapConfig.java:40 (attempt 2/2) -> KEPT: 1 error(s) fixed, 2 revealed (javac hadn't reached them), 13 left; formatter failed (exit 1) (US$0.07, total US$0.26)
+[14] classify COMPILE MainPortHealthControllerTest.java:25 -> UNKNOWN (US$0.02)
+[15] fix UNKNOWN COMPILE MainPortHealthControllerTest.java:25 (attempt 1/2) -> BLOCKED (US$0.04)
+    BLOCKED COMPILE MainPortHealthControllerTest.java:25: model says a person must decide: In Boot 4, `HealthEndpoint.health()` returns `HealthDescriptor`, and `Health` no longer converts to it. Fixing this needs new stubbing code, not just import or type changes, which test-file rules forbid. Options:
+(a) Mock `HealthDescriptor`, stub `getStatus()` to UP/DOWN, and return the mock.
+(b) Build a real `HealthEndpoint` from a registry holding an UP/DOWN indicator.
+(c) Have the controller depend on a `Status` supplier.

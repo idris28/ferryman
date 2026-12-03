@@ -1,0 +1,27 @@
+{
+  "app" : "cron-validator",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 91,
+  "testsAfter" : 91,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "MODULE_RELOCATION" : 1
+  },
+  "modelCalls" : 3,
+  "inputTokens" : 10337,
+  "outputTokens" : 2009,
+  "costUsd" : 0.081528,
+  "wallClockSeconds" : 44,
+  "upstream" : null,
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "MODULE_RELOCATION" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ]
+}

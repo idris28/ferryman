@@ -1,0 +1,11 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/oebs-fullmakt/full-runs/20261202-224926-105d
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.01)
+    masked 1 secret(s) in the files sent
+[2] fix JACKSON_3 COMPILE JacksonConfig.java:5 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left (US$0.05, total US$0.06)
+[3] classify COMPILE HttpLoggingFilter.java:43 -> UNKNOWN (US$0.01)
+[4] fix UNKNOWN COMPILE HttpLoggingFilter.java:43 (attempt 1/2) -> KEPT: 1 error(s) fixed, 1 left (US$0.05, total US$0.12)
+[5] classify COMPILE HttpLoggingFilter.java:180 -> UNKNOWN (US$0.01)
+[6] fix UNKNOWN COMPILE HttpLoggingFilter.java:180 (attempt 1/2) -> KEPT: 1 error(s) fixed, 1 revealed (javac hadn't reached them), 1 left (US$0.04, total US$0.17)
+[7] classify COMPILE HttpLoggingFilterTest.java:217 -> UNKNOWN (US$0.01)
+[8] fix UNKNOWN COMPILE HttpLoggingFilterTest.java:217 (attempt 1/2) -> KEPT: build is green (US$0.06, total US$0.25)

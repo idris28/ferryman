@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.7 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This run upgraded Spring Boot from 3.5.7 to 4.2.0 and ended PARTIAL: it stopped because every remaining error is blocked or reported, with 269 errors still left and no tests run after the upgrade (216 passed before). The recipe changed 17 files, covering <code>pom.xml</code>, the JDBC repository implementations, <code>BindingErrorsResponse.java</code>, the REST controller tests and the test <code>application.properties</code>. One model fix was kept: in <code>JpaOwnerRepositoryImpl.java</code>, a Javadoc-only import from the removed hibernate5 package now points to <code>OpenEntityManagerInViewFilter</code>. The most important thing to check is the openapi-generator-maven-plugin configuration in <code>pom.xml</code>. Every blocked error comes from generated DTOs under <code>target/</code> (such as <code>OwnerDto.java</code>, <code>OwnerFieldsDto.java</code> and <code>ApiUtil.java</code>) that still import <code>javax.*</code>, so the build cannot compile until someone allows a pom change such as setting <code>useJakartaEe</code> or <code>useSpringBoot3</code>.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The seven REST controller test files are flagged for security review after the recipe changed them, although TestGuard confirmed their assertions are unchanged.</li>
+<li>One blocked option suggests a <code>useSpringBoot4</code> setting &quot;if 7.18 supports it&quot;, which the run did not verify.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/resources/application.properties</code>: recipe</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerDto.java:14</strong>: model says a person must decide: <code>OwnerDto.java</code> is generated under <code>target/</code>, so openapi-generator overwrites any edit on the next build. The real fix is in the openapi-generator-maven-plugin config in <code>pom.xml</code>, but pom edits are not allowed for this class. Options:
+<ol>
+<li>Allow a pom edit to set <code>&lt;useSpringBoot3&gt;true&lt;/useSpringBoot3&gt;</code> or <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code>.</li>
+<li>Use custom templates.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerDto.java:21</strong>: model says a person must decide: <code>OwnerDto.java</code> is generated into <code>target/</code> and gets overwritten on every build, so editing it cannot fix the error. The real cause is the openapi-generator plugin in <code>pom.xml</code>: it emits <code>javax.*</code> imports, and pom edits aren&#39;t allowed here. Options:
+<ol>
+<li>Allow a pom change that sets <code>useSpringBoot3=true</code> or <code>useJakartaEe=true</code> in the generator <code>configOptions</code>.</li>
+<li>Add <code>jakarta.annotation-api</code> and set <code>useJakartaEe</code>.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerDto.java:29</strong>: model says a person must decide: This file is generated under <code>target/</code> and is rebuilt on every Maven run, so editing it will not last. The generator still emits <code>javax.*</code> imports. A person must allow a pom.xml change to the openapi-generator-maven-plugin config. Options:
+<ol>
+<li>set <code>useSpringBoot3=true</code> or <code>useJakartaEe=true</code> (this switches imports to <code>jakarta.*</code>);</li>
+<li>or add <code>jakarta.annotation-api</code> and adjust <code>annotationLibrary</code>/<code>hideGenerationTimestamp</code>.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerFieldsDto.java:11</strong>: model says a person must decide: The file is generated into <code>target/</code> by openapi-generator, so any edit is overwritten on the next build. The real fix is in <code>pom.xml</code>, which this class may not edit. Options:
+<ol>
+<li>Allow a <code>pom.xml</code> edit: add <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code> to the openapi-generator-maven-plugin <code>configOptions</code>.</li>
+<li>Customize the generator templates.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE UserDto.java:39</strong>: model says a person must decide: UserDto.java is generated by openapi-generator under target/, so edits are overwritten on the next build. The generator still emits javax.validation and javax.annotation imports. Options: (a) Allow a pom.xml edit to set <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code> (or <code>useSpringBoot3=true</code>) in the openapi-generator plugin configOptions. (b) Use a custom generator template.</li>
+<li><input type="checkbox" disabled> <strong>COMPILE ApiUtil.java:5</strong>: model says a person must decide: ApiUtil.java is regenerated by openapi-generator on every build, so editing it will not last. The fix belongs in pom.xml, which this class may not edit. Options: in the openapi-generator plugin configOptions, add <code>&lt;useSpringBoot3&gt;true&lt;/useSpringBoot3&gt;</code> or <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code>, and upgrade the generator plugin version if needed.</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerFieldsDto.java:62</strong>: model says a person must decide: The generator emits <code>javax.validation</code> imports, and the target file is regenerated on every build, so editing it won&#39;t stick. The real fix is in pom.xml, which is not allowed here. Options: (a) Allow a pom edit to set <code>useJakartaEe=true</code> or <code>useSpringBoot3=true</code> in the openapi-generator-maven-plugin <code>configOptions</code>. (b) Upgrade the generator plugin version.</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerFieldsDto.java:62</strong>: model says a person must decide: This file is generated by openapi-generator using <code>javax.*</code> imports, so a manual edit is lost on the next build. The real fix is a pom.xml change, which this class does not allow. Options:
+<ol>
+<li>Allow a pom.xml edit to set openapi-generator <code>configOptions</code> <code>useSpringBoot3</code>/<code>useJakartaEe=true</code> (or <code>useSpringBoot4</code> if 7.18 supports it).</li>
+<li>Upgrade the generator plugin.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerFieldsDto.java:62</strong>: model says a person must decide: This file is generated into <code>target/</code> by openapi-generator and is overwritten on every build, so editing it cannot fix the error. The generator emits <code>javax.validation</code>, which Boot 4 no longer provides. The fix needs a pom.xml change, which is not allowed for this class. Options:
+<ol>
+<li>Set <code>useSpringBoot3</code>/<code>useJakartaEe=true</code> in the openapi-generator plugin <code>configOptions</code>.</li>
+<li>Add a <code>javax.validation</code> dependency (not recommended).</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE OwnerDto.java:173</strong>: model says a person must decide: <code>OwnerDto.java</code> is generated under <code>target/</code> and is overwritten on every build, so a patch there won&#39;t last. The generator still emits <code>javax.validation</code>, so <code>@Min</code> isn&#39;t found. The real fix is in <code>pom.xml</code>, which this class may not edit. Options: (a) Allow a <code>pom.xml</code> edit setting <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code> in the openapi-generator-maven-plugin <code>configOptions</code>. (b) Add a new class for generator config.</li>
+<li><input type="checkbox" disabled> <strong>COMPILE ProblemDetailDto.java:116</strong>: model says a person must decide: <code>ProblemDetailDto.java</code> is generated into <code>target/</code> and is rebuilt on every build, so editing it cannot fix the error. The generator still emits <code>javax.validation</code>/<code>javax.annotation</code> imports. Pom edits are not allowed for this class. Options: (a) Allow a pom edit adding <code>&lt;useJakartaEe&gt;true&lt;/useJakartaEe&gt;</code> to openapi-generator-maven-plugin <code>configOptions</code>. (b) Upgrade or adjust the generator templates.</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>216</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>216 / 0 / 0 / 0</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>17</td><td>+130 -128</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: UNKNOWN (1 patch)</td><td>1</td><td>+2 -2</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcUserRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code></li>
+<li><code>src/test/resources/application.properties</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>UNKNOWN</strong> for COMPILE JpaOwnerRepositoryImpl.java (model call 12, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java</code></li>
+<li>Why: Spring Framework 7 removed the hibernate5 package. The import was only used in Javadoc, so it now links to the JPA equivalent, OpenEntityManagerInViewFilter.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>269 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>12</td><td>US$0.16</td></tr>
+<tr><td>fix</td><td>12</td><td>US$0.33</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>25</strong></td><td><strong>US$0.52</strong></td></tr>
+</table>
+<p>85957 input and 8867 output tokens.</p>
+<hr>
+<p>Run <code>20261203-045900-562d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

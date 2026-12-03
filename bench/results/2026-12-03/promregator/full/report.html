@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: BLOCKED</strong>: Spring Boot 3.5.9 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This upgrade from Spring Boot 3.5.9 to 4.2.0 is BLOCKED: the run stopped because every remaining error is blocked or reported. Two build errors are left, one of them from <code>org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile</code>, and neither has a project file the tool could edit without <code>--allow-build-edits</code>. The recipe changed 30 files on branch <code>ferryman/boot4</code> (153 lines added, 148 deleted), including <code>pom.xml</code>, main sources such as <code>SecurityConfig.java</code> and the auth enrichers, and 13 test files. The tests were not run after the change because the build does not compile, so there is no evidence yet that the 200 tests that passed before still pass. The most important check is the security configuration change in <code>src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java</code>, because no test result covers it.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>TestGuard flagged <code>src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java</code> because the recipe removes or changes the check <code>T.assertEquals(&quot;/metrics&quot;, httpget.getURI().getPath());</code>.</li>
+<li>Check the <code>pom.xml</code> changes against the Kotlin compile failure, since that is where the blocked build error is most likely to be resolved.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java</code>: recipe; TestGuard: removes or changes a check: T.assertEquals(&quot;/metrics&quot;, httpget.getURI().getPath());</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: no project file to edit for this error (some files need --allow-build-edits)</li>
+<li><input type="checkbox" disabled> <strong>OTHER org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile</strong>: no project file to edit for this error (some files need --allow-build-edits)</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>200</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>200 / 0 / 0 / 0</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>30</td><td>+153 -148</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/auth/AuthenticationEnricher.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricher.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/auth/NullEnricher.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricher.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/auth/PromregatorHttpClientFactory.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/cfaccessor/CFAccessorCacheCaffeine.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/cfaccessor/ReactiveCFAccessorImpl.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/config/Target.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpoint.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/endpoint/SingleTargetMetricsEndpoint.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcher.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherSimulator.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/internalmetrics/InternalMetrics.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/rewrite/GenericMetricFamilySamplesPrefixRewriter.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/springconfig/ErrorSpringConfiguration.java</code></li>
+<li><code>src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java</code></li>
+<li><code>src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java</code></li>
+</ul>
+<h2>Errors left</h2>
+<p>2 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>2</td><td>US$0.02</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3</strong></td><td><strong>US$0.04</strong></td></tr>
+</table>
+<p>7430 input and 603 output tokens.</p>
+<hr>
+<p>Run <code>20261203-051638-21f0</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

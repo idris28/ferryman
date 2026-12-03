@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.16 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This run is <strong>PARTIAL</strong>. It upgraded Spring Boot from 3.5.16 to 4.2.0 on branch <code>ferryman/boot4</code> and stopped because every remaining error is blocked or reported. Before the upgrade, 100 tests ran with no failures. After it, 84 ran with 6 failures and 12 errors, so 18 errors are left.</p>
+<p>Most of the work came from the recipe, which changed 14 files. Two model fixes were kept on top of that:</p>
+<ul>
+<li>Explicit Janino versions in <code>pom.xml</code>, because the Boot 4 BOM no longer manages Janino.</li>
+<li>The relocated <code>EnvironmentPostProcessor</code> import in <code>LocalPropertyEnvironmentPostProcessor.java</code>.</li>
+</ul>
+<p>The most important thing to check is the <code>netty.version=4.1.137.Final</code> property in <code>pom.xml</code>. It pins Netty 4.1, but Boot 4&#39;s Reactor Netty needs Netty 4.2. This blocks <code>WebClientJavaArchiveRepository</code> and its test, and it cannot be fixed without a build edit that this run was not allowed to make. The model&#39;s 10 calls cost US$0.45 in total.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>TestGuard flagged that the recipe removed or changed checks in <code>GpgServiceImplTest.java</code> (the <code>keyVerifier.verify</code> stub) and <code>LatestVersionParserTest.java</code> (the <code>assertNull</code> on an unknown environment).</li>
+<li>Any <code>spring.factories</code> entry that registers <code>LocalPropertyEnvironmentPostProcessor</code> may still use the old <code>EnvironmentPostProcessor</code> key, and this run did not change it.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe, patch (call 2, DEPENDENCY_VERSION)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/no/difi/move/kosmos/action/application/ValidateActionTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/AllowlistSteps.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/BlocklistSteps.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/CucumberStepsConfiguration.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/repo/WebClientJavaArchiveRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/service/actuator/WebClientActuatorClientTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/no/difi/move/kosmos/service/codesigner/GpgServiceImplTest.java</code>: recipe; TestGuard: removes or changes a check: doNothing().when(keyVerifier).verify(any(T.class));</li>
+<li><code>src/test/java/no/difi/move/kosmos/service/config/LatestVersionParserTest.java</code>: recipe; TestGuard: removes or changes a check: assertNull(&quot;Expected unknown environment to return null&quot;, unknown);</li>
+<li><code>src/test/java/no/difi/move/kosmos/service/config/RefreshServiceImplManualIT.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>TEST WebClientJavaArchiveRepositoryTest.java:95</strong>: model says a person must decide: The <code>netty.version=4.1.137.Final</code> property forces Netty 4.1. Boot 4&#39;s reactor-netty needs Netty 4.2 (<code>MultiThreadIoEventLoopGroup</code>). No dependency declares this version, and editing the property was rejected without <code>--allow-build-edits</code>. Options:
+<ol>
+<li>Allow build edits and remove the <code>netty.version</code> override so the BOM manages Netty.</li>
+<li>Allow build edits and set <code>netty.version</code> to a 4.2.x release.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST WebClientJavaArchiveRepository.java:78</strong>: model says a person must decide: The <code>netty.version=4.1.137.Final</code> property pins Netty 4.1, but Reactor Netty in Boot 4 needs Netty 4.2 (<code>MultiThreadIoEventLoopGroup</code>). Fixing it means editing that property, which needs <code>--allow-build-edits</code>. Options:
+<ol>
+<li>Allow the build edit and remove <code>netty.version</code> so the BOM manages Netty.</li>
+<li>Allow the build edit and set it to the Boot-managed 4.2.x version.</li>
+<li>Replace Reactor Netty with <code>JdkClientHttpConnector</code>.</li>
+</ol>
+</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>99</td><td>84</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>100 / 0 / 0 / 1</td><td>84 / 6 / 12 / 0</td></tr>
+</table>
+<p><strong>18 tests fail after the upgrade.</strong></p>
+<p><strong>Fewer tests ran after the upgrade than before.</strong></p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>14</td><td>+110 -73</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: DEPENDENCY_VERSION (1 patch)</td><td>1</td><td>+2 -0</td></tr>
+<tr><td>Fix loop: MODULE_RELOCATION (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/no/difi/move/kosmos/config/KosmosProperties.java</code></li>
+<li><code>src/main/java/no/difi/move/kosmos/repo/KosmosDirectoryJavaArchiveRepository.java</code></li>
+<li><code>src/main/java/no/difi/move/kosmos/service/config/RefreshServiceImpl.java</code></li>
+<li><code>src/main/resources/application.properties</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/action/application/ValidateActionTest.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/AllowlistSteps.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/BlocklistSteps.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/cucumber/CucumberStepsConfiguration.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/repo/WebClientJavaArchiveRepositoryTest.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/service/actuator/WebClientActuatorClientTest.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/service/codesigner/GpgServiceImplTest.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/service/config/LatestVersionParserTest.java</code></li>
+<li><code>src/test/java/no/difi/move/kosmos/service/config/RefreshServiceImplManualIT.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>DEPENDENCY_VERSION</strong> for DEPENDENCY pom.xml (model call 2, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>pom.xml</code></li>
+<li>Why: Spring Boot 4 BOM no longer manages Janino, so both janino artifacts need explicit versions. 3.1.12 is the version Boot 3.5 managed.</li>
+</ul>
+</li>
+<li><strong>MODULE_RELOCATION</strong> for COMPILE LocalPropertyEnvironmentPostProcessor.java (model call 4, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/main/java/no/difi/move/kosmos/config/LocalPropertyEnvironmentPostProcessor.java</code></li>
+<li>Why: Boot 4 moved EnvironmentPostProcessor to <code>org.springframework.boot</code> in core <code>spring-boot</code>, already on the classpath. Check any spring.factories key uses the new name.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>18 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>4</td><td>US$0.05</td></tr>
+<tr><td>fix</td><td>6</td><td>US$0.40</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>11</strong></td><td><strong>US$0.48</strong></td></tr>
+</table>
+<p>92893 input and 5616 output tokens.</p>
+<hr>
+<p>Run <code>20261203-090345-233d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

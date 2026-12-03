@@ -1,0 +1,23 @@
+{
+  "app" : "spring-jwt",
+  "mode" : "RECIPE_ONLY",
+  "heldout" : false,
+  "outcome" : "RED",
+  "compiles" : false,
+  "testsBefore" : 14,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : { },
+  "modelCalls" : 0,
+  "inputTokens" : 0,
+  "outputTokens" : 0,
+  "costUsd" : 0,
+  "wallClockSeconds" : 21,
+  "upstream" : null,
+  "detail" : "recipe-only: the errors left need the fix loop",
+  "excludedTests" : [ ],
+  "classifiedByClass" : { },
+  "blocked" : [ ],
+  "environment" : [ ]
+}

@@ -1,0 +1,57 @@
+{
+  "runId" : "20261202-224828-54b3",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.8",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 91,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 91,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 8,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/syedhisham41/cron_validator/Controller/CronController.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/syedhisham41/cron_validator/Events/Config/RabbitConfig.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/syedhisham41/cron_validator/Events/Consumer/RequestEventConsumer.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/syedhisham41/cron_validator/Controller/CronControllerTests.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/com/syedhisham41/cron_validator/Controller/CronControllerTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

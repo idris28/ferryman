@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.15 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>The upgrade from Spring Boot 3.5.15 to 4.2.0 is GREEN on branch <code>ferryman/boot4</code>, and the run stopped because the build is green, with all 44 tests passing before and after. Most of the change came from the recipe across 19 files, and two model patches were kept on top of it. The first patch rewrites <code>SoapConfig.java</code> to implement <code>WsConfigurer</code> in place of the removed <code>WsConfigurerAdapter</code>. It also swaps the Jackson 2 converter for Spring 7&#39;s <code>JacksonJsonHttpMessageConverter</code> backed by a Jackson 3 <code>JsonMapper</code>. The most important thing to check is the second patch, which bumps the pinned log4j-api from 2.17.1 to 2.25.3 in <code>pom.xml</code> to fix a failure in <code>FileControllerTests.java</code>. It was made in main code to get a test passing, so confirm the version matches the Log4j line Boot 4 actually manages, or drop the pin and let Boot manage it.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The <code>SoapConfig.java</code> converter switch moves JSON serialization to Jackson 3, so check that the custom <code>InstantSerializer</code> and <code>InstantDeserializer</code> (also touched by the recipe) still apply where they are needed.</li>
+<li><code>SecurityConfig.java</code> and <code>MyBasicAuthenticationEntryPoint.java</code> were changed by the recipe alone, and they carry security concerns that a passing test suite may not fully exercise.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java</code>: recipe</li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe, patch (call 5, DEPENDENCY_VERSION)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/ca/bc/gov/open/scss/CommonTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/FileControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h3>Main code changed to fix a test failure</h3>
+<p>A test failed and main code was changed to make it pass. Check the test was wrong to fail.</p>
+<ul>
+<li><code>pom.xml</code>: patch (call 5, DEPENDENCY_VERSION)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>44</td><td>44</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>44 / 0 / 0 / 0</td><td>44 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>19</td><td>+227 -221</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: UNKNOWN (1 patch)</td><td>1</td><td>+6 -7</td></tr>
+<tr><td>Fix loop: DEPENDENCY_VERSION (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/FileController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/HealthController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/NotificationController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/models/serializers/InstantDeserializer.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/models/serializers/InstantSerializer.java</code></li>
+<li><code>src/main/resources/application.yml</code></li>
+<li><code>src/main/resources/logback-spring.xml</code></li>
+<li><code>src/main/resources/logback.xml</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CommonTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/FileControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>UNKNOWN</strong> for COMPILE SoapConfig.java (model call 3, attempt 2, US$0.07)
+<ul>
+<li>Files: <code>src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java</code></li>
+<li>Why: WsConfigurerAdapter was removed, so implement WsConfigurer instead. Switch the Jackson 2 converter to Spring 7&#39;s JacksonJsonHttpMessageConverter, which takes a Jackson 3 JsonMapper.</li>
+</ul>
+</li>
+<li><strong>DEPENDENCY_VERSION</strong> for TEST FileControllerTests.java (model call 5, attempt 1, US$0.09)
+<ul>
+<li>Files: <code>pom.xml</code></li>
+<li>Why: The pinned log4j-api 2.17.1 fails to initialize <code>StatusLogger</code>/<code>PropertiesUtil</code> on the Boot 4 classpath. 2.25.3 is a current Log4j 2.25 release that should match Boot 4&#39;s line.</li>
+<li>Note: made to fix a test failure</li>
+</ul>
+</li>
+</ol>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>2</td><td>US$0.03</td></tr>
+<tr><td>fix</td><td>3</td><td>US$0.19</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6</strong></td><td><strong>US$0.24</strong></td></tr>
+</table>
+<p>38139 input and 4599 output tokens.</p>
+<hr>
+<p>Run <code>20261203-090123-b54e</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

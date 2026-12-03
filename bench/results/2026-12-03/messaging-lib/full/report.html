@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.16 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This run ended <strong>PARTIAL</strong> on the upgrade from Spring Boot 3.5.16 to 4.2.0, stopping because every remaining error is either blocked or reported. Two errors are still open, and the after-run executed 38 tests (1 error) against 46 before. The main change is the recipe&#39;s move of the Twilio messaging code to Jackson 3. Five follow-up patches then partly walked that back, because the Twilio 12.x SDK&#39;s <code>Message.fromJson</code> still requires a Jackson 2 <code>ObjectMapper</code>. The most important thing to check is <code>TwilioHelper.java</code> together with <code>pom.xml</code>. The kept patch (call 13) adds the Jackson 3 starter and replaces <code>fromJson</code> with Jackson 3 <code>readValue</code>, which the run marks as behaviour unverified, while the test patches restore Jackson 2 for Twilio. The Jackson 2-or-3 direction for the Twilio integration needs one decision that applies to both <code>TwilioHelper</code> and the read-only <code>TwilioPhoneNumberDeserializer</code>.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>Eight fewer tests ran after the upgrade than before, so the passing count does not cover the original suite.</li>
+<li>The remaining <code>TwilioHelperTest.java:62</code> error comes from Boot 4 no longer supplying Jackson 2&#39;s <code>jackson-datatype-jsr310</code>, which Twilio&#39;s own mapper needs.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe, patch (call 13, JACKSON_3)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioHelperTest.java</code>: recipe; assertions unchanged (checked by TestGuard), patch (call 15, JACKSON_3)</li>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard), patch (call 17, JACKSON_3), patch (call 19, JACKSON_3)</li>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategyTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/octri/test/messaging/TwilioTestUtils.java</code>: recipe; assertions unchanged (checked by TestGuard), patch (call 21, JACKSON_3)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>COMPILE TwilioHelper.java:10</strong>: no kept fix after 4 attempts</li>
+<li><input type="checkbox" disabled> <strong>COMPILE TwilioHelper.java:12</strong>: model says a person must decide: Twilio 12.x <code>Message.fromJson</code> requires a Jackson 2 <code>ObjectMapper</code>, so this code cannot move to Jackson 3. Fixing it also means editing the read-only <code>TwilioPhoneNumberDeserializer</code>. Options:
+<ol>
+<li>Revert both files to Jackson 2 (<code>com.fasterxml.jackson</code>, which Twilio already brings in).</li>
+<li>Add <code>spring-boot-starter-jackson</code> and parse Twilio JSON with Jackson 3 directly. This is unverified.</li>
+<li>Upgrade Twilio once it supports Jackson 3.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE TwilioHelper.java:13</strong>: model says a person must decide: Twilio 12.x&#39;s <code>Message.fromJson</code> takes a Jackson 2 <code>ObjectMapper</code>, which this Jackson 3 code cannot pass. <code>TwilioPhoneNumberDeserializer</code> is read-only and already on Jackson 3. Options:
+<ol>
+<li>Revert both Twilio classes to Twilio&#39;s own transitive Jackson 2 (<code>com.fasterxml</code>).</li>
+<li>Add <code>spring-boot-starter-jackson</code> and replace <code>fromJson</code> with Jackson 3 <code>readValue</code>, accepting changed exceptions and deserialization.</li>
+<li>Upgrade Twilio once it supports Jackson 3.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>COMPILE TwilioHelper.java:14</strong>: model says a person must decide: Twilio&#39;s SDK uses Jackson 2: <code>Message.fromJson</code> takes a <code>com.fasterxml</code> <code>ObjectMapper</code>, and no Jackson 3 is on the classpath. A fix also needs the read-only <code>TwilioPhoneNumberDeserializer</code>. Options:
+<ol>
+<li>Keep Jackson 2 for the Twilio integration and revert both files.</li>
+<li>Upgrade Twilio to a Jackson 3 release, if one exists.</li>
+<li>Add <code>spring-boot-starter-jackson</code> and replace Twilio&#39;s <code>fromJson</code>, accepting deserialization differences.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST TwilioHelperTest.java:62</strong>: model says a person must decide: Twilio SDK uses Jackson 2, and Boot 4 no longer supplies Jackson 2&#39;s <code>jackson-datatype-jsr310</code>. The fix belongs in pom or <code>TwilioTestUtils</code>, neither of which I may edit. Options:
+<ol>
+<li>Add test-scoped <code>com.fasterxml.jackson.datatype:jackson-datatype-jsr310</code>.</li>
+<li>Make <code>TwilioTestUtils</code> pass a mapper with <code>JavaTimeModule</code> registered.</li>
+<li>Upgrade Twilio once it supports Jackson 3.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: Twilio SDK deserializes with its own Jackson 2 <code>ObjectMapper</code>, which needs Jackson 2 <code>jackson-datatype-jsr310</code>. Boot 4 no longer brings that in. The fix needs either: (a) editing TwilioHelperTest to register <code>JavaTimeModule</code> on its Twilio mapper (file not editable), or (b) adding <code>com.fasterxml.jackson.datatype:jackson-datatype-jsr310</code> to pom.xml (only starter dependencies are allowed).</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>46</td><td>38</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>46 / 0 / 0 / 0</td><td>38 / 0 / 1 / 0</td></tr>
+</table>
+<p><strong>1 test fails after the upgrade.</strong></p>
+<p><strong>Fewer tests ran after the upgrade than before.</strong></p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>8</td><td>+47 -48</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: JACKSON_3 (5 patches)</td><td>5</td><td>+13 -9</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/org/octri/messaging/sms/TwilioHelper.java</code></li>
+<li><code>src/main/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializer.java</code></li>
+<li><code>src/main/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategy.java</code></li>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioHelperTest.java</code></li>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java</code></li>
+<li><code>src/test/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategyTest.java</code></li>
+<li><code>src/test/java/org/octri/test/messaging/TwilioTestUtils.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>JACKSON_3</strong> for COMPILE TwilioHelper.java (model call 13, attempt 1, US$0.10)
+<ul>
+<li>Files: <code>src/main/java/org/octri/messaging/sms/TwilioHelper.java</code>, <code>pom.xml</code></li>
+<li>Why: Adds the Jackson 3 starter and builds an immutable JsonMapper. Twilio&#39;s fromJson needs a Jackson 2 mapper, so <code>readValue</code> replaces it; behaviour unverified.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE TwilioHelperTest.java (model call 15, attempt 1, US$0.08)
+<ul>
+<li>Files: <code>src/test/java/org/octri/messaging/sms/TwilioHelperTest.java</code></li>
+<li>Why: Twilio SDK&#39;s <code>Message.fromJson</code> takes Jackson 2&#39;s <code>ObjectMapper</code>, which Twilio itself brings in. The recipe wrongly rewrote this third-party type, so the import is restored.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE TwilioPhoneNumberDeserializerTest.java (model call 17, attempt 1, US$0.06)
+<ul>
+<li>Files: <code>src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java</code></li>
+<li>Why: Jackson 3 <code>ObjectMapper</code> has no <code>getFactory()</code>. <code>ObjectMapper.createParser</code> returns a parser bound to the mapper&#39;s read context, so the deserializer&#39;s <code>readTree</code> still works.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE TwilioPhoneNumberDeserializerTest.java (model call 19, attempt 1, US$0.08)
+<ul>
+<li>Files: <code>src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java</code></li>
+<li>Why: Jackson 3 removed <code>ObjectMapper.getDeserializationContext()</code>; mapper-created parsers expose their per-call <code>DeserializationContext</code> through <code>objectReadContext()</code>.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE TwilioTestUtils.java (model call 21, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/test/java/org/octri/test/messaging/TwilioTestUtils.java</code></li>
+<li>Why: Twilio SDK&#39;s <code>Message.fromJson</code> needs a Jackson 2 <code>ObjectMapper</code>, which Twilio already brings in. The recipe wrongly rewrote these imports to Jackson 3.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>2 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>11</td><td>US$0.15</td></tr>
+<tr><td>fix</td><td>14</td><td>US$1.31</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>26</strong></td><td><strong>US$1.50</strong></td></tr>
+</table>
+<p>183111 input and 38234 output tokens.</p>
+<hr>
+<p>Run <code>20261203-092339-2e5a</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

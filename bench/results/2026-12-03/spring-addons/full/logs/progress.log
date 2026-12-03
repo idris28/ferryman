@@ -1,0 +1,16 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/spring-addons/full-runs/20261203-091931-e3f4
+Build after stage 1: 4 error(s) {COMPILE=4}
+[1] classify COMPILE C4MethodSecurityExpressionHandler.java:36 -> SPRING_SECURITY_7 (US$0.01)
+[2] fix SPRING_SECURITY_7 COMPILE C4MethodSecurityExpressionHandler.java:36 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 left (US$0.04, total US$0.06)
+[3] classify COMPILE SpringAddonsMethodSecurityExpressionHandler.java:31 -> SPRING_SECURITY_7 (US$0.01)
+[4] fix SPRING_SECURITY_7 COMPILE SpringAddonsMethodSecurityExpressionHandler.java:31 (attempt 1/4) -> KEPT: 2 error(s) fixed, 3 revealed (javac hadn't reached them), 3 left (US$0.04, total US$0.11)
+[5] classify COMPILE SerializationHelper.java:17 -> MODULE_RELOCATION (US$0.01)
+[6] fix MODULE_RELOCATION COMPILE SerializationHelper.java:17 (attempt 1/4) -> BLOCKED (US$0.10)
+    BLOCKED COMPILE SerializationHelper.java:17: model says a person must decide: Boot's `HttpMessageConverters` was deprecated in 4.0 and, as far as I recall, is set for removal in 4.2, so relocating the import probably fails again. Callers share this constructor signature, so choose a converter source:
+1. Spring Framework 7 `org.springframework.http.converter.HttpMessageConverters`, built through Boot's converter customizers.
+2. `ObjectFactory<List<HttpMessageConverter<?>>>`, read from the MVC/WebFlux configuration.
+[7] classify COMPILE SerializationHelper.java:28 -> MODULE_RELOCATION (US$0.01)
+[8] fix MODULE_RELOCATION COMPILE SerializationHelper.java:28 (attempt 1/4) -> BLOCKED (US$0.09)
+    BLOCKED COMPILE SerializationHelper.java:28: model says a person must decide: Boot's `HttpMessageConverters` moved to `org.springframework.boot.http.converter.autoconfigure` in 4.0. It was deprecated there for removal in 4.2.0, so this 4.2.0 build likely lacks it. Callers pass `ObjectFactory<HttpMessageConverters>`, so the fix changes the public API. Options:
+- Use Framework 7 `org.springframework.http.converter.HttpMessageConverters` (Iterable) and update callers.
+- Take `ObjectProvider<HttpMessageConverter<?>>`.

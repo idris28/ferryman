@@ -1,0 +1,63 @@
+{
+  "runId" : "20261202-212705-f49f",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.9",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 42,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 21,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/config/FullmaktSwagger.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/config/JacksonConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/exception/JsonMappingException.java",
+    "added" : 4,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/exception/PlsqlException.java",
+    "added" : 4,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/exception/TechnicalPlsqlException.java",
+    "added" : 4,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/exception/UgyldigInputException.java",
+    "added" : 4,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/oebs/fullmakt/service/FullmaktService.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 2,
+  "recipeTestChecks" : [ ]
+}

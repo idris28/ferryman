@@ -1,0 +1,814 @@
+{
+  "runId" : "20261203-094410-92be",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.13",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 1830,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 68
+  },
+  "testsAfter" : {
+    "testsRun" : 7,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "hawkbit-artifact/hawkbit-artifact-fs/src/main/java/org/eclipse/hawkbit/artifact/fs/FileArtifactStorage.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/SecurityAutoConfiguration.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/StaticUserManagementAutoConfiguration.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-core/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/StaticAuthenticationProvider.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-core/src/main/java/org/eclipse/hawkbit/context/AccessContext.java",
+    "added" : 8,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/TenantAwareCacheManager.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiActivateAutoConfirmation.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationFeedback.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiDeployment.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiResult.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiStatus.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiUpdateMode.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionFeedbackTest.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionHistoryTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactHashTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelActionToStopTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiChunkTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigDataTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationBaseTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiControllerBaseTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentBaseTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiMetadataTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiPollingTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiProgressTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiResultTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiStatusTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-resource/pom.xml",
+    "added" : 6,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/AbstractDDiApiIntegrationTest.java",
+    "added" : 37,
+    "deleted" : 33,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/DdiArtifactDownloadTest.java",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-server/pom.xml",
+    "added" : 9,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-server/src/main/resources/application.properties",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-starter/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/ControllerSecurityConfiguration.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/DmfAmqpDeclarationConfiguration.java",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/DmfApiConfiguration.java",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-dmf/hawkbit-dmf-amqp/src/test/java/org/eclipse/hawkbit/integration/AmqpMessageHandlerServiceIntegrationTest.java",
+    "added" : 5,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-dmf/hawkbit-dmf-api/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mcp/hawkbit-mcp-server/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mcp/hawkbit-mcp-server/src/main/java/org/eclipse/hawkbit/mcp/server/McpServerStart.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mcp/hawkbit-mcp-starter/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mcp/hawkbit-mcp-starter/src/main/java/org/eclipse/hawkbit/mcp/server/config/HawkbitMcpProperties.java",
+    "added" : 9,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/action/MgmtActionConfirmationRequestBodyPut.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtActionType.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtCancelationType.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/AuditFieldSerializationTest.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtTargetAssignmentResponseBodyTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-resource/pom.xml",
+    "added" : 10,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtBasicAuthResourceTest.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTargetResourceTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTenantManagementResourceTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/util/ResourceUtility.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/pom.xml",
+    "added" : 9,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/src/main/java/org/eclipse/hawkbit/app/mgmt/ErrorController.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/src/main/resources/application.properties",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/CorsTest.java",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/PreAuthorizeEnabledTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-mgmt/hawkbit-mgmt-starter/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/pom.xml",
+    "added" : 11,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/src/main/java/org/eclipse/hawkbit/app/ErrorController.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/src/main/resources/application.properties",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/CorsTest.java",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/PreAuthorizeEnabledTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ql-jpa/pom.xml",
+    "added" : 5,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ql-jpa/src/test/java/org/eclipse/hawkbit/ql/jpa/SpecificationBuilderTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DeploymentManagement.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/AbstractRemoteEvent.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/entity/AbstractActionEvent.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/entity/RemoteEntityEvent.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventJacksonMessageConverter.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventPublisherConfiguration.java",
+    "added" : 2,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventType.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-eclipselink/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-eclipselink/src/main/java/org/eclipse/hawkbit/repository/jpa/HawkbitEclipseLinkJpaDialect.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-eclipselink/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaConfiguration.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-flyway/pom.xml",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-flyway/src/main/java/org/eclipse/hawkbit/autoconfigure/repository/jpa/flyway/HawkbitFlywayAutoConfiguration.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-hibernate/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-hibernate/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaConfiguration.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-hibernate/src/main/java/org/eclipse/hawkbit/repository/jpa/TenantIdentifier.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa-init/pom.xml",
+    "added" : 2,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/pom.xml",
+    "added" : 13,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/HawkbitBaseRepositoryFactoryBean.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaRepositoryConfiguration.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/SystemManagementCacheKeyGenerator.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/acm/AccessController.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/management/JpaDeploymentManagement.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/management/JpaSystemManagement.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/ACMRepository.java",
+    "added" : 9,
+    "deleted" : 9,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/BaseEntityRepository.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/BaseEntityRepositoryACM.java",
+    "added" : 9,
+    "deleted" : 9,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/HawkbitBaseRepository.java",
+    "added" : 9,
+    "deleted" : 9,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/JpaSpecificationEntityGraphExecutor.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/NoCountSliceRepository.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/TargetRepository.java",
+    "added" : 2,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/ql/rsql/VirtualPropertyResolverTest.java",
+    "added" : 0,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/AbstractJpaIntegrationTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/event/RepositoryEntityEventTest.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-test/pom.xml",
+    "added" : 7,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-repository/hawkbit-repository-test/src/main/java/org/eclipse/hawkbit/repository/test/util/AbstractIntegrationTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-rest/hawkbit-rest-core/pom.xml",
+    "added" : 5,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-rest/hawkbit-rest-core/src/test/java/org/eclipse/hawkbit/rest/AbstractRestIntegrationTest.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-commons/pom.xml",
+    "added" : 15,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/Controller.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/HawkbitClient.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/HawkbitServer.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/Tenant.java",
+    "added" : 4,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-demo/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-demo/src/main/java/org/eclipse/hawkbit/sdk/demo/dmf/DmfApp.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-device/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-dmf/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-dmf/src/main/java/org/eclipse/hawkbit/sdk/dmf/amqp/Amqp.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/hawkbit-sdk-mgmt/pom.xml",
+    "added" : 11,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-sdk/pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ui/pom.xml",
+    "added" : 9,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/view/TargetFilterQueryView.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/view/TargetView.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "pom.xml",
+    "added" : 708,
+    "deleted" : 721,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/scheduling/ExecutorAutoConfiguration.java", "hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/SecurityAutoConfiguration.java", "hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/StaticUserManagementAutoConfiguration.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/Hierarchy.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/SpPermission.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/SpringEvalExpressions.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/StaticAuthenticationProvider.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/context/AccessContext.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/context/Mdc.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/security/HawkbitSecurityProperties.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/TenantAwareAuthenticationDetails.java", "hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/TenantAwareUser.java", "hawkbit-core/src/test/java/org/eclipse/hawkbit/context/AccessContextAsSystemTest.java", "hawkbit-core/src/test/java/org/eclipse/hawkbit/context/SecurityContextSerializerTest.java", "hawkbit-ddi/hawkbit-ddi-security/src/main/java/org/eclipse/hawkbit/security/controller/AuthenticationFilters.java", "hawkbit-ddi/hawkbit-ddi-security/src/main/java/org/eclipse/hawkbit/security/controller/Authenticator.java", "hawkbit-ddi/hawkbit-ddi-security/src/main/java/org/eclipse/hawkbit/security/controller/GatewayTokenAuthenticator.java", "hawkbit-ddi/hawkbit-ddi-security/src/main/java/org/eclipse/hawkbit/security/controller/SecurityHeaderAuthenticator.java", "hawkbit-ddi/hawkbit-ddi-security/src/main/java/org/eclipse/hawkbit/security/controller/SecurityTokenAuthenticator.java", "hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java", "hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/ControllerDownloadSecurityConfiguration.java", "hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/ControllerSecurityConfiguration.java", "hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/DdiApiAutoConfiguration.java", "hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/AmqpMessageDispatcherService.java", "hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/AmqpMessageHandlerService.java", "hawkbit-dmf/hawkbit-dmf-rabbitmq-test/src/main/java/org/eclipse/hawkbit/rabbitmq/test/AmqpTestConfiguration.java", "hawkbit-mcp/hawkbit-mcp-starter/src/main/java/org/eclipse/hawkbit/mcp/server/config/McpSecurityConfiguration.java", "hawkbit-mgmt/hawkbit-mgmt-resource/src/main/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtApiConfiguration.java", "hawkbit-mgmt/hawkbit-mgmt-resource/src/main/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtBasicAuthResource.java", "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java", "hawkbit-mgmt/hawkbit-mgmt-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/mgmt/MgmtSecurityConfiguration.java", "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/ArtifactManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/ConfirmationManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/ControllerManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DeploymentManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DistributionSetInvalidationManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DistributionSetManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DistributionSetTypeManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/MetadataSupport.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/RepositoryManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/RolloutExecutor.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/RolloutGroupManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/RolloutHandler.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/RolloutManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/SecurityTokenGenerator.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/SoftwareModuleManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/SoftwareModuleTypeManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/SystemManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/TargetFilterQueryManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/TargetManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/TargetTypeManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/TenantConfigurationManagement.java", "hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/TenantStatsManagement.java", "hawkbit-repository/hawkbit-repository-api/src/test/java/org/eclipse/hawkbit/repository/RepositoryManagementMethodPreAuthorizeAnnotatedTest.java", "hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/repository/RepositoryConfiguration.java", "hawkbit-repository/hawkbit-repository-jpa-api/src/main/java/org/eclipse/hawkbit/repository/jpa/utils/ExceptionMapper.java", "hawkbit-repository/hawkbit-repository-jpa-eclipselink/src/main/java/org/eclipse/hawkbit/repository/jpa/model/AbstractJpaBaseEntity.java", "hawkbit-repository/hawkbit-repository-jpa-hibernate/src/main/java/org/eclipse/hawkbit/repository/jpa/model/AbstractJpaBaseEntity.java", "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/DefaultRolloutApprovalStrategy.java", "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaRepositoryConfiguration.java", "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/acm/AccessControllerConfiguration.java", "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/acm/DefaultAccessController.java", "hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/management/AbstractJpaRepositoryManagement.java", "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/acm/SecurityContextCtxTest.java", "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/cluster/DistributedLockTest.java", "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/management/ManagementSecurityTest.java", "hawkbit-repository/hawkbit-repository-test/src/main/java/org/eclipse/hawkbit/repository/test/TestConfiguration.java", "hawkbit-repository/hawkbit-repository-test/src/main/java/org/eclipse/hawkbit/repository/test/util/SecurityContextSwitch.java", "hawkbit-repository/hawkbit-repository-test/src/main/java/org/eclipse/hawkbit/repository/test/util/WithUser.java", "hawkbit-rest/hawkbit-rest-core/src/main/java/org/eclipse/hawkbit/rest/SecurityManagedConfiguration.java", "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/HawkbitUiApp.java", "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/security/GrantedAuthoritiesService.java", "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/security/Oauth2ClientConfig.java", "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/security/SecurityConfiguration.java", "hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/security/UserDetailsSetter.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "cost budget reached (US$2.613096 of US$3.00 spent)",
+  "blocked" : [ "COMPILE DefaultTenantConfiguration.java:24: no kept fix after 4 attempts", "COMPILE DefaultTenantConfiguration.java:26: model says a person must decide: The classes moved to `org.springframework.boot.data.metrics` in the `spring-boot-data-commons` module. I don't know of a starter for that module alone, and only the root pom is editable. A person must choose:\n- add `spring-boot-data-commons` to `hawkbit-core/pom.xml` (preferred);\n- add `spring-boot-starter-data-jpa` to the root pom, which pulls Hibernate into every module;\n- drop the tenant repository-tags bean.", "COMPILE DefaultTenantConfiguration.java:92: no kept fix after 4 attempts" ],
+  "environment" : [ ],
+  "errorsLeft" : 5,
+  "recipeTestChecks" : [ {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionFeedbackTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionHistoryTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactHashTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelActionToStopTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiChunkTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigDataTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationBaseTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiControllerBaseTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentBaseTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiMetadataTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiPollingTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiProgressTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiResultTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiStatusTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/AbstractDDiApiIntegrationTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/DdiArtifactDownloadTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-dmf/hawkbit-dmf-amqp/src/test/java/org/eclipse/hawkbit/integration/AmqpMessageHandlerServiceIntegrationTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/AuditFieldSerializationTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtTargetAssignmentResponseBodyTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtBasicAuthResourceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTargetResourceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTenantManagementResourceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/util/ResourceUtility.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/CorsTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/PreAuthorizeEnabledTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/CorsTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/PreAuthorizeEnabledTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-ql-jpa/src/test/java/org/eclipse/hawkbit/ql/jpa/SpecificationBuilderTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/ql/rsql/VirtualPropertyResolverTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/AbstractJpaIntegrationTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/event/RepositoryEntityEventTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "hawkbit-rest/hawkbit-rest-core/src/test/java/org/eclipse/hawkbit/rest/AbstractRestIntegrationTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

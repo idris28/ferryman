@@ -1,0 +1,39 @@
+{
+  "app" : "netzgrafik",
+  "mode" : "FULL",
+  "heldout" : true,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 47,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "MODULE_RELOCATION" : 2
+  },
+  "modelCalls" : 7,
+  "inputTokens" : 35317,
+  "outputTokens" : 3586,
+  "costUsd" : 0.212988,
+  "wallClockSeconds" : 73,
+  "upstream" : {
+    "upstreamCommit" : "7a502d05040c21b90121c5692f603afdd350588c",
+    "ferrymanFiles" : 11,
+    "ferrymanAdded" : 46,
+    "ferrymanDeleted" : 45,
+    "upstreamFiles" : 8,
+    "upstreamAdded" : 36,
+    "upstreamDeleted" : 30,
+    "bothFiles" : [ "pom.xml", "src/main/java/ch/sbb/pfi/netzgrafikeditor/NetzgrafikEditorBackendApplication.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/version/VersionController.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/version/VersionService.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/config/JooqConfig.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/helper/JsonHandler.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/setup/IntegrationTest.java" ],
+    "ferrymanOnly" : [ "lombok.config", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/common/RestResponseEntityExceptionHandler.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/config/GzipRequestFilter.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/setup/H2FlywayTestDatabaseInitializer.java" ],
+    "upstreamOnly" : [ "src/lombok.config" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "JACKSON_3" : 1,
+    "MODULE_RELOCATION" : 2
+  },
+  "blocked" : [ "COMPILE JsonHandler.java:81: model says a person must decide: zjsonpatch 0.4.16 only accepts Jackson 2 `JsonNode`, so `JsonDiff.asJson` cannot take Jackson 3 nodes. Fixing this needs more than import changes. A person must choose one of:\n1. Upgrade zjsonpatch to a Jackson 3-compatible version, if one exists. This pom change is not allowed here.\n2. Bridge `actual`/`expected` to Jackson 2 nodes with a separate Jackson 2 mapper, which keeps Jackson 2 code.\n3. Replace zjsonpatch with a Jackson 3-compatible diff library." ],
+  "environment" : [ ]
+}

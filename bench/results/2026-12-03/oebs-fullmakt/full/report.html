@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.9 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>The upgrade from Spring Boot 3.5.9 to 4.2.0 finished GREEN on branch <code>ferryman/boot4</code>, and the run stopped because the build is green. All 42 tests pass, the same 42 that passed before. Most of the change came from the recipe, which touched 8 files including <code>pom.xml</code>. On top of that, four model-written patches fixed compile errors. <code>JacksonConfig.java</code> moves from <code>Jackson2ObjectMapperBuilderCustomizer</code> to the Jackson 3 <code>JsonMapperBuilderCustomizer</code>. <code>HttpLoggingFilter.java</code> is adapted to Spring Framework 7: it passes <code>Integer.MAX_VALUE</code> to the request-caching constructor and uses <code>headerSet()</code> instead of <code>entrySet()</code> on <code>HttpHeaders</code>. The main thing to check is the <code>Integer.MAX_VALUE</code> change in <code>HttpLoggingFilter.java</code>. It keeps request-body caching unlimited, and the same value was also written into <code>HttpLoggingFilterTest.java</code>. A passing test therefore only shows that the test and the filter agree, not that unlimited caching is the right behaviour.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The <code>JacksonConfig.java</code> rewrite uses the Jackson 3 builder methods <code>disable()</code> and <code>defaultTimeZone()</code>, so check that the serialization settings match the old configuration, since the run data doesn&#39;t show whether tests cover them.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilterTest.java</code>: patch (call 8, UNKNOWN)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>42</td><td>42</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>42 / 0 / 0 / 0</td><td>42 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>8</td><td>+42 -14</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: JACKSON_3 (1 patch)</td><td>1</td><td>+4 -4</td></tr>
+<tr><td>Fix loop: UNKNOWN (3 patches)</td><td>2</td><td>+3 -3</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/config/FullmaktSwagger.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/config/JacksonConfig.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/exception/JsonMappingException.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/exception/PlsqlException.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/exception/TechnicalPlsqlException.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/exception/UgyldigInputException.java</code></li>
+<li><code>src/main/java/no/nav/oebs/fullmakt/service/FullmaktService.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>JACKSON_3</strong> for COMPILE JacksonConfig.java (model call 2, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/main/java/no/nav/oebs/fullmakt/config/JacksonConfig.java</code></li>
+<li>Why: Boot 4 replaces Jackson2ObjectMapperBuilderCustomizer with JsonMapperBuilderCustomizer; it uses the Jackson 3 builder methods disable() and defaultTimeZone().</li>
+</ul>
+</li>
+<li><strong>UNKNOWN</strong> for COMPILE HttpLoggingFilter.java (model call 4, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/main/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilter.java</code></li>
+<li>Why: Spring Framework 7 removed the single-argument constructor. Passing Integer.MAX_VALUE keeps the old behaviour of caching request bodies without a size limit.</li>
+</ul>
+</li>
+<li><strong>UNKNOWN</strong> for COMPILE HttpLoggingFilter.java (model call 6, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>src/main/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilter.java</code></li>
+<li>Why: In Spring Framework 7, HttpHeaders is no longer a MultiValueMap and has no entrySet(). headerSet() returns the same header entries instead.</li>
+</ul>
+</li>
+<li><strong>UNKNOWN</strong> for COMPILE HttpLoggingFilterTest.java (model call 8, attempt 1, US$0.06)
+<ul>
+<li>Files: <code>src/test/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilterTest.java</code></li>
+<li>Why: Spring Framework 7 removed the single-argument constructor. <code>Integer.MAX_VALUE</code> keeps the old unlimited caching and matches the production filter.</li>
+</ul>
+</li>
+</ol>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>4</td><td>US$0.05</td></tr>
+<tr><td>fix</td><td>4</td><td>US$0.20</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>9</strong></td><td><strong>US$0.27</strong></td></tr>
+</table>
+<p>43709 input and 4625 output tokens.</p>
+<hr>
+<p>Run <code>20261202-224926-105d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

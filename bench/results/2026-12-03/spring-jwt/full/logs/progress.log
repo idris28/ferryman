@@ -1,0 +1,4 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/spring-jwt/full-runs/20261202-224833-061b
+Build after stage 1: 3 error(s) {COMPILE=3}
+[1] classify COMPILE GlobalExceptionHandlerController.java:9 -> MODULE_RELOCATION (US$0.01)
+[2] fix MODULE_RELOCATION COMPILE GlobalExceptionHandlerController.java:9 (attempt 1/4) -> KEPT: build is green (US$0.04, total US$0.05)

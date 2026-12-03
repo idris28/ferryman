@@ -1,0 +1,7 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/jag-scss/full-runs/20261203-090123-b54e
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SoapConfig.java:28 -> UNKNOWN (US$0.02)
+[2] fix UNKNOWN COMPILE SoapConfig.java:28 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.04, total US$0.06)
+[3] fix UNKNOWN COMPILE SoapConfig.java:28 (attempt 2/2) -> KEPT: 1 error(s) fixed, 33 left (US$0.07, total US$0.12)
+[4] classify TEST FileControllerTests.java:32 -> DEPENDENCY_VERSION (US$0.02)
+[5] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 1/4) -> KEPT: build is green (US$0.09, total US$0.22)

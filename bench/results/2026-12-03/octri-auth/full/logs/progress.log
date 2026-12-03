@@ -1,0 +1,27 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/octri-auth/full-runs/20261203-091140-4cdb
+Build after stage 1: 25 error(s) {COMPILE=25}
+[1] classify COMPILE DefaultSecurityConfigurer.java:39 -> SPRING_SECURITY_7 (US$0.02)
+[2] fix SPRING_SECURITY_7 COMPILE DefaultSecurityConfigurer.java:39 (attempt 1/4) -> KEPT: 1 error(s) fixed, 23 left (US$0.09, total US$0.11)
+[3] classify COMPILE SamlAuthenticationConfiguration.java:22 -> SPRING_SECURITY_7 (US$0.02)
+    masked 2 secret(s) in the files sent
+[4] fix SPRING_SECURITY_7 COMPILE SamlAuthenticationConfiguration.java:22 (attempt 1/4) -> KEPT: 2 error(s) fixed, 20 left (US$0.12, total US$0.25)
+[5] classify COMPILE TemplateConfiguration.java:9 -> MODULE_RELOCATION (US$0.01)
+[6] fix MODULE_RELOCATION COMPILE TemplateConfiguration.java:9 (attempt 1/4) -> KEPT: 2 error(s) fixed, 17 left (US$0.06, total US$0.31)
+[7] classify COMPILE ErrorController.java:5 -> MODULE_RELOCATION (US$0.01)
+[8] fix MODULE_RELOCATION COMPILE ErrorController.java:5 (attempt 1/4) -> KEPT: 2 error(s) fixed, 15 left (US$0.05, total US$0.37)
+[9] classify COMPILE AssertionUtils.java:19 -> SPRING_SECURITY_7 (US$0.02)
+[10] fix SPRING_SECURITY_7 COMPILE AssertionUtils.java:19 (attempt 1/4) -> KEPT: 1 error(s) fixed, 14 left (US$0.04, total US$0.43)
+[11] classify COMPILE DatabaseUserAuthenticationConverter.java:20 -> SPRING_SECURITY_7 (US$0.02)
+    masked 2 secret(s) in the files sent
+[12] fix SPRING_SECURITY_7 COMPILE DatabaseUserAuthenticationConverter.java:20 (attempt 1/4) -> KEPT: 2 error(s) fixed, 11 left (US$0.10, total US$0.54)
+[13] classify COMPILE DatabaseUserSamlAssertionValidator.java:16 -> SPRING_SECURITY_7 (US$0.02)
+    masked 4 secret(s) in the files sent
+[14] fix SPRING_SECURITY_7 COMPILE DatabaseUserSamlAssertionValidator.java:16 (attempt 1/4) -> KEPT: 3 error(s) fixed, 7 left (US$0.14, total US$0.70)
+[15] classify COMPILE GroupMembershipSamlAssertionValidator.java:16 -> SPRING_SECURITY_7 (US$0.02)
+    masked 2 secret(s) in the files sent
+[16] fix SPRING_SECURITY_7 COMPILE GroupMembershipSamlAssertionValidator.java:16 (attempt 1/4) -> KEPT: 3 error(s) fixed, 3 left (US$0.08, total US$0.79)
+[17] classify COMPILE SamlResponseUserDetailsAuthenticationConverter.java:17 -> SPRING_SECURITY_7 (US$0.02)
+    masked 4 secret(s) in the files sent
+[18] fix SPRING_SECURITY_7 COMPILE SamlResponseUserDetailsAuthenticationConverter.java:17 (attempt 1/4) -> KEPT: 2 error(s) fixed, 1 revealed (javac hadn't reached them), 1 left (US$0.10, total US$0.91)
+[19] classify COMPILE JsonResponseAuthenticationSuccessHandler.java:40 -> JACKSON_3 (US$0.01)
+[20] fix JACKSON_3 COMPILE JsonResponseAuthenticationSuccessHandler.java:40 (attempt 1/4) -> KEPT: build is green (US$0.06, total US$0.98)

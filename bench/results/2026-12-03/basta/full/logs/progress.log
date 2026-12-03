@@ -1,0 +1,25 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/basta/full-runs/20261203-090911-d118
+Build after stage 1: 13 error(s) {COMPILE=13}
+[1] classify COMPILE ModelEntityDO.java:5 -> UNKNOWN (US$0.02)
+[2] fix UNKNOWN COMPILE ModelEntityDO.java:5 (attempt 1/2) -> KEPT: 2 error(s) fixed, 11 left (US$0.04, total US$0.06)
+[3] classify COMPILE ResultDO.java:9 -> UNKNOWN (US$0.02)
+[4] fix UNKNOWN COMPILE ResultDO.java:9 (attempt 1/2) -> KEPT: 2 error(s) fixed, 9 left (US$0.03, total US$0.11)
+[5] classify COMPILE UserDO.java:12 -> UNKNOWN (US$0.02)
+[6] fix UNKNOWN COMPILE UserDO.java:12 (attempt 1/2) -> KEPT: 2 error(s) fixed, 7 left (US$0.04, total US$0.17)
+[7] classify COMPILE SpringDbConfig.java:13 -> UNKNOWN (US$0.02)
+[8] fix UNKNOWN COMPILE SpringDbConfig.java:13 (attempt 1/2) -> KEPT: 2 error(s) fixed, 4 left (US$0.03, total US$0.23)
+[9] classify COMPILE RestClient.java:45 -> JACKSON_3 (US$0.02)
+[10] fix JACKSON_3 COMPILE RestClient.java:45 (attempt 1/4) -> KEPT: 1 error(s) fixed, 3 left (US$0.11, total US$0.35)
+[11] classify COMPILE SpringConfig.java:47 -> UNKNOWN (US$0.02)
+    masked 2 secret(s) in the files sent
+[12] fix UNKNOWN COMPILE SpringConfig.java:47 (attempt 1/2) -> KEPT: 1 error(s) fixed, 2 left (US$0.09, total US$0.47)
+[13] classify COMPILE SpringDbConfig.java:36 -> UNKNOWN (US$0.02)
+[14] fix UNKNOWN COMPILE SpringDbConfig.java:36 (attempt 1/2) -> KEPT: 1 error(s) fixed, 1 left (US$0.08, total US$0.56)
+[15] classify COMPILE ValidationHelper.java:57 -> JACKSON_3 (US$0.02)
+[16] fix JACKSON_3 COMPILE ValidationHelper.java:57 (attempt 1/4) -> KEPT: 1 error(s) fixed, 22 left (US$0.09, total US$0.66)
+[17] classify TEST no.nav.aura.basta.metrics.PrometheusMetricsTest#initializationError -> DEPENDENCY_VERSION (US$0.01)
+[18] fix DEPENDENCY_VERSION TEST no.nav.aura.basta.metrics.PrometheusMetricsTest#initializationError (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property junit-jupiter.version; this needs --allow-build-edits (US$0.06, total US$0.74)
+[19] fix DEPENDENCY_VERSION TEST no.nav.aura.basta.metrics.PrometheusMetricsTest#initializationError (attempt 2/4) -> BLOCKED (US$0.06)
+    BLOCKED TEST no.nav.aura.basta.metrics.PrometheusMetricsTest#initializationError: model says a person must decide: The `junit-jupiter.version=5.12.1` property pins JUnit 5. Spring Framework 7's `SpringExtension` needs JUnit 6's `junit-jupiter-api`. Fixing this means removing that property or setting it to 6.0.x, and property edits were rejected. Options:
+1. Allow build edits and remove the property.
+2. Allow build edits and set it to 6.0.x.

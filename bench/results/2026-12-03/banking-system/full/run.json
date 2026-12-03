@@ -1,0 +1,31 @@
+{
+  "app" : "banking-system",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : true,
+  "testsBefore" : 60,
+  "testsAfter" : 60,
+  "failuresAfter" : 17,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "JACKSON_3" : 1,
+    "UNKNOWN" : 1
+  },
+  "modelCalls" : 22,
+  "inputTokens" : 465665,
+  "outputTokens" : 43198,
+  "costUsd" : 2.726620,
+  "wallClockSeconds" : 456,
+  "upstream" : null,
+  "detail" : "cost budget reached (US$2.696296 of US$3.00 spent)",
+  "excludedTests" : [ "BankingSystemApplicationTests" ],
+  "classifiedByClass" : {
+    "JACKSON_3" : 1,
+    "TEST_SUPPORT" : 1,
+    "MODULE_RELOCATION" : 3,
+    "UNKNOWN" : 1
+  },
+  "blocked" : [ "TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: model says a person must decide: Boot 4's `@WebMvcTest` no longer adds cache auto-config, so `@EnableCaching` fails in every slice test. Attempts 7/8 fixed JwtServiceTest, but User/Transaction/Account controller tests fail the same way. Their files aren't editable here. Options:\n(a) Move `@EnableCaching` into a separate `@Configuration` class.\n(b) Add `spring-boot-starter-cache-test` plus `@AutoConfigureCache` to every `@WebMvcTest`.\n(c) Add `@MockitoBean(types = CacheManager.class)` to each test.", "TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: no kept fix after 4 attempts", "TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 4 attempts" ],
+  "environment" : [ ]
+}

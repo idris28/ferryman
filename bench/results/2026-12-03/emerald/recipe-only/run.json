@@ -1,0 +1,23 @@
+{
+  "app" : "emerald",
+  "mode" : "RECIPE_ONLY",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 28,
+  "testsAfter" : 28,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : { },
+  "modelCalls" : 0,
+  "inputTokens" : 0,
+  "outputTokens" : 0,
+  "costUsd" : 0,
+  "wallClockSeconds" : 28,
+  "upstream" : null,
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : { },
+  "blocked" : [ ],
+  "environment" : [ ]
+}

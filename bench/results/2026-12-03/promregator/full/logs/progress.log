@@ -1,0 +1,6 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/promregator/full-runs/20261203-051638-21f0
+Build after stage 1: 2 error(s) {OTHER=2}
+[1] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[2] classify OTHER org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile -> UNKNOWN (US$0.01)
+    BLOCKED OTHER org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile: no project file to edit for this error (some files need --allow-build-edits)

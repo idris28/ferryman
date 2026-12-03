@@ -1,0 +1,15 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16855509042880462282/netzgrafik/full-runs/20261203-093214-b6e5
+Build after stage 1: 4 error(s) {COMPILE=4}
+[1] classify COMPILE NetzgrafikEditorBackendApplication.java:5 -> MODULE_RELOCATION (US$0.01)
+    masked 2 secret(s) in the files sent
+[2] fix MODULE_RELOCATION COMPILE NetzgrafikEditorBackendApplication.java:5 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 left (US$0.06, total US$0.07)
+[3] classify COMPILE JooqConfig.java:4 -> MODULE_RELOCATION (US$0.01)
+    masked 2 secret(s) in the files sent
+[4] fix MODULE_RELOCATION COMPILE JooqConfig.java:4 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left (US$0.04, total US$0.12)
+[5] classify COMPILE JsonHandler.java:81 -> JACKSON_3 (US$0.01)
+    masked 2 secret(s) in the files sent
+[6] fix JACKSON_3 COMPILE JsonHandler.java:81 (attempt 1/4) -> BLOCKED (US$0.05)
+    BLOCKED COMPILE JsonHandler.java:81: model says a person must decide: zjsonpatch 0.4.16 only accepts Jackson 2 `JsonNode`, so `JsonDiff.asJson` cannot take Jackson 3 nodes. Fixing this needs more than import changes. A person must choose one of:
+1. Upgrade zjsonpatch to a Jackson 3-compatible version, if one exists. This pom change is not allowed here.
+2. Bridge `actual`/`expected` to Jackson 2 nodes with a separate Jackson 2 mapper, which keeps Jackson 2 code.
+3. Replace zjsonpatch with a Jackson 3-compatible diff library.

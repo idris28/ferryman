@@ -1,0 +1,38 @@
+{
+  "app" : "messaging-lib",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : true,
+  "testsBefore" : 46,
+  "testsAfter" : 38,
+  "failuresAfter" : 1,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "JACKSON_3" : 5
+  },
+  "modelCalls" : 26,
+  "inputTokens" : 183111,
+  "outputTokens" : 38234,
+  "costUsd" : 1.497124,
+  "wallClockSeconds" : 393,
+  "upstream" : {
+    "upstreamCommit" : "879d631410ade0a759252c44b0a47258f1333aff",
+    "ferrymanFiles" : 7,
+    "ferrymanAdded" : 54,
+    "ferrymanDeleted" : 51,
+    "upstreamFiles" : 7,
+    "upstreamAdded" : 148,
+    "upstreamDeleted" : 17,
+    "bothFiles" : [ "pom.xml", "src/test/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategyTest.java" ],
+    "ferrymanOnly" : [ "src/main/java/org/octri/messaging/sms/TwilioHelper.java", "src/main/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializer.java", "src/main/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategy.java", "src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java", "src/test/java/org/octri/test/messaging/TwilioTestUtils.java" ],
+    "upstreamOnly" : [ ".github/workflows/build.yaml", ".github/workflows/release.yaml", ".github/workflows/test-build.yaml", "CHANGELOG.md", "src/test/java/org/octri/messaging/sms/TwilioHelperTest.java" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "JACKSON_3" : 11
+  },
+  "blocked" : [ "COMPILE TwilioHelper.java:10: no kept fix after 4 attempts", "COMPILE TwilioHelper.java:12: model says a person must decide: Twilio 12.x `Message.fromJson` requires a Jackson 2 `ObjectMapper`, so this code cannot move to Jackson 3. Fixing it also means editing the read-only `TwilioPhoneNumberDeserializer`. Options:\n1. Revert both files to Jackson 2 (`com.fasterxml.jackson`, which Twilio already brings in).\n2. Add `spring-boot-starter-jackson` and parse Twilio JSON with Jackson 3 directly. This is unverified.\n3. Upgrade Twilio once it supports Jackson 3.", "COMPILE TwilioHelper.java:13: model says a person must decide: Twilio 12.x's `Message.fromJson` takes a Jackson 2 `ObjectMapper`, which this Jackson 3 code cannot pass. `TwilioPhoneNumberDeserializer` is read-only and already on Jackson 3. Options:\n1. Revert both Twilio classes to Twilio's own transitive Jackson 2 (`com.fasterxml`).\n2. Add `spring-boot-starter-jackson` and replace `fromJson` with Jackson 3 `readValue`, accepting changed exceptions and deserialization.\n3. Upgrade Twilio once it supports Jackson 3.", "COMPILE TwilioHelper.java:14: model says a person must decide: Twilio's SDK uses Jackson 2: `Message.fromJson` takes a `com.fasterxml` `ObjectMapper`, and no Jackson 3 is on the classpath. A fix also needs the read-only `TwilioPhoneNumberDeserializer`. Options:\n- Keep Jackson 2 for the Twilio integration and revert both files.\n- Upgrade Twilio to a Jackson 3 release, if one exists.\n- Add `spring-boot-starter-jackson` and replace Twilio's `fromJson`, accepting deserialization differences.", "TEST TwilioHelperTest.java:62: model says a person must decide: Twilio SDK uses Jackson 2, and Boot 4 no longer supplies Jackson 2's `jackson-datatype-jsr310`. The fix belongs in pom or `TwilioTestUtils`, neither of which I may edit. Options:\n1. Add test-scoped `com.fasterxml.jackson.datatype:jackson-datatype-jsr310`.\n2. Make `TwilioTestUtils` pass a mapper with `JavaTimeModule` registered.\n3. Upgrade Twilio once it supports Jackson 3.", "OTHER : model says a person must decide: Twilio SDK deserializes with its own Jackson 2 `ObjectMapper`, which needs Jackson 2 `jackson-datatype-jsr310`. Boot 4 no longer brings that in. The fix needs either:\n(a) editing TwilioHelperTest to register `JavaTimeModule` on its Twilio mapper (file not editable), or\n(b) adding `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` to pom.xml (only starter dependencies are allowed)." ],
+  "environment" : [ ]
+}

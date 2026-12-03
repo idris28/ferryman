@@ -1,0 +1,225 @@
+{
+  "runId" : "20261203-051638-21f0",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.9",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 200,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 7,
+    "deleted" : 20,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/AuthenticationEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/NullEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricher.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/PromregatorHttpClientFactory.java",
+    "added" : 6,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/cfaccessor/CFAccessorCacheCaffeine.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/cfaccessor/ReactiveCFAccessorImpl.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/config/Target.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpoint.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/endpoint/SingleTargetMetricsEndpoint.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcher.java",
+    "added" : 17,
+    "deleted" : 18,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherSimulator.java",
+    "added" : 2,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/internalmetrics/InternalMetrics.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/rewrite/GenericMetricFamilySamplesPrefixRewriter.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/springconfig/ErrorSpringConfiguration.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java",
+    "added" : 3,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java",
+    "added" : 3,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java",
+    "added" : 16,
+    "deleted" : 16,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java",
+    "added" : 55,
+    "deleted" : 29,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/org/cloudfoundry/promregator/springconfig/BasicAuthenticationSpringConfiguration.java", "src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java" ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile: no project file to edit for this error (some files need --allow-build-edits)" ],
+  "environment" : [ ],
+  "errorsLeft" : 2,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertEquals(\"/metrics\", httpget.getURI().getPath());"
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

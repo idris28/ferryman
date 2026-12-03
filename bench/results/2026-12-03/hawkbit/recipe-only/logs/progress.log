@@ -1,0 +1,3 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-5236403578342489397/hawkbit/recipe-only-runs/20261202-220136-ddb6
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 2 error(s) {COMPILE=2}

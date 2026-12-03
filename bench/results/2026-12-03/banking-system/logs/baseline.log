@@ -1,0 +1,247 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.banking:bank_system >-----------------------
+[INFO] Building bank_system 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bank_system ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ bank_system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 53 source files with javac [debug parameters release 17] to target/classes
+[INFO] /work/src/main/java/com/banking/annotation/ratelimit/RateLimitService.java: /work/src/main/java/com/banking/annotation/ratelimit/RateLimitService.java uses or overrides a deprecated API.
+[INFO] /work/src/main/java/com/banking/annotation/ratelimit/RateLimitService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bank_system ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ bank_system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ bank_system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.banking.security.SecurityUtilsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.562 s -- in com.banking.security.SecurityUtilsTest
+[INFO] Running com.banking.security.JwtAuthenticationFilterTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in com.banking.security.JwtAuthenticationFilterTest
+[INFO] Running com.banking.security.SecurityConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.306 s -- in com.banking.security.SecurityConfigTest
+[INFO] Running com.banking.security.JwtServiceTest
+09:23:06.215 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.banking.security.JwtServiceTest]: JwtServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:23:06.292 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.banking.BankingSystemApplication for test class com.banking.security.JwtServiceTest
+09:23:06.349 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-03T09:23:06.567Z  INFO 63 --- [Banking_System] [           main] com.banking.security.JwtServiceTest      : Starting JwtServiceTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:23:06.567Z DEBUG 63 --- [Banking_System] [           main] com.banking.security.JwtServiceTest      : Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-12-03T09:23:06.567Z  INFO 63 --- [Banking_System] [           main] com.banking.security.JwtServiceTest      : The following 1 profile is active: "dev"
+2026-12-03T09:23:06.589Z DEBUG 63 --- [Banking_System] [           main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@1283ca23
+2026-12-03T09:23:07.247Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 2 mappings in 'requestMappingHandlerMapping'
+2026-12-03T09:23:07.322Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-12-03T09:23:07.344Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-12-03T09:23:07.375Z DEBUG 63 --- [Banking_System] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-12-03T09:23:07.414Z  WARN 63 --- [Banking_System] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: d12a005f-7b30-4aa9-b49b-19b1e0759fb7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-03T09:23:07.417Z  INFO 63 --- [Banking_System] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-03T09:23:07.487Z  INFO 63 --- [Banking_System] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:23:07.487Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:23:07.488Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-03T09:23:07.498Z  INFO 63 --- [Banking_System] [           main] com.banking.security.JwtServiceTest      : Started JwtServiceTest in 1.154 seconds (process running for 2.698)
+Banking System started successfully!
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.368 s -- in com.banking.security.JwtServiceTest
+[INFO] Running com.banking.controller.UserControllerTest
+2026-12-03T09:23:07.529Z  INFO 63 --- [Banking_System] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.banking.controller.UserControllerTest]: UserControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:23:07.553Z  INFO 63 --- [Banking_System] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.banking.BankingSystemApplication for test class com.banking.controller.UserControllerTest
+2026-12-03T09:23:07.556Z  INFO 63 --- [Banking_System] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-03T09:23:07.573Z  INFO 63 --- [Banking_System] [           main] c.banking.controller.UserControllerTest  : Starting UserControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:23:07.573Z DEBUG 63 --- [Banking_System] [           main] c.banking.controller.UserControllerTest  : Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-12-03T09:23:07.573Z  INFO 63 --- [Banking_System] [           main] c.banking.controller.UserControllerTest  : The following 1 profile is active: "dev"
+2026-12-03T09:23:07.575Z DEBUG 63 --- [Banking_System] [           main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@43549c6c
+2026-12-03T09:23:07.685Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 7 mappings in 'requestMappingHandlerMapping'
+2026-12-03T09:23:07.704Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-12-03T09:23:07.706Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-12-03T09:23:07.708Z DEBUG 63 --- [Banking_System] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-12-03T09:23:07.719Z  WARN 63 --- [Banking_System] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 8f7c4774-fa45-4a76-a2c7-ce02eb77f2ec
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-03T09:23:07.719Z  INFO 63 --- [Banking_System] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-03T09:23:07.726Z  INFO 63 --- [Banking_System] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:23:07.726Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:23:07.726Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-03T09:23:07.728Z  INFO 63 --- [Banking_System] [           main] c.banking.controller.UserControllerTest  : Started UserControllerTest in 0.172 seconds (process running for 2.928)
+Banking System started successfully!
+2026-12-03T09:23:07.756Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.UserController#register(RegisterRequest)
+2026-12-03T09:23:07.777Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [RegisterRequest[fullName=John Doe, email=john@example.com, password=password123]]
+2026-12-03T09:23:07.816Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:07.816Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [UserResponse[id=1, fullName=John Doe, email=john@example.com]]
+2026-12-03T09:23:07.840Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.UserController#changePassword(ChangePasswordRequest)
+2026-12-03T09:23:07.842Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [ChangePasswordRequest[currentPass=oldPass123, newPass=newPass1234]]
+2026-12-03T09:23:07.843Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:07.843Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Nothing to write: null body
+2026-12-03T09:23:07.846Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.UserController#getProfile()
+2026-12-03T09:23:07.847Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:07.847Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [UserResponse[id=1, fullName=John Doe, email=john@example.com]]
+2026-12-03T09:23:07.851Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.UserController#login(LoginRequest)
+2026-12-03T09:23:07.852Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [LoginRequest[email=john@example.com, password=password123]]
+2026-12-03T09:23:07.855Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:07.858Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [LoginResponse[token=jwt-token, tokenType=Bearer, userId=1, fullName=John Doe, email=john@example.com (truncated)...]
+2026-12-03T09:23:07.864Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.UserController#updateProfile(UpdateProfileRequest)
+2026-12-03T09:23:07.866Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [UpdateProfileRequest[fullName=John Doe, email=john@example.com]]
+2026-12-03T09:23:07.867Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:07.868Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [UserResponse[id=1, fullName=John Doe, email=john@example.com]]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.344 s -- in com.banking.controller.UserControllerTest
+[INFO] Running com.banking.controller.TransactionControllerTest
+2026-12-03T09:23:07.877Z  INFO 63 --- [Banking_System] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.banking.controller.TransactionControllerTest]: TransactionControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:23:07.883Z  INFO 63 --- [Banking_System] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.banking.BankingSystemApplication for test class com.banking.controller.TransactionControllerTest
+2026-12-03T09:23:07.887Z  INFO 63 --- [Banking_System] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-03T09:23:07.901Z  INFO 63 --- [Banking_System] [           main] c.b.c.TransactionControllerTest          : Starting TransactionControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:23:07.901Z DEBUG 63 --- [Banking_System] [           main] c.b.c.TransactionControllerTest          : Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-12-03T09:23:07.901Z  INFO 63 --- [Banking_System] [           main] c.b.c.TransactionControllerTest          : The following 1 profile is active: "dev"
+2026-12-03T09:23:07.902Z DEBUG 63 --- [Banking_System] [           main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@54a5eff
+2026-12-03T09:23:08.005Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 5 mappings in 'requestMappingHandlerMapping'
+2026-12-03T09:23:08.017Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-12-03T09:23:08.018Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-12-03T09:23:08.020Z DEBUG 63 --- [Banking_System] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-12-03T09:23:08.027Z  WARN 63 --- [Banking_System] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f98408f6-a6dc-4c41-a3e7-38cef2750ff6
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-03T09:23:08.027Z  INFO 63 --- [Banking_System] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-03T09:23:08.033Z  INFO 63 --- [Banking_System] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:23:08.033Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:23:08.033Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-03T09:23:08.036Z  INFO 63 --- [Banking_System] [           main] c.b.c.TransactionControllerTest          : Started TransactionControllerTest in 0.149 seconds (process running for 3.235)
+Banking System started successfully!
+2026-12-03T09:23:08.038Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.TransactionController#getTransactionById(Long)
+2026-12-03T09:23:08.043Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.044Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [TransactionResponse[id=1542, transactionType=DEPOSIT, amount=1000, senderAccountNumber=ACC-245, rece (truncated)...]
+2026-12-03T09:23:08.049Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.TransactionController#getAllTransaction()
+2026-12-03T09:23:08.052Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.052Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[TransactionResponse[id=1542, transactionType=DEPOSIT, amount=1000, senderAccountNumber=ACC-245, rec (truncated)...]
+2026-12-03T09:23:08.056Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.TransactionController#getTransactionForSpecificAccount(Long)
+2026-12-03T09:23:08.057Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.057Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[TransactionResponse[id=1542, transactionType=DEPOSIT, amount=1000, senderAccountNumber=ACC-245, rec (truncated)...]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in com.banking.controller.TransactionControllerTest
+[INFO] Running com.banking.controller.AccountControllerTest
+2026-12-03T09:23:08.063Z  INFO 63 --- [Banking_System] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.banking.controller.AccountControllerTest]: AccountControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:23:08.069Z  INFO 63 --- [Banking_System] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.banking.BankingSystemApplication for test class com.banking.controller.AccountControllerTest
+2026-12-03T09:23:08.073Z  INFO 63 --- [Banking_System] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-03T09:23:08.100Z  INFO 63 --- [Banking_System] [           main] c.b.controller.AccountControllerTest     : Starting AccountControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:23:08.100Z DEBUG 63 --- [Banking_System] [           main] c.b.controller.AccountControllerTest     : Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-12-03T09:23:08.100Z  INFO 63 --- [Banking_System] [           main] c.b.controller.AccountControllerTest     : The following 1 profile is active: "dev"
+2026-12-03T09:23:08.101Z DEBUG 63 --- [Banking_System] [           main] o.s.w.c.s.GenericWebApplicationContext   : Refreshing org.springframework.web.context.support.GenericWebApplicationContext@1902ad0f
+2026-12-03T09:23:08.188Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 7 mappings in 'requestMappingHandlerMapping'
+2026-12-03T09:23:08.202Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-12-03T09:23:08.204Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-12-03T09:23:08.206Z DEBUG 63 --- [Banking_System] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-12-03T09:23:08.216Z  WARN 63 --- [Banking_System] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 7d72adfc-4ef1-4f81-b262-6774b836cf35
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-03T09:23:08.216Z  INFO 63 --- [Banking_System] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-03T09:23:08.223Z  INFO 63 --- [Banking_System] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:23:08.223Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:23:08.224Z  INFO 63 --- [Banking_System] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-03T09:23:08.226Z  INFO 63 --- [Banking_System] [           main] c.b.controller.AccountControllerTest     : Started AccountControllerTest in 0.153 seconds (process running for 3.426)
+Banking System started successfully!
+2026-12-03T09:23:08.231Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.AccountController#deposit(Long, DepositRequest)
+2026-12-03T09:23:08.233Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [DepositRequest[amount=1000]]
+2026-12-03T09:23:08.241Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.242Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [AccountResponse[id=23, accountNumber=qwert, accountType=CURRENT, balance=100000]]
+2026-12-03T09:23:08.247Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.AccountController#getAccount(Long)
+2026-12-03T09:23:08.247Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.247Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [AccountResponse[id=23, accountNumber=qwert, accountType=CURRENT, balance=100000]]
+2026-12-03T09:23:08.250Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.AccountController#withDraw(Long, WithdrawRequest)
+2026-12-03T09:23:08.251Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [WithdrawRequest[amount=1000]]
+2026-12-03T09:23:08.252Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.252Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [AccountResponse[id=23, accountNumber=qwert, accountType=CURRENT, balance=100000]]
+2026-12-03T09:23:08.255Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.AccountController#transfer(Long, TransferRequest)
+2026-12-03T09:23:08.256Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [TransferRequest[receiveAccountId=12345, amount=1000]]
+2026-12-03T09:23:08.258Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.258Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [AccountResponse[id=23, accountNumber=qwert, accountType=CURRENT, balance=100000]]
+2026-12-03T09:23:08.260Z DEBUG 63 --- [Banking_System] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.banking.controller.AccountController#createAccount(CreateAccountRequest)
+2026-12-03T09:23:08.263Z DEBUG 63 --- [Banking_System] [           main] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json" to [CreateAccountRequest[accountType=CURRENT]]
+2026-12-03T09:23:08.264Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2026-12-03T09:23:08.264Z DEBUG 63 --- [Banking_System] [           main] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [AccountResponse[id=23, accountNumber=qwert, accountType=CURRENT, balance=100000]]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in com.banking.controller.AccountControllerTest
+[INFO] Running com.banking.service.UserServiceImplTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in com.banking.service.UserServiceImplTest
+[INFO] Running com.banking.service.AccountServiceImplTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.banking.service.AccountServiceImplTest
+[INFO] Running com.banking.service.TransactionServiceImplTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.banking.service.TransactionServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ bank_system ---
+[INFO] Building jar: /work/target/bank_system-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ bank_system ---
+[INFO] Replacing main artifact /work/target/bank_system-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/bank_system-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.724 s
+[INFO] Finished at: 2026-12-03T09:23:09Z
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,88 @@
+{
+  "runId" : "20261203-092331-0e90",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.16",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 60,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 60,
+    "failures" : 0,
+    "errors" : 17,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 23,
+    "deleted" : 11,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/banking/config/RedisCacheConfig.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/banking/security/JwtAuthenticationFilter.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/AccountControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/TransactionControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/UserControllerTest.java",
+    "added" : 5,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/security/JwtServiceTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/security/SecurityUtillsTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/com/banking/annotation/ratelimit/RateLimitInterceptor.java", "src/main/java/com/banking/config/SecurityConfig.java", "src/main/java/com/banking/security/JwtAuthenticationFilter.java", "src/main/java/com/banking/security/SecurityUtils.java", "src/main/java/com/banking/service/impl/UserServiceImpl.java", "src/test/java/com/banking/security/JwtAuthenticationFilterTest.java", "src/test/java/com/banking/security/SecurityConfigTest.java", "src/test/java/com/banking/security/SecurityUtillsTest.java", "src/test/java/com/banking/service/UserServiceImplTest.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "cost budget reached (US$2.696296 of US$3.00 spent)",
+  "blocked" : [ "TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: model says a person must decide: Boot 4's `@WebMvcTest` no longer adds cache auto-config, so `@EnableCaching` fails in every slice test. Attempts 7/8 fixed JwtServiceTest, but User/Transaction/Account controller tests fail the same way. Their files aren't editable here. Options:\n(a) Move `@EnableCaching` into a separate `@Configuration` class.\n(b) Add `spring-boot-starter-cache-test` plus `@AutoConfigureCache` to every `@WebMvcTest`.\n(c) Add `@MockitoBean(types = CacheManager.class)` to each test.", "TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: no kept fix after 4 attempts", "TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 4 attempts" ],
+  "environment" : [ ],
+  "errorsLeft" : 17,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/com/banking/controller/AccountControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/controller/TransactionControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/controller/UserControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/security/JwtServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/security/SecurityUtillsTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

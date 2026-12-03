@@ -1,0 +1,21 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/efm-kosmos/full-runs/20261203-090345-233d
+Build after stage 1: 2 error(s) {DEPENDENCY=2}
+[1] classify DEPENDENCY pom.xml:194 -> DEPENDENCY_VERSION (US$0.01)
+[2] fix DEPENDENCY_VERSION DEPENDENCY pom.xml:194 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left (US$0.04, total US$0.05)
+[3] classify COMPILE LocalPropertyEnvironmentPostProcessor.java:7 -> MODULE_RELOCATION (US$0.01)
+[4] fix MODULE_RELOCATION COMPILE LocalPropertyEnvironmentPostProcessor.java:7 (attempt 1/4) -> KEPT: 1 error(s) fixed, 18 left (US$0.05, total US$0.12)
+[5] classify TEST WebClientJavaArchiveRepositoryTest.java:95 -> DEPENDENCY_VERSION (US$0.01)
+[6] fix DEPENDENCY_VERSION TEST WebClientJavaArchiveRepositoryTest.java:95 (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property netty.version; this needs --allow-build-edits (US$0.07, total US$0.20)
+[7] fix DEPENDENCY_VERSION TEST WebClientJavaArchiveRepositoryTest.java:95 (attempt 2/4) -> BLOCKED (US$0.08)
+    BLOCKED TEST WebClientJavaArchiveRepositoryTest.java:95: model says a person must decide: The `netty.version=4.1.137.Final` property forces Netty 4.1. Boot 4's reactor-netty needs Netty 4.2 (`MultiThreadIoEventLoopGroup`). No dependency declares this version, and editing the property was rejected without `--allow-build-edits`.
+
+Options:
+1. Allow build edits and remove the `netty.version` override so the BOM manages Netty.
+2. Allow build edits and set `netty.version` to a 4.2.x release.
+[8] classify TEST WebClientJavaArchiveRepository.java:78 -> DEPENDENCY_VERSION (US$0.02)
+[9] fix DEPENDENCY_VERSION TEST WebClientJavaArchiveRepository.java:78 (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property netty.version; this needs --allow-build-edits (US$0.08, total US$0.37)
+[10] fix DEPENDENCY_VERSION TEST WebClientJavaArchiveRepository.java:78 (attempt 2/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST WebClientJavaArchiveRepository.java:78: model says a person must decide: The `netty.version=4.1.137.Final` property pins Netty 4.1, but Reactor Netty in Boot 4 needs Netty 4.2 (`MultiThreadIoEventLoopGroup`). Fixing it means editing that property, which needs `--allow-build-edits`. Options:
+1. Allow the build edit and remove `netty.version` so the BOM manages Netty.
+2. Allow the build edit and set it to the Boot-managed 4.2.x version.
+3. Replace Reactor Netty with `JdkClientHttpConnector`.

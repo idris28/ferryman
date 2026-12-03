@@ -1,0 +1,117 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< de.eldecker.dhbw.spring:kfzkennzeichen >---------------
+[INFO] Building KFZ-Kennzeichen 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kfzkennzeichen ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ kfzkennzeichen ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kfzkennzeichen ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ kfzkennzeichen ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] /work/src/test/java/de/eldecker/dhbw/spring/kfzkennzeichen/test/rest/RestMitMockDatenbankTest.java:[54,6] org.springframework.boot.test.mock.mockito.MockBean in org.springframework.boot.test.mock.mockito has been deprecated and marked for removal
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ kfzkennzeichen ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.DatenbankTest
+09:31:03.562 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.DatenbankTest]: DatenbankTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:31:03.664 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration de.eldecker.dhbw.spring.kfzkennzeichen.KfzkennzeichenApplication for test class de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.DatenbankTest
+2026-12-03T09:31:04.182Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.test.dbdirekt.DatenbankTest    : Starting DatenbankTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:31:04.184Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.test.dbdirekt.DatenbankTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T09:31:04.898Z  WARN 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Es wurden auch die militärischen Unterscheidungszeichen geladen.
+2026-12-03T09:31:04.898Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Anzahl Unterscheidungszeichen in DB: 24
+2026-12-03T09:31:05.026Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [public/index.html]
+2026-12-03T09:31:05.047Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-03T09:31:05.294Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.test.dbdirekt.DatenbankTest    : Started DatenbankTest in 1.443 seconds (process running for 2.211)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.398 s -- in de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.DatenbankTest
+[INFO] Running de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.KeinMilitaerAnzeigenTest
+2026-12-03T09:31:05.818Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.KeinMilitaerAnzeigenTest]: KeinMilitaerAnzeigenTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:31:05.824Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration de.eldecker.dhbw.spring.kfzkennzeichen.KfzkennzeichenApplication for test class de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.KeinMilitaerAnzeigenTest
+2026-12-03T09:31:05.844Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.d.KeinMilitaerAnzeigenTest   : Starting KeinMilitaerAnzeigenTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:31:05.845Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.d.KeinMilitaerAnzeigenTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T09:31:05.961Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Abfrage militärisches Unterscheidungszeichen "X" wegen Konfiguration nicht geladen.
+2026-12-03T09:31:05.961Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Abfrage militärisches Unterscheidungszeichen "Y" wegen Konfiguration nicht geladen.
+2026-12-03T09:31:05.961Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Anzahl Unterscheidungszeichen in DB: 22
+2026-12-03T09:31:05.972Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [public/index.html]
+2026-12-03T09:31:05.974Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-03T09:31:06.003Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.d.KeinMilitaerAnzeigenTest   : Started KeinMilitaerAnzeigenTest in 0.177 seconds (process running for 2.919)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in de.eldecker.dhbw.spring.kfzkennzeichen.test.dbdirekt.KeinMilitaerAnzeigenTest
+[INFO] Running de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitEchterDatenbankTest
+2026-12-03T09:31:06.029Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitEchterDatenbankTest]: RestMitEchterDatenbankTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:31:06.043Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration de.eldecker.dhbw.spring.kfzkennzeichen.KfzkennzeichenApplication for test class de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitEchterDatenbankTest
+2026-12-03T09:31:06.064Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitEchterDatenbankTest : Starting RestMitEchterDatenbankTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:31:06.064Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitEchterDatenbankTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T09:31:06.228Z  WARN 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Es wurden auch die militärischen Unterscheidungszeichen geladen.
+2026-12-03T09:31:06.229Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.db.KfzKennzeichenDB            : Anzahl Unterscheidungszeichen in DB: 24
+2026-12-03T09:31:06.252Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [public/index.html]
+2026-12-03T09:31:06.257Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-03T09:31:06.312Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:31:06.313Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:31:06.313Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-03T09:31:06.321Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitEchterDatenbankTest : Started RestMitEchterDatenbankTest in 0.274 seconds (process running for 3.238)
+2026-12-03T09:31:06.370Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=X, bedeutung=Nato, kategorie=Militär]]
+2026-12-03T09:31:06.464Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=Y, bedeutung=Bundeswehr, kategorie=Militär]]
+2026-12-03T09:31:06.482Z  WARN 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Abfrage-String "badx" hat unzulässige Länge von 4 Zeichen.
+2026-12-03T09:31:06.486Z  WARN 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Abfrage-String "ABCxyz" hat unzulässige Länge von 6 Zeichen.
+2026-12-03T09:31:06.490Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.493Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.495Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.500Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.505Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.508Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.511Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.514Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BA, bedeutung=Bamberg, kategorie=Bayern]]
+2026-12-03T09:31:06.517Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Kein Ergebnis gefunden für "XYZ".
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.491 s -- in de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitEchterDatenbankTest
+[INFO] Running de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitMockDatenbankTest
+2026-12-03T09:31:06.524Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitMockDatenbankTest]: RestMitMockDatenbankTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T09:31:06.527Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration de.eldecker.dhbw.spring.kfzkennzeichen.KfzkennzeichenApplication for test class de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitMockDatenbankTest
+2026-12-03T09:31:06.551Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitMockDatenbankTest   : Starting RestMitMockDatenbankTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-03T09:31:06.551Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitMockDatenbankTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T09:31:06.775Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [public/index.html]
+2026-12-03T09:31:06.779Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-03T09:31:06.891Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-03T09:31:06.892Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-03T09:31:06.893Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-03T09:31:06.901Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] d.e.d.s.k.t.r.RestMitMockDatenbankTest   : Started RestMitMockDatenbankTest in 0.367 seconds (process running for 3.817)
+2026-12-03T09:31:06.963Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:06.975Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:06.981Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:06.987Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:06.993Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:07.000Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:07.023Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Erfolgreiche REST-Antwort: RestErgebnisRecord[erfolgreich=true, fehlermeldung=, unterscheidungszeichen=Unterscheidungszeichen[kuerzel=BAD, bedeutung=Baden-Baden, kategorie=Baden-Württemberg]]
+2026-12-03T09:31:07.029Z  INFO 63 --- [Unterscheidungszeichen-Abfrage] [           main] k.r.UnterscheidungszeichenRestController : Kein Ergebnis gefunden für "XYZ".
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.512 s -- in de.eldecker.dhbw.spring.kfzkennzeichen.test.rest.RestMitMockDatenbankTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kfzkennzeichen ---
+[INFO] Building jar: /work/target/kfzkennzeichen-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.8:repackage (repackage) @ kfzkennzeichen ---
+[INFO] Replacing main artifact /work/target/kfzkennzeichen-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/kfzkennzeichen-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.889 s
+[INFO] Finished at: 2026-12-03T09:31:07Z
+[INFO] ------------------------------------------------------------------------

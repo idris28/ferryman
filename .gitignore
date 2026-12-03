@@ -1,9 +1,9 @@
 target/
 
-# UpgradeBench output (large logs); commit chosen summaries by hand
-bench/results/
 *.class
 *.log
+# UpgradeBench logs are part of the published results
+!bench/results/**/*.log
 
 # IDE
 .idea/

@@ -1,0 +1,15 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/student-mgmt/full-runs/20261203-090519-e13f
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SecurityConfig.java:102 -> SPRING_SECURITY_7 (US$0.01)
+    masked 1 secret(s) in the files sent
+[2] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:102 (attempt 1/4) -> KEPT: 2 error(s) fixed, 9 left (US$0.03, total US$0.04)
+[3] classify TEST StudentControllerTest.java:167 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[4] fix JACKSON_3 TEST StudentControllerTest.java:167 (attempt 1/4) -> KEPT: 6 error(s) fixed, 3 left (US$0.14, total US$0.20)
+[5] classify TEST CourseControllerTest.java:311 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[6] fix JACKSON_3 TEST CourseControllerTest.java:311 (attempt 1/4) -> BLOCKED (US$0.11)
+    BLOCKED TEST CourseControllerTest.java:311: model says a person must decide: Jackson 3 writes enums with `toString()` by default, so `HttpStatus` now serializes as "400 BAD_REQUEST". The proper fix is outside the editable files. Options:
+1. Add `spring.jackson.datatype.enum.write-enums-using-to-string=false` to `application.properties`.
+2. Add a `JsonMapperBuilderCustomizer` config class that disables `EnumFeature.WRITE_ENUMS_USING_TO_STRING`.
+3. Change the error DTO to serialize `status.name()`.

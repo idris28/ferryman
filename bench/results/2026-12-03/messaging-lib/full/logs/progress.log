@@ -1,0 +1,49 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-3479111191966096342/messaging-lib/full-runs/20261203-092339-2e5a
+Build after stage 1: 24 error(s) {COMPILE=24}
+[1] classify COMPILE TwilioHelper.java:10 -> JACKSON_3 (US$0.01)
+[2] fix JACKSON_3 COMPILE TwilioHelper.java:10 (attempt 1/4) -> APPLY_FAILED: error: patch failed: pom.xml:70 (US$0.13, total US$0.14)
+[3] fix JACKSON_3 COMPILE TwilioHelper.java:10 (attempt 2/4) -> APPLY_FAILED: error: patch failed: pom.xml:79 (US$0.13, total US$0.27)
+[4] fix JACKSON_3 COMPILE TwilioHelper.java:10 (attempt 3/4) -> APPLY_FAILED: error: patch failed: pom.xml:74 (US$0.12, total US$0.39)
+[5] fix JACKSON_3 COMPILE TwilioHelper.java:10 (attempt 4/4) -> APPLY_FAILED: error: patch failed: pom.xml:84 (US$0.11, total US$0.50)
+    BLOCKED COMPILE TwilioHelper.java:10: no kept fix after 4 attempts
+[6] classify COMPILE TwilioHelper.java:12 -> JACKSON_3 (US$0.01)
+[7] fix JACKSON_3 COMPILE TwilioHelper.java:12 (attempt 1/4) -> BLOCKED (US$0.07)
+    BLOCKED COMPILE TwilioHelper.java:12: model says a person must decide: Twilio 12.x `Message.fromJson` requires a Jackson 2 `ObjectMapper`, so this code cannot move to Jackson 3. Fixing it also means editing the read-only `TwilioPhoneNumberDeserializer`. Options:
+1. Revert both files to Jackson 2 (`com.fasterxml.jackson`, which Twilio already brings in).
+2. Add `spring-boot-starter-jackson` and parse Twilio JSON with Jackson 3 directly. This is unverified.
+3. Upgrade Twilio once it supports Jackson 3.
+[8] classify COMPILE TwilioHelper.java:13 -> JACKSON_3 (US$0.01)
+[9] fix JACKSON_3 COMPILE TwilioHelper.java:13 (attempt 1/4) -> BLOCKED (US$0.08)
+    BLOCKED COMPILE TwilioHelper.java:13: model says a person must decide: Twilio 12.x's `Message.fromJson` takes a Jackson 2 `ObjectMapper`, which this Jackson 3 code cannot pass. `TwilioPhoneNumberDeserializer` is read-only and already on Jackson 3. Options:
+1. Revert both Twilio classes to Twilio's own transitive Jackson 2 (`com.fasterxml`).
+2. Add `spring-boot-starter-jackson` and replace `fromJson` with Jackson 3 `readValue`, accepting changed exceptions and deserialization.
+3. Upgrade Twilio once it supports Jackson 3.
+[10] classify COMPILE TwilioHelper.java:14 -> JACKSON_3 (US$0.01)
+[11] fix JACKSON_3 COMPILE TwilioHelper.java:14 (attempt 1/4) -> BLOCKED (US$0.13)
+    BLOCKED COMPILE TwilioHelper.java:14: model says a person must decide: Twilio's SDK uses Jackson 2: `Message.fromJson` takes a `com.fasterxml` `ObjectMapper`, and no Jackson 3 is on the classpath. A fix also needs the read-only `TwilioPhoneNumberDeserializer`. Options:
+- Keep Jackson 2 for the Twilio integration and revert both files.
+- Upgrade Twilio to a Jackson 3 release, if one exists.
+- Add `spring-boot-starter-jackson` and replace Twilio's `fromJson`, accepting deserialization differences.
+[12] classify COMPILE TwilioHelper.java:27 -> JACKSON_3 (US$0.01)
+[13] fix JACKSON_3 COMPILE TwilioHelper.java:27 (attempt 1/4) -> KEPT: 19 error(s) fixed, 7 revealed (javac hadn't reached them), 7 left (US$0.10, total US$0.93)
+[14] classify COMPILE TwilioHelperTest.java:102 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[15] fix JACKSON_3 COMPILE TwilioHelperTest.java:102 (attempt 1/4) -> KEPT: 1 error(s) fixed, 6 left (US$0.08, total US$1.02)
+[16] classify COMPILE TwilioPhoneNumberDeserializerTest.java:129 -> JACKSON_3 (US$0.01)
+[17] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializerTest.java:129 (attempt 1/4) -> KEPT: 1 error(s) fixed, 5 left (US$0.06, total US$1.10)
+[18] classify COMPILE TwilioPhoneNumberDeserializerTest.java:133 -> JACKSON_3 (US$0.01)
+[19] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializerTest.java:133 (attempt 1/4) -> KEPT: 1 error(s) fixed, 4 left (US$0.08, total US$1.20)
+[20] classify COMPILE TwilioTestUtils.java:21 -> JACKSON_3 (US$0.01)
+[21] fix JACKSON_3 COMPILE TwilioTestUtils.java:21 (attempt 1/4) -> KEPT: 1 error(s) fixed, 2 left (US$0.05, total US$1.26)
+[22] classify TEST TwilioHelperTest.java:62 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[23] fix JACKSON_3 TEST TwilioHelperTest.java:62 (attempt 1/4) -> BLOCKED (US$0.10)
+    BLOCKED TEST TwilioHelperTest.java:62: model says a person must decide: Twilio SDK uses Jackson 2, and Boot 4 no longer supplies Jackson 2's `jackson-datatype-jsr310`. The fix belongs in pom or `TwilioTestUtils`, neither of which I may edit. Options:
+1. Add test-scoped `com.fasterxml.jackson.datatype:jackson-datatype-jsr310`.
+2. Make `TwilioTestUtils` pass a mapper with `JavaTimeModule` registered.
+3. Upgrade Twilio once it supports Jackson 3.
+[24] classify OTHER  -> JACKSON_3 (US$0.02)
+[25] fix JACKSON_3 OTHER  (attempt 1/4) -> BLOCKED (US$0.06)
+    BLOCKED OTHER : model says a person must decide: Twilio SDK deserializes with its own Jackson 2 `ObjectMapper`, which needs Jackson 2 `jackson-datatype-jsr310`. Boot 4 no longer brings that in. The fix needs either:
+(a) editing TwilioHelperTest to register `JavaTimeModule` on its Twilio mapper (file not editable), or
+(b) adding `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` to pom.xml (only starter dependencies are allowed).

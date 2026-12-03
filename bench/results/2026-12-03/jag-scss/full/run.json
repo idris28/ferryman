@@ -1,0 +1,40 @@
+{
+  "app" : "jag-scss",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 44,
+  "testsAfter" : 44,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "DEPENDENCY_VERSION" : 1,
+    "UNKNOWN" : 1
+  },
+  "modelCalls" : 6,
+  "inputTokens" : 38139,
+  "outputTokens" : 4599,
+  "costUsd" : 0.244536,
+  "wallClockSeconds" : 169,
+  "upstream" : {
+    "upstreamCommit" : "99d35ab85ad72b26f06fa250817ec0bf12dab8de",
+    "ferrymanFiles" : 19,
+    "ferrymanAdded" : 234,
+    "ferrymanDeleted" : 229,
+    "upstreamFiles" : 18,
+    "upstreamAdded" : 91,
+    "upstreamDeleted" : 109,
+    "bothFiles" : [ "pom.xml", "src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java", "src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java", "src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java", "src/main/java/ca/bc/gov/open/scss/controllers/FileController.java", "src/main/java/ca/bc/gov/open/scss/controllers/HealthController.java", "src/main/java/ca/bc/gov/open/scss/controllers/NotificationController.java", "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantDeserializer.java", "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantSerializer.java", "src/test/java/ca/bc/gov/open/scss/CommonTests.java", "src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java", "src/test/java/ca/bc/gov/open/scss/FileControllerTests.java", "src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java", "src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java", "src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java" ],
+    "ferrymanOnly" : [ "src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java", "src/main/resources/application.yml", "src/main/resources/logback-spring.xml", "src/main/resources/logback.xml" ],
+    "upstreamOnly" : [ "AutomatedTest/pom.xml", "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/MyBasicAuthenticationEntryPoint.java", "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/SecurityConfig.java" ]
+  },
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "DEPENDENCY_VERSION" : 1,
+    "UNKNOWN" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ]
+}

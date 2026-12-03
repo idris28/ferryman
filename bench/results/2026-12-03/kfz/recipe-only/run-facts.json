@@ -1,0 +1,66 @@
+{
+  "runId" : "20261202-212653-e735",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.8",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 32,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 32,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 8,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/de/eldecker/dhbw/spring/kfzkennzeichen/model/UZKategorieEnum.java",
+    "added" : 4,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/de/eldecker/dhbw/spring/kfzkennzeichen/rest/UnterscheidungszeichenRestController.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application.properties",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/de/eldecker/dhbw/spring/kfzkennzeichen/test/rest/RestMitEchterDatenbankTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/de/eldecker/dhbw/spring/kfzkennzeichen/test/rest/RestMitMockDatenbankTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/de/eldecker/dhbw/spring/kfzkennzeichen/test/rest/RestMitEchterDatenbankTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/de/eldecker/dhbw/spring/kfzkennzeichen/test/rest/RestMitMockDatenbankTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

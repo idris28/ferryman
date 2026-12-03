@@ -1,0 +1,6 @@
+Worktree ~/.ferryman/bench-work/2026-12-03-14135040918363505119/swim-dispatch/recipe-only-ferryman on new branch ferryman/boot4 at 5372925
+Recipe org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0 applied (org.openrewrite.recipe:rewrite-spring:6.37.1, org.openrewrite.maven:rewrite-maven-plugin:6.46.1)
+Parent spring-boot-starter-parent 3.5.16 -> 4.0.10 (recipe)
+Parent spring-boot-starter-parent 4.0.10 -> 4.2.0 (org.codehaus.mojo:versions-maven-plugin:2.25.3)
+Committed f8aee9f "Stage 1: OpenRewrite recipe"
+Committed 2fc4ca0 "Stage 1b: project formatter" (5 files changed, +8 -8)

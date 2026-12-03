@@ -1,0 +1,4 @@
+Run store: ~/.ferryman/bench-work/2026-12-03-16290068068367231217/cron-validator/full-runs/20261202-224828-54b3
+Build after stage 1: 8 error(s) {COMPILE=8}
+[1] classify COMPILE RequestEventConsumer.java:6 -> MODULE_RELOCATION (US$0.02)
+[2] fix MODULE_RELOCATION COMPILE RequestEventConsumer.java:6 (attempt 1/4) -> KEPT: build is green (US$0.05, total US$0.07)
