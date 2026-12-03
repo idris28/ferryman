@@ -206,6 +206,16 @@ class BenchRunnerTest {
     }
 
     @Test
+    void logsAndDetailsNeverContainTheHomeFolder() {
+        String home = System.getProperty("user.home");
+
+        assertThat(BenchRunner.withoutHome("Run store: " + home + "/.ferryman/bench-work/x"))
+                .isEqualTo("Run store: ~/.ferryman/bench-work/x");
+        assertThat(BenchRunner.withoutHome("in " + home)).isEqualTo("in ~");
+        assertThat(BenchRunner.withoutHome("/work/src/A.java")).isEqualTo("/work/src/A.java");
+    }
+
+    @Test
     void aRedBaselineSkipsBothModes() {
         baseline = new BaselineResult(BaselineResult.Status.RED, Optional.of(new TestSummary(6, 2, 0, 0)),
                 new SandboxResult(1, "[ERROR] Tests run: 6, Failures: 2", "", false, Duration.ofSeconds(1)));

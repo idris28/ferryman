@@ -316,7 +316,14 @@ public final class BenchRunner {
         return result;
     }
 
-    private static void writeLog(Path file, String text) {
+    /** Results are meant to be published: the home folder (and so the user name) becomes {@code ~}. */
+    static String withoutHome(String text) {
+        String home = System.getProperty("user.home");
+        return home == null || home.isBlank() ? text : text.replace(home + "/", "~/").replace(home, "~");
+    }
+
+    private static void writeLog(Path file, String raw) {
+        String text = withoutHome(raw);
         try {
             Files.createDirectories(file.getParent());
             Files.writeString(file, text.endsWith("\n") || text.isEmpty() ? text : text + "\n");
@@ -330,6 +337,6 @@ public final class BenchRunner {
     }
 
     private static String message(RuntimeException e) {
-        return e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : e.getMessage().strip());
+        return e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "" : withoutHome(e.getMessage().strip()));
     }
 }
