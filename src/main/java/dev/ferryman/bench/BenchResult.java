@@ -175,6 +175,17 @@ public record BenchResult(
                 error.kind() == BuildError.Kind.COMPILE || error.kind() == BuildError.Kind.DEPENDENCY);
     }
 
+    /** The same result with the model calls of these attempts counted (e.g. made before a failure). */
+    public BenchResult withCalls(List<Attempt> attempts) {
+        List<Attempt> calls = attempts.stream().filter(attempt -> !attempt.step().equals(Attempt.FORMAT)).toList();
+        return new BenchResult(app, mode, heldout, outcome, compiles, testsBefore, testsAfter, failuresAfter,
+                testGuardRejections, keptByClass, calls.size(),
+                calls.stream().mapToLong(Attempt::inputTokens).sum(),
+                calls.stream().mapToLong(Attempt::outputTokens).sum(),
+                calls.stream().map(Attempt::costUsd).reduce(BigDecimal.ZERO, BigDecimal::add),
+                wallClockSeconds, upstream, detail, excludedTests, classifiedByClass, blocked, environment);
+    }
+
     /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */
     static Outcome outcome(FixLoopResult fix) {
         if (fix.outcome() != FixLoopResult.Outcome.GREEN && !fix.reported().isEmpty() && fix.blocked().isEmpty()

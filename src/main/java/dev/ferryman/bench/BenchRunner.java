@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -199,10 +200,13 @@ public final class BenchRunner {
         List<String> progressLog = new ArrayList<>();
         Integer testsBefore = baseline.tests().map(BenchResult::executed).orElse(null);
         long start = System.nanoTime();
+        Path runStores = work.resolve(mode.folder() + "-runs");
+        // A rerun replaces everything of the earlier run in this folder, even if it fails partway.
+        deleteFolder(modeResults);
         out.accept(label + "starting");
         try {
             Path project = clones.checkout(app, work.resolve(mode.folder()));
-            UpgradePipeline pipeline = pipelines.create(app, work.resolve(mode.folder() + "-runs"));
+            UpgradePipeline pipeline = pipelines.create(app, runStores);
             RecipeStagePlan plan = pipeline.prepare(project);
             FixOptions fixOptions = mode == Mode.FULL
                     ? new FixOptions(options.timeout(), options.maxCost(), false)
@@ -239,7 +243,12 @@ public final class BenchRunner {
             String detail = message(e);
             progressLog.add("ENV_FAILURE: " + detail);
             out.accept(label + "ENV_FAILURE: " + detail);
-            return BenchResult.failed(app, mode, Outcome.ENV_FAILURE, testsBefore, detail, since(start));
+            // Model calls made before the failure were paid for: count them and keep their attempts.
+            Optional<Path> runDir = runDir(runStores);
+            runDir.ifPresent(dir -> copyRunFiles(dir, modeResults));
+            List<Attempt> attempts = runDir.map(dir -> RunStore.open(dir).attempts()).orElse(List.of());
+            return BenchResult.failed(app, mode, Outcome.ENV_FAILURE, testsBefore, detail, since(start))
+                    .withCalls(attempts);
         } finally {
             writeLog(modeResults.resolve("logs/stage1.log"), String.join("\n", stage1Log));
             writeLog(modeResults.resolve("logs/progress.log"), String.join("\n", progressLog));
@@ -257,6 +266,31 @@ public final class BenchRunner {
         } catch (RuntimeException e) {
             log.add("Could not compare with upstream: " + message(e));
             return null;
+        }
+    }
+
+    /** The fix loop's run folder for a mode, if it got that far. */
+    private static Optional<Path> runDir(Path runStores) {
+        if (!Files.isDirectory(runStores)) {
+            return Optional.empty();
+        }
+        try (var dirs = Files.list(runStores)) {
+            return dirs.filter(Files::isDirectory).findFirst();
+        } catch (IOException e) {
+            return Optional.empty();
+        }
+    }
+
+    private static void deleteFolder(Path folder) {
+        if (!Files.exists(folder)) {
+            return;
+        }
+        try (var paths = Files.walk(folder)) {
+            for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) {
+                Files.delete(path);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not clear " + folder, e);
         }
     }
 

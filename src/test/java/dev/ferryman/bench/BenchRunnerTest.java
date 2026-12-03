@@ -50,6 +50,7 @@ class BenchRunnerTest {
     private final List<String> progress = Collections.synchronizedList(new ArrayList<>());
     private final List<Boolean> fixUsedModel = Collections.synchronizedList(new ArrayList<>());
     private BaselineResult baseline;
+    private boolean failModelAfterOneCall;
     private final List<String> pipelinesFor = Collections.synchronizedList(new ArrayList<>());
 
     @BeforeEach
@@ -96,6 +97,14 @@ class BenchRunnerTest {
                 throw new java.io.UncheckedIOException(e);
             }
             boolean full = options.useModel();
+            if (full && failModelAfterOneCall) {
+                // One paid call recorded, then the API fails.
+                dev.ferryman.runstore.RunStore store = dev.ferryman.runstore.RunStore.open(runDir);
+                store.record(new dev.ferryman.runstore.Attempt(store.runId(), 1, "classify", "k", "UNKNOWN",
+                        List.of(), "", "", dev.ferryman.runstore.Attempt.Outcome.CLASSIFIED, "", "claude-opus-5-5",
+                        1000, 50, new BigDecimal("0.02"), "t"));
+                throw new dev.ferryman.llm.ModelException("Model call failed: Request failed", null);
+            }
             return new FixLoopResult(full ? FixLoopResult.Outcome.GREEN : FixLoopResult.Outcome.BLOCKED,
                     full ? "build is green" : "recipe-only: the errors left need the fix loop", List.of(), List.of(),
                     List.of(), List.of(), 0, BigDecimal.ZERO, runDir,
@@ -174,6 +183,26 @@ class BenchRunnerTest {
 
         BenchSummary again = runner.run(List.of(app("two", false)), options(Mode.RECIPE_ONLY), results, progress::add);
         assertThat(again.results()).hasSize(3);
+    }
+
+    @Test
+    void aModelFailureKeepsThePaidCallsAndReplacesTheEarlierRunsFiles() throws IOException {
+        Path stale = Files.createDirectories(results.resolve("one/full"));
+        Files.writeString(stale.resolve("attempts.jsonl"), "from an earlier run\n");
+        Files.writeString(stale.resolve("report.md"), "earlier report\n");
+        failModelAfterOneCall = true;
+
+        BenchSummary summary = runner().run(List.of(app("one", false)), options(Mode.FULL), results, progress::add);
+
+        BenchResult result = summary.results().get(0);
+        assertThat(result.outcome()).isEqualTo(Outcome.ENV_FAILURE);
+        assertThat(result.detail()).isEqualTo("ModelException: Model call failed: Request failed");
+        assertThat(result.modelCalls()).isEqualTo(1);
+        assertThat(result.costUsd()).isEqualByComparingTo("0.02");
+        assertThat(result.inputTokens()).isEqualTo(1000);
+        assertThat(results.resolve("one/full/attempts.jsonl")).content().contains("\"step\":\"classify\"")
+                .doesNotContain("earlier run");
+        assertThat(results.resolve("one/full/report.md")).doesNotExist();
     }
 
     @Test
