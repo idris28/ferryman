@@ -4,7 +4,7 @@ On 15 real apps, Ferryman takes green builds from 1 to 6 and compiling builds fr
 
 An open-source CLI that upgrades Spring Boot 3.5 Maven apps to Spring Boot 4.2: OpenRewrite first, then a guarded AI fix loop on whatever is still broken, then a report for the human who merges it.
 
-<!-- ![Ferryman fixing Spring Security 7 errors](docs/demo.gif) -->
+![Ferryman fixing Spring Security 7 errors](docs/demo.gif)
 
 **Status:** v0.1: experimental. Read the report before merging anything.
 
