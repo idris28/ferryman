@@ -6,6 +6,7 @@ import dev.ferryman.bench.BenchResult.Outcome;
 import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.fix.FixOptions;
 import dev.ferryman.git.GitRepository;
+import dev.ferryman.process.HomeFolder;
 import dev.ferryman.report.ReportGenerator;
 import dev.ferryman.report.RunFacts;
 import dev.ferryman.rewrite.RecipeStagePlan;
@@ -318,8 +319,7 @@ public final class BenchRunner {
 
     /** Results are meant to be published: the home folder (and so the user name) becomes {@code ~}. */
     static String withoutHome(String text) {
-        String home = System.getProperty("user.home");
-        return home == null || home.isBlank() ? text : text.replace(home + "/", "~/").replace(home, "~");
+        return HomeFolder.shorten(text);
     }
 
     private static void writeLog(Path file, String raw) {

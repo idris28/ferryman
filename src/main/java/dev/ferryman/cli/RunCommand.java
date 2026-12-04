@@ -9,6 +9,7 @@ import dev.ferryman.fix.FixStage;
 import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
 import dev.ferryman.llm.ModelException;
+import dev.ferryman.process.HomeFolder;
 import dev.ferryman.report.ReportGenerator;
 import dev.ferryman.upgrade.UpgradePipeline;
 import dev.ferryman.upgrade.UpgradeResult;
@@ -135,8 +136,9 @@ public final class RunCommand implements Callable<Integer> {
         if (maxCost.signum() <= 0) {
             throw new ParameterException(spec.commandLine(), "--max-cost must be greater than zero");
         }
-        PrintWriter out = spec.commandLine().getOut();
-        PrintWriter err = spec.commandLine().getErr();
+        // The home folder (and so the user name) is printed as ~, the same as in bench logs.
+        PrintWriter out = HomeFolder.shortening(spec.commandLine().getOut());
+        PrintWriter err = HomeFolder.shortening(spec.commandLine().getErr());
         out.printf("Project: %s%n", project);
 
         // Refuse before spending minutes on the baseline.

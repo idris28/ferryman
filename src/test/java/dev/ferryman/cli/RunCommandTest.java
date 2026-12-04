@@ -327,6 +327,42 @@ class RunCommandTest {
     }
 
     @Test
+    void printsTheHomeFolderAsTilde() {
+        String home = System.getProperty("user.home");
+        System.setProperty("user.home", tempDir.toString());
+        try {
+            int exit = execute(returning(green(3)), project.toString());
+
+            assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
+            assertThat(out.toString())
+                    .contains("Project: ~/My Drive/petclinic")
+                    .contains("  Every attempt: ~/runs/20261202-120000-abcd/attempts.jsonl")
+                    .contains("  Report: ~/runs/20261202-120000-abcd/report.md")
+                    .contains("  Report (HTML): ~/runs/20261202-120000-abcd/report.html")
+                    .contains("  Pull-request description: ~/runs/20261202-120000-abcd/pr-body.md")
+                    .doesNotContain(tempDir.toString());
+        } finally {
+            System.setProperty("user.home", home);
+        }
+    }
+
+    @Test
+    void printsTheHomeFolderAsTildeInErrors() {
+        String home = System.getProperty("user.home");
+        System.setProperty("user.home", tempDir.toString());
+        prepareFailure = new StageRefusedException("Branch ferryman/boot4 already exists in " + project);
+        try {
+            execute(NOT_CALLED, project.toString());
+
+            assertThat(err.toString())
+                    .contains("Refusing to run: Branch ferryman/boot4 already exists in ~/My Drive/petclinic")
+                    .doesNotContain(tempDir.toString());
+        } finally {
+            System.setProperty("user.home", home);
+        }
+    }
+
+    @Test
     void savesTheRunFactsNextToTheAttempts() {
         stageRun = () -> RecipeStageResult.success(project, plan.branch(), "abc1234", Optional.of("def5678"),
                         new DiffStats(List.of(new DiffStats.FileChange("pom.xml", 3, 3, false))), List.of())
