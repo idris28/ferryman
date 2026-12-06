@@ -127,6 +127,35 @@ class PatchVerifierTest {
     }
 
     @Test
+    void aChangeToAKotlinTestIsBlockedWithTheDiffToApplyByHand() throws IOException {
+        String kotlinTest = "src/test/kotlin/demo/OrderTest.kt";
+        Files.createDirectories(project.resolve(kotlinTest).getParent());
+        Files.writeString(project.resolve(kotlinTest), "package demo\n\nimport org.junit.jupiter.api.Test\n");
+        git(project, "add", "--all");
+        git(project, "commit", "--quiet", "--message", "Add a Kotlin test");
+        String diff = """
+                --- a/src/test/kotlin/demo/OrderTest.kt
+                +++ b/src/test/kotlin/demo/OrderTest.kt
+                @@ -1,3 +1,3 @@
+                 package demo
+                 
+                -import org.junit.jupiter.api.Test
+                +import org.junit.jupiter.api.Disabled
+                """;
+
+        Verification verification = verifier.verify(target, diff,
+                new PatchVerifier.Scope(Set.of(kotlinTest), new EditPolicy(false), jackson3()), before, "msg",
+                Duration.ofMinutes(1));
+
+        assertThat(verification.outcome()).isEqualTo(Outcome.BLOCKED);
+        assertThat(verification.detail()).startsWith("Kotlin test file needs a change; Ferryman can't verify Kotlin "
+                        + "tests yet. Option: apply this change by hand:\n--- a/src/test/kotlin/demo/OrderTest.kt")
+                .contains("+import org.junit.jupiter.api.Disabled");
+        assertThat(Files.readString(project.resolve(kotlinTest))).contains("import org.junit.jupiter.api.Test");
+        assertThat(builds()).isZero();
+    }
+
+    @Test
     void testFailuresThatTheEarlierBuildNeverReachedAreNotNew() throws IOException {
         // Before: 2 compile errors, tests never ran. After: compiles, one test fails.
         nextBuild("jackson3-tests-fail.txt", 1);

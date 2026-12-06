@@ -110,6 +110,10 @@ public final class PatchVerifier {
      * @param before        the build the patch should improve on
      * @param commitMessage used when the patch is kept
      */
+    /** Why a patch that changes a Kotlin test is not applied; the patch follows it. */
+    public static final String KOTLIN_TEST_BLOCKED = "Kotlin test file needs a change; Ferryman can't verify Kotlin "
+            + "tests yet. Option: apply this change by hand:";
+
     public Verification verify(
             FixTarget target,
             String diff,
@@ -138,6 +142,10 @@ public final class PatchVerifier {
         if (!outside.isEmpty()) {
             return Verification.rejected(Outcome.REJECTED_SCOPE,
                     "patch edits files it was not offered: " + String.join(", ", outside));
+        }
+        // TestGuard only reads Java, so a change to a Kotlin test can't be checked for weakening: a person applies it.
+        if (files.files().stream().anyMatch(TestGuard::isKotlinTestSource)) {
+            return Verification.rejected(Outcome.BLOCKED, KOTLIN_TEST_BLOCKED + "\n" + patch.strip());
         }
         // The model writes LF; files with CRLF lines need the diff in their own line endings to apply.
         patch = LineEndings.adapt(patch, file -> Files.isRegularFile(target.project().resolve(file))

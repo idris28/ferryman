@@ -59,7 +59,16 @@ public final class TestGuard {
 
     /** Test sources are the .java files under src/test/. */
     public static boolean isTestSource(String path) {
-        return path.endsWith(".java") && (path.startsWith("src/test/") || path.contains("/src/test/"));
+        return path.endsWith(".java") && underSrcTest(path);
+    }
+
+    /** Kotlin files under src/test/, which this guard can't read, so a fix may not change them. */
+    public static boolean isKotlinTestSource(String path) {
+        return (path.endsWith(".kt") || path.endsWith(".kts")) && underSrcTest(path);
+    }
+
+    private static boolean underSrcTest(String path) {
+        return path.startsWith("src/test/") || path.contains("/src/test/");
     }
 
     /**

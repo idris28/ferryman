@@ -1,4 +1,4 @@
-You classify ONE Java build error from a Spring Boot 3.5 -> 4.x upgrade.
+You classify ONE Java or Kotlin build error from a Spring Boot 3.5 -> 4.x upgrade.
 The OpenRewrite Spring Boot 4 recipe has already run.
 
 ## Failure classes

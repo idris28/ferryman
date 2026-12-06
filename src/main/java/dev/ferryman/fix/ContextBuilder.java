@@ -48,6 +48,8 @@ public final class ContextBuilder {
                     + "|@Bean\\s[^;{]{0,200}?\\b(?:ObjectMapper|JsonMapper|SimpleModule|JacksonModule|Module)\\s+\\w+\\s*\\(");
 
     private static final int SOURCE_ROOT_SEARCH_DEPTH = 6;
+    private static final List<Path> SOURCE_ROOTS = List.of(Path.of("src", "main", "java"), Path.of("src", "test", "java"),
+            Path.of("src", "main", "kotlin"), Path.of("src", "test", "kotlin"));
     static final int EXCERPT_RADIUS = 5;
 
     private final Path project;
@@ -243,7 +245,8 @@ public final class ContextBuilder {
         }
         String className = error.symbol().split("#", 2)[0];
         String outer = className.contains("$") ? className.substring(0, className.indexOf('$')) : className;
-        return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots);
+        return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots)
+                .or(() -> inSourceRoots(outer.replace('.', '/') + ".kt", sourceRoots));
     }
 
     /** The failing file's text, if there is one Ferryman may read (never a .env file). */
@@ -334,13 +337,12 @@ public final class ContextBuilder {
         return related;
     }
 
-    /** {@code src/main/java} and {@code src/test/java} folders of the project and its modules. */
+    /** {@code src/main/java}, {@code src/test/java} and their Kotlin twins, in the project and its modules. */
     List<Path> sourceRoots() {
         try (Stream<Path> paths = Files.walk(project, SOURCE_ROOT_SEARCH_DEPTH)) {
             return paths.filter(Files::isDirectory)
                     .filter(path -> !path.toString().contains("/target/") && !path.toString().contains("/.git/"))
-                    .filter(path -> path.endsWith(Path.of("src", "main", "java"))
-                            || path.endsWith(Path.of("src", "test", "java")))
+                    .filter(path -> SOURCE_ROOTS.stream().anyMatch(path::endsWith))
                     .sorted()
                     .toList();
         } catch (IOException e) {

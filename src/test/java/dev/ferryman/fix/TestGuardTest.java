@@ -148,4 +148,13 @@ class TestGuardTest {
         assertThat(TestGuard.normalize("assertThat(x).isInstanceOf(ObjectMapper.class).isEqualTo(\"ObjectMapper\")"))
                 .isEqualTo("assertThat(x).isInstanceOf(T.class).isEqualTo(\"ObjectMapper\")");
     }
+
+    @Test
+    void kotlinTestSourcesAreRecognisedButNotGuarded() {
+        assertThat(TestGuard.isKotlinTestSource("src/test/kotlin/demo/ATest.kt")).isTrue();
+        assertThat(TestGuard.isKotlinTestSource("api/src/test/kotlin/demo/build.gradle.kts")).isTrue();
+        assertThat(TestGuard.isKotlinTestSource("src/main/kotlin/demo/A.kt")).isFalse();
+        assertThat(TestGuard.isKotlinTestSource("src/test/java/demo/ATest.java")).isFalse();
+        assertThat(TestGuard.isTestSource("src/test/kotlin/demo/ATest.kt")).isFalse();
+    }
 }

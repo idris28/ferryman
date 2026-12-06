@@ -141,6 +141,26 @@ class ContextBuilderTest {
     }
 
     @Test
+    void kotlinSourcesAreFoundAndOffered() throws IOException {
+        Files.createDirectories(project.resolve("src/main/kotlin/demo"));
+        Files.createDirectories(project.resolve("src/test/kotlin/demo"));
+        Files.writeString(project.resolve("src/main/kotlin/demo/Prices.kt"), "package demo\n\nclass Prices\n");
+        Files.writeString(project.resolve("src/test/kotlin/demo/PricesTest.kt"), "package demo\n\nclass PricesTest\n");
+        BuildError kotlinc = new BuildError(BuildError.Kind.COMPILE, "src/main/kotlin/demo/Prices.kt", 3, 1,
+                "ErrorAttributes", "Unresolved reference 'ErrorAttributes'.", "x");
+        BuildError kotlinTest = new BuildError(BuildError.Kind.TEST, null, null, null, "demo.PricesTest#total",
+                "expected: 3 but was: 4", "x");
+
+        assertThat(builder.sourceRoots()).contains(project.resolve("src/main/kotlin"), project.resolve("src/test/kotlin"));
+        FixContext compile = builder.build(kotlinc, failureClass("MODULE_RELOCATION"));
+        assertThat(compile.editableFiles()).containsKey("src/main/kotlin/demo/Prices.kt");
+        assertThat(compile.relatedFiles()).isEmpty();
+        assertThat(builder.sourceExcerpt(kotlinc)).startsWith("src/main/kotlin/demo/Prices.kt\n").contains(">   3 | class Prices");
+        FixContext test = builder.build(kotlinTest, failureClass("UNKNOWN"));
+        assertThat(test.editableFiles()).containsKey("src/test/kotlin/demo/PricesTest.kt");
+    }
+
+    @Test
     void findsTheModulePomOfAFile() throws IOException {
         Files.createDirectories(project.resolve("api/target/generated-sources/x"));
         Files.writeString(project.resolve("api/pom.xml"), "<project/>");
