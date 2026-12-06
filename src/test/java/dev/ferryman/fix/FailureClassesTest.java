@@ -16,8 +16,23 @@ class FailureClassesTest {
     void readsEveryClassInTheSummaryTable() {
         assertThat(classes.all()).extracting(FailureClass::name).containsExactly(
                 "ENVIRONMENT", "FORMATTING", "MODULE_RELOCATION", "JACKSON_3", "SPRING_SECURITY_7",
-                "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "BUILD_CONFIG", "JACKSON2_ONLY_LIBRARY",
+                "SPRING_FRAMEWORK_7", "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "BUILD_CONFIG", "JACKSON2_ONLY_LIBRARY",
                 "UNSUPPORTED_COMPONENT", "UNKNOWN");
+    }
+
+    @Test
+    void springFramework7IsFixedByTheAgentWithoutPomEdits() {
+        FailureClass framework = classes.get("SPRING_FRAMEWORK_7").orElseThrow();
+
+        assertThat(framework.handling()).isEqualTo(Handling.AI);
+        assertThat(framework.pomEditAllowed()).isFalse();
+        assertThat(framework.testFileEdits()).isEqualTo("Yes: imports and types only");
+        assertThat(framework.signals()).contains("org.springframework.orm.hibernate5")
+                .contains("setUseTrailingSlashMatch").contains("ContentCachingRequestWrapper").contains("entrySet()");
+        assertThat(framework.section()).contains("UrlHandlerFilter.trailingSlashHandler")
+                .contains("org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator")
+                .contains("headerSet()");
+        assertThat(classes.forClassifier()).contains("### SPRING_FRAMEWORK_7\n- `package org.springframework.orm.hibernate5");
     }
 
     @Test

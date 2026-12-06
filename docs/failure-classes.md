@@ -20,6 +20,7 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 | `MODULE_RELOCATION` | Mapping table first, AI fallback | Yes: add the matching starter | Yes: imports only | seen (upstream diff, 7 moves; bench: 19 groups, 8 apps, 10 kept) |
 | `JACKSON_3` | AI with guidance | Yes: remove `spring-boot-jackson2` once unused | Yes: imports and types only | seen (jackson3 fixture; bench: 19 groups, 7 apps, 11 kept) |
 | `SPRING_SECURITY_7` | AI with guidance | No | Yes: imports only | seen (security7 fixture; bench: 11 groups, 4 apps, 11 kept) |
+| `SPRING_FRAMEWORK_7` | AI with guidance | No | Yes: imports and types only | seen (bench: basta, oebs-fullmakt, petclinic-rest; `spring-framework7` fixture) |
 | `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | seen once (bench: 1 group, 0 kept) |
 | `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected (not seen in bench) |
 | `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | seen (bench: 5 groups, 3 apps, 2 kept) |
@@ -216,6 +217,45 @@ groups as this class and fixed each on the first attempt with the changes above:
 calls, US$0.13, build green. The 3 `SecurityRulesTest` assertions were unchanged, and a
 separate access check the model never saw passed: `/public` 200, `/account` 401, `/admin`
 403 for a USER. Fixture: `src/test/projects/security7`.
+
+---
+
+## SPRING_FRAMEWORK_7
+
+Spring Boot 4 uses Spring Framework 7, which removes APIs deprecated in 6.x. The recipe (rewrite-spring 6.37.1)
+leaves these alone. These are Framework classes (`org.springframework.*` outside `org.springframework.boot`), so
+they are not `MODULE_RELOCATION`; Spring Security ones are `SPRING_SECURITY_7`.
+
+**Signals**
+- `package org.springframework.orm.hibernate5 does not exist` (also `orm.hibernate5.support`)
+- `cannot find symbol: method setUseTrailingSlashMatch(boolean)` on a `PathMatchConfigurer`
+- `constructor ContentCachingRequestWrapper in class ContentCachingRequestWrapper cannot be applied to given types`
+- `cannot find symbol: method entrySet()` (or another `Map` method) on an `HttpHeaders`: it is no longer a
+  `MultiValueMap`
+- Any other `cannot find symbol` or changed signature for an `org.springframework` class that is not Spring Boot or
+  Spring Security
+
+**Guidance for the fix agent**
+- `org.springframework.orm.hibernate5.HibernateExceptionTranslator` →
+  `org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator`. An import used only in Javadoc: point the
+  Javadoc at the JPA class (`OpenEntityManagerInViewFilter` for `OpenSessionInViewFilter`). Code built on
+  Hibernate's native `SessionFactory` support (`LocalSessionFactoryBean`, `HibernateTransactionManager`): reply
+  `BLOCKED`, moving it to JPA is a person's decision.
+- `setUseTrailingSlashMatch(true)`: remove the call and register
+  `UrlHandlerFilter.trailingSlashHandler("/**").wrapRequest().build()` (`org.springframework.web.filter`) as a
+  `@Bean`, so `/items/` still reaches `/items`. With Spring Security, make it run before the security filters
+  (a `FilterRegistrationBean` with `Ordered.HIGHEST_PRECEDENCE`), so access rules see the same path.
+- `new ContentCachingRequestWrapper(request)` → `new ContentCachingRequestWrapper(request, Integer.MAX_VALUE)`, which
+  keeps the old unlimited caching (or the limit the code already uses elsewhere).
+- `HttpHeaders` is not a `Map` any more: `entrySet()` → `headerSet()`.
+- Keep the behaviour: the same paths match, the same bodies are cached, the same headers are read. Never change a
+  test's assertions.
+
+**Evidence**: seen in the 2026-12-03 bench as `UNKNOWN`: basta (`orm.hibernate5`, `setUseTrailingSlashMatch`),
+oebs-fullmakt (`ContentCachingRequestWrapper`, `HttpHeaders.entrySet()`; green after the fixes),
+petclinic-rest (`orm.hibernate5.support` in Javadoc). Fixture: `src/test/projects/spring-framework7`: the recipe
+leaves all four (`maven-output/spring-framework7-after-recipe.txt`, 6 errors); the changes above make it green
+with its 5 tests unchanged, trailing-slash matching included (`spring-framework7-fixed.txt`).
 
 ---
 
