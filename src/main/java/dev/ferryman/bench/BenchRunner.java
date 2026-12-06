@@ -56,16 +56,15 @@ public final class BenchRunner {
     }
 
     /**
+     * @param modes    the modes to run after the baseline; empty for the baseline only
      * @param maxCost  per app, for the full mode
      * @param parallel apps at a time
      */
     public record Options(Set<Mode> modes, BigDecimal maxCost, Duration timeout, int parallel) {
 
         public Options {
+            // No modes: only the baselines run (e.g. to check a new heldout set without upgrading it).
             modes = Set.copyOf(modes);
-            if (modes.isEmpty()) {
-                throw new IllegalArgumentException("No mode to run");
-            }
             Objects.requireNonNull(maxCost, "maxCost");
             Objects.requireNonNull(timeout, "timeout");
             if (parallel < 1) {

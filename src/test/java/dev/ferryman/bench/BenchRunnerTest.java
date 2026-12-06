@@ -216,6 +216,21 @@ class BenchRunnerTest {
     }
 
     @Test
+    void withNoModesOnlyTheBaselineRuns() {
+        BenchRunner.Options baselineOnly = new BenchRunner.Options(EnumSet.noneOf(Mode.class), new BigDecimal("3"),
+                Duration.ofMinutes(1), 2);
+
+        BenchSummary summary = runner().run(List.of(app("fresh", true)), baselineOnly, results, progress::add);
+
+        assertThat(summary.results()).isEmpty();
+        assertThat(progress).anySatisfy(line -> assertThat(line).startsWith("[fresh] baseline green"));
+        assertThat(results.resolve("fresh/logs/baseline.log")).exists();
+        assertThat(results.resolve("fresh/recipe-only")).doesNotExist();
+        assertThat(results.resolve("fresh/full")).doesNotExist();
+        assertThat(fixUsedModel).isEmpty();
+    }
+
+    @Test
     void aRedBaselineSkipsBothModes() {
         baseline = new BaselineResult(BaselineResult.Status.RED, Optional.of(new TestSummary(6, 2, 0, 0)),
                 new SandboxResult(1, "[ERROR] Tests run: 6, Failures: 2", "", false, Duration.ofSeconds(1)));

@@ -86,6 +86,34 @@ class BenchCommandTest {
     }
 
     @Test
+    void baselineModeRunsOnlyTheBaselines() {
+        assertThat(execute("--mode", "baseline")).isZero();
+
+        assertThat(options.modes()).isEmpty();
+        assertThat(out.toString()).contains("mode baseline").doesNotContain("calls the model")
+                .contains("Baselines only: no upgrade ran.").doesNotContain("RESULTS.md");
+    }
+
+    @Test
+    void aLockedHeldoutSetIsNeverUpgradedByAccident() throws IOException {
+        Files.writeString(apps, "locked_sets: [v0.2]\n" + Files.readString(apps).replace(
+                "heldout: true\n", "heldout: true\n    set: v0.2\n"));
+
+        assertThat(execute("--mode", "full")).isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("Heldout set v0.2 is locked: only the baseline of gamma may run");
+        assertThat(runs).isEmpty();
+
+        assertThat(execute("--mode", "baseline")).isZero();
+        assertThat(runs).containsExactly("alpha", "beta", "gamma");
+        runs.clear();
+        assertThat(execute("--mode", "full", "--skip-heldout")).isZero();
+        assertThat(runs).containsExactly("alpha", "beta");
+        runs.clear();
+        assertThat(execute("--mode", "full", "--unlock-heldout", "v0.2")).isZero();
+        assertThat(runs).containsExactly("alpha", "beta", "gamma");
+    }
+
+    @Test
     void parsesEveryOption() {
         assertThat(execute("--only", "beta,gamma", "--mode", "recipe-only", "--skip-heldout", "--parallel", "4",
                 "--max-cost", "1.50", "--timeout", "20m")).isZero();
@@ -109,7 +137,7 @@ class BenchCommandTest {
     @Test
     void rejectsBadOptionsAndUnknownApps() {
         assertThat(execute("--mode", "fast")).isEqualTo(CommandLine.ExitCode.USAGE);
-        assertThat(err.toString()).contains("must be recipe-only, full or both");
+        assertThat(err.toString()).contains("must be recipe-only, full, both or baseline");
         assertThat(execute("--parallel", "0")).isEqualTo(CommandLine.ExitCode.USAGE);
         assertThat(execute("--max-cost", "0")).isEqualTo(CommandLine.ExitCode.USAGE);
         assertThat(execute("--only", "delta")).isEqualTo(CommandLine.ExitCode.USAGE);

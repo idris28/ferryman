@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -135,5 +136,37 @@ class AppListTest {
         assertThat(list.select(List.of("c", "b"), false)).extracting(BenchApp::id).containsExactly("b", "c");
         assertThat(list.select(List.of("b"), true)).isEmpty();
         assertThatThrownBy(() -> list.select(List.of("zzz"), false)).hasMessage("No app 'zzz' in the app list");
+    }
+
+    @Test
+    void anAppBelongsToTheFirstSetUnlessItSaysOtherwise() throws IOException {
+        AppList list = AppList.read(write("apps:\n" + app("a", "") + app("b", "    set: v0.2\n")));
+
+        assertThat(list.apps()).extracting(BenchApp::set).containsExactly("v0.1", "v0.2");
+        assertThat(list.lockedSets()).isEmpty();
+        assertThatThrownBy(() -> AppList.read(write("apps:\n" + app("a", "    set: next\n"))))
+                .hasMessage("apps.yaml, app 1 (a): set must look like v0.2");
+        assertThatThrownBy(() -> AppList.read(write("locked_sets: [soon]\napps:\n" + app("a", ""))))
+                .hasMessage("apps.yaml: locked_sets: 'soon' must look like v0.2");
+    }
+
+    @Test
+    void aLockedHeldoutSetMayOnlyHaveItsBaselineRun() throws IOException {
+        AppList list = AppList.read(write("locked_sets: [v0.2]\napps:\n"
+                + app("tuning", "    set: v0.2\n")
+                + app("old-heldout", "").replace("heldout: false", "heldout: true")
+                + app("new-heldout", "    set: v0.2\n").replace("heldout: false", "heldout: true")
+                + app("other-heldout", "    set: v0.2\n").replace("heldout: false", "heldout: true")));
+        List<BenchApp> all = list.apps();
+
+        assertThat(all).filteredOn(list::locked).extracting(BenchApp::id).containsExactly("new-heldout", "other-heldout");
+        assertThatThrownBy(() -> list.checkUnlocked(all, true, Set.of()))
+                .hasMessage("Heldout set v0.2 is locked: only the baseline of new-heldout, other-heldout may run "
+                        + "(--mode baseline), or leave them out with --skip-heldout. To run the heldout set once, "
+                        + "when its version is finished: --unlock-heldout v0.2");
+        list.checkUnlocked(all, false, Set.of());
+        list.checkUnlocked(all, true, Set.of("v0.2"));
+        list.checkUnlocked(list.select(List.of(), true), true, Set.of());
+        list.checkUnlocked(list.select(List.of("tuning", "old-heldout"), false), true, Set.of());
     }
 }

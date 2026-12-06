@@ -29,7 +29,8 @@ import picocli.CommandLine.ParameterException;
 import picocli.CommandLine.Spec;
 
 /**
- * {@code ferryman bench [--only <id>] [--mode recipe-only|full|both] [--skip-heldout] [--parallel 2]}.
+ * {@code ferryman bench [--only <id>] [--mode recipe-only|full|both|baseline] [--skip-heldout] [--unlock-heldout <set>]
+ * [--parallel 2]}.
  */
 @Command(
         name = "bench",
@@ -54,7 +55,9 @@ public final class BenchCommand implements Callable<Integer> {
     public enum ModeChoice {
         RECIPE_ONLY("recipe-only"),
         FULL("full"),
-        BOTH("both");
+        BOTH("both"),
+        /** Only the baseline build: no upgrade, so it may run on a locked heldout set. */
+        BASELINE("baseline");
 
         private final String text;
 
@@ -72,6 +75,7 @@ public final class BenchCommand implements Callable<Integer> {
                 case RECIPE_ONLY -> EnumSet.of(Mode.RECIPE_ONLY);
                 case FULL -> EnumSet.of(Mode.FULL);
                 case BOTH -> EnumSet.allOf(Mode.class);
+                case BASELINE -> EnumSet.noneOf(Mode.class);
             };
         }
 
@@ -81,7 +85,7 @@ public final class BenchCommand implements Callable<Integer> {
                     return choice;
                 }
             }
-            throw new IllegalArgumentException("must be recipe-only, full or both");
+            throw new IllegalArgumentException("must be recipe-only, full, both or baseline");
         }
     }
 
@@ -97,11 +101,16 @@ public final class BenchCommand implements Callable<Integer> {
     List<String> only = new ArrayList<>();
 
     @Option(names = "--mode", paramLabel = "<mode>", defaultValue = "both", converter = ModeConverter.class,
-            description = "recipe-only, full or both (default: ${DEFAULT-VALUE}).")
+            description = "recipe-only, full, both or baseline (only the baseline build; default: ${DEFAULT-VALUE}).")
     ModeChoice mode;
 
     @Option(names = "--skip-heldout", description = "Leave out heldout apps (use while tuning prompts or guidance).")
     boolean skipHeldout;
+
+    @Option(names = "--unlock-heldout", paramLabel = "<set>", split = ",",
+            description = {"Upgrade the heldout apps of these locked sets (see locked_sets in the app list) in this",
+                "run. Only once, when the version they were chosen for is finished."})
+    Set<String> unlockHeldout = new java.util.HashSet<>();
 
     @Option(names = "--parallel", paramLabel = "<n>", defaultValue = "2",
             description = "Apps at a time (default: ${DEFAULT-VALUE}).")
@@ -161,6 +170,9 @@ public final class BenchCommand implements Callable<Integer> {
         try {
             appList = AppList.read(appsFile, allowLocalRepos);
             apps = appList.select(only, skipHeldout);
+            if (resultsOnly == null) {
+                appList.checkUnlocked(apps, !mode.modes().isEmpty(), unlockHeldout);
+            }
         } catch (IllegalArgumentException e) {
             throw new ParameterException(spec.commandLine(), e.getMessage());
         }
@@ -201,6 +213,11 @@ public final class BenchCommand implements Callable<Integer> {
                     out.flush();
                 });
 
+        if (modes.isEmpty()) {
+            out.println("Baselines only: no upgrade ran. Build logs: " + results.resolve("<app>/logs/baseline.log"));
+            out.flush();
+            return 0;
+        }
         summary.totals().forEach((modeName, groups) -> {
             BenchSummary.Totals all = groups.get("all");
             out.printf("%s: %d app(s), %s; green %s, compiles %s; US$%s, %d model call(s)%n", modeName, all.apps(),
