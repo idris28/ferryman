@@ -121,6 +121,19 @@ class AppListTest {
     }
 
     @Test
+    void theCommittedHeldoutSetIsLocked() {
+        AppList list = AppList.read(Path.of("bench/apps.yaml"));
+
+        assertThat(list.apps()).filteredOn(BenchApp::heldout).hasSize(5)
+                .allSatisfy(app -> assertThat(list.locked(app)).isTrue())
+                .extracting(BenchApp::set).containsOnly("v0.2");
+        assertThat(list.apps()).filteredOn(app -> !app.heldout()).hasSize(20)
+                .extracting(BenchApp::set).containsOnly("v0.1");
+        assertThatThrownBy(() -> list.checkUnlocked(list.apps(), true, Set.of()))
+                .hasMessageStartingWith("Heldout set v0.2 is locked");
+    }
+
+    @Test
     void anEmptyFileHasNoApps() throws IOException {
         assertThat(AppList.read(write("apps: []\n")).apps()).isEmpty();
         assertThat(AppList.read(write("")).apps()).isEmpty();

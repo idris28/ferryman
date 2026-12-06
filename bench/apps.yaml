@@ -1,6 +1,7 @@
 # UpgradeBench apps. `ferryman bench` upgrades each app at its pinned commit, in a fresh clone,
-# never pushing anything. Chosen 2026-12-03 from bench/candidates.md (the suggested pick): 20 apps,
-# 8 small, 9 medium, 3 large; 5 heldout.
+# never pushing anything. Set v0.1, chosen 2026-12-03 from bench/candidates.md (the suggested pick): 20 apps,
+# 8 small, 9 medium, 3 large. Its 5 heldout apps became tuning apps for v0.2, so all 20 are tuning apps now.
+# Set v0.2 (at the end), chosen 2026-12-07: 5 new heldout apps, locked until v0.2 is finished.
 #
 # Fields:
 #   id                     lowercase slug; also the results folder name
@@ -16,6 +17,10 @@
 #   exclude_tests          optional: test classes the sandbox can't run (they need Docker/Testcontainers or a
 #                          service), left out of every build of the app, baseline included; class names or
 #                          Surefire patterns. Say why in notes.
+#   set                    optional, default v0.1: the benchmark version the app was added for
+#
+# locked_sets lists heldout sets that may only have their baseline run (`ferryman bench --mode baseline`) until
+# the version they were chosen for is finished; `--unlock-heldout <set>` runs them once after that.
 #
 # Example:
 #   - id: example-api
@@ -26,6 +31,8 @@
 #     upstream_boot4_commit: 89abcdef0123456789abcdef0123456789abcdef
 #     heldout: false
 #     notes: "Custom ObjectMapper and a SecurityFilterChain"
+
+locked_sets: [v0.2]
 
 apps:
   - id: spring-jwt
@@ -48,8 +55,8 @@ apps:
     size: small
     features: [web]
     upstream_boot4_commit: ecc9ce711479d7e209cf45280706c532260a1a64
-    heldout: true
-    notes: "Small REST app with MockMvc tests; the upstream upgrade is a merge commit, pinned to its first parent."
+    heldout: false  # heldout in v0.1 (bench/results/2026-12-03); tuning from v0.2
+    notes: "Heldout in v0.1; tuning app from v0.2. Small REST app with MockMvc tests; the upstream upgrade is a merge commit, pinned to its first parent."
   - id: oebs-fullmakt
     repo: https://github.com/navikt/oebs-fullmakt-godkjenning
     commit: 99541419a98e80029fb07ff3191f211a48c18eea
@@ -72,8 +79,8 @@ apps:
     size: small
     features: [web, jpa, cache, validation, actuator]
     upstream_boot4_commit: c8b789c8cdccb600055a5f83416819940738f6ee
-    heldout: true
-    notes: "FOLIO module with OpenAPI codegen and WireMock tests; hand-written upstream upgrade (PR #120)."
+    heldout: false  # heldout in v0.1 (bench/results/2026-12-03); tuning from v0.2
+    notes: "Heldout in v0.1; tuning app from v0.2. FOLIO module with OpenAPI codegen and WireMock tests; hand-written upstream upgrade (PR #120)."
   - id: emerald
     repo: https://github.com/RomanGulevatiy/emerald
     commit: 9cc70f652aad2d984142d9fa294d821f4e81cc7e
@@ -111,8 +118,8 @@ apps:
     size: medium
     features: [web, jooq, security, oauth2-resource-server, actuator, flyway]
     upstream_boot4_commit: 7a502d05040c21b90121c5692f603afdd350588c
-    heldout: true
-    notes: "jOOQ + OAuth2 resource server; upstream went straight to 4.1 in a Dependabot bump."
+    heldout: false  # heldout in v0.1 (bench/results/2026-12-03); tuning from v0.2
+    notes: "Heldout in v0.1; tuning app from v0.2. jOOQ + OAuth2 resource server; upstream went straight to 4.1 in a Dependabot bump."
   - id: swim-dispatch
     repo: https://github.com/it-at-m/swim
     commit: 5372925fff94edf2ab5d90cdea4d0cca60d8c201
@@ -120,8 +127,8 @@ apps:
     size: medium
     features: [web, jpa, mail, actuator, messaging, spring-cloud]
     upstream_boot4_commit: 20c2985fe312f593c90b3bc65581c620a745a0ea
-    heldout: true
-    notes: "Spring Cloud Stream (Kafka test binder): the Spring Cloud release train has to move too."
+    heldout: false  # heldout in v0.1 (bench/results/2026-12-03); tuning from v0.2
+    notes: "Heldout in v0.1; tuning app from v0.2. Spring Cloud Stream (Kafka test binder): the Spring Cloud release train has to move too."
   - id: jag-scss
     repo: https://github.com/bcgov/jag-scss
     commit: bf3c24163569d0b31a461bdd9a3c0325ab0d6b8a
@@ -185,5 +192,52 @@ apps:
     size: large
     features: [web, jpa, hateoas, security, oauth2, validation, jackson]
     upstream_boot4_commit: 1be473b22c50e913aeb2d24e29e66a93b98c21cf
+    heldout: false  # heldout in v0.1 (bench/results/2026-12-03); tuning from v0.2
+    notes: "Heldout in v0.1; tuning app from v0.2. Very large (51 poms, 1830 tests): custom JsonDeserializer, several SecurityFilterChains. Build takes about 10 minutes."
+
+  # v0.2 heldout set, chosen 2026-12-07 with the v0.1 rules (Spring Boot 3.5.x parent, Maven, green baseline in
+  # the sandbox, at least 5 tests, open licence), favouring build-configuration-heavy setups. Only their baselines
+  # have run. Also tried: federated-catalogue (embedded-Postgres tests fail in the sandbox in every module),
+  # airsonic-pulse (baseline over 9.5 minutes), prebid-cache and gpt-translation (Java 25), atw-claim-bundler
+  # (private dependencies), financial-control and multi-persistence (tests fail at the pinned commit).
+  - id: heartauth-orchestrator
+    repo: https://github.com/KN-Emognition/heartauth-orchestrator
+    commit: 79c8744afaf45587206aa3caa9accd6d064fe280
+    size: medium
+    features: [web, jpa, redis, security, oauth2-resource-server, validation, actuator, openapi-generator]
     heldout: true
-    notes: "Very large (51 poms, 1830 tests): custom JsonDeserializer, several SecurityFilterChains. Build takes about 10 minutes."
+    set: v0.2
+    notes: "openapi-generator 7.15 server stubs; pins jackson-databind 2.20.0 and mockito; MapStruct + Lombok; Spring Cloud Gateway (webmvc). 173 tests."
+  - id: argos-service
+    repo: https://github.com/argosnotary/argos-service
+    commit: 5c5eb156a50263cc7acf3fa0c79d75aa9ac2f952
+    size: medium
+    features: [web, webflux, mongodb, security, oauth2, actuator, openapi-generator]
+    heldout: true
+    set: v0.2
+    notes: "openapi-generator API, MongoDB, OAuth2 client and resource server. 581 tests; the 12 classes left out start MongoDB with Testcontainers (no Docker in the sandbox)."
+    exclude_tests: [ArgosServiceApplicationTest, AttestationRepositoryTest, LayoutRepositoryTest, LinkRepositoryTest, NodeRepositoryTest, PersonalAccountRepositoryTest, ReleaseDossierRepositoryTest, ReleaseRepositoryTest, RoleAssignmentRepositoryTest, SecurityConfigTest, ServiceAccountProviderServiceTest, ServiceAccountRepositoryTest]
+  - id: digital-twin-registry
+    repo: https://github.com/eclipse-tractusx/sldt-digital-twin-registry
+    commit: 4aa96052282fe9002011485838bd5f51cfce063f
+    size: medium
+    features: [web, jpa, security, oauth2-resource-server, validation, actuator, jetty, liquibase, openapi-generator]
+    heldout: true
+    set: v0.2
+    notes: "Multi-module (5 poms), openapi-generator in 3 places; many pins (jackson 2.13.1, springdoc 1.6.14, liquibase 4.19.1, snakeyaml 2.0, logback 1.5.8). Jetty. 253 tests on H2."
+  - id: eventr
+    repo: https://github.com/jpwhite3/eventr
+    commit: 04f07f2f70b974f9a4101fbcec63f64aef3ba69f
+    size: medium
+    features: [kotlin, web, jpa, security, mail, websocket, validation]
+    heldout: true
+    set: v0.2
+    notes: "Kotlin (kotlin-maven-plugin, kotlin.version 2.3.0 pinned), frontend-maven-plugin builds a Node UI, Spring Cloud AWS 3.3. 104 tests."
+  - id: neusta-kotlin
+    repo: https://github.com/larmic/neusta-code-challange-kotlin
+    commit: 292395d4479fd1cb612f130e11d6ccb4f1ebf26d
+    size: small
+    features: [kotlin, web, jackson]
+    heldout: true
+    set: v0.2
+    notes: "Kotlin 1.9.25 pinned (old), junit-jupiter.version 5.14.1 pinned (as in basta), springmockk, jackson-dataformat-csv. 106 tests."
