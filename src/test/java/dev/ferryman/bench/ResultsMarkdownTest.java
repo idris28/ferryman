@@ -28,13 +28,26 @@ class ResultsMarkdownTest {
                         BenchApp.Size.LARGE, List.of("jpa"), null, false, "", List.of("DatabaseScriptsTest")));
     }
 
+    /** A notes file like bench/notes/v0.2.md: only its bullet items go into RESULTS.md. */
+    static final String NOTES = """
+            # Notes for this run
+
+            Written before the run.
+
+            - First note, written before the run.
+            - Second note, which goes on
+              over two lines.
+
+            Not a bullet, left out.
+            """;
+
     @Test
     void matchesTheGoldenFile() throws IOException {
         List<BenchResult> results = new ArrayList<>(BenchSummaryTest.results());
         results.add(BenchResult.of(BenchResultTest.TEST_WEAKENING, Mode.RECIPE_ONLY,
                 BenchResultTest.upgrade("test-weakening"), List.of(), Duration.ofSeconds(40), null));
 
-        String markdown = ResultsMarkdown.render(BenchSummary.of("2026-12-03", results), apps());
+        String markdown = ResultsMarkdown.render(BenchSummary.of("2026-12-03", results), apps(), NOTES);
 
         if (Boolean.getBoolean("ferryman.updateGolden")) {
             Files.createDirectories(GOLDEN.getParent());
@@ -77,5 +90,21 @@ class ResultsMarkdownTest {
         assertThat(ResultsMarkdown.time(59)).isEqualTo("59s");
         assertThat(ResultsMarkdown.time(125)).isEqualTo("2m 5s");
         assertThat(ResultsMarkdown.money(new java.math.BigDecimal("0.127864"))).isEqualTo("US$0.13");
+    }
+
+    @Test
+    void takesOnlyTheBulletsOfANotesFile() {
+        assertThat(ResultsMarkdown.bullets(NOTES)).containsExactly(
+                "- First note, written before the run.", "- Second note, which goes on", "  over two lines.");
+        assertThat(ResultsMarkdown.bullets("")).isEmpty();
+        assertThat(ResultsMarkdown.render(BenchSummary.of("d", BenchSummaryTest.results()), apps()))
+                .doesNotContain("First note");
+    }
+
+    @Test
+    void namesTheFerrymanVersionsOfTheResults() {
+        String markdown = ResultsMarkdown.render(BenchSummary.of("d", BenchSummaryTest.results()), apps());
+
+        assertThat(markdown).contains("Generated from `summary.json`. Ferryman dev.\n");
     }
 }

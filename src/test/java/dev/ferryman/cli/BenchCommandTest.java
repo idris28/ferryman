@@ -186,6 +186,21 @@ class BenchCommandTest {
     }
 
     @Test
+    void putsTheNotesFilesBulletsIntoResultsMd() throws IOException {
+        Path notes = Files.writeString(tempDir.resolve("v0.2.md"), "# Notes\n\n- Written before the run.\n");
+
+        assertThat(execute("--only", "alpha", "--notes", notes.toString())).isZero();
+        assertThat(tempDir.resolve("r/2026-12-02/RESULTS.md")).content()
+                .contains("## Notes\n\n- Written before the run.\n");
+
+        runs.clear();
+        assertThat(execute("--only", "alpha", "--notes", tempDir.resolve("missing.md").toString()))
+                .isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("--notes: can't read");
+        assertThat(runs).isEmpty();
+    }
+
+    @Test
     void writesResultsMdAfterARunAndRewritesItWithResultsOnly() throws IOException {
         assertThat(execute("--only", "alpha")).isZero();
         Path written = tempDir.resolve("r/2026-12-02/RESULTS.md");

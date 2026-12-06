@@ -204,4 +204,20 @@ class BenchResultTest {
         return new Attempt("r", 1, step, "k", failureClass, List.of(), "", "", outcome, "", "m", 10, 1,
                 new BigDecimal("0.01"), "t");
     }
+
+    @Test
+    void recordsTheFerrymanVersionAndReadsOlderResultsWithout() throws java.io.IOException {
+        BenchResult result = BenchResult.of(SECURITY7, Mode.FULL, upgrade("security7"), attempts("security7"),
+                java.time.Duration.ofSeconds(1), null);
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("ferryman-result");
+        java.nio.file.Files.writeString(dir.resolve(BenchResult.FILE), """
+                {"app": "old", "mode": "FULL", "heldout": false, "outcome": "GREEN", "costUsd": 0}
+                """);
+
+        assertThat(result.ferrymanVersion()).isEqualTo("dev");
+        assertThat(BenchResult.failed(SECURITY7, Mode.FULL, Outcome.BASELINE_RED, 1, "red",
+                java.time.Duration.ZERO).ferrymanVersion()).isEqualTo("dev");
+        assertThat(result.withCalls(List.of()).ferrymanVersion()).isEqualTo("dev");
+        assertThat(BenchResult.read(dir).ferrymanVersion()).isNull();
+    }
 }

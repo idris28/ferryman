@@ -1,6 +1,6 @@
 # UpgradeBench results, 2026-12-03
 
-3 Spring Boot 3.5 Maven apps, each upgraded at a pinned commit to Spring Boot 4 in two modes: **recipe only** (OpenRewrite recipe and the project's formatter, no AI) and **recipe + Ferryman** (plus the fix loop with Claude). By size: 2 small, 1 large. 1 app is heldout: never used while tuning prompts or guidance. Generated from `summary.json`.
+3 Spring Boot 3.5 Maven apps, each upgraded at a pinned commit to Spring Boot 4 in two modes: **recipe only** (OpenRewrite recipe and the project's formatter, no AI) and **recipe + Ferryman** (plus the fix loop with Claude). By size: 2 small, 1 large. 1 app is heldout: never used while tuning prompts or guidance. Generated from `summary.json`. Ferryman dev.
 
 ## Headline
 
@@ -34,6 +34,10 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
 | UNKNOWN | 1 | 1 | 0 |
 
 ## Notes
+
+- First note, written before the run.
+- Second note, which goes on
+  over two lines.
 
 - **red-app** (recipe + Ferryman): BASELINE_RED, tests fail
 - **test-weakening** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported

@@ -35,6 +35,8 @@ import java.util.TreeMap;
  *                            errors the project formatter handled)
  * @param blocked             errors a person must decide on, with the reason
  * @param environment         environment problems the fix loop reported and didn't patch
+ * @param ferrymanVersion     the Ferryman version that produced this result ({@code dev} outside a packaged jar);
+ *                            null in results written before it was recorded
  */
 public record BenchResult(
         String app,
@@ -57,7 +59,8 @@ public record BenchResult(
         List<String> excludedTests,
         Map<String, Integer> classifiedByClass,
         List<String> blocked,
-        List<String> environment) {
+        List<String> environment,
+        String ferrymanVersion) {
 
     public static final String FILE = "run.json";
 
@@ -120,7 +123,7 @@ public record BenchResult(
             return new BenchResult(app.id(), mode, app.heldout(), Outcome.BLOCKED, false, before, null, null, 0,
                     Map.of(), 0, 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), upstream,
                     "stage 1 failed: " + upgrade.stage().failedStep(), app.excludeTests(), Map.of(), List.of(),
-                    List.of());
+                    List.of(), currentVersion());
         }
         FixLoopResult fix = upgrade.fix().get();
         Map<String, Integer> kept = new TreeMap<>();
@@ -149,7 +152,8 @@ public record BenchResult(
                 app.excludeTests(),
                 classified,
                 fix.blocked(),
-                fix.reported());
+                fix.reported(),
+                currentVersion());
     }
 
     /** A run that never got to the upgrade: red baseline or an environment problem. */
@@ -160,7 +164,7 @@ public record BenchResult(
         }
         return new BenchResult(app.id(), mode, app.heldout(), outcome, null, testsBefore, null, null, 0, Map.of(), 0,
                 0, 0, BigDecimal.ZERO, wallClock.toSeconds(), null, detail, app.excludeTests(), Map.of(), List.of(),
-                List.of());
+                List.of(), currentVersion());
     }
 
     /**
@@ -183,7 +187,8 @@ public record BenchResult(
                 calls.stream().mapToLong(Attempt::inputTokens).sum(),
                 calls.stream().mapToLong(Attempt::outputTokens).sum(),
                 calls.stream().map(Attempt::costUsd).reduce(BigDecimal.ZERO, BigDecimal::add),
-                wallClockSeconds, upstream, detail, excludedTests, classifiedByClass, blocked, environment);
+                wallClockSeconds, upstream, detail, excludedTests, classifiedByClass, blocked, environment,
+                ferrymanVersion);
     }
 
     /** Errors that are all environment problems make the run an environment failure, not a Ferryman one. */
@@ -193,6 +198,12 @@ public record BenchResult(
             return Outcome.ENV_FAILURE;
         }
         return Outcome.valueOf(fix.outcome().name());
+    }
+
+    /** The running Ferryman's version, from the jar's manifest; {@code dev} when run from classes (tests). */
+    static String currentVersion() {
+        String version = BenchResult.class.getPackage().getImplementationVersion();
+        return version == null ? "dev" : version;
     }
 
     static int executed(TestSummary tests) {

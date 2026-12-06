@@ -28,6 +28,14 @@ public final class ResultsMarkdown {
     private ResultsMarkdown() {}
 
     public static String render(BenchSummary summary, List<BenchApp> apps) {
+        return render(summary, apps, "");
+    }
+
+    /**
+     * @param notesFile the text of a notes file such as {@code bench/notes/v0.2.md}, or "": its bullet items open the
+     *                  Notes section word for word (anything else in the file is left out)
+     */
+    public static String render(BenchSummary summary, List<BenchApp> apps, String notesFile) {
         Map<String, BenchApp> byId = new LinkedHashMap<>();
         apps.forEach(app -> byId.put(app.id(), app));
         List<String> ids = summary.results().stream().map(BenchResult::app).distinct().toList();
@@ -40,13 +48,36 @@ public final class ResultsMarkdown {
                 .append(sizes(ids, byId)).append(" ")
                 .append(heldout(count(ids, id -> byId.containsKey(id) && byId.get(id).heldout())))
                 .append(": never used while tuning prompts or guidance. Generated from `")
-                .append(BenchSummary.FILE).append("`.\n\n");
+                .append(BenchSummary.FILE).append("`.");
+        List<String> versions = summary.results().stream().map(BenchResult::ferrymanVersion)
+                .filter(java.util.Objects::nonNull).distinct().sorted().toList();
+        if (!versions.isEmpty()) {
+            md.append(" Ferryman ").append(String.join(", ", versions)).append(".");
+        }
+        md.append("\n\n");
 
         headline(md, summary);
         perApp(md, summary, ids, byId);
         failureClasses(md, summary);
-        notes(md, summary, byId);
+        notes(md, summary, byId, bullets(notesFile));
         return md.toString();
+    }
+
+    /** The bullet items of a notes file, with their indented continuation lines. */
+    static List<String> bullets(String notesFile) {
+        List<String> lines = new ArrayList<>();
+        boolean inItem = false;
+        for (String line : notesFile.lines().toList()) {
+            if (line.startsWith("- ")) {
+                inItem = true;
+                lines.add(line.stripTrailing());
+            } else if (inItem && line.startsWith("  ") && !line.isBlank()) {
+                lines.add(line.stripTrailing());
+            } else {
+                inItem = false;
+            }
+        }
+        return lines;
     }
 
     private static void headline(StringBuilder md, BenchSummary summary) {
@@ -162,8 +193,12 @@ public final class ResultsMarkdown {
         md.append("\n");
     }
 
-    private static void notes(StringBuilder md, BenchSummary summary, Map<String, BenchApp> byId) {
+    private static void notes(StringBuilder md, BenchSummary summary, Map<String, BenchApp> byId, List<String> given) {
         md.append("## Notes\n\n");
+        if (!given.isEmpty()) {
+            given.forEach(line -> md.append(line).append("\n"));
+            md.append("\n");
+        }
         List<BenchResult> notable = new ArrayList<>();
         for (BenchResult result : summary.results()) {
             boolean beforeUpgrade = result.outcome() == Outcome.BASELINE_RED || result.outcome() == Outcome.ENV_FAILURE;
