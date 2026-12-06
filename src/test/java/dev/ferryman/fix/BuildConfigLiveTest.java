@@ -50,6 +50,9 @@ class BuildConfigLiveTest {
         RecipeStageResult stage1 = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage1.succeeded()).as(String.join("\n", stage1.log())).isTrue();
         Path worktree = stage1.worktree();
+        // The recipe itself changes pom.xml and the test's imports; the fix loop must change neither.
+        String afterStage1 = git(worktree, "rev-parse", "HEAD").strip();
+        String testAfterStage1 = Files.readString(worktree.resolve(TEST));
 
         FixLoop loop = new FixLoop(sandbox,
                 new RecordingModelClient(new AnthropicModelClient(), Path.of("target/live-recordings/build-config")),
@@ -63,8 +66,8 @@ class BuildConfigLiveTest {
         assertThat(result.costUsd()).isLessThanOrEqualTo(MAX_COST);
         String pom = Files.readString(worktree.resolve("pom.xml"));
         assertThat(pom).contains("<useJakartaEe>true</useJakartaEe>").doesNotContain("junit-jupiter.version");
-        assertThat(Files.readString(worktree.resolve(TEST))).isEqualTo(Files.readString(project.resolve(TEST)));
-        String changed = git(worktree, "diff", "--name-only", stage1.baseCommit() + "..HEAD");
+        assertThat(Files.readString(worktree.resolve(TEST))).isEqualTo(testAfterStage1);
+        String changed = git(worktree, "diff", "--name-only", afterStage1 + "..HEAD");
         assertThat(changed.lines()).doesNotContain(TEST).noneMatch(file -> file.startsWith("target/"));
         assertThat(git(project, "branch", "--show-current").strip()).isEqualTo("main");
     }
