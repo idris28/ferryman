@@ -148,21 +148,69 @@ class OpenRewriteStageTest {
     }
 
     @Test
-    void refusesWhenTheBranchAlreadyExists() throws IOException {
+    void refusesWhenTheBranchAlreadyExistsAndSaysHowToDeleteIt() throws IOException {
         git(project, "branch", "ferryman/boot4");
 
         assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
                 .isInstanceOf(StageRefusedException.class)
-                .hasMessageContaining("Branch ferryman/boot4 already exists");
+                .hasMessage("An earlier run left branch ferryman/boot4 behind. To run again, remove it (this deletes "
+                        + "that run's changes):\n  git -C '" + project + "' branch -D ferryman/boot4");
+        runCleanup();
+        assertThat(stage(docker("exit 0")).prepare(project).branch()).isEqualTo("ferryman/boot4");
     }
 
     @Test
-    void refusesWhenTheWorktreeFolderAlreadyExists() throws IOException {
-        Files.createDirectories(project.resolveSibling("demo-ferryman"));
+    void refusesWhenALeftOverFolderExistsAndSaysHowToDeleteIt() throws IOException {
+        Path folder = Files.createDirectories(project.resolveSibling("demo-ferryman"));
 
         assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
                 .isInstanceOf(StageRefusedException.class)
-                .hasMessageContaining("demo-ferryman already exists");
+                .hasMessage("An earlier run left demo-ferryman behind. To run again, remove it (this deletes that "
+                        + "run's changes):\n  rm -rf '" + folder + "'");
+        runCleanup();
+        assertThat(folder).doesNotExist();
+    }
+
+    @Test
+    void anEarlierRunsWorktreeAndBranchGetOneCommandEach() throws IOException {
+        Path worktree = project.resolveSibling("demo-ferryman");
+        git(project, "worktree", "add", "--quiet", "-b", "ferryman/boot4", worktree.toString(), "HEAD");
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessage("An earlier run left demo-ferryman (a worktree of this repository) and branch "
+                        + "ferryman/boot4 behind. To run again, remove them (this deletes that run's changes):\n"
+                        + "  git -C '" + project + "' worktree remove --force '" + worktree + "'\n"
+                        + "  git -C '" + project + "' branch -D ferryman/boot4");
+        runCleanup();
+        assertThat(worktree).doesNotExist();
+        assertThat(stage(docker("exit 0")).prepare(project).worktreeFolder()).isEqualTo(worktree);
+    }
+
+    @Test
+    void cleanupPathsStayValidWhenTheHomeFolderIsPrintedAsTilde() {
+        assertThat(OpenRewriteStage.shellPath(Path.of("/Users/ann/My Drive/app"), "/Users/ann"))
+                .isEqualTo("\"$HOME/My Drive/app\"");
+        assertThat(OpenRewriteStage.shellPath(Path.of("/Users/ann/$x \"q\""), "/Users/ann"))
+                .isEqualTo("\"$HOME/\\$x \\\"q\\\"\"");
+        assertThat(OpenRewriteStage.shellPath(Path.of("/Users/anne/app"), "/Users/ann")).isEqualTo("/Users/anne/app");
+        assertThat(OpenRewriteStage.shellPath(Path.of("/srv/it's here"), "/Users/ann")).isEqualTo("'/srv/it'\\''s here'");
+    }
+
+    /** Runs the commands from the refusal message, as a user would paste them. */
+    private void runCleanup() throws IOException {
+        String message;
+        try {
+            stage(docker("exit 0")).prepare(project);
+            throw new AssertionError("expected a refusal");
+        } catch (StageRefusedException e) {
+            message = e.getMessage();
+        }
+        for (String line : message.lines().skip(1).map(String::strip).toList()) {
+            dev.ferryman.process.ProcessResult result = dev.ferryman.process.ProcessRunner.run(
+                    List.of("bash", "-c", line), tempDir, null, Duration.ofSeconds(30), () -> {});
+            assertThat(result.succeeded()).as(line + ": " + result.stderr()).isTrue();
+        }
     }
 
     // --- run

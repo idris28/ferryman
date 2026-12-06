@@ -64,6 +64,14 @@ public final class GitRepository {
                 .toList();
     }
 
+    /** The folders of this repository's worktrees ({@code git worktree list}), the main one included. */
+    public List<Path> worktrees() {
+        return check(List.of("worktree", "list", "--porcelain")).lines()
+                .filter(line -> line.startsWith("worktree "))
+                .map(line -> Path.of(line.substring("worktree ".length())))
+                .toList();
+    }
+
     public boolean branchExists(String branch) {
         ProcessResult result = git(List.of("rev-parse", "--verify", "--quiet", "refs/heads/" + branch));
         return result.succeeded();

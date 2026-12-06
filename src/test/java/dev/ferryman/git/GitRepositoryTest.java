@@ -28,6 +28,14 @@ class GitRepositoryTest {
     }
 
     @Test
+    void listsItsWorktrees() {
+        Path other = folder.resolveSibling("petclinic-ferryman");
+        repo.addWorktree(other, "ferryman/boot4");
+
+        assertThat(repo.worktrees()).containsExactly(folder, other);
+    }
+
+    @Test
     void opensFromASubfolder() throws IOException {
         Path sub = Files.createDirectories(folder.resolve("src/main"));
 

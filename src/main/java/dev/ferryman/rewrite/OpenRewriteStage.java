@@ -82,6 +82,53 @@ public final class OpenRewriteStage implements RecipeStage {
                 "-DgenerateBackupPoms=false");
     }
 
+    /**
+     * What an earlier run left behind (the worktree folder, the branch), and the exact commands that remove it;
+     * empty when nothing is left. Paths under the home folder are written as {@code "$HOME/..."}, so the
+     * commands still work after the console prints the home folder as {@code ~}.
+     */
+    static Optional<String> leftOver(GitRepository repository, Path worktree, String home) {
+        boolean folder = Files.exists(worktree);
+        boolean branch = repository.branchExists(BRANCH);
+        if (!folder && !branch) {
+            return Optional.empty();
+        }
+        boolean registered = folder && repository.worktrees().stream().anyMatch(w -> sameFile(w, worktree));
+        List<String> found = new ArrayList<>();
+        List<String> commands = new ArrayList<>();
+        String repo = shellPath(repository.root(), home);
+        if (folder) {
+            found.add(worktree.getFileName() + (registered ? " (a worktree of this repository)" : ""));
+            commands.add(registered
+                    ? "git -C " + repo + " worktree remove --force " + shellPath(worktree, home)
+                    : "rm -rf " + shellPath(worktree, home));
+        }
+        if (branch) {
+            found.add("branch " + BRANCH);
+            commands.add("git -C " + repo + " branch -D " + BRANCH);
+        }
+        return Optional.of("An earlier run left " + String.join(" and ", found) + " behind. To run again, remove "
+                + (found.size() == 1 ? "it" : "them") + " (this deletes that run's changes):\n  "
+                + String.join("\n  ", commands));
+    }
+
+    /** A path for a shell command: {@code "$HOME/..."} under the home folder, else quoted when needed. */
+    static String shellPath(Path path, String home) {
+        String text = path.toString();
+        if (home != null && !home.isBlank() && !home.equals("/") && (text.equals(home) || text.startsWith(home + "/"))) {
+            return "\"$HOME" + text.substring(home.length()).replaceAll("([\"$`\\\\])", "\\\\$1") + "\"";
+        }
+        return text.matches("[A-Za-z0-9_./@%+=:,-]+") ? text : "'" + text.replace("'", "'\\''") + "'";
+    }
+
+    private static boolean sameFile(Path a, Path b) {
+        try {
+            return Files.isSameFile(a, b);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     @Override
     public RecipeStagePlan prepare(Path project) {
         GitRepository repository;
@@ -103,12 +150,10 @@ public final class OpenRewriteStage implements RecipeStage {
                     + String.join("\n  ", shown)
                     + (changes.size() > shown.size() ? "\n  ... and " + (changes.size() - shown.size()) + " more" : ""));
         }
-        if (repository.branchExists(BRANCH)) {
-            throw new StageRefusedException("Branch " + BRANCH + " already exists. Delete or rename it to run again.");
-        }
         Path worktree = repository.root().resolveSibling(repository.root().getFileName() + WORKTREE_SUFFIX);
-        if (Files.exists(worktree)) {
-            throw new StageRefusedException(worktree + " already exists. Remove it to run again.");
+        Optional<String> leftOver = leftOver(repository, worktree, System.getProperty("user.home"));
+        if (leftOver.isPresent()) {
+            throw new StageRefusedException(leftOver.get());
         }
         Path relative = repository.root().relativize(projectReal);
         return new RecipeStagePlan(repository, relative, worktree, BRANCH);
