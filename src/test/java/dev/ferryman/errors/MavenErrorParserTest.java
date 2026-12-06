@@ -351,4 +351,16 @@ class MavenErrorParserTest {
         assertThat(errors).extracting(BuildError::message)
                 .anySatisfy(message -> assertThat(message).contains("Unknown -Xjsr305 mode: strict -Xopt-in=kotlin.RequiresOptIn"));
     }
+
+    /** Real output: the kotlin-app fixture after the recipe and the split compiler argument. */
+    @Test
+    void readsEveryKotlincErrorOfTheKotlinFixture() {
+        List<BuildError> errors = parse("kotlin-app-args-split.txt");
+
+        assertThat(errors).extracting(BuildError::kind).containsOnly(Kind.COMPILE);
+        assertThat(errors).extracting(BuildError::file).containsOnly("src/main/kotlin/demo/HarbourErrorAttributes.kt");
+        assertThat(errors).extracting(BuildError::line, BuildError::symbol).containsExactlyInAnyOrder(
+                tuple(4, "error"), tuple(10, "DefaultErrorAttributes"), tuple(13, "DefaultErrorAttributes"),
+                tuple(13, "getErrorAttributes"));
+    }
 }

@@ -8,3 +8,4 @@ Real pom.xml files after the OpenRewrite recipe, used by the PomGuard tests.
   `<arg>-Xjsr305=strict -Xopt-in=kotlin.RequiresOptIn</arg>`, which Kotlin 2.4.21 rejects
   (`maven-output/promregator-kotlin-args.txt`); one `<arg>` per flag, same flags in the same order, gets past the
   Kotlin compile (`promregator-kotlin-args-split.txt`).
+- `kotlin-app-after-recipe.xml`: the `kotlin-app` fixture (this repository) after the recipe.

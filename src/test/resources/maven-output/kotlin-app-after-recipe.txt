@@ -1,0 +1,34 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< dev.ferryman.fixtures:kotlin-app >------------------
+[INFO] Building kotlin-app 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ kotlin-app ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ kotlin-app ---
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] skip non existing resourceDirectory /work/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ kotlin-app ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- kotlin:2.4.21:compile (compile) @ kotlin-app ---
+[INFO] Applied plugin: 'spring'
+[ERROR] Unknown -Xjsr305 mode: strict -Xopt-in=kotlin.RequiresOptIn
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.762 s
+[INFO] Finished at: 2026-12-06T22:15:12Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.jetbrains.kotlin:kotlin-maven-plugin:2.4.21:compile (compile) on project kotlin-app: Compilation failure
+[ERROR] Unknown -Xjsr305 mode: strict -Xopt-in=kotlin.RequiresOptIn
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -192,6 +192,15 @@ class PomGuardBuildConfigTest {
     }
 
     @Test
+    void theKotlinFixturesArgMayBeSplitToo() throws IOException {
+        String before = Files.readString(Path.of("src/test/resources/poms/kotlin-app-after-recipe.xml"));
+        String after = before.replace(COMBINED, "<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>");
+
+        assertThat(after).isNotEqualTo(before);
+        assertThat(check(before, after, "BUILD_CONFIG")).isEmpty();
+    }
+
+    @Test
     void otherClassesMayNotSplitIt() throws IOException {
         for (String other : new String[] {"UNKNOWN", "DEPENDENCY_VERSION"}) {
             assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>", other)).as(other)

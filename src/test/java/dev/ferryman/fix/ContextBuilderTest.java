@@ -161,6 +161,21 @@ class ContextBuilderTest {
     }
 
     @Test
+    void aKotlincErrorInTheKotlinFixtureOffersItsKotlinFile() throws IOException {
+        Path app = copy(Path.of("src/test/projects/kotlin-app"), tempDir.resolve("kotlin-app"));
+        BuildError missing = errors("kotlin-app-args-split.txt").stream()
+                .filter(error -> error.line() == 10).findFirst().orElseThrow();
+        ContextBuilder kotlin = new ContextBuilder(app, runStore, new EditPolicy(false));
+
+        FixContext context = kotlin.build(missing, failureClass("MODULE_RELOCATION"));
+
+        assertThat(context.editableFiles()).containsOnlyKeys("src/main/kotlin/demo/HarbourErrorAttributes.kt", "pom.xml");
+        assertThat(context.editableFiles().get("src/main/kotlin/demo/HarbourErrorAttributes.kt"))
+                .contains("class HarbourErrorAttributes : DefaultErrorAttributes()");
+        assertThat(kotlin.sourceExcerpt(missing)).contains(">  10 | class HarbourErrorAttributes");
+    }
+
+    @Test
     void findsTheModulePomOfAFile() throws IOException {
         Files.createDirectories(project.resolve("api/target/generated-sources/x"));
         Files.writeString(project.resolve("api/pom.xml"), "<project/>");
