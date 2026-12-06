@@ -16,8 +16,21 @@ class FailureClassesTest {
     void readsEveryClassInTheSummaryTable() {
         assertThat(classes.all()).extracting(FailureClass::name).containsExactly(
                 "ENVIRONMENT", "FORMATTING", "MODULE_RELOCATION", "JACKSON_3", "SPRING_SECURITY_7",
-                "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "BUILD_CONFIG", "UNSUPPORTED_COMPONENT",
-                "UNKNOWN");
+                "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "BUILD_CONFIG", "JACKSON2_ONLY_LIBRARY",
+                "UNSUPPORTED_COMPONENT", "UNKNOWN");
+    }
+
+    @Test
+    void jackson2OnlyLibraryNeedsAPersonAndListsTheOptions() {
+        FailureClass jackson2Only = classes.get("JACKSON2_ONLY_LIBRARY").orElseThrow();
+
+        assertThat(jackson2Only.handling()).isEqualTo(Handling.NEEDS_PERSON);
+        assertThat(jackson2Only.pomEditAllowed()).isFalse();
+        assertThat(jackson2Only.options()).startsWith("keep Jackson 2 for this call site: ")
+                .contains("; move to a release of the library that supports Jackson 3")
+                .endsWith("; replace the library");
+        assertThat(jackson2Only.signals()).contains("com.flipkart.zjsonpatch").doesNotContain("**Options**");
+        assertThat(classes.get("UNSUPPORTED_COMPONENT").orElseThrow().options()).isEmpty();
     }
 
     @Test

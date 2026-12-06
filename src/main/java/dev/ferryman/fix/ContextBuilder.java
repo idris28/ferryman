@@ -144,6 +144,11 @@ public final class ContextBuilder {
         return inSourceRoots(outer.replace('.', '/') + ".java", sourceRoots);
     }
 
+    /** The failing file's text, if there is one Ferryman may read (never a .env file). */
+    public Optional<String> failingSource(BuildError error) {
+        return failingFile(error, sourceRoots()).filter(EditPolicy::maySend).map(this::read);
+    }
+
     /** Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side. */
     public String sourceExcerpt(BuildError error) {
         Optional<String> file = failingFile(error, sourceRoots()).filter(EditPolicy::maySend);

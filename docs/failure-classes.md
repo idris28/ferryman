@@ -24,6 +24,7 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 | `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected (not seen in bench) |
 | `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | seen (bench: 5 groups, 3 apps, 2 kept) |
 | `BUILD_CONFIG` | AI with guidance | Yes: known build settings only (openapi-generator `useJakartaEe`/`useSpringBoot3` set to true; remove a version pin the Spring Boot BOM manages; Kotlin or JAXB plugin version) | No | seen (bench: ebsconet, petclinic-rest, efm-kosmos, basta; `build-config` fixture) |
+| `JACKSON2_ONLY_LIBRARY` | Human decision: `BLOCKED` (found by Ferryman, no model call) | No | No | seen (bench: messaging-lib, netzgrafik, basta; `jackson2-library` fixture) |
 | `UNSUPPORTED_COMPONENT` | Human decision: `BLOCKED` | No | No | expected (not seen in bench) |
 | `UNKNOWN` | AI, then `BLOCKED` if it fails | No | No | seen (bench: 48 groups, 9 apps, 15 kept) |
 
@@ -308,6 +309,41 @@ code (anything under `target/` is overwritten on the next build and may not be e
 generated `javax` code; efm-kosmos pinned `netty.version`; basta pinned `junit-jupiter.version`). Fixture:
 `src/test/projects/build-config` (openapi-generator 7.16.0 plus a pinned `junit-jupiter.version`); in the sandbox,
 `useJakartaEe` and removing the pin make it green (`maven-output/build-config-*.txt`).
+
+---
+
+## JACKSON2_ONLY_LIBRARY
+
+The recipe moves every `ObjectMapper` and `JsonNode` to Jackson 3 (`tools.jackson`), including values the code
+passes to a library whose API only takes Jackson 2 types (`com.fasterxml.jackson.databind`). That call can't move
+to Jackson 3 until the library does, so a person has to choose how to bridge it.
+
+**Signals**
+- `incompatible types: tools.jackson.databind.JsonNode cannot be converted to com.fasterxml.jackson.databind.JsonNode`
+  at a call into a library
+- `no suitable method found for fromJson(String,tools.jackson.databind.ObjectMapper)` or
+  `no suitable method found for validate(tools.jackson.databind.JsonNode)`: a library method that takes a
+  Jackson 2 type
+- At test time, a library's own Jackson 2 mapper fails because Boot 4 no longer brings a Jackson 2 module, e.g.
+  `Java 8 date/time type java.time.ZonedDateTime not supported by default` from `com.twilio`
+- Known libraries: Twilio SDK (`com.twilio`), zjsonpatch (`com.flipkart.zjsonpatch`), networknt
+  json-schema-validator (`com.networknt.schema`)
+
+**Handling**: always `BLOCKED`. For the known libraries Ferryman finds the compile errors itself (a Jackson 2/3
+mismatch in a file that imports one, see `src/main/resources/jackson2-only-libraries.txt`) and spends no model
+call. The report lists the options.
+
+**Options**
+- keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings
+  Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string
+- move to a release of the library that supports Jackson 3, if there is one
+- replace the library
+
+**Evidence**: seen in the 2026-12-03 bench (messaging-lib with Twilio, netzgrafik with zjsonpatch, basta with
+networknt json-schema), where the fix loop spent up to 4 attempts per error. Fixture:
+`src/test/projects/jackson2-library` (zjsonpatch 0.4.16): the recipe leaves the `incompatible types` error above
+(`maven-output/jackson2-library-after-recipe.txt`); keeping Jackson 2 for the one call makes it green
+(`jackson2-library-kept-jackson2.txt`).
 
 ---
 

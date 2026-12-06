@@ -63,6 +63,7 @@ public final class FixLoop implements FixStage {
     private final Classifier classifier;
     private final FixAgent agent = new FixAgent();
     private final SecretMasker masker = new SecretMasker();
+    private final Jackson2OnlyLibraries jackson2Only = Jackson2OnlyLibraries.bundled();
 
     public FixLoop(SandboxRunner sandbox, ModelClient model, FailureClasses classes, Path runStoreRoot) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
@@ -173,6 +174,9 @@ public final class FixLoop implements FixStage {
             }
             Classification classification = classified.get(key);
             if (classification == null) {
+                classification = knownWithoutModel(error, key, label).orElse(null);
+            }
+            if (classification == null) {
                 ModelRequest request = classifier.request(error, contexts.sourceExcerpt(error), failedOnBaseline(error));
                 Optional<ModelReply> reply = send(request);
                 if (reply.isEmpty()) {
@@ -199,7 +203,9 @@ public final class FixLoop implements FixStage {
                             + failureClass.fixedBy() + ")");
                 }
                 case NEEDS_PERSON -> {
-                    return block(key, label, failureClass.name() + " needs a person to decide");
+                    String options = failureClass.options();
+                    return block(key, label, failureClass.name() + " needs a person to decide: "
+                            + classification.reason() + (options.isEmpty() ? "" : ". Options: " + options));
                 }
                 case AI -> {
                     // below
@@ -261,6 +267,26 @@ public final class FixLoop implements FixStage {
             kept.add(failureClass.name() + " " + label + ": " + (patch.why().isEmpty() ? "(no WHY line)" : patch.why())
                     + flags.stream().map(flag -> " [" + flag + "]").reduce("", String::concat));
             return verification.after();
+        }
+
+        /**
+         * Errors Ferryman recognises itself, so no classify call is spent on them: a Jackson 2/3 mismatch at a call
+         * into a library that only takes Jackson 2 types.
+         */
+        private Optional<Classification> knownWithoutModel(BuildError error, String key, String label) {
+            Optional<String> library = contexts.failingSource(error).flatMap(source -> jackson2Only.library(error, source));
+            if (library.isEmpty() || classes.get(Jackson2OnlyLibraries.CLASS).isEmpty()) {
+                return Optional.empty();
+            }
+            Classification classification = new Classification(Jackson2OnlyLibraries.CLASS, 1.0,
+                    library.get() + " only accepts Jackson 2 types, so this call can't move to Jackson 3");
+            classified.put(key, classification);
+            store.record(new Attempt(store.runId(), calls, Attempt.CLASSIFY, key, classification.className(), List.of(),
+                    "", classification.reason(), Outcome.CLASSIFIED, "found by Ferryman, no model call", "none", 0, 0,
+                    BigDecimal.ZERO, store.now()));
+            progress.accept(String.format("[-] classify %s -> %s (no AI: %s)", label, classification.className(),
+                    library.get()));
+            return Optional.of(classification);
         }
 
         /**

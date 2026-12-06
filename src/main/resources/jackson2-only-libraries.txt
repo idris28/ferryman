@@ -1,0 +1,6 @@
+# Libraries whose API takes or returns Jackson 2 types (com.fasterxml.jackson.databind), so code that calls them
+# can't simply move to Jackson 3. One per line: package prefix, then a short name for the report.
+# Seen in the 2026-12-03 bench: messaging-lib (Twilio), netzgrafik (zjsonpatch), basta (networknt json-schema).
+com.twilio                  Twilio SDK
+com.flipkart.zjsonpatch     zjsonpatch
+com.networknt.schema        networknt json-schema-validator

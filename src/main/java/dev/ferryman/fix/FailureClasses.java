@@ -77,6 +77,15 @@ public final class FailureClasses {
             return pomEdits.startsWith("Yes");
         }
 
+        /**
+         * The section's "Options" list, joined with "; " (what a person can choose when this class is blocked),
+         * or "" when it has none.
+         */
+        public String options() {
+            return String.join("; ", listAfter(section, "**Options**").lines()
+                    .map(line -> line.strip().replaceFirst("^-\\s*", "")).filter(line -> !line.isEmpty()).toList());
+        }
+
         /** The text for the fix prompt's "pom.xml edits allowed" section. */
         public String pomRule() {
             return pomEditAllowed() ? pomEdits.replaceFirst("^Yes:\\s*", "").strip() : "None";
@@ -175,16 +184,24 @@ public final class FailureClasses {
 
     /** The lines under **Signals** up to the next bold heading; for a class without one, its first paragraph. */
     static String signals(String section) {
-        List<String> lines = section.lines().toList();
-        int start = lines.indexOf("**Signals**");
-        if (start < 0) {
+        if (!section.lines().toList().contains("**Signals**")) {
             return section.split("\\n\\s*\\n", 2)[0].strip();
         }
-        List<String> signals = new ArrayList<>();
-        for (int i = start + 1; i < lines.size() && !lines.get(i).startsWith("**"); i++) {
-            signals.add(lines.get(i));
+        return listAfter(section, "**Signals**");
+    }
+
+    /** The lines under a bold heading line such as {@code **Options**}, up to the next one; "" when missing. */
+    static String listAfter(String section, String heading) {
+        List<String> lines = section.lines().toList();
+        int start = lines.indexOf(heading);
+        if (start < 0) {
+            return "";
         }
-        return String.join("\n", signals).strip();
+        List<String> list = new ArrayList<>();
+        for (int i = start + 1; i < lines.size() && !lines.get(i).startsWith("**"); i++) {
+            list.add(lines.get(i));
+        }
+        return String.join("\n", list).strip();
     }
 
     private static String clean(List<String> body) {
