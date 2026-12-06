@@ -83,7 +83,9 @@ public record BuildOutcome(
 
     /**
      * Modules whose compile or testCompile step succeeded: Maven only moves on to the module's next step when it
-     * did. In a green build every compile step succeeded.
+     * did. In a green build every compile step succeeded. javac and kotlinc are both compile steps: with Kotlin,
+     * {@code compiler:compile} and {@code kotlin:compile} run one after the other (in either order), and the main
+     * sources only compiled when the last of them finished.
      */
     static Set<String> compiled(String output, boolean green) {
         Set<String> compiled = new LinkedHashSet<>();
@@ -94,14 +96,13 @@ public record BuildOutcome(
                 continue;
             }
             String artifact = mojo.group(3);
+            String step = compileStep(mojo.group(1), mojo.group(2), artifact);
             String done = pending.remove(artifact);
-            if (done != null) {
+            if (done != null && !done.equals(step)) {
                 compiled.add(done);
             }
-            if (mojo.group(1).equals("compiler") && mojo.group(2).equals("compile")) {
-                pending.put(artifact, artifact);
-            } else if (mojo.group(1).equals("compiler") && mojo.group(2).equals("testCompile")) {
-                pending.put(artifact, artifact + ":test");
+            if (step != null) {
+                pending.put(artifact, step);
             }
         }
         if (green) {
@@ -111,6 +112,18 @@ public record BuildOutcome(
     }
 
     /** Which phase an error belongs to. */
+    /** {@code app} for a main compile step (javac or kotlinc), {@code app:test} for a test one, else null. */
+    private static String compileStep(String plugin, String goal, String artifact) {
+        boolean compiler = plugin.equals("compiler") || plugin.equals("kotlin");
+        if (compiler && goal.equals("compile")) {
+            return artifact;
+        }
+        if (compiler && (goal.equals("testCompile") || goal.equals("test-compile"))) {
+            return artifact + ":test";
+        }
+        return null;
+    }
+
     public static Phase phaseOf(BuildError error) {
         return switch (error.kind()) {
             case DEPENDENCY -> Phase.DEPENDENCIES;

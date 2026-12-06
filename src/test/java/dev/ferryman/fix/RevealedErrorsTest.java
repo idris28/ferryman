@@ -105,6 +105,49 @@ class RevealedErrorsTest {
                 """, false)).containsExactly("api");
     }
 
+    /**
+     * The kotlin-app fixture (real builds): javac ran first with nothing to compile, then kotlinc failed on the
+     * combined argument, so the module had not compiled. Splitting the argument lets kotlinc reach the Kotlin source,
+     * and its errors there are revealed, not new.
+     */
+    @Test
+    void kotlincErrorsAfterAFixedKotlinStepAreRevealed() throws IOException {
+        BuildOutcome before = outcome("kotlin-app-after-recipe.txt", 1);
+        BuildOutcome after = outcome("kotlin-app-args-split.txt", 1);
+
+        Verification verdict = PatchVerifier.judge(before, after, ErrorIdentity.of(before.errors().get(0)),
+                file -> Optional.of("kotlin-app"));
+
+        assertThat(before.compiled()).isEmpty();
+        assertThat(verdict.outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(verdict.detail()).isEqualTo("2 error(s) fixed, 4 revealed (javac hadn't reached them), 4 left");
+    }
+
+    @Test
+    void javacAndKotlincAreBothCompileSteps() {
+        String javacThenKotlinc = """
+                [INFO] --- compiler:3.16.0:compile (default-compile) @ app ---
+                [INFO] --- kotlin:2.4.21:compile (compile) @ app ---
+                [ERROR] Unknown -Xjsr305 mode
+                """;
+        String kotlincThenJavac = """
+                [INFO] --- kotlin:2.4.21:compile (compile) @ app ---
+                [INFO] --- compiler:3.16.0:compile (java-compile) @ app ---
+                [ERROR] COMPILATION ERROR :
+                """;
+        String bothThenTests = """
+                [INFO] --- kotlin:2.4.21:compile (compile) @ app ---
+                [INFO] --- compiler:3.16.0:compile (java-compile) @ app ---
+                [INFO] --- kotlin:2.4.21:test-compile (test-compile) @ app ---
+                [INFO] --- compiler:3.16.0:testCompile (java-test-compile) @ app ---
+                [INFO] --- surefire:3.5.4:test (default-test) @ app ---
+                """;
+
+        assertThat(BuildOutcome.compiled(javacThenKotlinc, false)).isEmpty();
+        assertThat(BuildOutcome.compiled(kotlincThenJavac, false)).isEmpty();
+        assertThat(BuildOutcome.compiled(bothThenTests, false)).containsExactly("app", "app:test");
+    }
+
     @Test
     void readsEachModulesArtifactIdFromItsPom() throws IOException {
         Path project = tempDir.resolve("p");
