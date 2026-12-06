@@ -8,6 +8,7 @@ import static dev.ferryman.errors.Samples.lines;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
+import dev.ferryman.errors.BuildError.Kind;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -320,5 +321,23 @@ class MavenErrorParserTest {
         assertThat(hostParser.parse(output)).singleElement()
                 .extracting(BuildError::file)
                 .isEqualTo("src/main/java/A.java");
+    }
+
+    /**
+     * Real kotlinc output through kotlin-maven-plugin 2.4.21: promregator after the recipe, with its combined compiler
+     * argument split and a moved Spring Boot import added to its one Kotlin file, so that kotlinc reports errors.
+     */
+    @Test
+    void readsKotlincErrorsAsCompileErrorsWithFileLineAndSymbol() {
+        List<BuildError> errors = parse("promregator-kotlinc-errors.txt");
+
+        String file = "src/main/java/org/cloudfoundry/promregator/lite/discovery/DiscoveryControllerV2.kt";
+        assertThat(errors).extracting(BuildError::kind, BuildError::file, BuildError::line, BuildError::column,
+                        BuildError::symbol, BuildError::message)
+                .containsExactly(
+                        tuple(Kind.COMPILE, file, 11, 45, "error", "Unresolved reference 'error'."),
+                        tuple(Kind.COMPILE, file, 13, 26, "ErrorAttributes", "Unresolved reference 'ErrorAttributes'."));
+        // The repeat in Maven's "Failed to execute goal" summary and the goal itself belong to the first error.
+        assertThat(errors.get(0).rawExcerpt()).contains("kotlin-maven-plugin:2.4.21:compile");
     }
 }

@@ -29,6 +29,9 @@ public final class MavenErrorParser {
     // javac
     private static final Pattern JAVAC = Pattern.compile("^\\[ERROR\\] (.+?\\.java):\\[(\\d+),(\\d+)\\] (.*)$");
     private static final Pattern JAVAC_DETAIL = Pattern.compile("^(?:\\[ERROR\\])?\\s{2,}(symbol|location|required|found|reason):\\s+(.*)$");
+    /** kotlinc through kotlin-maven-plugin 2.x: {@code [ERROR] file:///work/src/A.kt:13:26 Unresolved reference 'X'.} */
+    private static final Pattern KOTLINC = Pattern.compile("^\\[ERROR\\] (?:e: )?file://(/.+?\\.kts?):(\\d+):(\\d+) (.*)$");
+    private static final Pattern QUOTED_NAME = Pattern.compile("'([^']+)'");
     private static final Pattern MISSING_PACKAGE = Pattern.compile("^package (\\S+) does not exist$");
     private static final String COMPILATION_ERROR_HEADER = "[ERROR] COMPILATION ERROR";
 
@@ -149,6 +152,12 @@ public final class MavenErrorParser {
             if (javac.matches()) {
                 return onJavac(i, javac);
             }
+            Matcher kotlinc = KOTLINC.matcher(line);
+            if (kotlinc.matches()) {
+                Matcher quoted = QUOTED_NAME.matcher(kotlinc.group(4));
+                return compileError(List.of(i), relative(kotlinc.group(1)), kotlinc.group(2), kotlinc.group(3),
+                        kotlinc.group(4).strip(), quoted.find() ? quoted.group(1) : null, i);
+            }
             Matcher goalStart = GOAL.matcher(line);
             if (goalStart.matches()) {
                 goal = new Draft(Kind.OTHER, goalStart.group(4).strip());
@@ -236,8 +245,13 @@ public final class MavenErrorParser {
                 symbol = missingPackage.group(1);
             }
 
-            String file = relative(javac.group(1));
-            String key = file + ":" + javac.group(2) + ":" + javac.group(3) + ":" + message;
+            return compileError(raw, relative(javac.group(1)), javac.group(2), javac.group(3), message, symbol, j - 1);
+        }
+
+        /** A javac or kotlinc error; returns {@code last}, the index of the last line it consumed. */
+        private int compileError(List<Integer> raw, String file, String line, String column, String message,
+                String symbol, int last) {
+            String key = file + ":" + line + ":" + column + ":" + message;
             Draft existing = compileErrors.get(key);
             if (existing != null) {
                 // Maven repeats every compiler error in its "Failed to execute goal" summary.
@@ -245,14 +259,14 @@ public final class MavenErrorParser {
             } else {
                 Draft draft = new Draft(Kind.COMPILE, message);
                 draft.file = file;
-                draft.line = Integer.valueOf(javac.group(2));
-                draft.column = Integer.valueOf(javac.group(3));
+                draft.line = Integer.valueOf(line);
+                draft.column = Integer.valueOf(column);
                 draft.symbol = symbol;
                 draft.lines.addAll(raw);
                 compileErrors.put(key, draft);
                 drafts.add(draft);
             }
-            return j - 1;
+            return last;
         }
 
         /**
@@ -293,7 +307,8 @@ public final class MavenErrorParser {
                 if (goalDraft.message.contains("Could not resolve dependencies")
                         || goalDraft.message.contains("Failed to collect dependencies")) {
                     splitDependencyGoal(goalDraft);
-                } else if (plugin.contains("maven-compiler-plugin") && firstCompile != null) {
+                } else if ((plugin.contains("maven-compiler-plugin") || plugin.contains("kotlin-maven-plugin"))
+                        && firstCompile != null) {
                     goalDraft.absorbInto(firstCompile);
                 } else if ((plugin.contains("maven-surefire-plugin") || plugin.contains("maven-failsafe-plugin"))
                         && firstTest != null) {
