@@ -363,4 +363,28 @@ class MavenErrorParserTest {
                 tuple(4, "error"), tuple(10, "DefaultErrorAttributes"), tuple(13, "DefaultErrorAttributes"),
                 tuple(13, "getErrorAttributes"));
     }
+
+    /**
+     * Real output: the kotlin-app fixture with its Kotlin source fixed but without the restclient starter, so all five
+     * Kotlin tests (backtick names with spaces) fail. Every one is a TEST error; nothing is left over as OTHER.
+     */
+    @Test
+    void readsKotlinTestNamesWithSpaces() {
+        List<BuildError> errors = parse("kotlin-app-tests-fail.txt");
+
+        assertThat(errors).extracting(BuildError::kind).containsOnly(Kind.TEST);
+        assertThat(errors).extracting(BuildError::symbol).containsExactlyInAnyOrder(
+                "demo.ShipsTest#an unknown ship is not found", "demo.ShipsTest#error bodies keep the status",
+                "demo.ShipsTest#finds one ship", "demo.ShipsTest#error bodies name the service",
+                "demo.ShipsTest#lists ships by name");
+        assertThat(errors.get(0).message()).startsWith("org.junit.jupiter.api.extension.ParameterResolutionException");
+    }
+
+    @Test
+    void aBacktickTestNameMayStartWithACapital() {
+        assertThat(MavenErrorParser.splitTestName("demo.ShipsTest.GET returns ships"))
+                .containsExactly("demo.ShipsTest", "GET returns ships");
+        assertThat(MavenErrorParser.splitTestName("demo.ShipsTest")).containsExactly("demo.ShipsTest", null);
+        assertThat(MavenErrorParser.splitTestName("demo.Outer.Inner")).containsExactly("demo.Outer.Inner", null);
+    }
 }

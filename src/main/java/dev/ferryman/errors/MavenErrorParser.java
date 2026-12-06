@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -37,7 +38,7 @@ public final class MavenErrorParser {
 
     // Surefire / Failsafe
     private static final Pattern TEST_START =
-            Pattern.compile("^\\[ERROR\\] (\\S+) -- Time elapsed: .*<<< (?:FAILURE|ERROR)!\\s*$");
+            Pattern.compile("^\\[ERROR\\] (\\S.*?) -- Time elapsed: .*<<< (?:FAILURE|ERROR)!\\s*$");
     private static final Pattern CLASS_SUMMARY =
             Pattern.compile("^\\[ERROR\\] Tests run: .*<<< (?:FAILURE|ERROR)! -- in (\\S+)\\s*$");
     private static final Pattern RESULTS_SUMMARY = Pattern.compile(
@@ -212,6 +213,12 @@ public final class MavenErrorParser {
                 return true;
             }
             Matcher item = RESULTS_ITEM.matcher(line);
+            Optional<String> known = knownTestItem(line);
+            if (known.isPresent()) {
+                lastResultsItem = known.get();
+                toTestName.put(i, lastResultsItem);
+                return true;
+            }
             if (RESULTS_RERUN.matcher(line).matches() && lastResultsItem != null) {
                 toTestName.put(i, lastResultsItem);
                 return true;
@@ -222,6 +229,21 @@ public final class MavenErrorParser {
                 return true;
             }
             return false;
+        }
+
+        /**
+         * A results item that names a failed test found earlier, matched by its whole name, so Kotlin test names
+         * with spaces ({@code ShipsTest.finds one ship » ...}) are read too. The longest match wins.
+         */
+        private Optional<String> knownTestItem(String line) {
+            if (!line.matches("^\\[ERROR\\]\\s{2,}\\S.*")) {
+                return Optional.empty();
+            }
+            String text = withoutPrefix(line);
+            return testErrors.values().stream().map(d -> simpleTestName(d.symbol))
+                    .filter(name -> text.startsWith(name) && (text.length() == name.length()
+                            || ":( »".indexOf(text.charAt(name.length())) >= 0))
+                    .max(java.util.Comparator.comparingInt(String::length));
         }
 
         private int onJavac(int i, Matcher javac) {
@@ -471,7 +493,8 @@ public final class MavenErrorParser {
     static String[] splitTestName(String name) {
         int paren = name.indexOf('(');
         int dot = name.lastIndexOf('.', paren < 0 ? name.length() : paren);
-        if (dot < 0 || Character.isUpperCase(name.charAt(dot + 1))) {
+        // A Kotlin test name in backticks may start with a capital, but a class name never contains a space.
+        if (dot < 0 || (Character.isUpperCase(name.charAt(dot + 1)) && !name.substring(dot + 1).contains(" "))) {
             return new String[] {name, null};
         }
         return new String[] {name.substring(0, dot), name.substring(dot + 1)};
