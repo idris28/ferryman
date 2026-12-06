@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
@@ -138,6 +139,11 @@ public final class BenchCommand implements Callable<Integer> {
                 "RESULTS.md in this results folder, e.g. after a change to how results are counted."})
     Path resultsOnly;
 
+    @Option(names = "--compare", paramLabel = "<folder>",
+            description = {"An earlier results folder (e.g. bench/results/2026-12-03): RESULTS.md compares the tuning",
+                "apps that ran in recipe + Ferryman mode in both."})
+    Path compareFolder;
+
     @Option(names = "--notes", paramLabel = "<file>",
             description = "A notes file (e.g. bench/notes/v0.2.md) whose bullet items open RESULTS.md's Notes section.")
     Path notesFile;
@@ -182,6 +188,7 @@ public final class BenchCommand implements Callable<Integer> {
         }
         PrintWriter out = spec.commandLine().getOut();
         notes();
+        earlier();
         if (resultsOnly != null) {
             if (!Files.isRegularFile(resultsOnly.resolve(BenchSummary.FILE))) {
                 throw new ParameterException(spec.commandLine(), "--results-only: no " + BenchSummary.FILE + " in "
@@ -189,7 +196,7 @@ public final class BenchCommand implements Callable<Integer> {
             }
             BenchSummary summary = rewrite(resultsOnly);
             out.println("Summary: " + resultsOnly.resolve(BenchSummary.FILE));
-            out.println("Results: " + writeResults(summary, appList, resultsOnly, notes()));
+            out.println("Results: " + writeResults(summary, appList, resultsOnly, notes(), earlier()));
             out.flush();
             return 0;
         }
@@ -230,7 +237,7 @@ public final class BenchCommand implements Callable<Integer> {
                     all.costUsd().setScale(2, RoundingMode.HALF_UP).toPlainString(), all.modelCalls());
         });
         out.println("Summary: " + results.resolve(BenchSummary.FILE));
-        out.println("Results: " + writeResults(summary, appList, results, notes()));
+        out.println("Results: " + writeResults(summary, appList, results, notes(), earlier()));
         out.flush();
         return 0;
     }
@@ -261,10 +268,23 @@ public final class BenchCommand implements Callable<Integer> {
         }
     }
 
-    private static Path writeResults(BenchSummary summary, AppList apps, Path folder, String notes) {
+    /** The --compare folder's summary, if given. Read before anything runs, so a wrong path fails early. */
+    private Optional<BenchSummary> earlier() {
+        if (compareFolder == null) {
+            return Optional.empty();
+        }
+        if (!Files.isRegularFile(compareFolder.resolve(BenchSummary.FILE))) {
+            throw new ParameterException(spec.commandLine(), "--compare: no " + BenchSummary.FILE + " in " + compareFolder);
+        }
+        return Optional.of(BenchSummary.read(compareFolder));
+    }
+
+    private static Path writeResults(BenchSummary summary, AppList apps, Path folder, String notes,
+            Optional<BenchSummary> earlier) {
         try {
             Files.createDirectories(folder);
-            return Files.writeString(folder.resolve(ResultsMarkdown.FILE), ResultsMarkdown.render(summary, apps.apps(), notes));
+            return Files.writeString(folder.resolve(ResultsMarkdown.FILE),
+                    ResultsMarkdown.render(summary, apps.apps(), notes, earlier));
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException("Could not write " + folder.resolve(ResultsMarkdown.FILE), e);
         }

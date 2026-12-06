@@ -186,6 +186,21 @@ class BenchCommandTest {
     }
 
     @Test
+    void comparesWithAnEarlierResultsFolder() throws IOException {
+        Path earlier = tempDir.resolve("earlier");
+        dev.ferryman.bench.BenchSummary.of("2026-12-01", List.of()).write(earlier);
+
+        assertThat(execute("--only", "alpha", "--compare", earlier.toString())).isZero();
+        assertThat(tempDir.resolve("r/2026-12-02/RESULTS.md")).content().contains("## 2026-12-01 → ");
+
+        runs.clear();
+        assertThat(execute("--only", "alpha", "--compare", tempDir.resolve("nothing").toString()))
+                .isEqualTo(CommandLine.ExitCode.USAGE);
+        assertThat(err.toString()).contains("--compare: no summary.json in");
+        assertThat(runs).isEmpty();
+    }
+
+    @Test
     void putsTheNotesFilesBulletsIntoResultsMd() throws IOException {
         Path notes = Files.writeString(tempDir.resolve("v0.2.md"), "# Notes\n\n- Written before the run.\n");
 

@@ -36,6 +36,14 @@ public final class ResultsMarkdown {
      *                  Notes section word for word (anything else in the file is left out)
      */
     public static String render(BenchSummary summary, List<BenchApp> apps, String notesFile) {
+        return render(summary, apps, notesFile, Optional.empty());
+    }
+
+    /**
+     * @param earlier an earlier run of the same apps (e.g. the previous version's results), compared app by app
+     */
+    public static String render(BenchSummary summary, List<BenchApp> apps, String notesFile,
+            Optional<BenchSummary> earlier) {
         Map<String, BenchApp> byId = new LinkedHashMap<>();
         apps.forEach(app -> byId.put(app.id(), app));
         List<String> ids = summary.results().stream().map(BenchResult::app).distinct().toList();
@@ -57,6 +65,7 @@ public final class ResultsMarkdown {
         md.append("\n\n");
 
         headline(md, summary);
+        earlier.ifPresent(before -> comparison(md, before, summary));
         perApp(md, summary, ids, byId);
         failureClasses(md, summary);
         notes(md, summary, byId, bullets(notesFile));
@@ -146,6 +155,95 @@ public final class ResultsMarkdown {
                 .filter(app -> find(summary, app, Mode.RECIPE_ONLY).map(r -> r.compiles() != null).orElse(false))
                 .filter(app -> find(summary, app, Mode.FULL).map(r -> r.compiles() != null).orElse(false))
                 .toList();
+    }
+
+    /**
+     * The tuning apps of this run that also ran in recipe + Ferryman mode in {@code before}: both runs side by side.
+     * Groups follow this run, so an app that was heldout before and is a tuning app now counts as tuning in both.
+     */
+    private static void comparison(StringBuilder md, BenchSummary before, BenchSummary now) {
+        String was = label(before);
+        String is = label(now);
+        List<String> apps = now.results().stream()
+                .filter(r -> r.mode() == Mode.FULL && !r.heldout())
+                .map(BenchResult::app)
+                .filter(app -> find(before, app, Mode.FULL).isPresent())
+                .distinct().toList();
+        md.append("## ").append(was).append(" → ").append(is).append(" on the same apps\n\n");
+        if (apps.isEmpty()) {
+            md.append("No tuning app ran in recipe + Ferryman mode in both runs.\n\n");
+            return;
+        }
+        List<String> upgraded = apps.stream()
+                .filter(app -> find(before, app, Mode.FULL).orElseThrow().compiles() != null)
+                .filter(app -> find(now, app, Mode.FULL).orElseThrow().compiles() != null)
+                .toList();
+        md.append("Recipe + Ferryman on the tuning apps that ran in both: ")
+                .append(was.equals(before.date()) ? "the run of `" + was + "`" : was + " (`" + before.date() + "`)")
+                .append(" and this run. Apps whose baseline was red, or that failed before the upgrade, in either run ")
+                .append("are left out of the counts.\n\n");
+        List<String> wereHeldout = apps.stream()
+                .filter(app -> find(before, app, Mode.FULL).orElseThrow().heldout()).toList();
+        if (!wereHeldout.isEmpty()) {
+            md.append(String.join(", ", wereHeldout)).append(wereHeldout.size() == 1 ? " was" : " were")
+                    .append(" heldout in ").append(was).append(" and ")
+                    .append(wereHeldout.size() == 1 ? "is a tuning app" : "are tuning apps")
+                    .append(" now, so ").append(wereHeldout.size() == 1 ? "it counts" : "they count")
+                    .append(" as tuning in both columns.\n\n");
+        }
+        List<BenchResult> old = upgraded.stream().map(app -> find(before, app, Mode.FULL).orElseThrow()).toList();
+        List<BenchResult> neu = upgraded.stream().map(app -> find(now, app, Mode.FULL).orElseThrow()).toList();
+        md.append("| Apps | Green: ").append(was).append(" | Green: ").append(is).append(" | Compiling: ").append(was)
+                .append(" | Compiling: ").append(is).append(" | Median cost: ").append(was).append(" | Median cost: ")
+                .append(is).append(" | Median time: ").append(was).append(" | Median time: ").append(is).append(" |\n");
+        md.append("|---|---|---|---|---|---|---|---|---|\n");
+        if (!upgraded.isEmpty()) {
+            md.append("| Tuning (").append(upgraded.size()).append(")")
+                    .append(" | ").append(rate(old, r -> r.outcome() == Outcome.GREEN))
+                    .append(" | ").append(rate(neu, r -> r.outcome() == Outcome.GREEN))
+                    .append(" | ").append(rate(old, r -> Boolean.TRUE.equals(r.compiles())))
+                    .append(" | ").append(rate(neu, r -> Boolean.TRUE.equals(r.compiles())))
+                    .append(" | ").append(money(median(old.stream().map(BenchResult::costUsd).toList())))
+                    .append(" | ").append(money(median(neu.stream().map(BenchResult::costUsd).toList())))
+                    .append(" | ").append(time(medianSeconds(old)))
+                    .append(" | ").append(time(medianSeconds(neu)))
+                    .append(" |\n");
+        }
+        md.append("\n| App | ").append(was).append(" | ").append(is).append(" | Change | Kept patches: ").append(was)
+                .append(" | Kept patches: ").append(is).append(" | Cost: ").append(was).append(" | Cost: ").append(is)
+                .append(" |\n|---|---|---|---|---|---|---|---|\n");
+        for (String app : apps) {
+            BenchResult a = find(before, app, Mode.FULL).orElseThrow();
+            BenchResult b = find(now, app, Mode.FULL).orElseThrow();
+            int change = Integer.compare(rank(b), rank(a));
+            md.append("| ").append(app).append(" | ").append(outcome(a)).append(" | ").append(outcome(b))
+                    .append(" | ").append(change > 0 ? "better" : change < 0 ? "worse" : "same")
+                    .append(" | ").append(classes(a.keptByClass())).append(" | ").append(classes(b.keptByClass()))
+                    .append(" | ").append(money(a.costUsd())).append(" | ").append(money(b.costUsd())).append(" |\n");
+        }
+        md.append("\nChange compares the end state: green, then compiling, then upgraded but not compiling, then not ")
+                .append("upgraded. Two runs that end the same way can still differ in what they fixed.\n\n");
+    }
+
+    /** Green, compiling, upgraded but not compiling, not upgraded. */
+    private static int rank(BenchResult result) {
+        if (result.outcome() == Outcome.GREEN) {
+            return 3;
+        }
+        if (result.compiles() == null) {
+            return 0;
+        }
+        return result.compiles() ? 2 : 1;
+    }
+
+    /** One Ferryman version for the whole run, or the results folder name. */
+    private static String label(BenchSummary summary) {
+        List<String> versions = summary.results().stream().map(BenchResult::ferrymanVersion).distinct().toList();
+        return versions.size() == 1 && versions.get(0) != null ? "Ferryman " + versions.get(0) : summary.date();
+    }
+
+    private static long medianSeconds(List<BenchResult> results) {
+        return median(results.stream().map(r -> BigDecimal.valueOf(r.wallClockSeconds())).toList()).longValue();
     }
 
     private static void perApp(StringBuilder md, BenchSummary summary, List<String> ids, Map<String, BenchApp> byId) {
