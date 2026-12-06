@@ -41,7 +41,7 @@ Needs Java 21, Maven, Docker and an `ANTHROPIC_API_KEY`. The app must be a Maven
 
 ```bash
 mvn -q package -DskipTests
-java -jar target/ferryman-0.1.0.jar run path/to/your-app
+java -jar target/ferryman-0.1.1.jar run path/to/your-app
 ```
 
 The report goes to `~/.ferryman/runs/<run-id>/`. Add `--allow-build-edits` to let the fix loop change plugins and build settings in `pom.xml`.
