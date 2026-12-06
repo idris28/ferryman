@@ -88,7 +88,7 @@ class FailureClassesTest {
                 .startsWith("Spring Boot 4 uses Jackson 3.")
                 .contains("**Guidance for the fix agent**")
                 .contains("`Jackson2ObjectMapperBuilderCustomizer` → `JsonMapperBuilderCustomizer`")
-                .endsWith("`src/test/projects/jackson3`.")
+                .endsWith("(`maven-output/jackson3-config-*.txt`).")
                 .doesNotContain("SPRING_SECURITY_7")
                 .doesNotContain("---");
     }

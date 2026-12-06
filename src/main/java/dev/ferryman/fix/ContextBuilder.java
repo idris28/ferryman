@@ -35,7 +35,17 @@ import java.util.stream.Stream;
 public final class ContextBuilder {
 
     public static final int MAX_RELATED_FILES = 3;
+    /** At most this many of the app's Jackson configuration classes are offered with a JACKSON_3 error. */
+    public static final int MAX_MAPPER_CONFIG_FILES = 2;
     static final String POM = "pom.xml";
+    static final String JACKSON_3 = "JACKSON_3";
+    static final String JACKSON_SETTINGS = " (spring.jackson settings only)";
+
+    /** Where an app configures its JSON mapper: customizers, Jackson components and mapper or module beans. */
+    private static final java.util.regex.Pattern MAPPER_CONFIG = java.util.regex.Pattern.compile(
+            "JsonMapperBuilderCustomizer|Jackson2ObjectMapperBuilderCustomizer|Jackson2ObjectMapperBuilder\\b"
+                    + "|@JsonComponent|@JacksonComponent"
+                    + "|@Bean\\s[^;{]{0,200}?\\b(?:ObjectMapper|JsonMapper|SimpleModule|JacksonModule|Module)\\s+\\w+\\s*\\(");
 
     private static final int SOURCE_ROOT_SEARCH_DEPTH = 6;
     static final int EXCERPT_RADIUS = 5;
@@ -85,6 +95,14 @@ public final class ContextBuilder {
                     related.addAll(relatedFiles(file, error, sourceRoots)));
         }
 
+        if (failureClass.name().equals(JACKSON_3)) {
+            // The app's own mapper configuration, so a changed Jackson 3 default is restored app-wide, not in one class.
+            mapperConfigFiles(sourceRoots).stream().filter(file -> !editable.contains(file))
+                    .limit(MAX_MAPPER_CONFIG_FILES).forEach(file -> {
+                        editable.add(file);
+                        related.remove(file);
+                    });
+        }
         // A file the policy won't let the fix edit (e.g. generated code under target/) is still shown, read-only.
         editable.stream().filter(file -> policy.refusal(file).isPresent() && EditPolicy.maySend(file))
                 .forEach(related::add);
@@ -102,8 +120,92 @@ public final class ContextBuilder {
 
         String errorKey = ErrorIdentity.of(error);
         int[] masked = {0};
-        return new FixContext(error, errorKey, failureClass, contents(editable, masked), contents(related, masked),
+        Map<String, String> relatedContents = contents(related, masked);
+        if (failureClass.name().equals(JACKSON_3)) {
+            jacksonSettings().forEach((file, lines) -> {
+                SecretMasker.Masked text = masker.maskFile(file, lines);
+                masked[0] += text.count();
+                relatedContents.put(file + JACKSON_SETTINGS, text.text());
+            });
+        }
+        return new FixContext(error, errorKey, failureClass, contents(editable, masked), relatedContents,
                 runStore.failedFixesFor(errorKey), policy.pomRule(failureClass), masked[0]);
+    }
+
+    /** Main-code classes that configure the JSON mapper, in path order. */
+    List<String> mapperConfigFiles(List<Path> sourceRoots) {
+        List<String> files = new ArrayList<>();
+        for (Path root : sourceRoots) {
+            if (!root.endsWith(Path.of("src", "main", "java"))) {
+                continue;
+            }
+            try (Stream<Path> paths = Files.walk(root)) {
+                paths.filter(path -> path.toString().endsWith(".java")).sorted().forEach(path -> {
+                    String relative = project.relativize(path).toString();
+                    if (EditPolicy.maySend(relative) && MAPPER_CONFIG.matcher(read(relative)).find()) {
+                        files.add(relative);
+                    }
+                });
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        return files;
+    }
+
+    /**
+     * The {@code spring.jackson} settings of each {@code application*.properties} / {@code .yml} under
+     * {@code src/main/resources}: matching property lines, or the YAML block under {@code jackson:}. Files without
+     * any are left out.
+     */
+    Map<String, String> jacksonSettings() {
+        Map<String, String> settings = new LinkedHashMap<>();
+        try (Stream<Path> paths = Files.walk(project, SOURCE_ROOT_SEARCH_DEPTH + 1)) {
+            paths.filter(Files::isRegularFile)
+                    .filter(path -> !path.toString().contains("/target/") && !path.toString().contains("/.git/"))
+                    .filter(path -> path.getParent().endsWith(Path.of("src", "main", "resources")))
+                    .filter(path -> path.getFileName().toString().matches("application.*\\.(properties|ya?ml)"))
+                    .sorted()
+                    .forEach(path -> {
+                        String relative = project.relativize(path).toString();
+                        String lines = relative.endsWith(".properties")
+                                ? propertyLines(read(relative)) : yamlJacksonBlock(read(relative));
+                        if (!lines.isBlank() && EditPolicy.maySend(relative)) {
+                            settings.put(relative, lines);
+                        }
+                    });
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return settings;
+    }
+
+    private static String propertyLines(String text) {
+        return String.join("\n", text.lines().filter(line -> line.strip().startsWith("spring.jackson.")).toList());
+    }
+
+    /** {@code spring.jackson.*} keys written flat, plus the block under a {@code jackson:} key with its indentation. */
+    static String yamlJacksonBlock(String text) {
+        List<String> out = new ArrayList<>();
+        List<String> lines = text.lines().toList();
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (line.strip().startsWith("spring.jackson.")) {
+                out.add(line);
+            } else if (line.strip().equals("jackson:")) {
+                int indent = line.indexOf('j');
+                out.add(line);
+                for (i = i + 1; i < lines.size(); i++) {
+                    String next = lines.get(i);
+                    if (!next.isBlank() && next.length() - next.stripLeading().length() <= indent) {
+                        i--;
+                        break;
+                    }
+                    out.add(next);
+                }
+            }
+        }
+        return String.join("\n", out).stripTrailing();
     }
 
     /** The nearest pom.xml above {@code file} inside the project, if it isn't the project's own. */

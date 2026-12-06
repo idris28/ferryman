@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -93,6 +94,53 @@ class ContextBuilderTest {
     }
 
     @Test
+    void aJackson3TestFailureGetsTheAppsMapperConfigEditableAndItsJacksonSettingsReadOnly() throws IOException {
+        Path app = copy(Path.of("src/test/projects/jackson3-config"), tempDir.resolve("jackson3-config"));
+        Files.writeString(app.resolve("src/main/resources/application.properties"),
+                "\nspring.datasource.password=hunter2\nspring.jackson.time-zone=UTC\n", StandardOpenOption.APPEND);
+        BuildError byName = errors("jackson3-config-after-recipe.txt").stream()
+                .filter(error -> error.symbol() != null && error.symbol().endsWith("#writesTheStatusByName"))
+                .findFirst().orElseThrow();
+        ContextBuilder appBuilder = new ContextBuilder(app, runStore, new EditPolicy(false));
+
+        FixContext context = appBuilder.build(byName, failureClass("JACKSON_3"));
+
+        assertThat(context.editableFiles()).containsKey("src/main/java/demo/JacksonConfig.java");
+        assertThat(context.relatedFiles().get("src/main/resources/application.properties (spring.jackson settings only)"))
+                .isEqualTo("spring.jackson.default-property-inclusion=non_null\n"
+                        + "spring.jackson.serialization.indent-output=false\n"
+                        + "spring.jackson.time-zone=UTC");
+        assertThat(context.relatedFiles().values()).noneMatch(text -> text.contains("hunter2"));
+        assertThat(context.allowedFiles()).doesNotContain("src/main/resources/application.properties");
+
+        FixContext otherClass = appBuilder.build(byName, failureClass("UNKNOWN"));
+        assertThat(otherClass.editableFiles()).doesNotContainKey("src/main/java/demo/JacksonConfig.java");
+        assertThat(otherClass.relatedFiles().keySet()).noneMatch(file -> file.contains("spring.jackson"));
+    }
+
+    @Test
+    void findsMapperConfigurationAndJacksonSettingsInYaml() {
+        assertThat(ContextBuilder.yamlJacksonBlock("""
+                server:
+                  port: 8080
+                spring:
+                  jackson:
+                    default-property-inclusion: non_null
+                    serialization:
+                      write-dates-as-timestamps: false
+                  datasource:
+                    url: jdbc:h2:mem:x
+                spring.jackson.time-zone: UTC
+                """)).isEqualTo("""
+                  jackson:
+                    default-property-inclusion: non_null
+                    serialization:
+                      write-dates-as-timestamps: false
+                spring.jackson.time-zone: UTC""");
+        assertThat(ContextBuilder.yamlJacksonBlock("spring:\n  main:\n    banner-mode: off\n")).isEmpty();
+    }
+
+    @Test
     void findsTheModulePomOfAFile() throws IOException {
         Files.createDirectories(project.resolve("api/target/generated-sources/x"));
         Files.writeString(project.resolve("api/pom.xml"), "<project/>");
@@ -118,11 +166,13 @@ class ContextBuilderTest {
         FixContext context = builder.build(failure, failureClass("JACKSON_3"));
 
         // The fix for a failing test usually belongs in main code; test-file changes must pass TestGuard.
+        // JACKSON_3 also gets the app's mapper configuration (JacksonConfig), so a fix can apply app-wide.
         assertThat(context.editableFiles().keySet()).containsExactly(
                 "src/test/java/demo/OrderJsonServiceTest.java",
                 "src/main/java/demo/OrderJsonService.java",
                 "src/main/java/demo/Order.java",
                 "src/main/java/demo/Money.java",
+                "src/main/java/demo/JacksonConfig.java",
                 "pom.xml");
         assertThat(context.relatedFiles()).isEmpty();
         assertThat(context.pomRule()).startsWith("Only these changes: add a spring-boot-starter-* dependency");

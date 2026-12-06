@@ -161,6 +161,12 @@ shim, remove it once no Jackson 2 code is left.
 - `@JsonComponent` → `@JacksonComponent`.
 - If a test fails only because a default changed (for example property order), restore
   the old behaviour in the mapper config. Never change what the test expects.
+- The app's own mapper configuration (classes with a `JsonMapperBuilderCustomizer`, a Jackson component, or a
+  mapper or module `@Bean`) is offered for editing, and its `spring.jackson` settings are shown read-only. Restore
+  a changed default there, so it applies app-wide: one `JsonMapperBuilderCustomizer` bean in the existing config
+  class, not a bean in a controller. Example: Jackson 3 writes enums with `toString()` (`HttpStatus` becomes
+  `"404 NOT_FOUND"`); `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)` (`tools.jackson.databind.cfg`)
+  brings names back.
 - When no `com.fasterxml.jackson.core` or `.databind` imports remain, remove the
   `spring-boot-jackson2` dependency and rebuild.
 
@@ -170,7 +176,10 @@ and left two compile errors in `JacksonConfig` (the missing
 `org.springframework.boot.autoconfigure.jackson` package and
 `Jackson2ObjectMapperBuilderCustomizer`). The guidance above is still from Spring's
 Jackson 3 announcement; check it against the Boot 4.2 API docs. Fixture:
-`src/test/projects/jackson3`.
+`src/test/projects/jackson3`. In the 2026-12-03 bench, student-mgmt's enum fix went into one controller and left a
+second test class failing; the `jackson3-config` fixture repeats that case (2 tests expect `NOT_FOUND`, get
+`404 NOT_FOUND`), and the customizer in its existing `JacksonConfig` makes all 5 tests pass
+(`maven-output/jackson3-config-*.txt`).
 
 ---
 
