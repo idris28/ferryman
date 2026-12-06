@@ -340,4 +340,15 @@ class MavenErrorParserTest {
         // The repeat in Maven's "Failed to execute goal" summary and the goal itself belong to the first error.
         assertThat(errors.get(0).rawExcerpt()).contains("kotlin-maven-plugin:2.4.21:compile");
     }
+
+    /** Real output: promregator after the recipe, where Kotlin 2.4.21 rejects a combined compiler argument. */
+    @Test
+    void aRejectedKotlinArgumentIsAnOtherErrorWithoutAFile() {
+        List<BuildError> errors = parse("promregator-kotlin-args.txt");
+
+        assertThat(errors).extracting(BuildError::kind, BuildError::file).allSatisfy(
+                kindAndFile -> assertThat(kindAndFile.toList()).containsExactly(Kind.OTHER, null));
+        assertThat(errors).extracting(BuildError::message)
+                .anySatisfy(message -> assertThat(message).contains("Unknown -Xjsr305 mode: strict -Xopt-in=kotlin.RequiresOptIn"));
+    }
 }

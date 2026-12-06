@@ -144,6 +144,61 @@ class PomGuardBuildConfigTest {
                 .get().extracting(Violation::reason).asString().contains("changes the <parent>");
     }
 
+    /** The real promregator pom after the recipe: one combined {@code <arg>} that Kotlin 2.4.21 rejects. */
+    private static final String COMBINED = "<arg>-Xjsr305=strict -Xopt-in=kotlin.RequiresOptIn</arg>";
+
+    private static String promregator() throws IOException {
+        return Files.readString(Path.of("src/test/resources/poms/promregator-after-recipe.xml"));
+    }
+
+    private Optional<Violation> split(String replacement, String failureClass) throws IOException {
+        String before = promregator();
+        assertThat(before).contains(COMBINED);
+        return check(before, before.replace(COMBINED, replacement), failureClass);
+    }
+
+    @Test
+    void aCombinedKotlinArgMayBeSplitIntoTheSameFlagsInTheSameOrder() throws IOException {
+        assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>", "BUILD_CONFIG"))
+                .isEmpty();
+        assertThat(split("<arg>-Xjsr305=strict</arg>   <arg>  -Xopt-in=kotlin.RequiresOptIn </arg>", "BUILD_CONFIG"))
+                .isEmpty();
+    }
+
+    @Test
+    void anythingElseInTheKotlinArgsStillNeedsTheFlag() throws IOException {
+        String flags = "changes the kotlin-maven-plugin compiler flags";
+        assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-opt-in=kotlin.RequiresOptIn</arg>", "BUILD_CONFIG"))
+                .get().extracting(Violation::reason).asString().contains(flags);
+        assertThat(split("<arg>-Xopt-in=kotlin.RequiresOptIn</arg>\n<arg>-Xjsr305=strict</arg>", "BUILD_CONFIG"))
+                .get().extracting(Violation::reason).asString().contains(flags);
+        assertThat(split("<arg>-Xjsr305=strict</arg>", "BUILD_CONFIG"))
+                .get().extracting(Violation::reason).asString().contains(flags);
+        assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>\n<arg>-nowarn</arg>",
+                "BUILD_CONFIG")).get().extracting(Violation::reason).asString().contains(flags);
+        assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>\n<jvmTarget>21</jvmTarget>",
+                "BUILD_CONFIG")).get().extracting(Violation::reason).asString()
+                .contains("changes the build outside <dependencies>");
+    }
+
+    @Test
+    void theSplitMustNotComeWithOtherBuildChanges() throws IOException {
+        String before = promregator();
+        String after = before.replace(COMBINED, "<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>")
+                .replace("<plugin>spring</plugin>", "<plugin>spring</plugin>\n<plugin>jpa</plugin>");
+
+        assertThat(check(before, after, "BUILD_CONFIG")).get().extracting(Violation::reason).asString()
+                .contains("changes the build outside <dependencies>");
+    }
+
+    @Test
+    void otherClassesMayNotSplitIt() throws IOException {
+        for (String other : new String[] {"UNKNOWN", "DEPENDENCY_VERSION"}) {
+            assertThat(split("<arg>-Xjsr305=strict</arg>\n<arg>-Xopt-in=kotlin.RequiresOptIn</arg>", other)).as(other)
+                    .get().extracting(Violation::reason).asString().contains("changes the build outside <dependencies>");
+        }
+    }
+
     private static String addDependency(String base, String groupId, String artifactId, String version) {
         return base.replace("<dependencies>", "<dependencies>\n        <dependency><groupId>" + groupId
                 + "</groupId><artifactId>" + artifactId + "</artifactId>" + version + "</dependency>");

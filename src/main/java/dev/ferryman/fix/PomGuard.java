@@ -37,7 +37,9 @@ import org.w3c.dom.Element;
  *   <li>remove a version pin the Spring Boot BOM manages: a property the BOM defines ({@code netty.version}), or the
  *       {@code <version>} of a dependency it manages, so the BOM's version applies;</li>
  *   <li>change the version of a Kotlin or JAXB plugin ({@value #KOTLIN_VERSION}, a plugin's {@code <version>} or the
- *       property it names).</li>
+ *       property it names);</li>
+ *   <li>split a combined {@code <arg>} of {@code kotlin-maven-plugin} into several: only {@code <arg>} elements of
+ *       its {@code <args>} change, and the ordered list of flags (split on whitespace) stays the same.</li>
  * </ul>
  */
 public final class PomGuard {
@@ -48,6 +50,7 @@ public final class PomGuard {
     static final String KOTLIN_VERSION = "kotlin.version";
     private static final String OPENAPI_GENERATOR = "openapi-generator-maven-plugin";
     private static final Set<String> OPENAPI_FLAGS = Set.of("useJakartaEe", "useSpringBoot3");
+    private static final String KOTLIN_PLUGIN = "kotlin-maven-plugin";
     /** Plugins whose version BUILD_CONFIG may change. */
     static final Set<String> VERSIONED_PLUGINS = Set.of(
             "kotlin-maven-plugin", "jaxb2-maven-plugin", "jaxb-maven-plugin", "maven-jaxb2-plugin");
@@ -171,6 +174,10 @@ public final class PomGuard {
             if (flag.isPresent()) {
                 return build(path + ": " + flag.get() + "; BUILD_CONFIG may only set it to true");
             }
+            if (!kotlinArgs(old).equals(kotlinArgs(now))) {
+                return build(path + ": changes the kotlin-maven-plugin compiler flags; BUILD_CONFIG may only split "
+                        + "a combined <arg> into one <arg> per flag, same flags in the same order");
+            }
         }
         if (!rest(old, buildConfig).equals(rest(now, buildConfig))) {
             return build(path + ": changes the build outside <dependencies> (plugins, profiles, ...); "
@@ -201,6 +208,30 @@ public final class PomGuard {
             }
         });
         return flags;
+    }
+
+    /** The flags of every kotlin-maven-plugin {@code <args>}, split on whitespace, in order, by where they are. */
+    private static Map<String, List<String>> kotlinArgs(Element root) {
+        Map<String, List<String>> args = new LinkedHashMap<>();
+        forEachPlugin(root, "", (plugin, where) -> {
+            if (!Xml.text(plugin, "artifactId").equals(KOTLIN_PLUGIN)) {
+                return;
+            }
+            List<Element> configurations = configurations(plugin);
+            for (int i = 0; i < configurations.size(); i++) {
+                for (Element list : Xml.children(configurations.get(i), "args")) {
+                    List<String> flags = new ArrayList<>();
+                    Xml.children(list, "arg").forEach(arg -> flags.addAll(
+                            List.of(arg.getTextContent().strip().split("\\s+")).stream().filter(f -> !f.isEmpty()).toList()));
+                    args.merge(where + "/configuration[" + i + "]/args", flags, (a, b) -> {
+                        List<String> all = new ArrayList<>(a);
+                        all.addAll(b);
+                        return all;
+                    });
+                }
+            }
+        });
+        return args;
     }
 
     /** A flag that was changed to something other than true, or removed. */
@@ -370,6 +401,14 @@ public final class PomGuard {
                 String artifactId = Xml.text(plugin, "artifactId");
                 if (VERSIONED_PLUGINS.contains(artifactId)) {
                     Xml.children(plugin, "version").forEach(plugin::removeChild);
+                }
+                if (artifactId.equals(KOTLIN_PLUGIN)) {
+                    // Compared flag by flag in kotlinArgs; the <args> element itself stays in the comparison.
+                    for (Element configuration : configurations(plugin)) {
+                        for (Element list : Xml.children(configuration, "args")) {
+                            Xml.children(list, "arg").forEach(list::removeChild);
+                        }
+                    }
                 }
                 if (artifactId.equals(OPENAPI_GENERATOR)) {
                     for (Element configuration : configurations(plugin)) {
