@@ -8,6 +8,8 @@ import dev.ferryman.fix.FixOptions;
 import dev.ferryman.fix.FixStage;
 import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
+import dev.ferryman.git.GitRepository;
+import dev.ferryman.git.TemporaryClone;
 import dev.ferryman.llm.ModelException;
 import dev.ferryman.process.HomeFolder;
 import dev.ferryman.report.ReportGenerator;
@@ -40,7 +42,7 @@ import picocli.CommandLine.Spec;
         name = "run",
         mixinStandardHelpOptions = true,
         description = {
-            "Builds the project in the sandbox to get a baseline, then upgrades it on a new branch",
+            "Builds the last commit in the sandbox, in a temporary clone, to get a baseline; then upgrades it on a new branch",
             "(ferryman/boot4) in a separate worktree folder next to the repository: first the",
             "OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost).",
             "The report (report.md, report.html, pr-body.md) goes to ~/.ferryman/runs/<run-id>/, not into the project."
@@ -72,7 +74,7 @@ public final class RunCommand implements Callable<Integer> {
     @Parameters(index = "0", paramLabel = "<projectPath>", description = "Root folder of the Maven project to upgrade.")
     Path projectPath;
 
-    @Option(names = "--baseline-only", description = "Only run the baseline build; do not upgrade.")
+    @Option(names = "--baseline-only", description = "Only run the baseline build (in a temporary clone of the last commit); do not upgrade.")
     boolean baselineOnly;
 
     @Option(
@@ -125,6 +127,9 @@ public final class RunCommand implements Callable<Integer> {
 
     private final UpgradePipeline pipeline;
 
+    /** Where temporary baseline clones go; tests point it at their own folder. */
+    Path cloneParent = Path.of(System.getProperty("java.io.tmpdir"));
+
     public RunCommand(BaselineRunner baselineRunner, RecipeStage recipeStage, FixStage fixStage,
             ReportGenerator reports) {
         this.pipeline = new UpgradePipeline(baselineRunner, recipeStage, fixStage, reports);
@@ -158,7 +163,7 @@ public final class RunCommand implements Callable<Integer> {
         out.flush();
 
         try {
-            BaselineResult baseline = pipeline.baseline(project, timeout);
+            BaselineResult baseline = baselineInClone(project, out);
             out.println(describe(baseline));
             if (!baseline.green()) {
                 out.printf("--- last %d lines of build output ---%n", OUTPUT_TAIL_LINES);
@@ -193,6 +198,26 @@ public final class RunCommand implements Callable<Integer> {
             err.println("Git error: " + e.getMessage());
             err.flush();
             return EXIT_STAGE_FAILED;
+        }
+    }
+
+    /**
+     * The baseline build runs in a temporary clone of the last commit, never in the user's folder: Maven
+     * writes {@code target/} into the folder it builds.
+     */
+    private BaselineResult baselineInClone(Path project, PrintWriter out) {
+        List<String> uncommitted = GitRepository.open(project).uncommittedChanges();
+        if (!uncommitted.isEmpty()) {
+            out.printf("  Note: %d uncommitted change(s) are not part of this build; it builds the last commit.%n",
+                    uncommitted.size());
+        }
+        try (TemporaryClone clone = TemporaryClone.of(project, cloneParent)) {
+            out.println("  In a temporary clone of the last commit; your folder is not touched.");
+            out.flush();
+            BaselineResult baseline = pipeline.baseline(clone.project(), timeout);
+            clone.close();
+            clone.leftOver().ifPresent(folder -> out.println("  Could not delete the temporary clone: " + folder));
+            return baseline;
         }
     }
 

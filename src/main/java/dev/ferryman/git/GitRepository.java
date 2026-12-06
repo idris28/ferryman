@@ -85,6 +85,23 @@ public final class GitRepository {
     }
 
     /**
+     * Clones this repository into {@code folder} (which must not exist) and checks out this repository's HEAD
+     * commit, detached. Only committed files are in the clone; this repository is not changed.
+     */
+    public GitRepository cloneHeadTo(Path folder) {
+        Path target = folder.toAbsolutePath().normalize();
+        String commit = head();
+        ProcessResult clone = run(git, target.getParent(), List.of(
+                "clone", "--quiet", "--no-checkout", "--no-hardlinks", root.toString(), target.toString()));
+        if (!clone.succeeded()) {
+            throw new GitException("git clone of " + root + " failed:\n" + clone.stderr().strip());
+        }
+        GitRepository copy = new GitRepository(git, target);
+        copy.check(List.of("checkout", "--quiet", "--detach", commit));
+        return copy;
+    }
+
+    /**
      * Creates {@code branch} at HEAD, checked out in a new worktree at {@code folder}. This repository's own
      * working tree and branch are left alone.
      */

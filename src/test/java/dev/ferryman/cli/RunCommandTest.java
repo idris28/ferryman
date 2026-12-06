@@ -147,7 +147,9 @@ class RunCommandTest {
     }
 
     private int execute(BaselineRunner baseline, String... args) {
-        CommandLine cli = new CommandLine(new RunCommand(baseline, stage, fixStage, reports()));
+        RunCommand command = new RunCommand(baseline, stage, fixStage, reports());
+        command.cloneParent = clones();
+        CommandLine cli = new CommandLine(command);
         cli.setOut(new PrintWriter(out));
         cli.setErr(new PrintWriter(err));
         return cli.execute(args);
@@ -155,9 +157,20 @@ class RunCommandTest {
 
     private BaselineRunner returning(BaselineResult result) {
         return (path, timeout) -> {
-            calls.add("baseline " + path + " " + timeout);
+            calls.add("baseline " + (path.startsWith(clones()) ? "<clone>/" + path.getFileName() : path) + " " + timeout);
+            // Like Maven: the build writes into the folder it builds.
+            try {
+                Files.createDirectories(path.resolve("target"));
+                Files.writeString(path.resolve("target/build.log"), "built");
+            } catch (IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
             return result;
         };
+    }
+
+    private Path clones() {
+        return tempDir.resolve("clones");
     }
 
     private static BaselineResult green(int tests) {
@@ -243,11 +256,43 @@ class RunCommandTest {
         int exit = execute(returning(green(58)), "--baseline-only", "--timeout", "2m", project.toString());
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
-        assertThat(calls).containsExactly("baseline " + project + " PT2M");
+        assertThat(calls).containsExactly("baseline <clone>/petclinic PT2M");
         assertThat(out.toString())
                 .contains("mvn -B -ntp verify (timeout 2m)")
                 .contains("Baseline: GREEN - 58 tests run, 0 failures, 0 errors, 0 skipped in 1m 23s")
                 .doesNotContain("Stage 1");
+    }
+
+    @Test
+    void theBaselineBuildsATemporaryCloneAndLeavesTheProjectFolderAlone() throws IOException {
+        int exit = execute(returning(green(3)), "--baseline-only", project.toString());
+
+        assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
+        assertThat(project.resolve("target")).doesNotExist();
+        assertThat(git(project, "status", "--porcelain")).isEmpty();
+        assertThat(clones()).isEmptyDirectory();
+        assertThat(out.toString()).contains("In a temporary clone of the last commit; your folder is not touched.")
+                .doesNotContain("uncommitted");
+    }
+
+    @Test
+    void theFullRunsBaselineAlsoBuildsAClone() {
+        execute(returning(green(3)), project.toString());
+
+        assertThat(calls).contains("baseline <clone>/petclinic PT15M");
+        assertThat(project.resolve("target")).doesNotExist();
+        assertThat(clones()).isEmptyDirectory();
+    }
+
+    @Test
+    void baselineOnlySaysWhenUncommittedChangesAreLeftOut() throws IOException {
+        Files.writeString(project.resolve("NOTES.md"), "draft");
+
+        execute(returning(green(3)), "--baseline-only", project.toString());
+
+        assertThat(out.toString())
+                .contains("Note: 1 uncommitted change(s) are not part of this build; it builds the last commit.");
+        assertThat(project.resolve("NOTES.md")).hasContent("draft");
     }
 
     @Test
@@ -312,7 +357,7 @@ class RunCommandTest {
 
         assertThat(exit).isEqualTo(RunCommand.EXIT_GREEN);
         assertThat(calls).containsExactly(
-                "prepare", "baseline " + project + " PT5M", "stage PT5M", "fix PT5M $3.00", "summary");
+                "prepare", "baseline <clone>/petclinic PT5M", "stage PT5M", "fix PT5M $3.00", "summary");
         assertThat(out.toString())
                 .contains("Stage 1: OpenRewrite recipe (new branch ferryman/boot4, your checkout is not touched)")
                 .contains("  Parent spring-boot-starter-parent 4.0.10 -> 4.2.0")
