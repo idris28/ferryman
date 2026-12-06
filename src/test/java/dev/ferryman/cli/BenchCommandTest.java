@@ -186,6 +186,20 @@ class BenchCommandTest {
     }
 
     @Test
+    void printsTheHomeFolderAsTilde() {
+        String home = System.getProperty("user.home");
+        System.setProperty("user.home", tempDir.toString());
+        try {
+            assertThat(execute("--only", "alpha")).isZero();
+
+            assertThat(out.toString()).contains("Results: ~/r/2026-12-02").contains("Summary: ~/r/2026-12-02/summary.json")
+                    .doesNotContain(tempDir.toString());
+        } finally {
+            System.setProperty("user.home", home);
+        }
+    }
+
+    @Test
     void comparesWithAnEarlierResultsFolder() throws IOException {
         Path earlier = tempDir.resolve("earlier");
         dev.ferryman.bench.BenchSummary.of("2026-12-01", List.of()).write(earlier);

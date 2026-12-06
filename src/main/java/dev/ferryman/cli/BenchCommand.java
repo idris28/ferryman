@@ -7,6 +7,7 @@ import dev.ferryman.bench.BenchResult.Mode;
 import dev.ferryman.bench.BenchRunner;
 import dev.ferryman.bench.BenchSummary;
 import dev.ferryman.bench.ResultsMarkdown;
+import dev.ferryman.process.HomeFolder;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -186,7 +187,8 @@ public final class BenchCommand implements Callable<Integer> {
         } catch (IllegalArgumentException e) {
             throw new ParameterException(spec.commandLine(), e.getMessage());
         }
-        PrintWriter out = spec.commandLine().getOut();
+        // The home folder (and so the user name) is printed as ~, as in run output and bench logs.
+        PrintWriter out = HomeFolder.shortening(spec.commandLine().getOut());
         notes();
         earlier();
         if (resultsOnly != null) {
