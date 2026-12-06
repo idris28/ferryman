@@ -1,0 +1,135 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< dev.ferryman.fixtures:build-config >-----------------
+[INFO] Building build-config 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ build-config ---
+[INFO] 
+[INFO] --- openapi-generator:7.16.0:generate (funds) @ build-config ---
+[INFO] Generating with dryRun=false
+[INFO] Output directory (/work/target/generated-sources/openapi) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[INFO] OpenAPI Generator: spring (server)
+[INFO] Generator 'spring' is considered stable.
+[INFO] ----------------------------------
+[INFO] Environment variable JAVA_POST_PROCESS_FILE not defined so the Java code may not be properly formatted. To define it, try 'export JAVA_POST_PROCESS_FILE="/usr/local/bin/clang-format -i"' (Linux/Mac)
+[INFO] NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[INFO] Invoker Package Name, originally not set, is now derived from api package name: demo
+[INFO] Processing operation getFund
+[INFO] Processing operation createFund
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/]
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/]
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java
+[INFO] Skipping generation of Webhooks.
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/]
+[INFO] Skipping generation of supporting files.
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donation to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ build-config ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ build-config ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [forked debug parameters release 21] to target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[22,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[24,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[9,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[14,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[20,2] cannot find symbol
+  symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[10,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[51,4] cannot find symbol
+  symbol:   class NotNull
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[51,13] cannot find symbol
+  symbol:   class Pattern
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[70,4] cannot find symbol
+  symbol:   class NotNull
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[70,13] cannot find symbol
+  symbol:   class Size
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[90,4] cannot find symbol
+  symbol:   class NotNull
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[90,13] cannot find symbol
+  symbol:   class Min
+  location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[43,11] cannot find symbol
+  symbol:   class Valid
+  location: interface FundsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[62,10] cannot find symbol
+  symbol:   class NotNull
+  location: interface FundsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[62,19] cannot find symbol
+  symbol:   class Pattern
+  location: interface FundsApi
+[INFO] 17 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.202 s
+[INFO] Finished at: 2026-12-06T20:22:28Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project build-config: Compilation failure: Compilation failure: 
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[17,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[22,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[24,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[9,24] package javax.validation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[14,24] package javax.annotation does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[20,2] cannot find symbol
+[ERROR]   symbol: class Generated
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[10,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[18,1] package javax.validation.constraints does not exist
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[51,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[51,13] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[70,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[70,13] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[90,4] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/model/Fund.java:[90,13] cannot find symbol
+[ERROR]   symbol:   class Min
+[ERROR]   location: class Fund
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[43,11] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: interface FundsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[62,10] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: interface FundsApi
+[ERROR] /work/target/generated-sources/openapi/src/main/java/demo/api/FundsApi.java:[62,19] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: interface FundsApi
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

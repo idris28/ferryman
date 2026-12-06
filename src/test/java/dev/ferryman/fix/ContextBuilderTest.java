@@ -68,6 +68,43 @@ class ContextBuilderTest {
     }
 
     @Test
+    void generatedCodeIsShownReadOnlyAndBuildConfigGetsThePomToFixTheGenerator() throws IOException {
+        Path buildConfig = copy(Path.of("src/test/projects/build-config"), tempDir.resolve("build-config"));
+        Files.copy(Path.of("src/test/resources/poms/build-config-after-recipe.xml"), buildConfig.resolve("pom.xml"),
+                StandardCopyOption.REPLACE_EXISTING);
+        BuildError javax = errors("build-config-after-recipe.txt").stream()
+                .filter(error -> error.message().contains("javax.validation")).findFirst().orElseThrow();
+        assertThat(javax.file()).startsWith("target/generated-sources/openapi/src/main/java/demo/api/");
+        Path generated = buildConfig.resolve(javax.file());
+        Files.createDirectories(generated.getParent());
+        Files.writeString(generated, "package demo.api;\nimport javax.validation.Valid;\n");
+        ContextBuilder generatedProject = new ContextBuilder(buildConfig, runStore, new EditPolicy(false));
+
+        FixContext context = generatedProject.build(javax, failureClass("BUILD_CONFIG"));
+
+        assertThat(context.editableFiles().keySet()).containsExactly("pom.xml");
+        assertThat(context.editableFiles().get("pom.xml")).contains("<useSpringBoot4>true</useSpringBoot4>");
+        assertThat(context.relatedFiles()).containsKey(javax.file());
+        assertThat(context.allowedFiles()).containsExactly("pom.xml");
+
+        FixContext unknown = generatedProject.build(javax, failureClass("UNKNOWN"));
+        assertThat(unknown.editableFiles()).isEmpty();
+        assertThat(unknown.relatedFiles()).containsKey(javax.file());
+    }
+
+    @Test
+    void findsTheModulePomOfAFile() throws IOException {
+        Files.createDirectories(project.resolve("api/target/generated-sources/x"));
+        Files.writeString(project.resolve("api/pom.xml"), "<project/>");
+
+        assertThat(builder.modulePom("api/target/generated-sources/x/A.java")).contains("api/pom.xml");
+        assertThat(builder.modulePom("api/src/main/java/demo/A.java")).contains("api/pom.xml");
+        // The project's own pom.xml is added anyway, so it isn't a module pom.
+        assertThat(builder.modulePom("src/main/java/demo/JacksonConfig.java")).isEmpty();
+        assertThat(builder.modulePom("target/generated-sources/A.java")).isEmpty();
+    }
+
+    @Test
     void leavesThePomOutWhenTheClassDoesNotAllowPomEdits() throws IOException {
         FixContext context = builder.build(errors("jackson3-after-recipe.txt").get(0), failureClass("SPRING_SECURITY_7"));
 

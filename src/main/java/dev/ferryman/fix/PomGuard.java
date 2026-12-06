@@ -1,6 +1,7 @@
 package dev.ferryman.fix;
 
 import dev.ferryman.fix.FailureClasses.FailureClass;
+import dev.ferryman.maven.BootBom;
 import dev.ferryman.maven.Xml;
 import dev.ferryman.runstore.Attempt.Outcome;
 import java.util.ArrayList;
@@ -29,12 +30,27 @@ import org.w3c.dom.Element;
  *
  * <p>Without the flag only these changes are allowed: add a {@code spring-boot-starter-*} dependency without a
  * version, remove {@code spring-boot-jackson2}, and (DEPENDENCY_VERSION) change a dependency's version or a
- * {@code *.version} property.
+ * {@code *.version} property. BUILD_CONFIG may also make these known build-setting changes:
+ * <ul>
+ *   <li>set {@code useJakartaEe} or {@code useSpringBoot3} to {@code true} in an {@code openapi-generator-maven-plugin}
+ *       {@code <configOptions>};</li>
+ *   <li>remove a version pin the Spring Boot BOM manages: a property the BOM defines ({@code netty.version}), or the
+ *       {@code <version>} of a dependency it manages, so the BOM's version applies;</li>
+ *   <li>change the version of a Kotlin or JAXB plugin ({@value #KOTLIN_VERSION}, a plugin's {@code <version>} or the
+ *       property it names).</li>
+ * </ul>
  */
 public final class PomGuard {
 
     private static final String BOOT_GROUP = "org.springframework.boot";
     private static final String JACKSON2_SHIM = "spring-boot-jackson2";
+    static final String BUILD_CONFIG = "BUILD_CONFIG";
+    static final String KOTLIN_VERSION = "kotlin.version";
+    private static final String OPENAPI_GENERATOR = "openapi-generator-maven-plugin";
+    private static final Set<String> OPENAPI_FLAGS = Set.of("useJakartaEe", "useSpringBoot3");
+    /** Plugins whose version BUILD_CONFIG may change. */
+    static final Set<String> VERSIONED_PLUGINS = Set.of(
+            "kotlin-maven-plugin", "jaxb2-maven-plugin", "jaxb-maven-plugin", "maven-jaxb2-plugin");
     private static final Set<String> SKIP_MARKERS = Set.of(
             "skipTests", "skipITs", "skipExec", "maven.test.skip", "maven.test.skip.exec", "testFailureIgnore",
             "maven.test.failure.ignore", "surefire.skip", "failsafe.skip");
@@ -44,6 +60,16 @@ public final class PomGuard {
 
     /** Why a pom change is refused. */
     public record Violation(Outcome outcome, String reason) {}
+
+    private final BootBom bom;
+
+    public PomGuard() {
+        this(BootBom.bundled());
+    }
+
+    PomGuard(BootBom bom) {
+        this.bom = bom;
+    }
 
     public Optional<Violation> check(String path, String before, String after, EditPolicy policy, FailureClass cls) {
         Element old;
@@ -75,11 +101,15 @@ public final class PomGuard {
         if (policy.allowBuildEdits()) {
             return Optional.empty();
         }
-        return defaultPolicy(path, old, now, policy.versionChangesAllowed(cls));
+        return defaultPolicy(path, old, now, policy.versionChangesAllowed(cls), cls.name().equals(BUILD_CONFIG));
     }
 
-    /** Without the flag: only starter additions, removing the shim, and (if allowed) version changes. */
-    private Optional<Violation> defaultPolicy(String path, Element old, Element now, boolean versions) {
+    /**
+     * Without the flag: only starter additions, removing the shim, (if allowed) version changes and (BUILD_CONFIG)
+     * the known build-setting changes.
+     */
+    private Optional<Violation> defaultPolicy(String path, Element old, Element now, boolean versions,
+            boolean buildConfig) {
         Map<String, Element> before = dependencies(old);
         Map<String, Element> after = dependencies(now);
         for (Map.Entry<String, Element> added : after.entrySet()) {
@@ -106,6 +136,11 @@ public final class PomGuard {
                 continue;
             }
             boolean onlyVersion = Xml.canonical(withoutVersion(was)).equals(Xml.canonical(withoutVersion(kept.getValue())));
+            boolean unpinned = buildConfig && onlyVersion && Xml.children(kept.getValue(), "version").isEmpty()
+                    && bom.managesArtifact(Xml.text(was, "groupId"), Xml.text(was, "artifactId"));
+            if (unpinned) {
+                continue;
+            }
             if (!onlyVersion || !versions) {
                 return build(path + ": changes dependency " + kept.getKey()
                         + (onlyVersion ? "'s version; only DEPENDENCY_VERSION fixes may change versions"
@@ -120,16 +155,95 @@ public final class PomGuard {
             if (!String.valueOf(propsBefore.get(name)).equals(String.valueOf(propsAfter.get(name)))) {
                 boolean versionChange = versions && isDependencyVersion(name)
                         && propsBefore.containsKey(name) && propsAfter.containsKey(name);
-                if (!versionChange) {
-                    return build(path + ": changes property " + name + "; this needs --allow-build-edits");
+                boolean bomPinRemoved = buildConfig && propsBefore.containsKey(name) && !propsAfter.containsKey(name)
+                        && bom.managesProperty(name);
+                boolean pluginVersion = buildConfig && propsBefore.containsKey(name) && propsAfter.containsKey(name)
+                        && (name.equals(KOTLIN_VERSION) || pluginVersionProperties(old).contains(name));
+                if (!versionChange && !bomPinRemoved && !pluginVersion) {
+                    return build(path + ": changes property " + name + "; this needs --allow-build-edits"
+                            + (buildConfig ? " (BUILD_CONFIG may only remove a version pin the Spring Boot BOM "
+                                    + "manages, or change the Kotlin or a JAXB plugin version)" : ""));
                 }
             }
         }
-        if (!rest(old).equals(rest(now))) {
+        if (buildConfig) {
+            Optional<String> flag = openApiFlagNotTrue(old, now);
+            if (flag.isPresent()) {
+                return build(path + ": " + flag.get() + "; BUILD_CONFIG may only set it to true");
+            }
+        }
+        if (!rest(old, buildConfig).equals(rest(now, buildConfig))) {
             return build(path + ": changes the build outside <dependencies> (plugins, profiles, ...); "
-                    + "this needs --allow-build-edits");
+                    + "this needs --allow-build-edits"
+                    + (buildConfig ? " (BUILD_CONFIG may only set useJakartaEe/useSpringBoot3 in openapi-generator "
+                            + "and change Kotlin or JAXB plugin versions)" : ""));
         }
         return Optional.empty();
+    }
+
+    /** Every {@code useJakartaEe}/{@code useSpringBoot3} in openapi-generator configOptions, by where it is. */
+    private static Map<String, String> openApiFlags(Element root) {
+        Map<String, String> flags = new LinkedHashMap<>();
+        forEachPlugin(root, "", (pluginElement, where) -> {
+            if (!Xml.text(pluginElement, "artifactId").equals(OPENAPI_GENERATOR)) {
+                return;
+            }
+            List<Element> configurations = configurations(pluginElement);
+            for (int i = 0; i < configurations.size(); i++) {
+                for (Element options : Xml.children(configurations.get(i), "configOptions")) {
+                    for (Element option : Xml.children(options)) {
+                        if (OPENAPI_FLAGS.contains(option.getLocalName())) {
+                            flags.put(where + "/configuration[" + i + "]/" + option.getLocalName(),
+                                    option.getTextContent().strip());
+                        }
+                    }
+                }
+            }
+        });
+        return flags;
+    }
+
+    /** A flag that was changed to something other than true, or removed. */
+    private static Optional<String> openApiFlagNotTrue(Element old, Element now) {
+        Map<String, String> before = openApiFlags(old);
+        Map<String, String> after = openApiFlags(now);
+        for (String key : union(before.keySet(), after.keySet())) {
+            String was = before.getOrDefault(key, "");
+            String is = after.getOrDefault(key, "");
+            if (!was.equals(is) && !is.equals("true")) {
+                return Optional.of((is.isEmpty() ? "removes " : "sets ") + key.substring(key.lastIndexOf('/') + 1)
+                        + (is.isEmpty() ? "" : " to " + is));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Properties named in the {@code <version>} of a Kotlin or JAXB plugin, e.g. {@code ${jaxb2.plugin.version}}. */
+    private static Set<String> pluginVersionProperties(Element root) {
+        Set<String> names = new LinkedHashSet<>();
+        forEachPlugin(root, "", (pluginElement, where) -> {
+            if (VERSIONED_PLUGINS.contains(Xml.text(pluginElement, "artifactId"))) {
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\$\\{([^}]+)}")
+                        .matcher(Xml.text(pluginElement, "version"));
+                while (m.find()) {
+                    names.add(m.group(1));
+                }
+            }
+        });
+        return names;
+    }
+
+    /** Calls {@code visitor} for every {@code <plugin>} anywhere (build, pluginManagement, profiles). */
+    private static void forEachPlugin(Element element, String where, java.util.function.BiConsumer<Element, String> visitor) {
+        int index = 0;
+        for (Element child : Xml.children(element)) {
+            String here = where + "/" + child.getLocalName() + "[" + index++ + "]";
+            if (child.getLocalName().equals("plugin")) {
+                visitor.accept(child, here);
+            } else {
+                forEachPlugin(child, here, visitor);
+            }
+        }
     }
 
     /** {@code springdoc.version} is a dependency version; {@code java.version} and {@code maven.*} are not. */
@@ -243,8 +357,30 @@ public final class PomGuard {
         return properties;
     }
 
-    /** The project without its top-level dependencies and properties, which are checked one by one. */
-    private static String rest(Element project) {
+    /**
+     * The project without its top-level dependencies and properties, which are checked one by one. For BUILD_CONFIG
+     * also without what it may change there: Kotlin/JAXB plugin versions and openapi-generator's
+     * useJakartaEe/useSpringBoot3 (checked by {@link #openApiFlagNotTrue}).
+     */
+    private static String rest(Element original, boolean buildConfig) {
+        Element project = original;
+        if (buildConfig) {
+            project = (Element) original.cloneNode(true);
+            forEachPlugin(project, "", (plugin, where) -> {
+                String artifactId = Xml.text(plugin, "artifactId");
+                if (VERSIONED_PLUGINS.contains(artifactId)) {
+                    Xml.children(plugin, "version").forEach(plugin::removeChild);
+                }
+                if (artifactId.equals(OPENAPI_GENERATOR)) {
+                    for (Element configuration : configurations(plugin)) {
+                        for (Element options : Xml.children(configuration, "configOptions")) {
+                            Xml.children(options).stream().filter(o -> OPENAPI_FLAGS.contains(o.getLocalName()))
+                                    .forEach(options::removeChild);
+                        }
+                    }
+                }
+            });
+        }
         StringBuilder text = new StringBuilder();
         for (Element child : Xml.children(project)) {
             if (!child.getLocalName().equals("dependencies") && !child.getLocalName().equals("properties")) {

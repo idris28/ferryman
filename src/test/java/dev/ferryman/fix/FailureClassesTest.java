@@ -16,7 +16,19 @@ class FailureClassesTest {
     void readsEveryClassInTheSummaryTable() {
         assertThat(classes.all()).extracting(FailureClass::name).containsExactly(
                 "ENVIRONMENT", "FORMATTING", "MODULE_RELOCATION", "JACKSON_3", "SPRING_SECURITY_7",
-                "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "UNSUPPORTED_COMPONENT", "UNKNOWN");
+                "TEST_SUPPORT", "PROPERTY_RENAMED", "DEPENDENCY_VERSION", "BUILD_CONFIG", "UNSUPPORTED_COMPONENT",
+                "UNKNOWN");
+    }
+
+    @Test
+    void buildConfigIsFixedByTheAgentWithNarrowPomEdits() {
+        FailureClass buildConfig = classes.get("BUILD_CONFIG").orElseThrow();
+
+        assertThat(buildConfig.handling()).isEqualTo(Handling.AI);
+        assertThat(buildConfig.pomEditAllowed()).isTrue();
+        assertThat(buildConfig.pomRule()).startsWith("known build settings only");
+        assertThat(buildConfig.signals()).contains("target/generated-sources").contains("junit-jupiter.version");
+        assertThat(buildConfig.section()).contains("<useJakartaEe>true</useJakartaEe>").contains("BLOCKED");
     }
 
     @Test

@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Funds
+  version: 1.0.0
+paths:
+  /funds/{code}:
+    get:
+      operationId: getFund
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[A-Z]{3}$'
+      responses:
+        '200':
+          description: The fund
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Fund'
+        '404':
+          description: No such fund
+  /funds:
+    post:
+      operationId: createFund
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Fund'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Fund'
+components:
+  schemas:
+    Fund:
+      type: object
+      required: [code, name, amount]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Z]{3}$'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        amount:
+          type: integer
+          minimum: 0

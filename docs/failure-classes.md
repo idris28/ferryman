@@ -23,6 +23,7 @@ this file, so keep the class names (`UPPER_SNAKE`) stable.
 | `TEST_SUPPORT` | Mapping first, AI fallback | Yes: test-scope starters | Yes: imports and annotations only | seen once (bench: 1 group, 0 kept) |
 | `PROPERTY_RENAMED` | Mapping first, AI fallback | No | No | expected (not seen in bench) |
 | `DEPENDENCY_VERSION` | AI with guidance | Yes: versions only | No | seen (bench: 5 groups, 3 apps, 2 kept) |
+| `BUILD_CONFIG` | AI with guidance | Yes: known build settings only (openapi-generator `useJakartaEe`/`useSpringBoot3` set to true; remove a version pin the Spring Boot BOM manages; Kotlin or JAXB plugin version) | No | seen (bench: ebsconet, petclinic-rest, efm-kosmos, basta; `build-config` fixture) |
 | `UNSUPPORTED_COMPONENT` | Human decision: `BLOCKED` | No | No | expected (not seen in bench) |
 | `UNKNOWN` | AI, then `BLOCKED` if it fails | No | No | seen (bench: 48 groups, 9 apps, 15 kept) |
 
@@ -273,6 +274,40 @@ needs a Boot 4 compatible version.
 
 **Evidence**: expected; parser samples `dependency-not-found.txt` and
 `dependency-unmanaged-version.txt`.
+
+---
+
+## BUILD_CONFIG
+
+The code is fine, but the build is set up for Spring Boot 3: a code generator writes old code, or the project pins
+a version that Boot 4.2 needs newer. The fix is a small change to `pom.xml` build settings, never to generated
+code (anything under `target/` is overwritten on the next build and may not be edited).
+
+**Signals**
+- Compile errors in files under `target/generated-sources` (openapi-generator output):
+  `package javax.validation does not exist`, `package javax.annotation does not exist`,
+  `package javax.servlet.http does not exist`, `cannot find symbol` for `Valid`, `NotNull`, `Size`, `Generated`
+- Test-time `NoSuchMethodError` or `NoClassDefFoundError` from a library whose version the project pins with a
+  property the Spring Boot BOM also defines, e.g. `junit-jupiter.version` (JUnit 5 with Spring Framework 7:
+  `ExtensionContext$Store.computeIfAbsent`) or `netty.version` (Netty 4.1 with Reactor Netty:
+  `io/netty/channel/MultiThreadIoEventLoopGroup`)
+- A Kotlin or JAXB code-generation plugin fails because its version is too old for Boot 4.2
+
+**Guidance for the fix agent**
+- openapi-generator: the recipe replaces `useSpringBoot3` with `useSpringBoot4` and `useJackson3`, which
+  openapi-generator 7.16.0 ignores, so it falls back to `javax`. Add `<useJakartaEe>true</useJakartaEe>` to that
+  execution's `<configOptions>`; change nothing else in the plugin.
+- A pinned version the BOM manages: remove the property (for example `<junit-jupiter.version>`) or the
+  dependency's `<version>`, so Spring Boot 4.2's BOM decides. Don't set a different number instead.
+- Kotlin: remove the `kotlin.version` pin if the BOM manages it, otherwise raise it. JAXB: raise the plugin's
+  `<version>`.
+- Anything else in the build (compiler arguments, other plugins, profiles, a different generator): reply
+  `BLOCKED` and name the exact change that needs `--allow-build-edits`.
+
+**Evidence**: seen in the 2026-12-03 bench as `UNKNOWN` and `DEPENDENCY_VERSION` (ebsconet and petclinic-rest
+generated `javax` code; efm-kosmos pinned `netty.version`; basta pinned `junit-jupiter.version`). Fixture:
+`src/test/projects/build-config` (openapi-generator 7.16.0 plus a pinned `junit-jupiter.version`); in the sandbox,
+`useJakartaEe` and removing the pin make it green (`maven-output/build-config-*.txt`).
 
 ---
 

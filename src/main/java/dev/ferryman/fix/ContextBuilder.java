@@ -85,16 +85,39 @@ public final class ContextBuilder {
                     related.addAll(relatedFiles(file, error, sourceRoots)));
         }
 
+        // A file the policy won't let the fix edit (e.g. generated code under target/) is still shown, read-only.
+        editable.stream().filter(file -> policy.refusal(file).isPresent() && EditPolicy.maySend(file))
+                .forEach(related::add);
         editable.removeIf(file -> policy.refusal(file).isPresent() || !EditPolicy.maySend(file));
         related.removeIf(file -> editable.contains(file) || !EditPolicy.maySend(file));
-        if (policy.pomEditable(failureClass) && Files.isRegularFile(project.resolve(POM))) {
-            editable.add(POM);
+        if (policy.pomEditable(failureClass)) {
+            if (failureClass.name().equals(PomGuard.BUILD_CONFIG)) {
+                // Build settings often live in the failing module's own pom.xml.
+                failingFile.flatMap(this::modulePom).ifPresent(editable::add);
+            }
+            if (Files.isRegularFile(project.resolve(POM))) {
+                editable.add(POM);
+            }
         }
 
         String errorKey = ErrorIdentity.of(error);
         int[] masked = {0};
         return new FixContext(error, errorKey, failureClass, contents(editable, masked), contents(related, masked),
                 runStore.failedFixesFor(errorKey), policy.pomRule(failureClass), masked[0]);
+    }
+
+    /** The nearest pom.xml above {@code file} inside the project, if it isn't the project's own. */
+    Optional<String> modulePom(String file) {
+        Path folder = Path.of(file).getParent();
+        while (folder != null) {
+            boolean generated = java.util.stream.StreamSupport.stream(folder.spliterator(), false)
+                    .anyMatch(part -> part.toString().equals("target"));
+            if (!generated && Files.isRegularFile(project.resolve(folder).resolve(POM))) {
+                return Optional.of(folder.resolve(POM).toString());
+            }
+            folder = folder.getParent();
+        }
+        return Optional.empty();
     }
 
     /** File contents as sent to the model: secrets masked. */
