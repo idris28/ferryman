@@ -1,0 +1,43 @@
+{
+  "app" : "petclinic-rest",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 216,
+  "testsAfter" : 216,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "SPRING_FRAMEWORK_7" : 1,
+    "JACKSON_3" : 1,
+    "BUILD_CONFIG" : 1
+  },
+  "modelCalls" : 7,
+  "inputTokens" : 51817,
+  "outputTokens" : 2977,
+  "costUsd" : 0.266808,
+  "wallClockSeconds" : 95,
+  "upstream" : {
+    "upstreamCommit" : "d8026bb5bcc58145b95a66a7f8e7694f0fae142f",
+    "ferrymanFiles" : 18,
+    "ferrymanAdded" : 133,
+    "ferrymanDeleted" : 130,
+    "upstreamFiles" : 21,
+    "upstreamAdded" : 131,
+    "upstreamDeleted" : 171,
+    "bothFiles" : [ "pom.xml", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcUserRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java", "src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java", "src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java", "src/test/resources/application.properties" ],
+    "ferrymanOnly" : [ ],
+    "upstreamOnly" : [ "src/main/java/org/springframework/samples/petclinic/model/Owner.java", "src/main/java/org/springframework/samples/petclinic/model/Pet.java", "src/main/java/org/springframework/samples/petclinic/model/Vet.java" ]
+  },
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "SPRING_FRAMEWORK_7" : 1,
+    "JACKSON_3" : 1,
+    "BUILD_CONFIG" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

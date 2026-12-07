@@ -1,0 +1,52 @@
+{
+  "runId" : "20261207-131918-2127",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.13",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 14,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 14,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 27,
+    "deleted" : 10,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/murraco/exception/CustomException.java",
+    "added" : 3,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/murraco/exception/GlobalExceptionHandlerController.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/murraco/controller/UserControllerTest.java",
+    "added" : 17,
+    "deleted" : 17,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/murraco/controller/UserController.java", "src/main/java/murraco/exception/GlobalExceptionHandlerController.java", "src/main/java/murraco/model/AppUserRole.java", "src/main/java/murraco/security/JwtTokenFilter.java", "src/main/java/murraco/security/JwtTokenProvider.java", "src/main/java/murraco/security/MyUserDetails.java", "src/main/java/murraco/security/WebSecurityConfig.java", "src/main/java/murraco/service/UserService.java" ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/murraco/controller/UserControllerTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: assertTrue(tokens.get(\"accessToken\").asText().length() > 20, \"Expected a JWT access token\");"
+  } ]
+}

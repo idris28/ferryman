@@ -1,0 +1,42 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/jag-scss/full-runs/20261207-133941-e3aa
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SoapConfig.java:28 -> SPRING_FRAMEWORK_7 (US$0.02)
+[2] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:28 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.04, total US$0.06)
+[3] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:28 (attempt 2/4) -> KEPT: 1 error(s) fixed, 32 revealed (the earlier build hadn't reached them), 33 left (US$0.06, total US$0.12)
+[4] classify TEST FileControllerTests.java:32 -> DEPENDENCY_VERSION (US$0.02)
+[5] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.09, total US$0.23)
+[6] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 2/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.10, total US$0.33)
+[7] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 3/4) -> BLOCKED (US$0.11)
+    BLOCKED TEST FileControllerTests.java:32: model says a person must decide: The `log4j2.version=2.17.1` pin breaks logging. Removing it needs `--allow-build-edits`. Bumping it to 2.25.3 (attempt 5) fixes logging but exposes ApplicationContext load failures with an unknown cause. Options:
+1. Allow build edits and remove the pin.
+2. Accept the 2.25.3 bump and investigate the context failures separately.
+3. Pick another log4j version.
+[8] classify TEST FileControllerTests.java:32 -> DEPENDENCY_VERSION (US$0.03)
+[9] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.09, total US$0.56)
+[10] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 2/4) -> NEW_ERRORS: new errors: (US$0.12, total US$0.69)
+[11] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 3/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.14, total US$0.83)
+[12] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 4/4) -> NEW_ERRORS: new errors: (US$0.20, total US$1.02)
+    BLOCKED TEST FileControllerTests.java:32: no kept fix after 4 attempts
+[13] classify TEST CourtController.java:180 -> DEPENDENCY_VERSION (US$0.03)
+[14] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.10, total US$1.15)
+[15] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 2/4) -> BLOCKED (US$0.11)
+    BLOCKED TEST CourtController.java:180: model says a person must decide: The root cause is the `log4j2.version=2.17.1` override in pom.xml. It pins an old log4j-api that fails to initialize under Spring Framework 7's commons-logging. Changing that property is rejected without `--allow-build-edits`. Options:
+(a) Allow build edits and remove the property.
+(b) Allow build edits and raise it to a 2.24+ version.
+[16] classify TEST ca.bc.gov.open.scss.CommonTests#initializationError -> DEPENDENCY_VERSION (US$0.02)
+[17] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.05, total US$1.33)
+[18] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 2/4) -> NEW_ERRORS: new errors: (US$0.09, total US$1.42)
+[19] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 3/4) -> NEW_ERRORS: new errors: (US$0.11, total US$1.53)
+[20] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 4/4) -> BLOCKED (US$0.10)
+    BLOCKED TEST ca.bc.gov.open.scss.CommonTests#initializationError: model says a person must decide: Pinned log4j 2.17.1 breaks commons-logging. Raising it to the Boot-managed version (2.25.3) fixes this, but exposes a separate ApplicationContext failure whose root cause isn't shown. Options:
+1. Accept log4j 2.25.3 (or delete the `log4j2.version` property) and fix the context failure as its own error.
+2. Provide the full context-failure stack trace.
+[21] classify OTHER  -> DEPENDENCY_VERSION (US$0.02)
+[22] fix DEPENDENCY_VERSION OTHER  (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.04, total US$1.68)
+[23] fix DEPENDENCY_VERSION OTHER  (attempt 2/4) -> BLOCKED (US$0.04)
+    BLOCKED OTHER : model says a person must decide: The `log4j2.version=2.17.1` pin overrides the Boot 4 BOM and probably causes the `StatusLogger` failure. Changing that property is a build edit, which was rejected.
+
+Options:
+1. Re-run with `--allow-build-edits` to remove the pin, or raise it to the BOM's log4j2 version.
+2. Exclude Log4j from the dependency that brings it in.
+3. Keep the pin and accept the failing tests.

@@ -1,0 +1,213 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.sagar:student-management-system >-----------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ student-management-system ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ student-management-system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 52 source files with javac [debug parameters release 21] to target/classes
+[INFO] /work/src/main/java/com/sagar/sms/config/SecurityConfig.java: /work/src/main/java/com/sagar/sms/config/SecurityConfig.java uses or overrides a deprecated API.
+[INFO] /work/src/main/java/com/sagar/sms/config/SecurityConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ student-management-system ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ student-management-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ student-management-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.sagar.sms.controller.UserControllerTest
+13:46:18.763 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.sagar.sms.controller.UserControllerTest]: UserControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:46:18.847 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.sagar.sms.StudentManagementSystemApplication for test class com.sagar.sms.controller.UserControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T13:46:19.010Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.UserControllerTest    : Starting UserControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T13:46:19.011Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.UserControllerTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T13:46:20.032Z  WARN 63 --- [student-management-system] [           main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [inMemoryUserDetailsManager, com.sagar.sms.services.MyUserDetailsService#0]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-12-07T13:46:20.082Z  WARN 63 --- [student-management-system] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 60af8e0f-ba4d-4e47-a6e9-3c363028ecbc
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T13:46:20.095Z  INFO 63 --- [student-management-system] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T13:46:20.095Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T13:46:20.095Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T13:46:20.104Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.UserControllerTest    : Started UserControllerTest in 1.23 seconds (process running for 1.683)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.566 s -- in com.sagar.sms.controller.UserControllerTest
+[INFO] Running com.sagar.sms.controller.StudentControllerTest
+2026-12-07T13:46:20.264Z  INFO 63 --- [student-management-system] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.sagar.sms.controller.StudentControllerTest]: StudentControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T13:46:20.274Z  INFO 63 --- [student-management-system] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.sagar.sms.StudentManagementSystemApplication for test class com.sagar.sms.controller.StudentControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T13:46:20.302Z  INFO 63 --- [student-management-system] [           main] c.s.s.controller.StudentControllerTest   : Starting StudentControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T13:46:20.302Z  INFO 63 --- [student-management-system] [           main] c.s.s.controller.StudentControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T13:46:20.471Z  WARN 63 --- [student-management-system] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a89ae3e7-1607-4e37-bf84-21d44a1ec61c
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T13:46:20.473Z  INFO 63 --- [student-management-system] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T13:46:20.477Z  INFO 63 --- [student-management-system] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T13:46:20.477Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T13:46:20.478Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-07T13:46:20.480Z  INFO 63 --- [student-management-system] [           main] c.s.s.controller.StudentControllerTest   : Started StudentControllerTest in 0.205 seconds (process running for 2.059)
+2026-12-07T13:46:20.494Z  WARN 63 --- [student-management-system] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.316 s -- in com.sagar.sms.controller.StudentControllerTest
+[INFO] Running com.sagar.sms.controller.CourseControllerTest
+2026-12-07T13:46:20.582Z  INFO 63 --- [student-management-system] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.sagar.sms.controller.CourseControllerTest]: CourseControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T13:46:20.588Z  INFO 63 --- [student-management-system] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.sagar.sms.StudentManagementSystemApplication for test class com.sagar.sms.controller.CourseControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T13:46:20.601Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.CourseControllerTest  : Starting CourseControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T13:46:20.602Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.CourseControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T13:46:20.729Z  WARN 63 --- [student-management-system] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: de4099ed-b5a8-40ca-a815-a7e0f3bcb884
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T13:46:20.729Z  INFO 63 --- [student-management-system] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T13:46:20.744Z  INFO 63 --- [student-management-system] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T13:46:20.744Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T13:46:20.744Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T13:46:20.746Z  INFO 63 --- [student-management-system] [           main] c.s.sms.controller.CourseControllerTest  : Started CourseControllerTest in 0.157 seconds (process running for 2.326)
+2026-12-07T13:46:20.750Z  WARN 63 --- [student-management-system] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /courses/99
+       Parameters = {}
+          Headers = []
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = com.sagar.sms.controller.CourseController
+           Method = com.sagar.sms.controller.CourseController#getCourseById(Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.sagar.sms.exception.CourseNotFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"msg":"Course not found : 99","details":["Course id not available"],"status":"NOT_FOUND","localDateTime":"2026-12-07T13:46:20.760291303"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.214 s -- in com.sagar.sms.controller.CourseControllerTest
+[INFO] Running com.sagar.sms.controller.EnrollmentControllerTest
+2026-12-07T13:46:20.801Z  INFO 63 --- [student-management-system] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.sagar.sms.controller.EnrollmentControllerTest]: EnrollmentControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T13:46:20.813Z  INFO 63 --- [student-management-system] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.sagar.sms.StudentManagementSystemApplication for test class com.sagar.sms.controller.EnrollmentControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T13:46:20.823Z  INFO 63 --- [student-management-system] [           main] c.s.s.c.EnrollmentControllerTest         : Starting EnrollmentControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T13:46:20.823Z  INFO 63 --- [student-management-system] [           main] c.s.s.c.EnrollmentControllerTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T13:46:20.928Z  WARN 63 --- [student-management-system] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c248eeb7-8b2d-4d72-893a-b5276e245a33
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T13:46:20.928Z  INFO 63 --- [student-management-system] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T13:46:20.931Z  INFO 63 --- [student-management-system] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T13:46:20.931Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T13:46:20.931Z  INFO 63 --- [student-management-system] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T13:46:20.936Z  INFO 63 --- [student-management-system] [           main] c.s.s.c.EnrollmentControllerTest         : Started EnrollmentControllerTest in 0.122 seconds (process running for 2.516)
+2026-12-07T13:46:20.959Z  WARN 63 --- [student-management-system] [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 s -- in com.sagar.sms.controller.EnrollmentControllerTest
+[INFO] Running com.sagar.sms.service.EnrollmentServiceImplTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in com.sagar.sms.service.EnrollmentServiceImplTest
+[INFO] Running com.sagar.sms.service.CourseServiceImplTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.sagar.sms.service.CourseServiceImplTest
+[INFO] Running com.sagar.sms.service.StudentServiceImplTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.sagar.sms.service.StudentServiceImplTest
+[INFO] Running com.sagar.sms.services.UserServiceImplTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.sagar.sms.services.UserServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 122, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ student-management-system ---
+[INFO] Building jar: /work/target/student-management-system.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ student-management-system ---
+[INFO] Replacing main artifact /work/target/student-management-system.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/student-management-system.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.334 s
+[INFO] Finished at: 2026-12-07T13:46:21Z
+[INFO] ------------------------------------------------------------------------

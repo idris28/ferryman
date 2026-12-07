@@ -1,0 +1,11 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/student-mgmt/full-runs/20261207-134711-d050
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SecurityConfig.java:102 -> SPRING_SECURITY_7 (US$0.02)
+    masked 1 secret(s) in the files sent
+[2] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:102 (attempt 1/4) -> KEPT: 2 error(s) fixed, 9 revealed (the earlier build hadn't reached them), 9 left (US$0.03, total US$0.04)
+[3] classify TEST StudentControllerTest.java:167 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[4] fix JACKSON_3 TEST StudentControllerTest.java:167 (attempt 1/4) -> KEPT: 6 error(s) fixed, 3 left (US$0.17, total US$0.24)
+[5] classify TEST CourseControllerTest.java:311 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[6] fix JACKSON_3 TEST CourseControllerTest.java:311 (attempt 1/4) -> KEPT: build is green (US$0.11, total US$0.37)

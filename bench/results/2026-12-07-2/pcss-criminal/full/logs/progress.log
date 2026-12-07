@@ -1,0 +1,51 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/pcss-criminal/full-runs/20261207-134000-ea82
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 14 error(s) {COMPILE=3, OTHER=11}
+[1] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[2] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB failure is in `pcss-criminal-model`, but only the root `pom.xml` is editable, and it has no JAXB plugin. A person must choose:
+1. Allow editing `pcss-criminal-model/pom.xml` to raise the JAXB plugin `<version>`.
+2. Rerun with `--allow-build-edits`.
+3. Check `demsCase.xsd` line 8, column 95 (for example, an external import).
+[3] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[4] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The failing JAXB/XJC plugin is configured in `pcss-criminal-model/pom.xml`, which I can't see or edit. Root `pom.xml` has no JAXB settings. A person should check `pcss-2.xsd` at line 45, column 67, then either:
+- raise the JAXB plugin `<version>` in `pcss-criminal-model/pom.xml` (add that file to the editable set), or
+- fix the schema if it is invalid.
+[5] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[6] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The schema parse failure comes from the JAXB code-generation plugin in `pcss-criminal-model/pom.xml`. That file is not editable here and its plugin details are unknown; the root pom has no JAXB configuration. Options:
+- Allow editing that module pom to raise the JAXB plugin version, e.g. to `org.jvnet.jaxb:jaxb-maven-plugin` 4.x.
+- Inspect `pcss-1.xsd` line 24 manually.
+[7] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[8] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[9] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The schema-parsing error comes from the JAXB/XJC plugin in `pcss-criminal-secure-model/pom.xml`, which I can't edit; the root pom has no JAXB plugin. A person can:
+- allow editing that module pom so its JAXB plugin `<version>` can be raised, or
+- inspect `pcss-secure-2.xsd` line 13, column 83, in case the schema itself is the problem.
+[10] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[11] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The schema error comes from the JAXB code-generation plugin in `pcss-criminal-secure-model/pom.xml`, which I am not allowed to edit. The root `pom.xml` has no JAXB plugin. I also can't see `pcss-secure-3.xsd` line 15. Options:
+- Grant edit access to the module pom and raise the JAXB plugin `<version>`.
+- Show the XSD so someone can check whether the schema itself is at fault.
+[12] classify OTHER  -> BUILD_CONFIG (US$0.01)
+[13] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The XJC schema-parse failure (`pcss-secure-3.xsd`, line 64) comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. That file isn't editable here, and the root pom has no JAXB plugin. Options:
+- Allow editing that module pom to raise its JAXB plugin version.
+- Inspect line 64 of the XSD for a schema problem.
+- Rerun with `--allow-build-edits`.
+[14] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[15] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The schema error comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. I can't see or edit that file, and the root pom has no JAXB plugin. Options:
+1. Allow editing the module pom to raise the JAXB plugin `<version>` to one compatible with Boot 4.2 and Jakarta EE 11.
+2. Have a person inspect `pcss-secure-3.xsd` at line 70, column 46, or its bindings.
+[16] classify COMPILE SecurityConfig.java:14 -> SPRING_SECURITY_7 (US$0.02)
+[17] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:14 (attempt 1/4) -> KEPT: 1 error(s) fixed, 13 left; formatter failed (exit 1) (US$0.04, total US$0.33)
+[18] classify COMPILE SoapConfig.java:40 -> SPRING_FRAMEWORK_7 (US$0.02)
+[19] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:40 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.05, total US$0.40)
+[20] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:40 (attempt 2/4) -> KEPT: 1 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 13 left; formatter failed (exit 1) (US$0.07, total US$0.47)
+[21] classify COMPILE MainPortHealthControllerTest.java:25 -> UNKNOWN (US$0.02)
+[22] fix UNKNOWN COMPILE MainPortHealthControllerTest.java:25 (attempt 1/2) -> KEPT: 1 error(s) fixed, 1 revealed (the earlier build hadn't reached them), 12 left; formatter failed (exit 1) (US$0.07, total US$0.56)
+[23] classify TEST ca.bc.gov.open.pcsscriminalapplication.PcssCriminalApplicationTests#contextLoads -> JACKSON_3 (US$0.04)
+[24] fix JACKSON_3 TEST ca.bc.gov.open.pcsscriminalapplication.PcssCriminalApplicationTests#contextLoads (attempt 1/4) -> KEPT: build is green; formatter failed (exit 1) (US$0.08, total US$0.68)

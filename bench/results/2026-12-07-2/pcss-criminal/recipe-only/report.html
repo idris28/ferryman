@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: BLOCKED</strong>: Spring Boot 3.5.12 to 4.2.0 on branch <code>ferryman/boot4</code> (recipe-only: the errors left need the fix loop).</p>
+<h2>Summary</h2>
+<p><em>Summary not available: recipe-only run, no model calls</em></p>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPoint.java</code>: recipe</li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SecurityConfig.java</code>: recipe</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pcss-criminal-application/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-common/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-model/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-secure-model/pom.xml</code>: recipe</li>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/accesscontroller/GetFileAccessTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalResourceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceMethodCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/GetCrownAssignmentTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCounselDetailCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownAssignmentTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownFileDetailTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetClosedFileTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/SetFileNoteTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/demsCasesController/GetDemsCaseMappingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetHealthTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetPingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/hearingcontroller/SetHearingRestrictionCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailDetailTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailabilityTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelSearchTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalAppearanceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalHearingRestrictionTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilderTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/utils/InstantUtilsTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>77</td><td>6</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>77 / 0 / 0 / 0</td><td>6 / 0 / 0 / 0</td></tr>
+</table>
+<p><strong>Fewer tests ran after the upgrade than before.</strong></p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>58</td><td>+264 -301</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pcss-criminal-application/pom.xml</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPoint.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SecurityConfig.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SoapConfig.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/AccessController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/AppearanceController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/CrownController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/DemsCasesController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/FileController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/HealthController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/HearingController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/PersonnelController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/SyncController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/model/JustinRCCs.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/model/JustinRcc.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilder.java</code></li>
+<li><code>pcss-criminal-application/src/main/resources/logback-spring.xml</code></li>
+<li><code>pcss-criminal-application/src/main/resources/logback.xml</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/accesscontroller/GetFileAccessTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalResourceTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceMethodCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/GetCrownAssignmentTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCounselDetailCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownAssignmentTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownFileDetailTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetClosedFileTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/SetFileNoteTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/demsCasesController/GetDemsCaseMappingTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetHealthTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetPingTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/hearingcontroller/SetHearingRestrictionCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailDetailTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailabilityTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelSearchTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalAppearanceTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalHearingRestrictionTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthControllerTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilderTest.java</code></li>
+<li><code>pcss-criminal-common/pom.xml</code></li>
+<li><code>pcss-criminal-common/src/main/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializer.java</code></li>
+<li><code>pcss-criminal-common/src/main/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializer.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializerTest.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializerTest.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/utils/InstantUtilsTest.java</code></li>
+<li><code>pcss-criminal-model/pom.xml</code></li>
+<li><code>pcss-criminal-secure-model/pom.xml</code></li>
+<li><code>pom.xml</code></li>
+</ul>
+<h2>Errors left</h2>
+<p>14 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<p>None: the recipe and the project formatter did everything.</p>
+<hr>
+<p>Run <code>20261207-133908-5d7f</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

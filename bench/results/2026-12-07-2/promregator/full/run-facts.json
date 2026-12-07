@@ -1,0 +1,225 @@
+{
+  "runId" : "20261207-133114-b36e",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.9",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 200,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 7,
+    "deleted" : 20,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/AuthenticationEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/NullEnricher.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricher.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/auth/PromregatorHttpClientFactory.java",
+    "added" : 6,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/cfaccessor/CFAccessorCacheCaffeine.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/cfaccessor/ReactiveCFAccessorImpl.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/config/Target.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpoint.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/endpoint/SingleTargetMetricsEndpoint.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcher.java",
+    "added" : 17,
+    "deleted" : 18,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherSimulator.java",
+    "added" : 2,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/internalmetrics/InternalMetrics.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/rewrite/GenericMetricFamilySamplesPrefixRewriter.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/springconfig/ErrorSpringConfiguration.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java",
+    "added" : 3,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java",
+    "added" : 3,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java",
+    "added" : 16,
+    "deleted" : 16,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java",
+    "added" : 55,
+    "deleted" : 29,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/org/cloudfoundry/promregator/springconfig/BasicAuthenticationSpringConfiguration.java", "src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "COMPILE OAuth2XSUAAEnricher.java:44: model says a person must decide: The SAP token-client 2.x API (`HttpClientFactory`, `DefaultOAuth2TokenService`) needs Apache HttpClient 4. That library is no longer on the classpath, probably because the recipe migrated it to HttpClient 5. pom edits are not allowed here, so a person must choose:\n\n1. Re-add `org.apache.httpcomponents:httpclient` 4.x and revert the import.\n2. Upgrade the SAP java-security token-client to 3.x and migrate to `SecurityHttpClient`.", "COMPILE OAuth2XSUAAEnricher.java:45: model says a person must decide: The `DefaultOAuth2TokenService` constructor in the SAP java-security token-client on the classpath doesn't accept this HttpClient 5 client. Its signature can't be determined from here, and pom edits aren't allowed. Options:\n- Align the token-client version with Apache HttpClient 5.\n- Re-add HttpClient 4 for SAP.\n- Switch to the library's new HTTP-client abstraction.", "COMPILE PromregatorHttpClientFactory.java:22: model says a person must decide: The SAP `HttpClientFactory` probably expects Apache HttpClient 4's `CloseableHttpClient`. HttpClient 4 is no longer on the classpath, and pom edits are not allowed. A person should choose one of these:\n1. Add `org.apache.httpcomponents:httpclient` 4.x explicitly.\n2. Upgrade the SAP `com.sap.cloud.security` libraries to a version built on HttpClient 5.\n3. Remove the custom factory and use the SAP default.", "COMPILE PromregatorHttpClientFactory.java:34: model says a person must decide: SAP `HttpClientFactory.createClient` returns Apache HttpClient 4 `CloseableHttpClient`. That library (`org.apache.http`) is no longer on the classpath, and pom edits aren't allowed. A person must choose one of these options:\n1. Add an explicit `org.apache.httpcomponents:httpclient` 4.x dependency.\n2. Upgrade the SAP security library to a version whose factory uses HttpClient 5.\n3. Drop the custom factory.", "COMPILE PromregatorHttpClientFactory.java:33: model says a person must decide: The SAP `com.sap.cloud.security.client.HttpClientFactory` interface no longer declares `createClient(ClientIdentity)` with this signature. Its Apache HttpClient type differs from the migrated hc5 imports, or the method was dropped. Deleting `@Override` would compile but silently stop using this factory. Options:\n- pin a SAP security version matching hc5;\n- revert this class to HttpClient 4 types;\n- port to the library's new client-provider API." ],
+  "environment" : [ ],
+  "errorsLeft" : 5,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertEquals(\"/metrics\", httpget.getURI().getPath());"
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

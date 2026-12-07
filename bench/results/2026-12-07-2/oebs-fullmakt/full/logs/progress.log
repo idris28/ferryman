@@ -1,0 +1,11 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/oebs-fullmakt/full-runs/20261207-132035-b2a4
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE JacksonConfig.java:5 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[2] fix JACKSON_3 COMPILE JacksonConfig.java:5 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.05, total US$0.07)
+[3] classify COMPILE HttpLoggingFilter.java:43 -> SPRING_FRAMEWORK_7 (US$0.02)
+[4] fix SPRING_FRAMEWORK_7 COMPILE HttpLoggingFilter.java:43 (attempt 1/4) -> KEPT: 1 error(s) fixed, 1 left (US$0.04, total US$0.13)
+[5] classify COMPILE HttpLoggingFilter.java:180 -> SPRING_FRAMEWORK_7 (US$0.02)
+[6] fix SPRING_FRAMEWORK_7 COMPILE HttpLoggingFilter.java:180 (attempt 1/4) -> KEPT: 1 error(s) fixed, 1 revealed (the earlier build hadn't reached them), 1 left (US$0.04, total US$0.18)
+[7] classify COMPILE HttpLoggingFilterTest.java:217 -> SPRING_FRAMEWORK_7 (US$0.02)
+[8] fix SPRING_FRAMEWORK_7 COMPILE HttpLoggingFilterTest.java:217 (attempt 1/4) -> KEPT: build is green (US$0.07, total US$0.26)

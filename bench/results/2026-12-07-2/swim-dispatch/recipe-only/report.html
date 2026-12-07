@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.16 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p><em>Summary not available: recipe-only run, no model calls</em></p>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>dispatch-service/pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java</code>: recipe; assertions unchanged (checked by TestGuard), Stage 1b formatter</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>39</td><td>39</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>39 / 0 / 0 / 0</td><td>39 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>8</td><td>+64 -50</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>5</td><td>+8 -8</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>dispatch-service/pom.xml</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/in/streaming/StreamingInAdapter.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/out/s3/S3Adapter.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/configuration/EventMessageConverter.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/helper/MetadataHelper.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/model/Metadata.java</code></li>
+<li><code>dispatch-service/src/main/resources/application.yml</code></li>
+<li><code>dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java</code></li>
+</ul>
+<h3>Project formatter</h3>
+<ul>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/out/s3/S3Adapter.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/configuration/EventMessageConverter.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/helper/MetadataHelper.java</code></li>
+<li><code>dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/model/Metadata.java</code></li>
+<li><code>dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java</code></li>
+</ul>
+<h2>Errors left</h2>
+<p>1 error is still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<p>None: the recipe and the project formatter did everything.</p>
+<hr>
+<p>Run <code>20261207-133703-ce8d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

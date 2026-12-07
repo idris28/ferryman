@@ -1,0 +1,13 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/efm-kosmos/full-runs/20261207-134506-0876
+Build after stage 1: 2 error(s) {DEPENDENCY=2}
+[1] classify DEPENDENCY pom.xml:194 -> DEPENDENCY_VERSION (US$0.01)
+[2] fix DEPENDENCY_VERSION DEPENDENCY pom.xml:194 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.04, total US$0.05)
+[3] classify COMPILE LocalPropertyEnvironmentPostProcessor.java:7 -> MODULE_RELOCATION (US$0.02)
+[4] fix MODULE_RELOCATION COMPILE LocalPropertyEnvironmentPostProcessor.java:7 (attempt 1/4) -> KEPT: 1 error(s) fixed, 18 revealed (the earlier build hadn't reached them), 18 left (US$0.05, total US$0.12)
+[5] classify TEST WebClientJavaArchiveRepositoryTest.java:95 -> BUILD_CONFIG (US$0.02)
+[6] fix BUILD_CONFIG TEST WebClientJavaArchiveRepositoryTest.java:95 (attempt 1/4) -> KEPT: 18 error(s) fixed, 12 revealed (the earlier build hadn't reached them), 12 left (US$0.07, total US$0.21)
+[7] classify TEST LauncherSteps.java:26 -> TEST_SUPPORT (US$0.02)
+[8] fix TEST_SUPPORT TEST LauncherSteps.java:26 (attempt 1/4) -> BLOCKED (US$0.07)
+    BLOCKED TEST LauncherSteps.java:26: model says a person must decide: The spy is declared in the Cucumber Spring configuration class, which is not in the editable list. The recipe probably turned `@SpyBean` into `@MockitoSpyBean` there. That annotation is silently ignored on `@Configuration` classes, so the injected bean is not a spy. Options:
+1. Allow editing that class and move `@MockitoSpyBean` onto the `@CucumberContextConfiguration` class.
+2. Declare the spy through a `@Bean` method using `Mockito.spy`.

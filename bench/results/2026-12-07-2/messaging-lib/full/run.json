@@ -1,0 +1,40 @@
+{
+  "app" : "messaging-lib",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 46,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "JACKSON_3" : 4
+  },
+  "modelCalls" : 27,
+  "inputTokens" : 143847,
+  "outputTokens" : 23932,
+  "costUsd" : 1.054028,
+  "wallClockSeconds" : 273,
+  "upstream" : {
+    "upstreamCommit" : "879d631410ade0a759252c44b0a47258f1333aff",
+    "ferrymanFiles" : 7,
+    "ferrymanAdded" : 25,
+    "ferrymanDeleted" : 26,
+    "upstreamFiles" : 7,
+    "upstreamAdded" : 148,
+    "upstreamDeleted" : 17,
+    "bothFiles" : [ "pom.xml", "src/test/java/org/octri/messaging/sms/TwilioHelperTest.java", "src/test/java/org/octri/messaging/sms/TwilioSmsDeliveryStrategyTest.java" ],
+    "ferrymanOnly" : [ "src/main/java/org/octri/messaging/sms/TwilioHelper.java", "src/main/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializer.java", "src/test/java/org/octri/messaging/sms/TwilioPhoneNumberDeserializerTest.java", "src/test/java/org/octri/test/messaging/TwilioTestUtils.java" ],
+    "upstreamOnly" : [ ".github/workflows/build.yaml", ".github/workflows/release.yaml", ".github/workflows/test-build.yaml", "CHANGELOG.md" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "JACKSON2_ONLY_LIBRARY" : 10,
+    "JACKSON_3" : 7
+  },
+  "blocked" : [ "COMPILE TwilioHelper.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote Twilio helper to Jackson 3, but Twilio SDK only uses Jackson 2. Jackson 3 is absent.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioHelper.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote Twilio helper imports to Jackson 3; Twilio SDK only provides Jackson 2, so tools.jackson is missing.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioHelper.java:13: model says a person must decide: Twilio SDK 12.x's `Message.fromJson` needs a Jackson 2 `com.fasterxml` `ObjectMapper`. The recipe moved `TwilioHelper` and the read-only `TwilioPhoneNumberDeserializer` to Jackson 3, which Twilio can't use. Options:\n1. Allow editing the deserializer and revert both files to Jackson 2 (Twilio already pulls it in).\n2. Upgrade Twilio once it supports Jackson 3.\n3. Add a Jackson 2/3 adapter layer.", "COMPILE TwilioHelper.java:14: model says a person must decide: Twilio SDK 12.x's `Message.fromJson` takes a Jackson 2 `com.fasterxml...ObjectMapper`, so the Jackson 3 migration here cannot compile. Fixing it also needs edits to `TwilioPhoneNumberDeserializer`, which is read-only. Options:\n1. Revert `TwilioHelper` and the deserializer to Jackson 2, which Twilio already brings in.\n2. Upgrade to a Twilio SDK that supports Jackson 3, if one exists.", "COMPILE TwilioHelper.java:27: JACKSON2_ONLY_LIBRARY needs a person to decide: ObjectMapper is unresolved in a Twilio helper; the Twilio SDK needs a Jackson 2 ObjectMapper, not Jackson 3.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioPhoneNumberDeserializer.java:14: model says a person must decide: The Twilio SDK's `Message.fromJson` only accepts a Jackson 2 `com.fasterxml` `ObjectMapper`, which attempt 9 showed. This deserializer, and `TwilioHelper` (not editable here), must stay on Jackson 2. Options:\n1. Revert both files to Twilio's transitive Jackson 2 `com.fasterxml` imports.\n2. Replace `Message.fromJson` with custom Jackson 3 parsing.\n3. Wait for a Jackson 3-compatible Twilio SDK.", "COMPILE TwilioPhoneNumberDeserializer.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: Twilio PhoneNumber deserializer rewritten to Jackson 3; Twilio SDK uses Jackson 2 types.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioPhoneNumberDeserializer.java:25: JACKSON2_ONLY_LIBRARY needs a person to decide: Deserializer for Twilio PhoneNumber, used with Twilio's Jackson 2 Message.fromJson; StdDeserializer is unresolved after the Jackson migration.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioSmsDeliveryStrategy.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote the JacksonException import to Jackson 3, but the Twilio SDK still throws Jackson 2 exceptions.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioHelperTest.java:28: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote the ObjectMapper import to Jackson 3 in a Twilio test; Twilio needs Jackson 2 and Jackson 3 is absent.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioTestUtils.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe moved Twilio test helper imports to Jackson 3; Twilio's Message.fromJson needs a Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioTestUtils.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: ObjectMapper partially rewritten to Jackson 3 in Twilio test utility; Twilio Message.fromJson needs Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library", "COMPILE TwilioTestUtils.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: The recipe rewrote the Twilio test mapper to Jackson 3, but Twilio's Message.fromJson needs a Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

@@ -1,0 +1,70 @@
+{
+  "runId" : "20261207-132616-1076",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.14",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 28,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 28,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 18,
+    "deleted" : 8,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/me/romangulevatiy/emerald/security/JwtAccessDeniedHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/me/romangulevatiy/emerald/security/JwtAuthenticationEntryPoint.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/me/romangulevatiy/emerald/controller/AuthControllerTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/me/romangulevatiy/emerald/controller/UserController.java", "src/main/java/me/romangulevatiy/emerald/security/JwtAccessDeniedHandler.java", "src/main/java/me/romangulevatiy/emerald/security/JwtAuthenticationEntryPoint.java", "src/main/java/me/romangulevatiy/emerald/security/JwtAuthenticationFilter.java", "src/main/java/me/romangulevatiy/emerald/security/JwtService.java", "src/main/java/me/romangulevatiy/emerald/security/SecurityConfig.java", "src/main/java/me/romangulevatiy/emerald/security/UserPrincipal.java", "src/main/java/me/romangulevatiy/emerald/security/UserPrincipalService.java", "src/main/java/me/romangulevatiy/emerald/service/impl/AuthServiceImpl.java", "src/main/java/me/romangulevatiy/emerald/service/impl/UserServiceImpl.java", "src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java", "src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java" ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 0,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/me/romangulevatiy/emerald/controller/AuthControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

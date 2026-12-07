@@ -1,0 +1,80 @@
+{
+  "runId" : "20261207-132337-26bb",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.6",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 56,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 45,
+    "deleted" : 25,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/folio/ebsconet/ModEbscoNetApplication.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/folio/ebsconet/client/NoteTypeClient.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/folio/ebsconet/config/ModEbsconetSpringConfiguration.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/org/folio/ebsconet/service/NotesService.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application.yaml",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/folio/ebsconet/TestUtils.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/folio/ebsconet/service/NotesServiceTest.java",
+    "added" : 7,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/org/folio/ebsconet/service/OrdersServiceTest.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 406,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/org/folio/ebsconet/TestUtils.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/folio/ebsconet/service/NotesServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/org/folio/ebsconet/service/OrdersServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

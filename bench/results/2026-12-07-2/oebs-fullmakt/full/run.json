@@ -1,0 +1,41 @@
+{
+  "app" : "oebs-fullmakt",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 42,
+  "testsAfter" : 42,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "SPRING_FRAMEWORK_7" : 3,
+    "JACKSON_3" : 1
+  },
+  "modelCalls" : 9,
+  "inputTokens" : 51557,
+  "outputTokens" : 3751,
+  "costUsd" : 0.281248,
+  "wallClockSeconds" : 76,
+  "upstream" : {
+    "upstreamCommit" : "43915a8b9408013e78bf65385821c9ed551d4236",
+    "ferrymanFiles" : 10,
+    "ferrymanAdded" : 49,
+    "ferrymanDeleted" : 21,
+    "upstreamFiles" : 5,
+    "upstreamAdded" : 12,
+    "upstreamDeleted" : 12,
+    "bothFiles" : [ "pom.xml", "src/main/java/no/nav/oebs/fullmakt/config/JacksonConfig.java", "src/main/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilter.java", "src/main/java/no/nav/oebs/fullmakt/service/FullmaktService.java", "src/test/java/no/nav/oebs/fullmakt/config/common/logging/HttpLoggingFilterTest.java" ],
+    "ferrymanOnly" : [ "src/main/java/no/nav/oebs/fullmakt/config/FullmaktSwagger.java", "src/main/java/no/nav/oebs/fullmakt/exception/JsonMappingException.java", "src/main/java/no/nav/oebs/fullmakt/exception/PlsqlException.java", "src/main/java/no/nav/oebs/fullmakt/exception/TechnicalPlsqlException.java", "src/main/java/no/nav/oebs/fullmakt/exception/UgyldigInputException.java" ],
+    "upstreamOnly" : [ ]
+  },
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "SPRING_FRAMEWORK_7" : 3,
+    "JACKSON_3" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

@@ -1,0 +1,97 @@
+{
+  "runId" : "20261207-133703-ce8d",
+  "projectPath" : "dispatch-service",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.16",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 39,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 39,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "dispatch-service/pom.xml",
+    "added" : 31,
+    "deleted" : 19,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/in/streaming/StreamingInAdapter.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/out/s3/S3Adapter.java",
+    "added" : 10,
+    "deleted" : 10,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/configuration/EventMessageConverter.java",
+    "added" : 7,
+    "deleted" : 8,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/helper/MetadataHelper.java",
+    "added" : 6,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/model/Metadata.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/resources/application.yml",
+    "added" : 6,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/adapter/out/s3/S3Adapter.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/configuration/EventMessageConverter.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/helper/MetadataHelper.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/main/java/de/muenchen/oss/swim/dispatcher/domain/model/Metadata.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "securityFiles" : [ "matching-service/src/main/java/de/muenchen/oss/swim/matching/adapter/in/rest/RestAdapter.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/configuration/JwtUserInfoAuthenticationConverter.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/configuration/NoSecurityConfiguration.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/configuration/SecurityConfiguration.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/configuration/UserInfoAuthoritiesService.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/security/AuthUtils.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/security/Authorities.java", "matching-service/src/main/java/de/muenchen/oss/swim/matching/security/RequestResponseLoggingFilter.java" ],
+  "outcome" : "GREEN",
+  "stopReason" : "build is green",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 1,
+  "recipeTestChecks" : [ {
+    "file" : "dispatch-service/src/test/java/de/muenchen/oss/swim/dispatcher/application/usecase/DispatcherUseCaseTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

@@ -1,0 +1,30 @@
+{
+  "app" : "student-mgmt",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 122,
+  "testsAfter" : 122,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "JACKSON_3" : 2,
+    "SPRING_SECURITY_7" : 1
+  },
+  "modelCalls" : 7,
+  "inputTokens" : 57869,
+  "outputTokens" : 7904,
+  "costUsd" : 0.389556,
+  "wallClockSeconds" : 118,
+  "upstream" : null,
+  "detail" : "build is green",
+  "excludedTests" : [ "StudentManagementSystemApplicationTests" ],
+  "classifiedByClass" : {
+    "JACKSON_3" : 2,
+    "SPRING_SECURITY_7" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

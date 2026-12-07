@@ -1,0 +1,102 @@
+{
+  "runId" : "20261207-135219-f380",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.16",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 88,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "authentication_lib/pom.xml",
+    "added" : 17,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/controller/ErrorController.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetails.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/DuplicateEmailException.java",
+    "added" : 3,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidLdapUserDetailsException.java",
+    "added" : 3,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidPasswordException.java",
+    "added" : 3,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java",
+    "added" : 12,
+    "deleted" : 12,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/service/PasswordGeneratorService.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "authentication_lib/src/test/java/org/octri/authentication/server/security/service/EmailNotificationServiceTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "pom.xml",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "authentication_lib/src/main/java/org/octri/authentication/DefaultSecurityConfigurer.java", "authentication_lib/src/main/java/org/octri/authentication/MethodSecurityExpressions.java", "authentication_lib/src/main/java/org/octri/authentication/config/LdapAuthenticationConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/config/OctriAuthenticationConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/config/TableBasedAuthenticationConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/server/controller/KeepaliveController.java", "authentication_lib/src/main/java/org/octri/authentication/server/controller/TemplateAdvice.java", "authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java", "authentication_lib/src/main/java/org/octri/authentication/server/controller/UserPasswordController.java", "authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/ApplicationAuthenticationFailureHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/ApplicationAuthenticationSuccessHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/AuditLoginAuthenticationFailureHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/AuditLoginAuthenticationSuccessHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetails.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetailsService.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationFailureHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/LdapUserDetailsContextMapper.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/SecurityHelper.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/SessionDestroyedListener.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/StatusOnlyAuthenticationEntryPoint.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/TableBasedAuthenticationProvider.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/entity/LoginAttempt.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/firewall/LoggingRequestRejectedHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserAuthenticationConverter.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserSamlAssertionValidator.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/GroupMembershipSamlAssertionValidator.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationSuccessHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlResponseUserDetailsAuthenticationConverter.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/service/UserService.java", "authentication_lib/src/test/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipalTest.java", "authentication_lib/src/test/java/org/octri/authentication/server/security/service/UserServiceTest.java" ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 25,
+  "recipeTestChecks" : [ {
+    "file" : "authentication_lib/src/test/java/org/octri/authentication/server/security/service/EmailNotificationServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

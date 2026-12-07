@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.12 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>The run ended GREEN on the upgrade from Spring Boot 3.5.12 to 4.2.0, stopping because the build is green, with all 77 tests passing both before and after. However, it also records 11 errors left and eight blocked JAXB schema-generation items in <code>pcss-criminal-model</code> and <code>pcss-criminal-secure-model</code>, so confirm those modules build before merging. The main change is the recipe&#39;s rewrite of 58 files (+264/−301), plus four model patches in <code>SecurityConfig.java</code>, <code>SoapConfig.java</code> and <code>MainPortHealthControllerTest.java</code> that cost US$0.68 across 24 calls. The most important check is the JACKSON_3 patch in <code>SoapConfig.java</code>, which changed main code to fix a test failure. Declaring the bean as <code>JsonMapper</code> makes Boot&#39;s own <code>jacksonJsonMapper</code> back off, which changes which mapper every <code>ObjectMapper</code> injection point receives.</p>
+<p>Worth a second look:</p>
+<ul>
+<li><code>SecurityConfig.java</code> swaps <code>AntPathRequestMatcher</code> for <code>PathPatternRequestMatcher</code>, and the patch says patterns, order and permissions are unchanged, so compare the matchers line by line.</li>
+<li><code>MainPortHealthControllerTest.java</code> now stubs mocked <code>IndicatedHealthDescriptor</code>s instead of real <code>Health</code> objects, so it no longer exercises the actual Boot 4 health shape.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPoint.java</code>: recipe</li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SecurityConfig.java</code>: recipe, patch (call 17, SPRING_SECURITY_7)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pcss-criminal-application/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-common/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-model/pom.xml</code>: recipe</li>
+<li><code>pcss-criminal-secure-model/pom.xml</code>: recipe</li>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/accesscontroller/GetFileAccessTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalResourceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceMethodCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/GetCrownAssignmentTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCounselDetailCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownAssignmentTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownFileDetailTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetClosedFileTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalSecureTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/SetFileNoteTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/demsCasesController/GetDemsCaseMappingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetHealthTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetPingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/hearingcontroller/SetHearingRestrictionCriminalTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailDetailTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailabilityTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelSearchTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalAppearanceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalHearingRestrictionTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard), patch (call 22, UNKNOWN)</li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilderTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/utils/InstantUtilsTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h3>Main code changed to fix a test failure</h3>
+<p>A test failed and main code was changed to make it pass. Check the test was wrong to fail.</p>
+<ul>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SoapConfig.java</code>: patch (call 24, JACKSON_3)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The JAXB failure is in <code>pcss-criminal-model</code>, but only the root <code>pom.xml</code> is editable, and it has no JAXB plugin. A person must choose:
+<ol>
+<li>Allow editing <code>pcss-criminal-model/pom.xml</code> to raise the JAXB plugin <code>&lt;version&gt;</code>.</li>
+<li>Rerun with <code>--allow-build-edits</code>.</li>
+<li>Check <code>demsCase.xsd</code> line 8, column 95 (for example, an external import).</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The failing JAXB/XJC plugin is configured in <code>pcss-criminal-model/pom.xml</code>, which I can&#39;t see or edit. Root <code>pom.xml</code> has no JAXB settings. A person should check <code>pcss-2.xsd</code> at line 45, column 67, then either:
+<ol>
+<li>raise the JAXB plugin <code>&lt;version&gt;</code> in <code>pcss-criminal-model/pom.xml</code> (add that file to the editable set), or</li>
+<li>fix the schema if it is invalid.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The schema parse failure comes from the JAXB code-generation plugin in <code>pcss-criminal-model/pom.xml</code>. That file is not editable here and its plugin details are unknown; the root pom has no JAXB configuration. Options:
+<ol>
+<li>Allow editing that module pom to raise the JAXB plugin version, e.g. to <code>org.jvnet.jaxb:jaxb-maven-plugin</code> 4.x.</li>
+<li>Inspect <code>pcss-1.xsd</code> line 24 manually.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: no project file to edit for this error (some files need --allow-build-edits)</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The schema-parsing error comes from the JAXB/XJC plugin in <code>pcss-criminal-secure-model/pom.xml</code>, which I can&#39;t edit; the root pom has no JAXB plugin. A person can:
+<ol>
+<li>allow editing that module pom so its JAXB plugin <code>&lt;version&gt;</code> can be raised, or</li>
+<li>inspect <code>pcss-secure-2.xsd</code> line 13, column 83, in case the schema itself is the problem.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The schema error comes from the JAXB code-generation plugin in <code>pcss-criminal-secure-model/pom.xml</code>, which I am not allowed to edit. The root <code>pom.xml</code> has no JAXB plugin. I also can&#39;t see <code>pcss-secure-3.xsd</code> line 15. Options:
+<ol>
+<li>Grant edit access to the module pom and raise the JAXB plugin <code>&lt;version&gt;</code>.</li>
+<li>Show the XSD so someone can check whether the schema itself is at fault.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The XJC schema-parse failure (<code>pcss-secure-3.xsd</code>, line 64) comes from the JAXB plugin in <code>pcss-criminal-secure-model/pom.xml</code>. That file isn&#39;t editable here, and the root pom has no JAXB plugin. Options:
+<ol>
+<li>Allow editing that module pom to raise its JAXB plugin version.</li>
+<li>Inspect line 64 of the XSD for a schema problem.</li>
+<li>Rerun with <code>--allow-build-edits</code>.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: model says a person must decide: The schema error comes from the JAXB plugin in <code>pcss-criminal-secure-model/pom.xml</code>. I can&#39;t see or edit that file, and the root pom has no JAXB plugin. Options:
+<ol>
+<li>Allow editing the module pom to raise the JAXB plugin <code>&lt;version&gt;</code> to one compatible with Boot 4.2 and Jakarta EE 11.</li>
+<li>Have a person inspect <code>pcss-secure-3.xsd</code> at line 70, column 46, or its bindings.</li>
+</ol>
+</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>77</td><td>77</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>77 / 0 / 0 / 0</td><td>77 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>58</td><td>+264 -301</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: SPRING_SECURITY_7 (1 patch)</td><td>1</td><td>+5 -3</td></tr>
+<tr><td>Fix loop: SPRING_FRAMEWORK_7 (1 patch)</td><td>1</td><td>+6 -7</td></tr>
+<tr><td>Fix loop: UNKNOWN (1 patch)</td><td>1</td><td>+8 -3</td></tr>
+<tr><td>Fix loop: JACKSON_3 (1 patch)</td><td>1</td><td>+1 -2</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pcss-criminal-application/pom.xml</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPoint.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SecurityConfig.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SoapConfig.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/AccessController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/AppearanceController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/CrownController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/DemsCasesController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/FileController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/HealthController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/HearingController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/PersonnelController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/controller/SyncController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/model/JustinRCCs.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/model/JustinRcc.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthController.java</code></li>
+<li><code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilder.java</code></li>
+<li><code>pcss-criminal-application/src/main/resources/logback-spring.xml</code></li>
+<li><code>pcss-criminal-application/src/main/resources/logback.xml</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/configuration/MyBasicAuthenticationEntryPointTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/accesscontroller/GetFileAccessTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalApprMethodTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalCountTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalResourceTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/GetAppearanceCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/appearancecontroller/SetAppearanceMethodCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/GetCrownAssignmentTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCounselDetailCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownAssignmentTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/crowncontroller/SetCrownFileDetailTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetClosedFileTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalSecureTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/GetFileDetailCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/SetFileNoteTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/filecontroller/demsCasesController/GetDemsCaseMappingTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetHealthTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/healthcontroller/GetPingTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/hearingcontroller/SetHearingRestrictionCriminalTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailDetailTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelAvailabilityTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/personnelcontroller/GetPersonnelSearchTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalAppearanceTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/controller/synccontroller/GetSyncCriminalHearingRestrictionTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthControllerTest.java</code></li>
+<li><code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/utils/LogBuilderTest.java</code></li>
+<li><code>pcss-criminal-common/pom.xml</code></li>
+<li><code>pcss-criminal-common/src/main/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializer.java</code></li>
+<li><code>pcss-criminal-common/src/main/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializer.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantDeserializerTest.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/serializer/InstantSerializerTest.java</code></li>
+<li><code>pcss-criminal-common/src/test/java/ca/bc/gov/open/pcsscriminalcommon/utils/InstantUtilsTest.java</code></li>
+<li><code>pcss-criminal-model/pom.xml</code></li>
+<li><code>pcss-criminal-secure-model/pom.xml</code></li>
+<li><code>pom.xml</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE SecurityConfig.java (model call 17, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SecurityConfig.java</code></li>
+<li>Why: AntPathRequestMatcher was removed in Spring Security 7. PathPatternRequestMatcher replaces it with the same patterns, in the same order, and same permissions.</li>
+</ul>
+</li>
+<li><strong>SPRING_FRAMEWORK_7</strong> for COMPILE SoapConfig.java (model call 20, attempt 2, US$0.07)
+<ul>
+<li>Files: <code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SoapConfig.java</code></li>
+<li>Why: The Spring WS adapter class is gone, so implement <code>WsConfigurer</code>. The Jackson 3 <code>JsonMapper</code> needs <code>JacksonJsonHttpMessageConverter</code> instead of the Jackson 2 <code>MappingJackson2HttpMessageConverter</code>.</li>
+</ul>
+</li>
+<li><strong>UNKNOWN</strong> for COMPILE MainPortHealthControllerTest.java (model call 22, attempt 1, US$0.07)
+<ul>
+<li>Files: <code>pcss-criminal-application/src/test/java/ca/bc/gov/open/pcsscriminalapplication/observability/MainPortHealthControllerTest.java</code></li>
+<li>Why: Boot 4 HealthEndpoint.health() returns HealthDescriptor, not Health. The stubs now return mocked IndicatedHealthDescriptors with the same UP/DOWN status. Assertions are unchanged.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for TEST (model call 24, attempt 1, US$0.08)
+<ul>
+<li>Files: <code>pcss-criminal-application/src/main/java/ca/bc/gov/open/pcsscriminalapplication/configuration/SoapConfig.java</code></li>
+<li>Why: Declaring the bean as <code>JsonMapper</code> makes Boot&#39;s <code>@ConditionalOnMissingBean</code> <code>jacksonJsonMapper</code> back off. That leaves one primary mapper for <code>ObjectMapper</code> injection.</li>
+<li>Note: made to fix a test failure</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>11 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>12</td><td>US$0.22</td></tr>
+<tr><td>fix</td><td>12</td><td>US$0.47</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.06</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>25</strong></td><td><strong>US$0.74</strong></td></tr>
+</table>
+<p>119812 input and 13258 output tokens.</p>
+<hr>
+<p>Run <code>20261207-134000-ea82</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

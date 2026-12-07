@@ -1,0 +1,122 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< murraco:jwt-auth-service >----------------------
+[INFO] Building spring-boot-jwt 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jwt-auth-service ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ jwt-auth-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug parameters release 17] to target/classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jwt-auth-service ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ jwt-auth-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ jwt-auth-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running murraco.controller.UserControllerTest
+13:18:20.873 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [murraco.controller.UserControllerTest]: UserControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:18:20.990 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration murraco.JwtAuthServiceApp for test class murraco.controller.UserControllerTest
+13:18:21.116 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.13)
+
+2026-12-07T13:18:21.454Z  INFO 63 --- [           main] murraco.controller.UserControllerTest    : Starting UserControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T13:18:21.456Z  INFO 63 --- [           main] murraco.controller.UserControllerTest    : The following 1 profile is active: "dev"
+2026-12-07T13:18:22.225Z  INFO 63 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T13:18:22.280Z  INFO 63 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 2 JPA repository interfaces.
+2026-12-07T13:18:22.708Z  INFO 63 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T13:18:22.769Z  INFO 63 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.45.Final
+2026-12-07T13:18:22.800Z  INFO 63 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T13:18:22.960Z  INFO 63 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T13:18:22.974Z  INFO 63 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T13:18:23.067Z  INFO 63 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:test_db user=ROOT
+2026-12-07T13:18:23.068Z  INFO 63 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T13:18:23.111Z  INFO 63 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T13:18:23.839Z  INFO 63 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T13:18:23.866Z  INFO 63 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T13:18:24.100Z  INFO 63 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name myUserDetails
+2026-12-07T13:18:24.115Z  INFO 63 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T13:18:24.395Z  WARN 63 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07T13:18:24.806Z  INFO 63 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:test_db'
+2026-12-07T13:18:24.845Z  INFO 63 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T13:18:24.845Z  INFO 63 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T13:18:24.846Z  INFO 63 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-07T13:18:24.856Z  INFO 63 --- [           main] murraco.controller.UserControllerTest    : Started UserControllerTest in 3.752 seconds (process running for 4.446)
+2026-12-07T13:18:25.211Z  INFO 63 --- [           main] murraco.service.UserService              : User signed up: admin
+2026-12-07T13:18:25.437Z  INFO 63 --- [           main] murraco.service.UserService              : User signed up: client
+2026-12-07T13:18:26.163Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:26.572Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:26.909Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:26.924Z  INFO 63 --- [           main] murraco.service.UserService              : Refreshed tokens for user: admin
+2026-12-07T13:18:27.149Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:27.156Z  INFO 63 --- [           main] murraco.service.UserService              : Refreshed tokens for user: admin
+2026-12-07T13:18:27.388Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:27.395Z  INFO 63 --- [           main] murraco.service.UserService              : Refreshed tokens for user: admin
+2026-12-07T13:18:27.400Z  WARN 63 --- [           main] murraco.service.RefreshTokenService      : Refresh token reuse detected for user admin; revoking all tokens
+2026-12-07T13:18:27.419Z  WARN 63 --- [           main] murraco.service.RefreshTokenService      : Refresh token reuse detected for user admin; revoking all tokens
+2026-12-07T13:18:27.652Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:27.661Z  WARN 63 --- [           main] murraco.service.RefreshTokenService      : Refresh token reuse detected for user admin; revoking all tokens
+2026-12-07T13:18:27.913Z  INFO 63 --- [           main] murraco.service.UserService              : User signed up: newuser
+2026-12-07T13:18:28.153Z  INFO 63 --- [           main] murraco.service.UserService              : User signed in: admin
+2026-12-07T13:18:28.160Z  INFO 63 --- [           main] murraco.service.UserService              : Refreshed tokens for user: admin
+2026-12-07T13:18:28.162Z  WARN 63 --- [           main] murraco.service.RefreshTokenService      : Refresh token reuse detected for user admin; revoking all tokens
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.408 s -- in murraco.controller.UserControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ jwt-auth-service ---
+[INFO] Building jar: /work/target/jwt-auth-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.13:repackage (repackage) @ jwt-auth-service ---
+[INFO] Replacing main artifact /work/target/jwt-auth-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/jwt-auth-service-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.484 s
+[INFO] Finished at: 2026-12-07T13:18:28Z
+[INFO] ------------------------------------------------------------------------

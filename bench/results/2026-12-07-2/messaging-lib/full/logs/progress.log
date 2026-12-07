@@ -1,0 +1,49 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/messaging-lib/full-runs/20261207-132146-29bb
+Build after stage 1: 24 error(s) {COMPILE=24}
+[1] classify COMPILE TwilioHelper.java:10 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioHelper.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote Twilio helper to Jackson 3, but Twilio SDK only uses Jackson 2. Jackson 3 is absent.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[2] classify COMPILE TwilioHelper.java:12 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioHelper.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote Twilio helper imports to Jackson 3; Twilio SDK only provides Jackson 2, so tools.jackson is missing.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[3] classify COMPILE TwilioHelper.java:13 -> JACKSON_3 (US$0.02)
+[4] fix JACKSON_3 COMPILE TwilioHelper.java:13 (attempt 1/4) -> BLOCKED (US$0.07)
+    BLOCKED COMPILE TwilioHelper.java:13: model says a person must decide: Twilio SDK 12.x's `Message.fromJson` needs a Jackson 2 `com.fasterxml` `ObjectMapper`. The recipe moved `TwilioHelper` and the read-only `TwilioPhoneNumberDeserializer` to Jackson 3, which Twilio can't use. Options:
+1. Allow editing the deserializer and revert both files to Jackson 2 (Twilio already pulls it in).
+2. Upgrade Twilio once it supports Jackson 3.
+3. Add a Jackson 2/3 adapter layer.
+[5] classify COMPILE TwilioHelper.java:14 -> JACKSON_3 (US$0.02)
+[6] fix JACKSON_3 COMPILE TwilioHelper.java:14 (attempt 1/4) -> BLOCKED (US$0.06)
+    BLOCKED COMPILE TwilioHelper.java:14: model says a person must decide: Twilio SDK 12.x's `Message.fromJson` takes a Jackson 2 `com.fasterxml...ObjectMapper`, so the Jackson 3 migration here cannot compile. Fixing it also needs edits to `TwilioPhoneNumberDeserializer`, which is read-only. Options:
+1. Revert `TwilioHelper` and the deserializer to Jackson 2, which Twilio already brings in.
+2. Upgrade to a Twilio SDK that supports Jackson 3, if one exists.
+[7] classify COMPILE TwilioHelper.java:27 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioHelper.java:27: JACKSON2_ONLY_LIBRARY needs a person to decide: ObjectMapper is unresolved in a Twilio helper; the Twilio SDK needs a Jackson 2 ObjectMapper, not Jackson 3.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[8] classify COMPILE TwilioPhoneNumberDeserializer.java:14 -> JACKSON_3 (US$0.02)
+[9] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializer.java:14 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.07, total US$0.34)
+[10] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializer.java:14 (attempt 2/4) -> BLOCKED (US$0.08)
+    BLOCKED COMPILE TwilioPhoneNumberDeserializer.java:14: model says a person must decide: The Twilio SDK's `Message.fromJson` only accepts a Jackson 2 `com.fasterxml` `ObjectMapper`, which attempt 9 showed. This deserializer, and `TwilioHelper` (not editable here), must stay on Jackson 2. Options:
+1. Revert both files to Twilio's transitive Jackson 2 `com.fasterxml` imports.
+2. Replace `Message.fromJson` with custom Jackson 3 parsing.
+3. Wait for a Jackson 3-compatible Twilio SDK.
+[11] classify COMPILE TwilioPhoneNumberDeserializer.java:15 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioPhoneNumberDeserializer.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: Twilio PhoneNumber deserializer rewritten to Jackson 3; Twilio SDK uses Jackson 2 types.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[12] classify COMPILE TwilioPhoneNumberDeserializer.java:25 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioPhoneNumberDeserializer.java:25: JACKSON2_ONLY_LIBRARY needs a person to decide: Deserializer for Twilio PhoneNumber, used with Twilio's Jackson 2 Message.fromJson; StdDeserializer is unresolved after the Jackson migration.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[13] classify COMPILE TwilioPhoneNumberDeserializer.java:52 -> JACKSON_3 (US$0.01)
+[14] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializer.java:52 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.06, total US$0.54)
+[15] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializer.java:52 (attempt 2/4) -> KEPT: 10 error(s) fixed, 9 left (US$0.08, total US$0.61)
+[16] classify COMPILE TwilioHelper.java:51 -> JACKSON_3 (US$0.02)
+[17] fix JACKSON_3 COMPILE TwilioHelper.java:51 (attempt 1/4) -> KEPT: 7 error(s) fixed, 2 left (US$0.09, total US$0.73)
+[18] classify COMPILE TwilioSmsDeliveryStrategy.java:10 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioSmsDeliveryStrategy.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote the JacksonException import to Jackson 3, but the Twilio SDK still throws Jackson 2 exceptions.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[19] classify COMPILE TwilioSmsDeliveryStrategy.java:60 -> JACKSON_3 (US$0.01)
+[20] fix JACKSON_3 COMPILE TwilioSmsDeliveryStrategy.java:60 (attempt 1/4) -> KEPT: 2 error(s) fixed, 27 revealed (the earlier build hadn't reached them), 27 left (US$0.07, total US$0.83)
+[21] classify COMPILE TwilioHelperTest.java:28 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioHelperTest.java:28: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote the ObjectMapper import to Jackson 3 in a Twilio test; Twilio needs Jackson 2 and Jackson 3 is absent.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[22] classify COMPILE TwilioPhoneNumberDeserializerTest.java:11 -> JACKSON_3 (US$0.02)
+[23] fix JACKSON_3 COMPILE TwilioPhoneNumberDeserializerTest.java:11 (attempt 1/4) -> KEPT: 10 error(s) fixed, 6 left (US$0.08, total US$0.95)
+[24] classify COMPILE TwilioTestUtils.java:10 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioTestUtils.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe moved Twilio test helper imports to Jackson 3; Twilio's Message.fromJson needs a Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[25] classify COMPILE TwilioTestUtils.java:15 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioTestUtils.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: ObjectMapper partially rewritten to Jackson 3 in Twilio test utility; Twilio Message.fromJson needs Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+[26] classify COMPILE TwilioTestUtils.java:15 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioTestUtils.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: The recipe rewrote the Twilio test mapper to Jackson 3, but Twilio's Message.fromJson needs a Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library

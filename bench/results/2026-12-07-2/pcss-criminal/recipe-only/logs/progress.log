@@ -1,0 +1,3 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/pcss-criminal/recipe-only-runs/20261207-133908-5d7f
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 14 error(s) {COMPILE=3, OTHER=11}

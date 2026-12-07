@@ -1,0 +1,15 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/spring-addons/full-runs/20261207-140630-b38f
+Build after stage 1: 4 error(s) {COMPILE=4}
+[1] classify COMPILE C4MethodSecurityExpressionHandler.java:36 -> SPRING_SECURITY_7 (US$0.02)
+[2] fix SPRING_SECURITY_7 COMPILE C4MethodSecurityExpressionHandler.java:36 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 left (US$0.04, total US$0.06)
+[3] classify COMPILE SpringAddonsMethodSecurityExpressionHandler.java:31 -> SPRING_SECURITY_7 (US$0.02)
+[4] fix SPRING_SECURITY_7 COMPILE SpringAddonsMethodSecurityExpressionHandler.java:31 (attempt 1/4) -> KEPT: 2 error(s) fixed, 3 revealed (the earlier build hadn't reached them), 3 left (US$0.05, total US$0.13)
+[5] classify COMPILE SerializationHelper.java:17 -> MODULE_RELOCATION (US$0.02)
+[6] fix MODULE_RELOCATION COMPILE SerializationHelper.java:17 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.11, total US$0.25)
+[7] classify TEST ClasspathClaimsTest.java:52 -> SPRING_SECURITY_7 (US$0.02)
+[8] fix SPRING_SECURITY_7 TEST ClasspathClaimsTest.java:52 (attempt 1/4) -> BLOCKED (US$0.03)
+    BLOCKED TEST ClasspathClaimsTest.java:52: model says a person must decide: Spring Security 7 appears to add a third authority to the JWT authentication, probably a factor authority such as `FACTOR_BEARER`. The fix would change either the `size() == 2` assertion or library code outside my editable files.
+
+Options:
+1. Update both assertions to expect 3, or check specific authorities instead.
+2. Change the `@WithMockJwtAuth` authority conversion so it drops factor authorities.

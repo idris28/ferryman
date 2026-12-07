@@ -1,0 +1,10 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/netzgrafik/full-runs/20261207-133541-c551
+Build after stage 1: 4 error(s) {COMPILE=4}
+[1] classify COMPILE NetzgrafikEditorBackendApplication.java:5 -> MODULE_RELOCATION (US$0.02)
+    masked 2 secret(s) in the files sent
+[2] fix MODULE_RELOCATION COMPILE NetzgrafikEditorBackendApplication.java:5 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 left (US$0.06, total US$0.07)
+[3] classify COMPILE JooqConfig.java:4 -> MODULE_RELOCATION (US$0.02)
+    masked 2 secret(s) in the files sent
+[4] fix MODULE_RELOCATION COMPILE JooqConfig.java:4 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.04, total US$0.13)
+[-] classify COMPILE JsonHandler.java:81 -> JACKSON2_ONLY_LIBRARY (no AI: zjsonpatch)
+    BLOCKED COMPILE JsonHandler.java:81: JACKSON2_ONLY_LIBRARY needs a person to decide: zjsonpatch only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library

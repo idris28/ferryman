@@ -1,0 +1,6 @@
+Worktree ~/.ferryman/bench-work/2026-12-07-2-8112801692207157274/student-mgmt/full-ferryman on new branch ferryman/boot4 at 54c07df
+Recipe org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0 applied (org.openrewrite.recipe:rewrite-spring:6.37.1, org.openrewrite.maven:rewrite-maven-plugin:6.46.1)
+Parent spring-boot-starter-parent 3.5.16 -> 4.0.10 (recipe)
+Parent spring-boot-starter-parent 4.0.10 -> 4.2.0 (org.codehaus.mojo:versions-maven-plugin:2.25.3)
+Committed 15e6989 "Stage 1: OpenRewrite recipe"
+No project formatter (spring-javaformat or Spotless) in pom.xml; Stage 1b skipped

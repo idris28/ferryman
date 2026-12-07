@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: BLOCKED</strong>: Spring Boot 3.5.3 to 4.2.0 on branch <code>ferryman/boot4</code> (recipe-only: the errors left need the fix loop).</p>
+<h2>Summary</h2>
+<p><em>Summary not available: recipe-only run, no model calls</em></p>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>samples/oauth2-bff-reactive/src/main/java/com/c4soft/springaddons/samples/BffController.java</code>: recipe</li>
+<li><code>samples/oauth2-bff-servlet/src/main/java/com/c4soft/springaddons/samples/BffController.java</code>: recipe</li>
+<li><code>samples/tutorials/reactive-client/src/test/java/com/c4soft/springaddons/tutorials/ReactiveClientApplicationTest.java</code>: recipe</li>
+<li><code>samples/tutorials/reactive-resource-server/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code>: recipe</li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ReactiveResourceServerApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerMultitenantDynamicApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerWithAdditionalHeaderTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/java/com/c4soft/springaddons/tutorials/ProxiesAuthentication.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/java/com/c4soft/springaddons/tutorials/ProxiesToken.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOidcAuthenticationApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithUiApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/api/ApiControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/servlet-client/src/test/java/com/c4soft/springaddons/tutorials/ServletClientApplicationTests.java</code>: recipe</li>
+<li><code>samples/tutorials/servlet-resource-server/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code>: recipe</li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe</li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerApplicationTests.java</code>: recipe</li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/SampleApiIntegrationTests.java</code>: recipe</li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/PersistedGrantedAuthoritiesRetriever.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code>: recipe</li>
+<li><code>samples/webmvc-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/SampleApiIntegrationTest.java</code>: recipe</li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/OpenidClaimSetBuilder.java</code>: recipe</li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OAuthentication.java</code>: recipe</li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OpenidClaimSet.java</code>: recipe</li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OpenidToken.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/webflux/AuthenticationConfigurer.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/webmvc/AuthenticationRequestPostProcessor.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/ConfigurableClaimSetAuthoritiesConverter.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/condition/bean/AuthenticationConverterMissingCondition.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/client/ReactiveSpringAddonsOidcClientWithLoginBeans.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/client/SpringAddonsServerOAuth2AuthorizationRequestResolver.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/resourceserver/ReactiveSpringAddonsOidcResourceServerBeans.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOAuth2AuthorizationRequestResolver.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOidcClientWithLoginBeans.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/resourceserver/SpringAddonsOidcResourceServerBeans.java</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/src/test/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOAuth2AuthorizationRequestResolverTest.java</code>: recipe</li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/reactive/ServerWebClientFactoryBean.java</code>: recipe</li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/RestClientBuilderFactoryBean.java</code>: recipe</li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/RestClientFactoryBean.java</code>: recipe</li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/ServletWebClientFactoryBean.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+<li><code>samples/oauth2-bff-reactive/pom.xml</code>: recipe</li>
+<li><code>samples/oauth2-bff-servlet/pom.xml</code>: recipe</li>
+<li><code>samples/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/reactive-client/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/reactive-resource-server/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_additional-header/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_introspection/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/resource-server_with_ui/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/servlet-client/pom.xml</code>: recipe</li>
+<li><code>samples/tutorials/servlet-resource-server/pom.xml</code>: recipe</li>
+<li><code>samples/webflux-introspecting-default/pom.xml</code>: recipe</li>
+<li><code>samples/webflux-introspecting-oauthentication/pom.xml</code>: recipe</li>
+<li><code>samples/webflux-jwt-default/pom.xml</code>: recipe</li>
+<li><code>samples/webflux-jwt-oauthentication/pom.xml</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-default/pom.xml</code>: recipe</li>
+<li><code>samples/webmvc-introspecting-oauthentication/pom.xml</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/pom.xml</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default/pom.xml</code>: recipe</li>
+<li><code>samples/webmvc-jwt-oauthentication/pom.xml</code>: recipe</li>
+<li><code>spring-addons-oauth2-test/pom.xml</code>: recipe</li>
+<li><code>spring-addons-oauth2/pom.xml</code>: recipe</li>
+<li><code>spring-addons-starter-oidc-test/pom.xml</code>: recipe</li>
+<li><code>spring-addons-starter-oidc/pom.xml</code>: recipe</li>
+<li><code>spring-addons-starter-openapi/pom.xml</code>: recipe</li>
+<li><code>spring-addons-starter-recaptcha/pom.xml</code>: recipe</li>
+<li><code>spring-addons-starter-rest/pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>samples/tutorials/reactive-client/src/test/java/com/c4soft/springaddons/tutorials/ReactiveClientApplicationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ReactiveResourceServerApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerMultitenantDynamicApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerWithAdditionalHeaderTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOidcAuthenticationApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithUiApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/api/ApiControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/servlet-client/src/test/java/com/c4soft/springaddons/tutorials/ServletClientApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/WebfluxIntrospectingDefaultTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/SampleApiIntegrationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/SampleApiIntegrationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_oidcauthentication/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webflux-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_oidcauthentication/SampleApiIntegrationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/SampleApiIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/resources/application.yml</code>: recipe</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/GreetingControllerAnnotatedTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>samples/webmvc-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/SampleApiIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>spring-addons-starter-oidc/src/test/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOAuth2AuthorizationRequestResolverTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>spring-addons-starter-recaptcha/src/test/resources/application-proxy.properties</code>: recipe</li>
+<li><code>spring-addons-starter-recaptcha/src/test/resources/application.properties</code>: recipe</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>416</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>416 / 0 / 0 / 0</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>180</td><td>+953 -741</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>samples/oauth2-bff-reactive/pom.xml</code></li>
+<li><code>samples/oauth2-bff-reactive/src/main/java/com/c4soft/springaddons/samples/BffController.java</code></li>
+<li><code>samples/oauth2-bff-reactive/src/main/resources/application.yml</code></li>
+<li><code>samples/oauth2-bff-servlet/pom.xml</code></li>
+<li><code>samples/oauth2-bff-servlet/src/main/java/com/c4soft/springaddons/samples/BffController.java</code></li>
+<li><code>samples/oauth2-bff-servlet/src/main/resources/application.yml</code></li>
+<li><code>samples/pom.xml</code></li>
+<li><code>samples/tutorials/reactive-client/pom.xml</code></li>
+<li><code>samples/tutorials/reactive-client/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/reactive-client/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/reactive-client/src/test/java/com/c4soft/springaddons/tutorials/ReactiveClientApplicationTest.java</code></li>
+<li><code>samples/tutorials/reactive-resource-server/pom.xml</code></li>
+<li><code>samples/tutorials/reactive-resource-server/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code></li>
+<li><code>samples/tutorials/reactive-resource-server/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/reactive-resource-server/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/reactive-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ReactiveResourceServerApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/resource-server_multitenant_dynamic/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerMultitenantDynamicApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_additional-header/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/resource-server_with_additional-header/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerWithAdditionalHeaderTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/resources/application-auth0.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/resources/application-cognito.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/resource-server_with_introspection/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/resource-server_with_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOAuthenticationApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/java/com/c4soft/springaddons/tutorials/ProxiesAuthentication.java</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/java/com/c4soft/springaddons/tutorials/ProxiesToken.java</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/java/com/c4soft/springaddons/tutorials/Proxy.java</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/resource-server_with_specialized_oauthentication/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithOidcAuthenticationApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/pom.xml</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/main/resources/application-auth0.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/main/resources/application-javascript.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/ResourceServerWithUiApplicationTests.java</code></li>
+<li><code>samples/tutorials/resource-server_with_ui/src/test/java/com/c4soft/springaddons/tutorials/api/ApiControllerTest.java</code></li>
+<li><code>samples/tutorials/servlet-client/pom.xml</code></li>
+<li><code>samples/tutorials/servlet-client/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/servlet-client/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/servlet-client/src/test/java/com/c4soft/springaddons/tutorials/ServletClientApplicationTests.java</code></li>
+<li><code>samples/tutorials/servlet-resource-server/pom.xml</code></li>
+<li><code>samples/tutorials/servlet-resource-server/src/main/java/com/c4soft/springaddons/tutorials/WebSecurityConfig.java</code></li>
+<li><code>samples/tutorials/servlet-resource-server/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/tutorials/servlet-resource-server/src/main/resources/application.yml</code></li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/GreetingControllerTest.java</code></li>
+<li><code>samples/tutorials/servlet-resource-server/src/test/java/com/c4soft/springaddons/tutorials/ServletResourceServerApplicationTests.java</code></li>
+<li><code>samples/webflux-introspecting-default/pom.xml</code></li>
+<li><code>samples/webflux-introspecting-default/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webflux-introspecting-default/src/main/resources/application.yml</code></li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webflux-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/WebfluxIntrospectingDefaultTest.java</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/pom.xml</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webflux-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/SampleApiIntegrationTests.java</code></li>
+<li><code>samples/webflux-jwt-default/pom.xml</code></li>
+<li><code>samples/webflux-jwt-default/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webflux-jwt-default/src/main/resources/application.yml</code></li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webflux-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webflux_jwtauthenticationtoken/SampleApiIntegrationTests.java</code></li>
+<li><code>samples/webflux-jwt-oauthentication/pom.xml</code></li>
+<li><code>samples/webflux-jwt-oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webflux-jwt-oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/webflux-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_oidcauthentication/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webflux-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webflux_oidcauthentication/SampleApiIntegrationTests.java</code></li>
+<li><code>samples/webmvc-introspecting-default/pom.xml</code></li>
+<li><code>samples/webmvc-introspecting-default/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webmvc-introspecting-default/src/main/resources/application.yml</code></li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webmvc-introspecting-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code></li>
+<li><code>samples/webmvc-introspecting-oauthentication/pom.xml</code></li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webmvc-introspecting-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/SampleApiIntegrationTest.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/pom.xml</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/PersistedGrantedAuthoritiesRetriever.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/PersistenceConfig.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/UserAuthority.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/UserAuthorityId.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/main/resources/application.yml</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken_jpa_authorities/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webmvc-jwt-default-jpa-authorities/src/test/resources/application.yml</code></li>
+<li><code>samples/webmvc-jwt-default/pom.xml</code></li>
+<li><code>samples/webmvc-jwt-default/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webmvc-jwt-default/src/main/resources/application.yml</code></li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/GreetingControllerFluentApiTest.java</code></li>
+<li><code>samples/webmvc-jwt-default/src/test/java/com/c4_soft/springaddons/samples/webmvc_jwtauthenticationtoken/SampleApiIntegrationTest.java</code></li>
+<li><code>samples/webmvc-jwt-oauthentication/pom.xml</code></li>
+<li><code>samples/webmvc-jwt-oauthentication/src/main/resources/application-ssl.yml</code></li>
+<li><code>samples/webmvc-jwt-oauthentication/src/main/resources/application.yml</code></li>
+<li><code>samples/webmvc-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/GreetingControllerAnnotatedTest.java</code></li>
+<li><code>samples/webmvc-jwt-oauthentication/src/test/java/com/c4_soft/springaddons/samples/webmvc_oidcauthentication/SampleApiIntegrationTest.java</code></li>
+<li><code>spring-addons-oauth2-test/pom.xml</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/AuthoritiesConverterNotAMockException.java</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/OpenidClaimSetBuilder.java</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/OpenidTokenBuilder.java</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/annotations/InvalidClaimException.java</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/annotations/InvalidJsonException.java</code></li>
+<li><code>spring-addons-oauth2-test/src/main/java/com/c4_soft/springaddons/test/support/web/ConversionFailedException.java</code></li>
+<li><code>spring-addons-oauth2/pom.xml</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/ClaimSet.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/ModifiableClaimSet.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OAuthentication.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OpenidClaimSet.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/OpenidToken.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/UnmodifiableClaimSet.java</code></li>
+<li><code>spring-addons-oauth2/src/main/java/com/c4_soft/springaddons/security/oidc/UnparsableClaimException.java</code></li>
+<li><code>spring-addons-starter-oidc-test/pom.xml</code></li>
+<li><code>spring-addons-starter-oidc-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/webflux/AuthenticationConfigurer.java</code></li>
+<li><code>spring-addons-starter-oidc-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/webmvc/AuthenticationRequestPostProcessor.java</code></li>
+<li><code>spring-addons-starter-oidc-test/src/main/java/com/c4_soft/springaddons/security/oauth2/test/webmvc/MockMvcPerformException.java</code></li>
+<li><code>spring-addons-starter-oidc/pom.xml</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/ConfigurableClaimSetAuthoritiesConverter.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/InvalidRedirectionUriException.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/MisconfiguredPostLoginUriException.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/MisconfiguredPostLogoutUriException.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/NotAConfiguredOpenidProviderException.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/condition/HasPropertyPrefixCondition.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/properties/condition/bean/AuthenticationConverterMissingCondition.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/client/ReactiveSpringAddonsOidcClientWithLoginBeans.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/client/SpringAddonsServerOAuth2AuthorizationRequestResolver.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/reactive/resourceserver/ReactiveSpringAddonsOidcResourceServerBeans.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOAuth2AuthorizationRequestResolver.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOidcClientWithLoginBeans.java</code></li>
+<li><code>spring-addons-starter-oidc/src/main/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/resourceserver/SpringAddonsOidcResourceServerBeans.java</code></li>
+<li><code>spring-addons-starter-oidc/src/test/java/com/c4_soft/springaddons/security/oidc/starter/synchronised/client/SpringAddonsOAuth2AuthorizationRequestResolverTest.java</code></li>
+<li><code>spring-addons-starter-openapi/pom.xml</code></li>
+<li><code>spring-addons-starter-openapi/src/main/java/com/c4_soft/springaddons/openapi/MockHttpOutputMessage.java</code></li>
+<li><code>spring-addons-starter-openapi/src/main/java/com/c4_soft/springaddons/openapi/SpringReactiveEnumModelConverter.java</code></li>
+<li><code>spring-addons-starter-openapi/src/main/java/com/c4_soft/springaddons/openapi/SpringServletEnumModelConverter.java</code></li>
+<li><code>spring-addons-starter-recaptcha/pom.xml</code></li>
+<li><code>spring-addons-starter-recaptcha/src/main/java/com/c4_soft/springaddons/starter/recaptcha/ReCaptchaValidationException.java</code></li>
+<li><code>spring-addons-starter-recaptcha/src/main/java/com/c4_soft/springaddons/starter/recaptcha/V2ValidationResponseDto.java</code></li>
+<li><code>spring-addons-starter-recaptcha/src/main/java/com/c4_soft/springaddons/starter/recaptcha/V3ValidationResponseDto.java</code></li>
+<li><code>spring-addons-starter-recaptcha/src/test/resources/application-proxy.properties</code></li>
+<li><code>spring-addons-starter-recaptcha/src/test/resources/application.properties</code></li>
+<li><code>spring-addons-starter-rest/pom.xml</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/AbstractWebClientBuilderFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/HttpExchangeProxyFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/RestClientHttpExchangeProxyFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/RestConfigurationNotFoundException.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/RestMisconfigurationException.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/WebClientHttpExchangeProxyFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/reactive/ServerWebClientFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/reactive/SpringAddonsServerWebClientBeanDefinitionRegistryPostProcessor.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/RestClientBuilderFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/RestClientFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/ServletWebClientFactoryBean.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/SpringAddonsClientHttpRequestFactory.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/SpringAddonsRestClientBeanDefinitionRegistryPostProcessor.java</code></li>
+<li><code>spring-addons-starter-rest/src/main/java/com/c4_soft/springaddons/rest/synchronised/SpringAddonsServletWebClientBeanDefinitionRegistryPostProcessor.java</code></li>
+</ul>
+<h2>Errors left</h2>
+<p>4 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<p>None: the recipe and the project formatter did everything.</p>
+<hr>
+<p>Run <code>20261207-140046-35ba</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>
