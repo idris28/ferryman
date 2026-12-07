@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
  * @param compiled modules whose compile step succeeded, by artifactId: {@code app} for main sources,
  *                 {@code app:test} for test sources
  * @param testClassesRun test classes Surefire or Failsafe ran, by class name; null when not known
+ * @param reports  the {@code Caused by} lines of this build's test reports, read right after it
  */
 public record BuildOutcome(
         List<BuildError> errors,
@@ -34,7 +35,8 @@ public record BuildOutcome(
         Set<Phase> reached,
         Optional<TestSummary> tests,
         Set<String> compiled,
-        Set<String> testClassesRun) {
+        Set<String> testClassesRun,
+        TestReports reports) {
 
     /** {@code [INFO] --- compiler:3.16.0:compile (default-compile) @ my-app ---} */
     /** {@code [INFO] Running a.b.FooTest} and {@code Tests run: 3, ... -- in a.b.FooTest}. */
@@ -58,6 +60,18 @@ public record BuildOutcome(
         Objects.requireNonNull(tests, "tests");
         compiled = compiled == null ? Set.of() : Set.copyOf(compiled);
         testClassesRun = testClassesRun == null ? null : Set.copyOf(testClassesRun);
+        reports = reports == null ? TestReports.none() : reports;
+    }
+
+    /** A build without its test reports. */
+    public BuildOutcome(List<BuildError> errors, boolean green, boolean timedOut, Set<Phase> reached,
+            Optional<TestSummary> tests, Set<String> compiled, Set<String> testClassesRun) {
+        this(errors, green, timedOut, reached, tests, compiled, testClassesRun, null);
+    }
+
+    /** The same build with the test reports found in {@code project} after it. */
+    public BuildOutcome withReports(TestReports found) {
+        return new BuildOutcome(errors, green, timedOut, reached, tests, compiled, testClassesRun, found);
     }
 
     /** A build without the test classes it ran (not known). */

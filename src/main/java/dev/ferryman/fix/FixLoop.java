@@ -177,7 +177,8 @@ public final class FixLoop implements FixStage {
                 classification = knownWithoutModel(error, key, label).orElse(null);
             }
             if (classification == null) {
-                ModelRequest request = classifier.request(error, contexts.sourceExcerpt(error), failedOnBaseline(error));
+                ModelRequest request = classifier.request(error, contexts.sourceExcerpt(error, current.reports()),
+                        failedOnBaseline(error));
                 Optional<ModelReply> reply = send(request);
                 if (reply.isEmpty()) {
                     return null;
@@ -217,7 +218,7 @@ public final class FixLoop implements FixStage {
             if (used >= limit) {
                 return block(key, label, "no kept fix after " + used + " attempts");
             }
-            FixContext context = contexts.build(error, failureClass);
+            FixContext context = contexts.build(error, failureClass, current.reports());
             if (context.editableFiles().isEmpty()) {
                 return block(key, label, "no project file to edit for this error"
                         + (policy.allowBuildEdits() ? "" : " (some files need --allow-build-edits)"));

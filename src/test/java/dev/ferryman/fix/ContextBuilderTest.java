@@ -176,6 +176,29 @@ class ContextBuilderTest {
     }
 
     @Test
+    void aFailedTestGetsTheRootCauseOfItsBuildsReports() throws IOException {
+        Path reports = Files.createDirectories(project.resolve("target/surefire-reports"));
+        Files.copy(Path.of("src/test/resources/surefire-reports/jag-scss/ca.bc.gov.open.scss.HealthControllerTests.txt"),
+                reports.resolve("ca.bc.gov.open.scss.HealthControllerTests.txt"));
+        BuildError health = new BuildError(BuildError.Kind.TEST, null, null, null,
+                "ca.bc.gov.open.scss.HealthControllerTests#health", "Failed to load ApplicationContext", "x");
+        TestReports read = TestReports.read(project);
+
+        FixContext context = builder.build(health, failureClass("UNKNOWN"), read);
+
+        assertThat(context.relatedFiles().get(
+                "target/surefire-reports/ca.bc.gov.open.scss.HealthControllerTests.txt (root cause)"))
+                .contains("NoUniqueBeanDefinitionException");
+        assertThat(context.allowedFiles()).noneMatch(file -> file.contains("surefire-reports"));
+        assertThat(builder.sourceExcerpt(health, read)).contains("Root cause, from target/surefire-reports/"
+                + "ca.bc.gov.open.scss.HealthControllerTests.txt:\nCaused by: org.springframework.beans.factory.");
+        // The reports of another build (e.g. one whose patch was rejected) are not looked at.
+        assertThat(builder.build(health, failureClass("UNKNOWN"), TestReports.none()).relatedFiles().keySet())
+                .noneMatch(file -> file.endsWith("(root cause)"));
+        assertThat(builder.sourceExcerpt(health, TestReports.none())).doesNotContain("Root cause");
+    }
+
+    @Test
     void findsTheModulePomOfAFile() throws IOException {
         Files.createDirectories(project.resolve("api/target/generated-sources/x"));
         Files.writeString(project.resolve("api/pom.xml"), "<project/>");

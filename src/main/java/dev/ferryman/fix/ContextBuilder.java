@@ -40,6 +40,7 @@ public final class ContextBuilder {
     static final String POM = "pom.xml";
     static final String JACKSON_3 = "JACKSON_3";
     static final String JACKSON_SETTINGS = " (spring.jackson settings only)";
+    static final String ROOT_CAUSE = " (root cause)";
 
     /** Where an app configures its JSON mapper: customizers, Jackson components and mapper or module beans. */
     private static final java.util.regex.Pattern MAPPER_CONFIG = java.util.regex.Pattern.compile(
@@ -73,6 +74,11 @@ public final class ContextBuilder {
      * Files the policy forbids are left out of the editable set; .env files are never sent.
      */
     public FixContext build(BuildError error, FailureClass failureClass) {
+        return build(error, failureClass, TestReports.read(project));
+    }
+
+    /** @param reports the test reports of the build {@code error} comes from (see {@link TestReports}) */
+    public FixContext build(BuildError error, FailureClass failureClass, TestReports reports) {
         List<Path> sourceRoots = sourceRoots();
         Set<String> editable = new LinkedHashSet<>();
         Set<String> related = new LinkedHashSet<>();
@@ -123,6 +129,11 @@ public final class ContextBuilder {
         String errorKey = ErrorIdentity.of(error);
         int[] masked = {0};
         Map<String, String> relatedContents = contents(related, masked);
+        reports.rootCause(error).ifPresent(cause -> {
+            SecretMasker.Masked text = masker.maskText(cause.lines());
+            masked[0] += text.count();
+            relatedContents.put(cause.report() + ROOT_CAUSE, text.text());
+        });
         if (failureClass.name().equals(JACKSON_3)) {
             jacksonSettings().forEach((file, lines) -> {
                 SecretMasker.Masked text = masker.maskFile(file, lines);
@@ -254,8 +265,22 @@ public final class ContextBuilder {
         return failingFile(error, sourceRoots()).filter(EditPolicy::maySend).map(this::read);
     }
 
-    /** Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side. */
+    /**
+     * Numbered lines around the error for the classify prompt, at most {@value #EXCERPT_RADIUS} either side, and for
+     * a failed test the root cause from its report (see {@link TestReports}).
+     */
     public String sourceExcerpt(BuildError error) {
+        return sourceExcerpt(error, TestReports.read(project));
+    }
+
+    /** @param reports the test reports of the build {@code error} comes from */
+    public String sourceExcerpt(BuildError error, TestReports reports) {
+        String cause = reports.rootCause(error).map(root -> "\n\nRoot cause, from " + root.report() + ":\n"
+                + masker.maskText(root.lines()).text()).orElse("");
+        return excerptOfFailingFile(error) + cause;
+    }
+
+    private String excerptOfFailingFile(BuildError error) {
         Optional<String> file = failingFile(error, sourceRoots()).filter(EditPolicy::maySend);
         if (file.isEmpty()) {
             return "(no source file for this error)";

@@ -79,7 +79,8 @@ public final class PatchVerifier {
     /** Builds the project in the sandbox from scratch: {@code mvn -B -ntp clean verify}. */
     public BuildOutcome build(FixTarget target, Duration timeout) {
         return BuildOutcome.of(
-                sandbox.run(target.project(), target.readOnlyMounts(), BUILD_COMMAND, timeout), parser);
+                sandbox.run(target.project(), target.readOnlyMounts(), BUILD_COMMAND, timeout), parser)
+                .withReports(TestReports.read(target.project()));
     }
 
     /**
