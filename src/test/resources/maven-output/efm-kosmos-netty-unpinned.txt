@@ -1,0 +1,1357 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< no.difi.move:kosmos >-------------------------
+[INFO] Building Kosmos 4.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ kosmos ---
+[INFO] 
+[INFO] --- buildnumber:3.3.0:create (default) @ kosmos ---
+[INFO] Storing buildNumber: f93ce3446f7d6a4386e4bccb9f0f14e032ed1090 at timestamp: 1796648909973
+[INFO] Storing scmBranch: master
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ kosmos ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ kosmos ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 54 source files with javac [forked debug parameters release 21] to target/classes
+[WARNING] /work/src/main/java/no/difi/move/kosmos/service/actuator/ActuatorClient.java:[10,5] This method or constructor is empty; @SneakyThrows has been ignored.
+[WARNING] /work/src/main/java/no/difi/move/kosmos/service/actuator/ActuatorClient.java:[13,5] This method or constructor is empty; @SneakyThrows has been ignored.
+[WARNING] /work/src/main/java/no/difi/move/kosmos/service/actuator/ActuatorClient.java:[16,5] This method or constructor is empty; @SneakyThrows has been ignored.
+[INFO] Some input files use or override a deprecated API.
+[INFO] Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ kosmos ---
+[INFO] Copying 26 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ kosmos ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 33 source files with javac [forked debug parameters release 21] to target/test-classes
+[INFO] Some input files use or override a deprecated API.
+[INFO] Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ kosmos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running no.difi.move.kosmos.action.application.VerifyVersionComplianceActionTest
+[INFO] Running no.difi.move.kosmos.repo.KosmosDirectoryJavaArchiveRepositoryTest
+[INFO] Running no.difi.move.kosmos.action.application.PrepareApplicationActionTest
+[INFO] Running no.difi.move.kosmos.action.application.LatestVersionActionTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+13:08:34.660 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Getting latest version
+13:08:34.669 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The early bird setting is activated
+13:08:34.673 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The latest version is EarlyBird
+13:08:34.695 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.697 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Blocklist functionality is disabled
+13:08:34.708 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Latest version is different from current, and will be downloaded
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.470 s -- in no.difi.move.kosmos.repo.KosmosDirectoryJavaArchiveRepositoryTest
+[INFO] Running no.difi.move.kosmos.repo.WebClientJavaArchiveRepositoryTest
+13:08:34.745 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.745 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Currently supported major version is set to 2
+13:08:34.757 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Getting latest version
+13:08:34.758 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.759 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Currently supported major version is set to 1
+13:08:34.760 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version is 2.0.0
+13:08:34.760 [ForkJoinPool-1-worker-4] WARN no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version (2) is not supported yet. The currently supported major version is 1. Attempting to start integrasjonspunkt with previous version based on .allowlisted file if available.
+13:08:34.761 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Getting latest version
+13:08:34.762 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The early bird setting is activated
+13:08:34.762 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.762 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Early bird setting is activated but no version is selected, will default to latest version
+13:08:34.763 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The latest version is Latest
+13:08:34.763 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Blocklist functionality is disabled
+13:08:34.763 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Currently supported major version is set to 1
+13:08:34.763 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Latest version is different from current, and will be downloaded
+13:08:34.764 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version is 2.0.0-SNAPSHOT
+13:08:34.764 [ForkJoinPool-1-worker-4] WARN no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version (2) is not supported yet. The currently supported major version is 1. Attempting to start integrasjonspunkt with previous version based on .allowlisted file if available.
+13:08:34.770 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Getting latest version
+13:08:34.771 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The latest version is latest
+13:08:34.771 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Currently supported major version is set to 1
+13:08:34.771 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version is beta
+13:08:34.772 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- Getting latest version
+13:08:34.773 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.LatestVersionAction -- The latest version is latest
+13:08:34.776 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Currently supported major version is set to 2
+13:08:34.776 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.VerifyVersionComplianceAction -- Latest version is 2.3.4-SNAPSHOT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.540 s -- in no.difi.move.kosmos.action.application.VerifyVersionComplianceActionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.535 s -- in no.difi.move.kosmos.action.application.LatestVersionActionTest
+[INFO] Running no.difi.move.kosmos.action.application.ValidateActionTest
+[INFO] Running no.difi.move.kosmos.action.application.StartActionTest
+13:08:34.843 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.843 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Blocklist functionality is disabled
+13:08:34.843 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Latest version is different from current, and will be downloaded
+13:08:34.851 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.PrepareApplicationAction -- Preparing application
+13:08:34.851 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.ValidateAction -- Validating application
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.610 s -- in no.difi.move.kosmos.action.application.PrepareApplicationActionTest
+[INFO] Running no.difi.move.kosmos.action.application.ShutdownActionTest
+13:08:34.857 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.ValidateAction -- Skipping validation, as no new distribution has been downloaded
+13:08:34.859 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.ValidateAction -- Validating application
+13:08:34.861 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Launch success, the version null will be Allowlisted
+13:08:34.862 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.ValidateAction -- Validating application
+13:08:34.863 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade SUCCESS test.jar
+13:08:34.866 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.ValidateAction -- Validating application
+13:08:34.866 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.ShutdownAction -- Shutdown running version
+13:08:34.867 [ForkJoinPool-1-worker-3] WARN no.difi.move.kosmos.action.application.ShutdownAction -- Shutdown failed!
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in no.difi.move.kosmos.action.application.ValidateActionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in no.difi.move.kosmos.action.application.ShutdownActionTest
+[INFO] Running no.difi.move.kosmos.action.application.GetCurrentVersionActionTest
+13:08:34.882 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- The application is already running
+[INFO] Running no.difi.move.kosmos.action.application.RollbackActionTest
+13:08:34.907 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Launch success, the version null will be Allowlisted
+13:08:34.908 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade SUCCESS test.jar
+13:08:34.908 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- Getting current version
+13:08:34.908 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- The client currently runs integrasjonspunkt version 1.0
+13:08:34.910 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- Getting current version
+13:08:34.910 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- The client currently runs integrasjonspunkt version 1.0
+13:08:34.912 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- Getting current version
+13:08:34.912 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.action.application.GetCurrentVersionAction -- No running integrasjonspunkt found
+13:08:34.913 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Blocklist mechanism is disabled
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in no.difi.move.kosmos.action.application.GetCurrentVersionActionTest
+13:08:34.915 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade FAILED test.jar
+13:08:34.918 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.RollbackAction -- Rolling back to previous version
+13:08:34.918 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.action.application.RollbackAction -- Rollback SUCCESS test.jar
+[INFO] Running no.difi.move.kosmos.service.launcher.EnvironmentServiceImplTest
+13:08:34.920 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Launch failed, the version will be blocklisted
+13:08:34.920 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade FAILED test.jar
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in no.difi.move.kosmos.action.application.RollbackActionTest
+[INFO] Running no.difi.move.kosmos.service.launcher.StartupLogTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in no.difi.move.kosmos.service.launcher.StartupLogTest
+[INFO] Running no.difi.move.kosmos.service.launcher.LauncherServiceImplTest
+13:08:34.925 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Launch failed, the version will be blocklisted
+13:08:34.926 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade FAILED test.jar
+13:08:34.928 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Blocklist mechanism is disabled
+13:08:34.928 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.action.application.StartAction -- Upgrade FAILED test.jar
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in no.difi.move.kosmos.action.application.StartActionTest
+[INFO] Running no.difi.move.kosmos.service.config.LatestVersionParserTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in no.difi.move.kosmos.service.launcher.EnvironmentServiceImplTest
+[INFO] Running no.difi.move.kosmos.service.actuator.ActuatorServiceImplTest
+13:08:34.985 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is UP
+13:08:34.988 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is UP
+13:08:34.989 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is DOWN
+13:08:35.006 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is UP
+13:08:35.008 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is UP
+13:08:35.009 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Health status is UP
+13:08:35.010 [ForkJoinPool-1-worker-4] WARN no.difi.move.kosmos.service.actuator.ActuatorServiceImpl -- Could not shutdown application
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in no.difi.move.kosmos.service.actuator.ActuatorServiceImplTest
+[INFO] Running no.difi.move.kosmos.service.actuator.WebClientActuatorClientTest
+13:08:35.033 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Starting application: test.jar
+13:08:35.036 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Waiting for health check to pass
+13:08:35.137 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Waiting for health check to pass
+13:08:35.239 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Waiting for health check to pass
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.337 s -- in no.difi.move.kosmos.service.config.LatestVersionParserTest
+[INFO] Running no.difi.move.kosmos.service.codesigner.GpgServiceImplTest
+13:08:35.319 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Verifying signed data
+13:08:35.319 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reading PGP signature
+13:08:35.340 [ForkJoinPool-1-worker-3] ERROR no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Application failed to start in 300ms!
+13:08:35.345 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Starting application: test.jar
+13:08:35.346 [ForkJoinPool-1-worker-3] ERROR no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Failed to launch process
+java.io.IOException: test exception
+	at org.zeroturnaround.exec.ProcessExecutor.start(ProcessExecutor.java:942)
+	at no.difi.move.kosmos.service.launcher.LauncherServiceImpl.launch(LauncherServiceImpl.java:58)
+	at no.difi.move.kosmos.service.launcher.LauncherServiceImpl.launchIntegrasjonspunkt(LauncherServiceImpl.java:34)
+	at no.difi.move.kosmos.service.launcher.LauncherServiceImplTest.testLaunchIntegrasjonspunkt_whenIOException(LauncherServiceImplTest.java:140)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.ForkJoinPoolHierarchicalTestExecutorService$ExclusiveTask.exec(ForkJoinPoolHierarchicalTestExecutorService.java:266)
+	at org.junit.platform.engine.support.hierarchical.ForkJoinPoolHierarchicalTestExecutorService$ExclusiveTask.execSync(ForkJoinPoolHierarchicalTestExecutorService.java:239)
+	at org.junit.platform.engine.support.hierarchical.ForkJoinPoolHierarchicalTestExecutorService.executeSync(ForkJoinPoolHierarchicalTestExecutorService.java:181)
+	at org.junit.platform.engine.support.hierarchical.ForkJoinPoolHierarchicalTestExecutorService.invokeAll(ForkJoinPoolHierarchicalTestExecutorService.java:153)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.ForkJoinPoolHierarchicalTestExecutorService$ExclusiveTask.exec(ForkJoinPoolHierarchicalTestExecutorService.java:266)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+13:08:35.350 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Starting application: test.jar
+13:08:35.351 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Waiting for health check to pass
+13:08:35.366 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reads public key from class path resource [gpg/public-key.asc]
+13:08:35.373 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Looking for signer key
+13:08:35.409 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Verifying signed data
+13:08:35.409 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reading PGP signature
+13:08:35.414 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Verifying signed data
+13:08:35.414 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reading PGP signature
+13:08:35.414 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reads public key from class path resource [gpg/invalidPublicKeyEfmTest.asc]
+13:08:35.416 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Looking for signer key
+13:08:35.422 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Verifying signed data
+13:08:35.422 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reading PGP signature
+13:08:35.423 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reads public key from class path resource [gpg/public-key.asc]
+13:08:35.425 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Looking for signer key
+13:08:35.429 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Verifying signed data
+13:08:35.429 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reading PGP signature
+13:08:35.430 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Reads public key from class path resource [gpg/public-key.asc]
+13:08:35.431 [ForkJoinPool-1-worker-2] INFO no.difi.move.kosmos.service.codesigner.GpgServiceImpl -- Looking for signer key
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in no.difi.move.kosmos.service.codesigner.GpgServiceImplTest
+[INFO] Running no.difi.move.kosmos.domain.HealthStatusTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in no.difi.move.kosmos.domain.HealthStatusTest
+13:08:35.452 [ForkJoinPool-1-worker-3] INFO no.difi.move.kosmos.service.launcher.LauncherServiceImpl -- Application started successfully!
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.529 s -- in no.difi.move.kosmos.service.launcher.LauncherServiceImplTest
+13:08:35.671 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.WebClientActuatorClient -- Requesting shutdown
+13:08:35.685 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.WebClientActuatorClient -- Requesting shutdown
+13:08:35.688 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.repo.WebClientJavaArchiveRepository -- Downloading file
+13:08:35.706 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.repo.WebClientJavaArchiveRepository -- Downloading file
+13:08:35.707 [ForkJoinPool-1-worker-4] INFO no.difi.move.kosmos.service.actuator.WebClientActuatorClient -- Requesting shutdown
+13:08:35.718 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.repo.WebClientJavaArchiveRepository -- Downloading file
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.698 s -- in no.difi.move.kosmos.service.actuator.WebClientActuatorClientTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.013 s -- in no.difi.move.kosmos.repo.WebClientJavaArchiveRepositoryTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 84, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ kosmos ---
+[INFO] Building jar: /work/target/kosmos-4.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (repackage) @ kosmos ---
+[INFO] Replacing main artifact /work/target/kosmos-4.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/kosmos-4.0.0.jar.original
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (default) @ kosmos ---
+[INFO] Replacing main artifact /work/target/kosmos-4.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/kosmos-4.0.0.jar.original
+[INFO] 
+[INFO] --- failsafe:3.6.1:integration-test (default) @ kosmos ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running no.difi.move.kosmos.service.codesigner.PublicKeyVerifierImplIT
+[INFO] Running no.difi.move.kosmos.service.config.RefreshServiceImplManualIT
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.004 s -- in no.difi.move.kosmos.service.config.RefreshServiceImplManualIT
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+13:08:37.330 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.service.codesigner.PublicKeyVerifierImpl -- Verifying public key with fingerprint null
+13:08:37.350 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.service.codesigner.PublicKeyVerifierImpl -- Verifying public key with fingerprint null
+13:08:37.352 [ForkJoinPool-1-worker-1] INFO no.difi.move.kosmos.service.codesigner.PublicKeyVerifierImpl -- Verifying public key with fingerprint null
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.337 s -- in no.difi.move.kosmos.service.codesigner.PublicKeyVerifierImplIT
+[INFO] Running no.difi.move.kosmos.cucumber.RunCucumberIT
+13:08:37,707 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute set to true. Will scan for configuration file changes.
+13:08:37,708 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Will not add configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/base.xml] to watch list, because 'jar' protocol is not watchable.
+13:08:37,708 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Only the protocols 'file', 'http' and 'https' are watchable.
+13:08:37,708 |-INFO in ch.qos.logback.core.model.processor.IncludeModelHandler - Including configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/base.xml]
+13:08:37,709 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Will not add configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/defaults.xml] to watch list, because 'jar' protocol is not watchable.
+13:08:37,709 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Only the protocols 'file', 'http' and 'https' are watchable.
+13:08:37,709 |-INFO in ch.qos.logback.core.model.processor.IncludeModelHandler - Including configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/defaults.xml]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word correlationId with class [org.springframework.boot.logging.logback.CorrelationIdConverter]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word esb with class [org.springframework.boot.logging.logback.EnclosedInSquareBracketsConverter]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "%clr(%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}){faint} %clr(%5p){} %clr(253){magenta} %clr(--- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%15.15t] ){faint}%clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx" substituted for "${CONSOLE_LOG_PATTERN:-%clr(%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd'T'HH:mm:ss.SSSXXX}}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}){} %clr(${PID:-}){magenta} %clr(--- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%15.15t] ${LOG_CORRELATION_PATTERN:-}){faint}%clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "UTF-8" substituted for "${CONSOLE_LOG_CHARSET:-${file.encoding:-UTF-8}}"
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "TRACE" substituted for "${CONSOLE_LOG_THRESHOLD:-TRACE}"
+13:08:37,711 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "" substituted for "${CONSOLE_LOG_STRUCTURED_FORMAT:-}"
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p 253 --- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%t] %-40.40logger{39} : %m%n%wEx" substituted for "${FILE_LOG_PATTERN:-%d{${LOG_DATEFORMAT_PATTERN:-yyyy-MM-dd'T'HH:mm:ss.SSSXXX}} ${LOG_LEVEL_PATTERN:-%5p} ${PID:-} --- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%t] ${LOG_CORRELATION_PATTERN:-}%-40.40logger{39} : %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}}"
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "UTF-8" substituted for "${FILE_LOG_CHARSET:-${file.encoding:-UTF-8}}"
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "TRACE" substituted for "${FILE_LOG_THRESHOLD:-TRACE}"
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "" substituted for "${FILE_LOG_STRUCTURED_FORMAT:-}"
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "/tmp/spring.log" substituted for "${LOG_FILE:-${LOG_PATH:-${LOG_TEMP:-${java.io.tmpdir:-/tmp}}}/spring.log}"
+13:08:37,712 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Will not add configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/console-appender.xml] to watch list, because 'jar' protocol is not watchable.
+13:08:37,712 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Only the protocols 'file', 'http' and 'https' are watchable.
+13:08:37,712 |-INFO in ch.qos.logback.core.model.processor.IncludeModelHandler - Including configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/console-appender.xml]
+13:08:37,713 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Will not add configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/file-appender.xml] to watch list, because 'jar' protocol is not watchable.
+13:08:37,713 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@bbd4791 - Only the protocols 'file', 'http' and 'https' are watchable.
+13:08:37,713 |-INFO in ch.qos.logback.core.model.processor.IncludeModelHandler - Including configuration file [jar:file:/m2/repository/org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar!/org/springframework/boot/logging/logback/file-appender.xml]
+13:08:37,714 |-INFO in ch.qos.logback.core.model.processor.StatusListenerModelHandler - Added status listener of type [ch.qos.logback.core.status.OnConsoleStatusListener]
+13:08:37,717 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Registering a new ReconfigureOnChangeTask ReconfigureOnChangeTask(born:1796648917717)
+13:08:37,718 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - No 'scanPeriod' specified. Defaulting to 1 minutes
+13:08:37,718 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Will scan for changes in [/work/target/test-classes/logback-spring.xml] 
+13:08:37,718 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Setting ReconfigureOnChangeTask scanning period to 1 minutes
+13:08:37,718 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Main configuration file URL: file:/work/target/test-classes/logback-spring.xml
+13:08:37,718 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - FileWatchList= {/work/target/test-classes/logback-spring.xml}
+13:08:37,719 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - URLWatchList= {}
+13:08:37,721 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "/tmp/spring.log" substituted for "${LOG_FILE}"
+13:08:37,721 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "/tmp/spring.log.%d{yyyy-MM-dd}.%i.gz" substituted for "${LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN:-${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz}"
+13:08:37,722 |-INFO in ch.qos.logback.classic.model.processor.CallerInstructionLogic@30839e44 - No contradictions in caller extraction instruction were detected
+13:08:37,722 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.startup.DigesterFactory] to ERROR
+13:08:37,722 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating ERROR level on Logger[org.apache.catalina.startup.DigesterFactory] onto the JUL framework
+13:08:37,723 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.util.LifecycleBase] to ERROR
+13:08:37,723 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating ERROR level on Logger[org.apache.catalina.util.LifecycleBase] onto the JUL framework
+13:08:37,723 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.coyote.http11.Http11NioProtocol] to WARN
+13:08:37,723 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating WARN level on Logger[org.apache.coyote.http11.Http11NioProtocol] onto the JUL framework
+13:08:37,723 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.sshd.common.util.SecurityUtils] to WARN
+13:08:37,723 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating WARN level on Logger[org.apache.sshd.common.util.SecurityUtils] onto the JUL framework
+13:08:37,723 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.tomcat.util.net.NioSelectorPool] to WARN
+13:08:37,723 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating WARN level on Logger[org.apache.tomcat.util.net.NioSelectorPool] onto the JUL framework
+13:08:37,724 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.eclipse.jetty.util.component.AbstractLifeCycle] to ERROR
+13:08:37,724 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating ERROR level on Logger[org.eclipse.jetty.util.component.AbstractLifeCycle] onto the JUL framework
+13:08:37,724 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.validator.internal.util.Version] to WARN
+13:08:37,724 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating WARN level on Logger[org.hibernate.validator.internal.util.Version] onto the JUL framework
+13:08:37,724 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.actuate.endpoint.jmx] to WARN
+13:08:37,724 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating WARN level on Logger[org.springframework.boot.actuate.endpoint.jmx] onto the JUL framework
+13:08:37,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+13:08:37,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:08:37,728 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "TRACE" substituted for "${CONSOLE_LOG_THRESHOLD}"
+13:08:37,728 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:08:37,729 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "%clr(%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}){faint} %clr(%5p){} %clr(253){magenta} %clr(--- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%15.15t] ){faint}%clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx" substituted for "${CONSOLE_LOG_PATTERN}"
+13:08:37,729 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "UTF-8" substituted for "${CONSOLE_LOG_CHARSET}"
+13:08:37,738 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:08:37,738 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - console in production environments, especially in high volume systems.
+13:08:37,739 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - See also https://logback.qos.ch/codes.html#slowConsole
+13:08:37,739 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [FILE]
+13:08:37,739 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+13:08:37,740 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "TRACE" substituted for "${FILE_LOG_THRESHOLD}"
+13:08:37,740 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:08:37,740 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p 253 --- %esb(){APPLICATION_NAME}%esb{APPLICATION_GROUP}[%t] %-40.40logger{39} : %m%n%wEx" substituted for "${FILE_LOG_PATTERN}"
+13:08:37,740 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "UTF-8" substituted for "${FILE_LOG_CHARSET}"
+13:08:37,740 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "/tmp/spring.log" substituted for "${LOG_FILE}"
+13:08:37,742 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "/tmp/spring.log.%d{yyyy-MM-dd}.%i.gz" substituted for "${LOGBACK_ROLLINGPOLICY_FILE_NAME_PATTERN:-${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz}"
+13:08:37,742 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "false" substituted for "${LOGBACK_ROLLINGPOLICY_CLEAN_HISTORY_ON_START:-false}"
+13:08:37,743 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "10MB" substituted for "${LOGBACK_ROLLINGPOLICY_MAX_FILE_SIZE:-10MB}"
+13:08:37,743 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "0" substituted for "${LOGBACK_ROLLINGPOLICY_TOTAL_SIZE_CAP:-0}"
+13:08:37,743 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1025566069 - setting totalSizeCap to 0 Bytes
+13:08:37,743 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@40a72ecd - value "7" substituted for "${LOGBACK_ROLLINGPOLICY_MAX_HISTORY:-7}"
+13:08:37,744 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1025566069 - Archive files will be limited to [10 MB] each.
+13:08:37,744 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1025566069 - Will use gz compression
+13:08:37,746 |-INFO in c.q.l.core.rolling.SizeAndTimeBasedRollingPolicy@1025566069 - Will use the FileNamePattern [/tmp/spring.log.%d{yyyy-MM-dd}.%i]
+13:08:37,747 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFileNamingAndTriggeringPolicy@d70f722 - The date pattern is 'yyyy-MM-dd' from file name pattern '/tmp/spring.log.%d{yyyy-MM-dd}.%i.gz'.
+13:08:37,747 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFileNamingAndTriggeringPolicy@d70f722 - Roll-over at midnight.
+13:08:37,747 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFileNamingAndTriggeringPolicy@d70f722 - Setting initial period to 2026-12-07T13:08:37.747Z
+13:08:37,748 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - Active log file name: /tmp/spring.log
+13:08:37,748 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[FILE] - File property is set to [/tmp/spring.log]
+13:08:37,749 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:08:37,749 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+13:08:37,749 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+13:08:37,749 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [FILE] to Logger[ROOT]
+13:08:37,749 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:08:37,749 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+13:08:37,749 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@21263314 - End of configuration.
+13:08:37,750 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@6ca30b8a - Registering current configuration as safe fallback point
+13:08:37,751 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating DEBUG level on Logger[no.difi.move] onto the JUL framework
+13:08:37,751 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@3d90eeb3 - Propagating TRACE level on Logger[org.springframework.web.reactive.function.client.ExchangeFunctions] onto the JUL framework
+
+
+                                                             dddddddd
+DDDDDDDDDDDDD          iiii                                  d::::::d  iiii
+D::::::::::::DDD      i::::i                                 d::::::d i::::i
+D:::::::::::::::DD     iiii                                  d::::::d  iiii
+DDD:::::DDDDD:::::D                                          d:::::d
+  D:::::D    D:::::D iiiiiii    ggggggggg   ggggg    ddddddddd:::::d iiiiiiirrrrr   rrrrrrrrr
+  D:::::D     D:::::Di:::::i   g:::::::::ggg::::g  dd::::::::::::::d i:::::ir::::rrr:::::::::r
+  D:::::D     D:::::D i::::i  g:::::::::::::::::g d::::::::::::::::d  i::::ir:::::::::::::::::r
+  D:::::D     D:::::D i::::i g::::::ggggg::::::ggd:::::::ddddd:::::d  i::::irr::::::rrrrr::::::r
+  D:::::D     D:::::D i::::i g:::::g     g:::::g d::::::d    d:::::d  i::::i r:::::r     r:::::r
+  D:::::D     D:::::D i::::i g:::::g     g:::::g d:::::d     d:::::d  i::::i r:::::r     rrrrrrr
+  D:::::D     D:::::D i::::i g:::::g     g:::::g d:::::d     d:::::d  i::::i r:::::r
+  D:::::D    D:::::D  i::::i g::::::g    g:::::g d:::::d     d:::::d  i::::i r:::::r
+DDD:::::DDDDD:::::D  i::::::ig:::::::ggggg:::::g d::::::ddddd::::::ddi::::::ir:::::r
+D:::::::::::::::DD   i::::::i g::::::::::::::::g  d:::::::::::::::::di::::::ir:::::r
+D::::::::::::DDD     i::::::i  gg::::::::::::::g   d:::::::::ddd::::di::::::ir:::::r
+DDDDDDDDDDDDD        iiiiiiii    gggggggg::::::g    ddddddddd   dddddiiiiiiiirrrrrrr
+                                         g:::::g
+                             gggggg      g:::::g
+                             g:::::gg   gg:::::g
+                              g::::::ggg:::::::g
+                               gg:::::::::::::g
+                                 ggg::::::ggg
+                                    gggggg
+
+2026-12-07T13:08:37.798Z  INFO 253 --- [           main] n.d.m.k.c.CucumberStepsConfiguration     : Starting CucumberStepsConfiguration using Java 21.0.10 with PID 253 (started by ferryman in /work)
+2026-12-07T13:08:37.799Z DEBUG 253 --- [           main] n.d.m.k.c.CucumberStepsConfiguration     : Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-07T13:08:37.799Z  INFO 253 --- [           main] n.d.m.k.c.CucumberStepsConfiguration     : The following 1 profile is active: "cucumber"
+2026-12-07T13:08:38.772Z  INFO 253 --- [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 36197 (http)
+2026-12-07T13:08:38.774Z  INFO 253 --- [           main] n.d.m.k.c.CucumberStepsConfiguration     : Started CucumberStepsConfiguration in 1.161 seconds (process running for 2.139)
+2026-12-07T13:08:38.775Z  INFO 253 --- [           main] n.d.m.k.handler.SynchronizationHandler   : Starting synchronization
+2026-12-07T13:08:38.775Z  INFO 253 --- [           main] n.d.m.k.a.a.GetCurrentVersionAction      : Getting current version
+2026-12-07T13:08:38.793Z TRACE 253 --- [           main] o.s.w.r.f.client.ExchangeFunctions       : [2fbd47b7] HTTP GET http://localhost:9092/manage/info, headers={masked}
+2026-12-07T13:08:38.914Z TRACE 253 --- [ctor-http-nio-2] o.s.w.r.f.client.ExchangeFunctions       : [2fbd47b7] [e3633a69-1] Response 404 NOT_FOUND, headers={masked}
+2026-12-07T13:08:38.932Z DEBUG 253 --- [           main] n.d.m.k.s.a.WebClientActuatorClient      : Could not obtain version information: 404 NOT_FOUND, Not Found
+2026-12-07T13:08:38.932Z DEBUG 253 --- [           main] n.d.m.k.a.a.GetCurrentVersionAction      : Version info received: VersionInfo(resolved=false, version=null)
+2026-12-07T13:08:38.933Z ERROR 253 --- [           main] n.d.m.k.handler.SynchronizationHandler   : Cannot read the array length because "array" is null
+
+java.lang.NullPointerException: Cannot read the array length because "array" is null
+	at java.base/java.util.Arrays.stream(Arrays.java:5528)
+	at no.difi.move.kosmos.repo.KosmosDirectoryJavaArchiveRepository.getAllowlistFile(KosmosDirectoryJavaArchiveRepository.java:134)
+	at no.difi.move.kosmos.repo.KosmosDirectoryJavaArchiveRepository.getAllowlistVersion(KosmosDirectoryJavaArchiveRepository.java:143)
+	at no.difi.move.kosmos.action.application.GetCurrentVersionAction.apply(GetCurrentVersionAction.java:31)
+	at no.difi.move.kosmos.action.application.GetCurrentVersionAction.apply(GetCurrentVersionAction.java:14)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at java.base/java.util.function.Function.lambda$andThen$1(Function.java:88)
+	at no.difi.move.kosmos.handler.SynchronizationHandler.run(SynchronizationHandler.java:50)
+	at no.difi.move.kosmos.handler.SynchronizationHandler.scheduledRun(SynchronizationHandler.java:34)
+	at no.difi.move.kosmos.handler.SynchronizationHandler.initialRun(SynchronizationHandler.java:28)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.doInvoke(ApplicationListenerMethodAdapter.java:392)
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.processEvent(ApplicationListenerMethodAdapter.java:270)
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.onApplicationEvent(ApplicationListenerMethodAdapter.java:200)
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.doInvokeListener(SimpleApplicationEventMulticaster.java:180)
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.invokeListener(SimpleApplicationEventMulticaster.java:173)
+	at org.springframework.context.event.SimpleApplicationEventMulticaster.multicastEvent(SimpleApplicationEventMulticaster.java:151)
+	at org.springframework.context.support.AbstractApplicationContext.publishEvent(AbstractApplicationContext.java:449)
+	at org.springframework.context.support.AbstractApplicationContext.publishEvent(AbstractApplicationContext.java:382)
+	at org.springframework.boot.context.event.EventPublishingRunListener.ready(EventPublishingRunListener.java:98)
+	at org.springframework.boot.SpringApplicationRunListeners.lambda$ready$0(SpringApplicationRunListeners.java:73)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:115)
+	at org.springframework.boot.SpringApplicationRunListeners.doWithListeners(SpringApplicationRunListeners.java:109)
+	at org.springframework.boot.SpringApplicationRunListeners.ready(SpringApplicationRunListeners.java:73)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:322)
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:143)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:588)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:143)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:102)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:247)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:167)
+	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:214)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:160)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:128)
+	at io.cucumber.spring.TestContextAdaptor.create(TestContextAdaptor.java:42)
+	at io.cucumber.spring.SpringFactory.start(SpringFactory.java:121)
+	at io.cucumber.core.runner.Runner.buildBackendWorlds(Runner.java:135)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:69)
+	at io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.lambda$runTestCase$4(CucumberEngineExecutionContext.java:115)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:136)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:136)
+	at io.cucumber.junit.platform.engine.CucumberEngineExecutionContext.runTestCase(CucumberEngineExecutionContext.java:112)
+	at io.cucumber.junit.platform.engine.CucumberTestDescriptor$PickleDescriptor.execute(CucumberTestDescriptor.java:308)
+	at io.cucumber.junit.platform.engine.CucumberTestDescriptor$PickleDescriptor.execute(CucumberTestDescriptor.java:249)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.suite.engine.SuiteLauncher.execute(SuiteLauncher.java:65)
+	at org.junit.platform.suite.engine.SuiteTestDescriptor.executeTests(SuiteTestDescriptor.java:212)
+	at org.junit.platform.suite.engine.SuiteTestDescriptor.execute(SuiteTestDescriptor.java:178)
+	at org.junit.platform.suite.engine.SuiteTestEngine.execute(SuiteTestEngine.java:80)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+
+
+Scenario: Allowlisted                                                                                                                                                             # classpath:cucumber/synchronization_allowlisted.feature:28
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ And the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                   # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the distribution "integrasjonspunkt-1.7.93-SNAPSHOT" is allowlisted                                                                                                       # no.difi.move.kosmos.cucumber.AllowlistSteps.theVersionIsAllowlisted(java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "1.7.93-SNAPSHOT"                                                                                                                 # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                   # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is "1"                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                           # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+        "build": {
+          "artifact": "integrasjonspunkt",
+          "name": "Meldingsutveksling Integrasjonspunkt",
+          "time": 1620995588.865000000,
+          "version": "1.7.90",
+          "group": "no.difi.meldingsutveksling"
+        }
+      }
+      """
+  ↷ Given the synchronization handler is triggered                                                                                                                                # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" is successfully launched                                                                                                     # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-1.7.93-SNAPSHOT.jar" and content:                                                                        # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Blocklisted                                                                                                                                   # classpath:cucumber/synchronization_blocklisted.feature:23
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ And a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                         # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                         # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the distribution "integrasjonspunkt-1.7.93-SNAPSHOT" is blocklisted                                                                             # no.difi.move.kosmos.cucumber.BlocklistSteps.theVersionIsBlocklisted(java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "1.7.93-SNAPSHOT"                                                                                       # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                         # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is unset                                                                                                            # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIsNull()
+  ↷ Given the synchronization handler is triggered                                                                                                      # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then no JAR is launched                                                                                                                             # no.difi.move.kosmos.cucumber.LauncherSteps.noJARIsLaunched()
+  ↷ And no emails are sent                                                                                                                              # no.difi.move.kosmos.cucumber.MailSteps.noEmailsAreSent()
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Upgrade                                                                                                                                                                                                              # classpath:cucumber/synchronization_early_bird.feature:44
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "2.2.0"                                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the supported major version is "2"                                                                                                                                                                                     # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And the early bird setting is activated with version set to "2.2.1"                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsActivated(java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.sha1" will respond with status "200" and the following "application/octet-stream"                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.md5" will respond with status "200" and the following "application/octet-stream"                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/success.jar.asc"       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And state is "Started" then a "POST" request to "/manage/shutdown" will set the state to "Stopped" and respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"            # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "message": "Shutting down, bye..."
+      }
+      """
+  ↷ And state is "Stopped" then a "GET" request to "/manage/health" will set the state to "Started" and respond with connection refused                                                                                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                             # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-2.2.1.jar" is successfully launched                                                                                                                                                            # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-2.2.1.jar" and content:                                                                                                                               # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Upgrade                                                                                                                                                                                                                                      # classpath:cucumber/synchronization_expired_blocklist.feature:47
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                                        # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                                        # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the distribution "integrasjonspunkt-1.7.93-SNAPSHOT" has an expired blocklist                                                                                                                                                                  # no.difi.move.kosmos.cucumber.BlocklistSteps.theVersionHasExpiredBlocklist(java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "1.7.93-SNAPSHOT"                                                                                                                                                                                      # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is unset                                                                                                                                                                                                           # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIsNull()
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.sha1" will respond with status "200" and the following "application/octet-stream"                 # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.md5" will respond with status "200" and the following "application/octet-stream"                  # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/success.jar.asc" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And state is "Started" then a "POST" request to "/manage/shutdown" will set the state to "Stopped" and respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                    # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "message": "Shutting down, bye..."
+      }
+      """
+  ↷ And state is "Stopped" then a "GET" request to "/manage/health" will set the state to "Started" and respond with connection refused                                                                                                                # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                                                     # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" is successfully launched                                                                                                                                                                          # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-1.7.93-SNAPSHOT.jar" and content:                                                                                                                                             # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: No change                                                                                                                                                                                                                                    # classpath:cucumber/synchronization_no_change.feature:36
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.93-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.93-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                                        # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "1.7.93-SNAPSHOT"                                                                                                                                                                                      # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is unset                                                                                                                                                                                                           # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIsNull()
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.sha1" will respond with status "200" and the following "application/octet-stream"                 # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.md5" will respond with status "200" and the following "application/octet-stream"                  # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                                                     # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then no JAR is launched                                                                                                                                                                                                                            # no.difi.move.kosmos.cucumber.LauncherSteps.noJARIsLaunched()
+  ↷ And no emails are sent                                                                                                                                                                                                                             # no.difi.move.kosmos.cucumber.MailSteps.noEmailsAreSent()
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: No integrasjonspunkt is running                                                                                                                                                                                      # classpath:cucumber/synchronization_no_integrasjonspunkt_running.feature:24
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given the latest integrasjonspunkt version is "2.2.1"                                                                                                                                                                      # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is unset                                                                                                                                                                                   # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIsNull()
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.sha1" will respond with status "200" and the following "application/octet-stream"                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.md5" will respond with status "200" and the following "application/octet-stream"                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/success.jar.asc"       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                             # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-2.2.1.jar" is successfully launched                                                                                                                                                            # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-2.2.1.jar" and content:                                                                                                                               # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Rollback                                                                                                                                                                                                             # classpath:cucumber/synchronization_rollback.feature:45
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "2.2.1"                                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is unset                                                                                                                                                                                   # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIsNull()
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar" will respond with status "200" and the following "application/java-archive" in "/cucumber/failure.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.sha1" will respond with status "200" and the following "application/octet-stream"                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      06d4cfb40c1bfeb3ef8d4ccfd222defe7225d425
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.md5" will respond with status "200" and the following "application/octet-stream"                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      d45f066d54edf0c99ead70d3305865a5
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/failure.jar.asc"       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And state is "Started" then a "POST" request to "/manage/shutdown" will set the state to "Stopped" and respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"            # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "message": "Shutting down, bye..."
+      }
+      """
+  ↷ And state is "Stopped" then a "GET" request to "/manage/health" will set the state to "Connection Refused" and respond with connection refused                                                                             # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ And state is "Connection Refused" then a "GET" request to "/manage/health" will set the state to "Started" and respond with connection refused                                                                             # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                             # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" is successfully launched                                                                                                                                                  # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade FAILED integrasjonspunkt-2.2.1.jar" and content:                                                                                                                                # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Application startup failed
+      """
+  ↷ And an email is sent with subject "Rollback SUCCESS integrasjonspunkt-1.7.92-SNAPSHOT.jar" and content:                                                                                                                    # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Upgrade Failed                                                                                                                                                                                                                                        # classpath:cucumber/synchronization_signature_failed.feature:31
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                                                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                                                 # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "1.7.93-SNAPSHOT"                                                                                                                                                                                               # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                                                 # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is "1"                                                                                                                                                                                                                      # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar"          # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.sha1" will respond with status "200" and the following "application/octet-stream"                          # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.md5" will respond with status "200" and the following "application/octet-stream"                           # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/service/local/artifact/maven/content?r=staging&g=no.difi.meldingsutveksling&a=integrasjonspunkt&v=1.7.93-SNAPSHOT&e=jar.asc" will respond with status "200" and the following "text/plain" in "/gpg/gpgTestOtherSignature.txt.asc" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                                                              # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then no JAR is launched                                                                                                                                                                                                                                     # no.difi.move.kosmos.cucumber.LauncherSteps.noJARIsLaunched()
+  ↷ And no emails are sent                                                                                                                                                                                                                                      # no.difi.move.kosmos.cucumber.MailSteps.noEmailsAreSent()
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Major version not supported                                                                                                                     # classpath:cucumber/synchronization_unsupported_major.feature:22
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.9.0",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.9.0.jar" exists as a copy of "/cucumber/success.jar"                                                                     # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the "integrasjonspunkt-2.0.0.jar" exists as a copy of "/cucumber/success.jar"                                                                     # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "2.0.0"                                                                                                   # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                           # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is "1"                                                                                                                # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                        # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then no JAR is launched                                                                                                                               # no.difi.move.kosmos.cucumber.LauncherSteps.noJARIsLaunched()
+  ↷ And no emails are sent                                                                                                                                # no.difi.move.kosmos.cucumber.MailSteps.noEmailsAreSent()
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Major version not supported                                                                                                                     # classpath:cucumber/synchronization_unsupported_major_earlybird.feature:20
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.9.0",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.9.0.jar" exists as a copy of "/cucumber/success.jar"                                                                     # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the supported major version is "2"                                                                                                                # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And the early bird setting is activated with version set to "3.0.0-SNAPSHOT"                                                                          # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsActivated(java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                        # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then no JAR is launched                                                                                                                               # no.difi.move.kosmos.cucumber.LauncherSteps.noJARIsLaunched()
+  ↷ And no emails are sent                                                                                                                                # no.difi.move.kosmos.cucumber.MailSteps.noEmailsAreSent()
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Upgrade                                                                                                                                                                                                              # classpath:cucumber/synchronization_upgrade.feature:44
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "2.2.1"                                                                                                                                                                        # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is "2"                                                                                                                                                                                     # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.sha1" will respond with status "200" and the following "application/octet-stream"                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.md5" will respond with status "200" and the following "application/octet-stream"                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/2.2.1/integrasjonspunkt-2.2.1.jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/success.jar.asc"       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                              # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And state is "Started" then a "POST" request to "/manage/shutdown" will set the state to "Stopped" and respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"            # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "message": "Shutting down, bye..."
+      }
+      """
+  ↷ And state is "Stopped" then a "GET" request to "/manage/health" will set the state to "Started" and respond with connection refused                                                                                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                             # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-2.2.1.jar" is successfully launched                                                                                                                                                            # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-2.2.1.jar" and content:                                                                                                                               # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+
+Scenario: Upgrade                                                                                                                                                                                                                        # classpath:cucumber/synchronization_upgrade_to_beta.feature:44
+        org.mockito.exceptions.misusing.NotAMockException: 
+        Argument passed to when() is not a mock!
+        Example of correct stubbing:
+            doThrow(new RuntimeException()).when(mock).someMethod();
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+        org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+        when() requires an argument which has to be 'a method call on a mock'.
+        For example:
+            when(mock.getArticles()).thenReturn(articles);
+        
+        Also, this error might show up because:
+        1. you stub either of: final/private/native/equals()/hashCode() methods.
+           Those methods *cannot* be stubbed/verified.
+           Mocking methods declared on non-public parent classes is not supported.
+        2. inside when() you don't call method on mock but on some other object.
+        
+        	at no.difi.move.kosmos.cucumber.CucumberStepsConfiguration.before(CucumberStepsConfiguration.java:94)
+  ↷ Given a "GET" request to "/manage/info" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                                                # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "build": {
+                        "version": "1.7.92-SNAPSHOT",
+                        "artifact": "integrasjonspunkt",
+                        "name": "Meldingsutveksling Integrasjonspunkt",
+                        "group": "no.difi.meldingsutveksling",
+                        "time": "2021-02-23T14:23:09.751Z"
+                    }
+      }
+      """
+  ↷ And the "integrasjonspunkt-1.7.92-SNAPSHOT.jar" exists as a copy of "/cucumber/success.jar"                                                                                                                                          # no.difi.move.kosmos.cucumber.JarSteps.theExists(java.lang.String,java.lang.String)
+  ↷ And the latest integrasjonspunkt version is "4.1.0-beta"                                                                                                                                                                             # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theLatestIntegrasjonspunktVersionIs(java.lang.String)
+  ↷ And the early bird setting is not activated                                                                                                                                                                                          # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theEarlyBirdSettingIsNotActivated()
+  ↷ And the supported major version is "4"                                                                                                                                                                                               # no.difi.move.kosmos.cucumber.DeploymanagerPropertiesSteps.theCurrentSupportedMajorVersionIs(java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/4.1.0-beta/integrasjonspunkt-4.1.0-beta.jar" will respond with status "200" and the following "application/java-archive" in "/cucumber/success.jar" # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/4.1.0-beta/integrasjonspunkt-4.1.0-beta.jar.sha1" will respond with status "200" and the following "application/octet-stream"                       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      39ba01879f7ededa62f7e5129f140089795e05bc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/4.1.0-beta/integrasjonspunkt-4.1.0-beta.jar.md5" will respond with status "200" and the following "application/octet-stream"                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      e343ab4e4151f822331e7f5998b26ecc
+      """
+  ↷ And a "GET" request to "/felleslosninger/efm-integrasjonspunkt/releases/download/4.1.0-beta/integrasjonspunkt-4.1.0-beta.jar.asc" will respond with status "200" and the following "text/plain" in "/cucumber/success.jar.asc"       # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowingIn(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+  ↷ And state is "Started" then a "GET" request to "/manage/health" will respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                                                        # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "status": "UP"
+      }
+      """
+  ↷ And state is "Started" then a "POST" request to "/manage/shutdown" will set the state to "Stopped" and respond with status "200" and the following "application/vnd.spring-boot.actuator.v1+json;charset=UTF-8"                      # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithStatusAndTheFollowing(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,java.lang.String,java.lang.String)
+      """
+      {
+          "message": "Shutting down, bye..."
+      }
+      """
+  ↷ And state is "Stopped" then a "GET" request to "/manage/health" will set the state to "Started" and respond with connection refused                                                                                                  # no.difi.move.kosmos.cucumber.RestSteps.aRequestToWillRespondWithNoConnectionRefused(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ↷ Given the synchronization handler is triggered                                                                                                                                                                                       # no.difi.move.kosmos.cucumber.SynchronizationSteps.theSynchronizationHandlerIsTriggered()
+  ↷ Then the "integrasjonspunkt-4.1.0-beta.jar" is successfully launched                                                                                                                                                                 # no.difi.move.kosmos.cucumber.LauncherSteps.theJARIsSuccessfullyLaunched(java.lang.String)
+  ↷ And an email is sent with subject "Upgrade SUCCESS integrasjonspunkt-4.1.0-beta.jar" and content:                                                                                                                                    # no.difi.move.kosmos.cucumber.MailSteps.anEmailIsSentWithSubjectAndContent(java.lang.String,java.lang.String)
+      """
+      Started IntegrasjonspunktApplication
+      """
+        org.mockito.exceptions.misusing.NotAMockException: Argument should be a mock, but is: class no.difi.move.kosmos.service.launcher.LauncherServiceImpl
+        	at no.difi.move.kosmos.cucumber.LauncherSteps.after(LauncherSteps.java:31)
+[ERROR] Tests run: 12, Failures: 0, Errors: 12, Skipped: 0, Time elapsed: 1.752 s <<< FAILURE! -- in no.difi.move.kosmos.cucumber.RunCucumberIT
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Allowlisted - Allowlisted -- Time elapsed: 1.468 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Blocklisted - Blocklisted -- Time elapsed: 0.010 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Early Bird - Upgrade -- Time elapsed: 0.009 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Expired Blocklist - Upgrade -- Time elapsed: 0.013 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - No Change - No change -- Time elapsed: 0.009 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - No integrasjonspunkt running on client - No integrasjonspunkt is running -- Time elapsed: 0.007 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Rollback - Rollback -- Time elapsed: 0.007 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Signature Failed - Upgrade Failed -- Time elapsed: 0.006 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Major version not supported - Major version not supported -- Time elapsed: 0.006 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - EarlyBird major version not supported - Major version not supported -- Time elapsed: 0.004 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Upgrade - Upgrade -- Time elapsed: 0.006 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[ERROR] no.difi.move.kosmos.cucumber.RunCucumberIT.Synchronization - Upgrade - Upgrade -- Time elapsed: 0.005 s <<< ERROR!
+org.mockito.exceptions.misusing.NotAMockException: 
+
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+	at no.difi.move.kosmos.cucumber.LauncherSteps.before(LauncherSteps.java:26)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   RunCucumberIT.Synchronization - Allowlisted - Allowlisted » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Blocklisted - Blocklisted » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Early Bird - Upgrade » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - EarlyBird major version not supported - Major version not supported » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Expired Blocklist - Upgrade » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Major version not supported - Major version not supported » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - No Change - No change » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - No integrasjonspunkt running on client - No integrasjonspunkt is running » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Rollback - Rollback » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Signature Failed - Upgrade Failed » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Upgrade - Upgrade » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[ERROR]   RunCucumberIT.Synchronization - Upgrade - Upgrade » NotAMock 
+Argument passed to when() is not a mock!
+Example of correct stubbing:
+    doThrow(new RuntimeException()).when(mock).someMethod();
+[INFO] 
+[ERROR] Tests run: 16, Failures: 0, Errors: 12, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.6.1:verify (default) @ kosmos ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.237 s
+[INFO] Finished at: 2026-12-07T13:08:41Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.6.1:verify (default) on project kosmos: 
+[ERROR] 
+[ERROR] See /work/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

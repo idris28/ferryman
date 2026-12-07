@@ -270,7 +270,9 @@ public final class PatchVerifier {
      *
      * <p>javac stops before it reaches some files when others have errors (an unresolved import stops the whole
      * module), so fixing one file can show errors that were there all along. A compile error that wasn't there
-     * before is <em>revealed</em>, not new, when its file had no errors before and its module hadn't compiled. It
+     * before is <em>revealed</em>, not new, when its file had no errors before and its module hadn't compiled. A
+     * failed test is revealed when the earlier build never ran its class (Failsafe only runs once the unit tests
+     * pass). It
      * is new when its module compiled before (so the file compiled), or when its file already had other errors (so
      * javac had reached it). Other new errors count when the earlier build reached their phase.
      *
@@ -317,12 +319,18 @@ public final class PatchVerifier {
                     Optional.of(after), Optional.empty());
         }
         return new Verification(Outcome.KEPT, fixed + " error(s) fixed, "
-                + (revealed.isEmpty() ? "" : revealed.size() + " revealed (javac hadn't reached them), ")
+                + (revealed.isEmpty() ? "" : revealed.size() + " revealed (the earlier build hadn't reached them), ")
                 + after.errors().size() + " left", Optional.of(after), Optional.empty());
     }
 
     private static boolean isRevealed(BuildError error, BuildOutcome before, Set<String> filesWithErrors,
             Function<String, Optional<String>> moduleOf) {
+        if (error.kind() == BuildError.Kind.TEST) {
+            // A test in a class the earlier build never ran (e.g. Failsafe's ITs, which only run once the unit
+            // tests pass) can't have been broken by the patch.
+            return before.testClassesRun() != null && error.symbol() != null
+                    && !before.testClassesRun().contains(error.symbol().split("#", 2)[0]);
+        }
         if (error.kind() != BuildError.Kind.COMPILE || error.file() == null || filesWithErrors.contains(error.file())) {
             return false;
         }

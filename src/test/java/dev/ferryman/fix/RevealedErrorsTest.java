@@ -48,7 +48,7 @@ class RevealedErrorsTest {
         assertThat(before.compiled()).isEmpty();
         assertThat(after.errors()).allSatisfy(e -> assertThat(e.file()).endsWith("HttpLoggingFilter.java"));
         assertThat(verdict.outcome()).isEqualTo(Outcome.KEPT);
-        assertThat(verdict.detail()).isEqualTo("2 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left");
+        assertThat(verdict.detail()).isEqualTo("2 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left");
     }
 
     @Test
@@ -120,7 +120,7 @@ class RevealedErrorsTest {
 
         assertThat(before.compiled()).isEmpty();
         assertThat(verdict.outcome()).isEqualTo(Outcome.KEPT);
-        assertThat(verdict.detail()).isEqualTo("2 error(s) fixed, 4 revealed (javac hadn't reached them), 4 left");
+        assertThat(verdict.detail()).isEqualTo("2 error(s) fixed, 4 revealed (the earlier build hadn't reached them), 4 left");
     }
 
     @Test
@@ -146,6 +146,42 @@ class RevealedErrorsTest {
         assertThat(BuildOutcome.compiled(javacThenKotlinc, false)).isEmpty();
         assertThat(BuildOutcome.compiled(kotlincThenJavac, false)).isEmpty();
         assertThat(BuildOutcome.compiled(bothThenTests, false)).containsExactly("app", "app:test");
+    }
+
+    /**
+     * efm-kosmos (real builds, 2026-12-07 bench): with Netty pinned to 4.1 the unit tests fail and the build stops
+     * before Failsafe. Removing the pin fixes them, and Failsafe runs RunCucumberIT for the first time; its failures
+     * are revealed, not new, because the earlier build never ran that class.
+     */
+    @Test
+    void failuresInTestClassesTheEarlierBuildNeverRanAreRevealed() throws IOException {
+        BuildOutcome before = outcome("efm-kosmos-netty-pinned.txt", 1);
+        BuildOutcome after = outcome("efm-kosmos-netty-unpinned.txt", 1);
+        String target = before.errors().stream().filter(e -> e.kind() == dev.ferryman.errors.BuildError.Kind.TEST)
+                .map(ErrorIdentity::of).findFirst().orElseThrow();
+
+        Verification verdict = PatchVerifier.judge(before, after, target, file -> Optional.of("kosmos"));
+
+        assertThat(before.testClassesRun()).contains("no.difi.move.kosmos.repo.WebClientJavaArchiveRepositoryTest")
+                .doesNotContain("no.difi.move.kosmos.cucumber.RunCucumberIT");
+        assertThat(after.testClassesRun()).contains("no.difi.move.kosmos.cucumber.RunCucumberIT");
+        assertThat(verdict.outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(verdict.detail()).contains("12 revealed (the earlier build hadn't reached them)");
+    }
+
+    @Test
+    void aTestClassThatRanBeforeStillCountsItsNewFailures() throws IOException {
+        BuildOutcome after = outcome("efm-kosmos-netty-unpinned.txt", 1);
+        BuildOutcome ranEverything = outcome("efm-kosmos-netty-pinned.txt", 1);
+        BuildOutcome before = new BuildOutcome(ranEverything.errors(), false, false, ranEverything.reached(),
+                ranEverything.tests(), ranEverything.compiled(),
+                java.util.Set.of("no.difi.move.kosmos.cucumber.RunCucumberIT"));
+
+        Verification verdict = PatchVerifier.judge(before, after, null, file -> Optional.of("kosmos"));
+
+        assertThat(verdict.outcome()).isEqualTo(Outcome.NEW_ERRORS);
+        assertThat(BuildOutcome.testClassesRun("[INFO] Running a.BTest\n[ERROR] Tests run: 1, Failures: 1, Errors: 0, "
+                + "Skipped: 0, Time elapsed: 0.1 s <<< FAILURE! -- in a.CTest\n")).containsExactly("a.BTest", "a.CTest");
     }
 
     @Test

@@ -163,7 +163,7 @@ class PatchVerifierTest {
         Verification verification = verify(FIX);
 
         assertThat(verification.outcome()).isEqualTo(Outcome.KEPT);
-        assertThat(verification.detail()).isEqualTo("2 error(s) fixed, 1 left");
+        assertThat(verification.detail()).isEqualTo("2 error(s) fixed, 1 revealed (the earlier build hadn't reached them), 1 left");
         assertThat(verification.after()).hasValueSatisfying(after ->
                 assertThat(after.errors()).singleElement().extracting(e -> e.kind().name()).isEqualTo("TEST"));
         assertThat(verification.commit()).isPresent();

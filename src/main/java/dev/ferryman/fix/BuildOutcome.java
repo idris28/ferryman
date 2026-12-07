@@ -25,6 +25,7 @@ import java.util.regex.Pattern;
  * @param tests   Surefire/Failsafe test counts, or empty when no tests reported
  * @param compiled modules whose compile step succeeded, by artifactId: {@code app} for main sources,
  *                 {@code app:test} for test sources
+ * @param testClassesRun test classes Surefire or Failsafe ran, by class name; null when not known
  */
 public record BuildOutcome(
         List<BuildError> errors,
@@ -32,9 +33,13 @@ public record BuildOutcome(
         boolean timedOut,
         Set<Phase> reached,
         Optional<TestSummary> tests,
-        Set<String> compiled) {
+        Set<String> compiled,
+        Set<String> testClassesRun) {
 
     /** {@code [INFO] --- compiler:3.16.0:compile (default-compile) @ my-app ---} */
+    /** {@code [INFO] Running a.b.FooTest} and {@code Tests run: 3, ... -- in a.b.FooTest}. */
+    private static final Pattern TEST_CLASS = Pattern.compile(
+            "^\\[(?:INFO|WARNING|ERROR)\\] (?:Running (\\S+)|Tests run: .* -- in (\\S+))\\s*$");
     private static final Pattern MOJO = Pattern.compile("^\\[INFO\\] --- ([\\w.-]+):[^:\\s]+:([\\w-]+) \\([^)]*\\) @ (\\S+) ---");
 
     /** The parts of a Maven build that errors come from, in the order they run. */
@@ -52,6 +57,13 @@ public record BuildOutcome(
         Objects.requireNonNull(reached, "reached");
         Objects.requireNonNull(tests, "tests");
         compiled = compiled == null ? Set.of() : Set.copyOf(compiled);
+        testClassesRun = testClassesRun == null ? null : Set.copyOf(testClassesRun);
+    }
+
+    /** A build without the test classes it ran (not known). */
+    public BuildOutcome(List<BuildError> errors, boolean green, boolean timedOut, Set<Phase> reached,
+            Optional<TestSummary> tests, Set<String> compiled) {
+        this(errors, green, timedOut, reached, tests, compiled, null);
     }
 
     /** A build without test counts. */
@@ -78,7 +90,19 @@ public record BuildOutcome(
             reached.addAll(EnumSet.allOf(Phase.class));
         }
         return new BuildOutcome(parser.parse(output), build.succeeded(), build.timedOut(), reached,
-                new SurefireSummaryParser().parse(output), compiled(output, build.succeeded()));
+                new SurefireSummaryParser().parse(output), compiled(output, build.succeeded()), testClassesRun(output));
+    }
+
+    /** The test classes Surefire and Failsafe ran in this output. */
+    static Set<String> testClassesRun(String output) {
+        Set<String> classes = new LinkedHashSet<>();
+        for (String line : output.split("\\R")) {
+            Matcher matcher = TEST_CLASS.matcher(line);
+            if (matcher.matches()) {
+                classes.add(matcher.group(1) != null ? matcher.group(1) : matcher.group(2));
+            }
+        }
+        return classes;
     }
 
     /**
