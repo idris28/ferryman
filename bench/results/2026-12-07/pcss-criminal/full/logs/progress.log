@@ -1,0 +1,48 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/pcss-criminal/full-runs/20261207-114727-10cd
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 14 error(s) {COMPILE=3, OTHER=11}
+[1] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[2] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB plugin and `demsCase.xsd` live in `pcss-criminal-model`, and I may edit neither; the root pom has no JAXB plugin. Line 8 col 95 is probably the old `java.sun.com/xml/ns/jaxb` binding namespace or version, which newer JAXB plugins reject. Options: allow editing `pcss-criminal-model/pom.xml` to raise or adjust the JAXB plugin version, or allow changing the XSD binding to `https://jakarta.ee/xml/ns/jaxb` version 3.0.
+[3] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[4] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The parse error comes from the JAXB plugin in `pcss-criminal-model/pom.xml`, which I can't edit or see. The root `pom.xml` has no JAXB plugin, and `pcss-2.xsd` line 45 isn't visible. Options:
+- (a) Provide `pcss-criminal-model/pom.xml` so its JAXB plugin `<version>` can be raised.
+- (b) Allow `--allow-build-edits` to change that plugin's configuration, for example schema access settings.
+[5] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[6] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB schema parse fails in `pcss-criminal-model`, whose `pom.xml` declares the JAXB plugin and is not editable here. The root `pom.xml` has no related setting. Options:
+- Allow editing `pcss-criminal-model/pom.xml` to raise the JAXB plugin `<version>` (likely a Jakarta-compatible jaxb-maven-plugin).
+- Re-run with `--allow-build-edits` if the cause is external schema access settings or `pcss-1.xsd` line 24.
+[7] classify OTHER  -> UNKNOWN (US$0.01)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[8] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[9] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The schema parsing fails in the `pcss-criminal-secure-model` JAXB plugin (`pcss-secure-2.xsd`, line 13, column 83). That plugin is configured in `pcss-criminal-secure-model/pom.xml`, which I can't edit and can't see. Options:
+- Make that module pom editable so the JAXB plugin `<version>` can be raised.
+- Inspect the XSD at that line.
+- Allow `--allow-build-edits` to add pluginManagement to the parent.
+[10] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[11] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB/XJC failure comes from the `pcss-criminal-secure-model` module, but only the parent pom.xml is editable. Its JAXB plugin and the XSD are not visible, so the cause of the error at line 15, column 46 can't be confirmed. Options:
+- Allow editing `pcss-criminal-secure-model/pom.xml` to raise the JAXB plugin `<version>`.
+- Have a person inspect `pcss-secure-3.xsd` at line 15.
+[12] classify OTHER  -> BUILD_CONFIG (US$0.01)
+[13] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB schema error comes from `pcss-criminal-secure-model`, but its `pom.xml` (the JAXB plugin configuration) is not provided or editable. The root pom has no JAXB plugin. Options:
+- Supply that module's pom so its JAXB plugin `<version>` can be raised.
+- Inspect line 64 of `pcss-secure-3.xsd` for an import/binding problem, which needs `--allow-build-edits`.
+[14] classify OTHER  -> BUILD_CONFIG (US$0.02)
+[15] fix BUILD_CONFIG OTHER  (attempt 1/4) -> BLOCKED (US$0.02)
+    BLOCKED OTHER : model says a person must decide: The JAXB schema-parse failure comes from `pcss-criminal-secure-model/pom.xml` (or `pcss-secure-3.xsd` line 70), and I can't edit or see either file; the root pom has no JAXB plugin. Options:
+- Make that module pom editable so I can raise its JAXB plugin version (e.g. `org.jvnet.jaxb:jaxb-maven-plugin` 4.x).
+- Have someone inspect the XSD at 70:46.
+[16] classify COMPILE SecurityConfig.java:14 -> SPRING_SECURITY_7 (US$0.02)
+[17] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:14 (attempt 1/4) -> KEPT: 1 error(s) fixed, 13 left; formatter failed (exit 1) (US$0.04, total US$0.34)
+[18] classify COMPILE SoapConfig.java:40 -> SPRING_FRAMEWORK_7 (US$0.02)
+[19] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:40 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.05, total US$0.41)
+[20] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:40 (attempt 2/4) -> KEPT: 1 error(s) fixed, 2 revealed (javac hadn't reached them), 13 left; formatter failed (exit 1) (US$0.07, total US$0.48)
+[21] classify COMPILE MainPortHealthControllerTest.java:25 -> UNKNOWN (US$0.02)
+[22] fix UNKNOWN COMPILE MainPortHealthControllerTest.java:25 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.07, total US$0.57)
+[23] fix UNKNOWN COMPILE MainPortHealthControllerTest.java:25 (attempt 2/2) -> BLOCKED (US$0.04)
+    BLOCKED COMPILE MainPortHealthControllerTest.java:25: model says a person must decide: In Boot 4, `HealthEndpoint.health()` returns `HealthDescriptor`, not `Health`. Fixing the stubs needs new setup code, such as mocked descriptors, which goes beyond import, type and annotation changes. The earlier attempt did this and caused failures in other tests. Options: allow mocking `HealthDescriptor`/`IndicatedHealthDescriptor`; refactor the controller to accept a status supplier; or rewrite as a `@SpringBootTest` with a health indicator.

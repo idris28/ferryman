@@ -1,0 +1,10 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/ebsconet/full-runs/20261207-090244-ea56
+Build after stage 1: 406 error(s) {COMPILE=326, OTHER=80}
+[1] classify OTHER  -> UNKNOWN (US$0.02)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[2] classify OTHER  -> UNKNOWN (US$0.02)
+    BLOCKED OTHER : no project file to edit for this error (some files need --allow-build-edits)
+[3] classify COMPILE FundCollection.java:15 -> BUILD_CONFIG (US$0.01)
+[4] fix BUILD_CONFIG COMPILE FundCollection.java:15 (attempt 1/4) -> KEPT: 166 error(s) fixed, 1 revealed (javac hadn't reached them), 81 left (US$0.06, total US$0.11)
+[5] classify COMPILE ModEbsconetSpringConfiguration.java:12 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE ModEbsconetSpringConfiguration.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: The jackson-databind-nullable JsonNullableModule is a Jackson 2 Module and cannot convert to Jackson 3 JacksonModule.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library

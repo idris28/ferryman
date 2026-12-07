@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.7 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>The upgrade from Spring Boot 3.5.7 to 4.2.0 finished GREEN and stopped because the build is green, with all 216 tests passing before and after and no failures, errors or skips. Most of the change came from the recipe across 17 files, mainly the JDBC repository implementations, the REST controller tests and <code>pom.xml</code>. Three small model-made fixes followed. One added <code>useJakartaEe</code> to the openapi-generator config in <code>pom.xml</code> so <code>OwnerDto.java</code> gets <code>jakarta</code> imports. One repointed a Javadoc-only hibernate5 import in <code>JpaOwnerRepositoryImpl.java</code>. One replaced the removed Jackson 3 <code>visibility(...)</code> call in <code>BindingErrorsResponse.java</code> with <code>changeDefaultVisibility</code>. The most important thing to check is the seven <code>*RestControllerTests.java</code> files, which were flagged as security-relevant. The recipe changed them, and although TestGuard confirmed their assertions are unchanged, a passing suite can&#39;t show whether their security setup still tests the same thing.</p>
+<p>Worth a second look:</p>
+<ul>
+<li><code>BindingErrorsResponse.java</code> now sets field visibility to ANY through a different Jackson 3 API, so check that its serialized JSON shape matches what clients expect.</li>
+<li><code>pom.xml</code> was changed by both the recipe and the <code>useJakartaEe</code> patch, so read the combined diff together.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code>: recipe</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe, patch (call 2, BUILD_CONFIG)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/resources/application.properties</code>: recipe</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>216</td><td>216</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>216 / 0 / 0 / 0</td><td>216 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>17</td><td>+130 -128</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: BUILD_CONFIG (1 patch)</td><td>1</td><td>+1 -0</td></tr>
+<tr><td>Fix loop: SPRING_FRAMEWORK_7 (1 patch)</td><td>1</td><td>+2 -2</td></tr>
+<tr><td>Fix loop: JACKSON_3 (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetTypeRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcSpecialtyRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcUserRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVetRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java</code></li>
+<li><code>src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/OwnerRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/PetTypeRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/SpecialtyRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/UserRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VetRestControllerTests.java</code></li>
+<li><code>src/test/java/org/springframework/samples/petclinic/rest/controller/VisitRestControllerTests.java</code></li>
+<li><code>src/test/resources/application.properties</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>BUILD_CONFIG</strong> for COMPILE OwnerDto.java (model call 2, attempt 1, US$0.07)
+<ul>
+<li>Files: <code>pom.xml</code></li>
+<li>Why: openapi-generator ignores useSpringBoot4 and generates <code>javax</code> imports; <code>useJakartaEe</code> makes it generate <code>jakarta.validation</code>/<code>jakarta.annotation</code> for Boot 4.</li>
+</ul>
+</li>
+<li><strong>SPRING_FRAMEWORK_7</strong> for COMPILE JpaOwnerRepositoryImpl.java (model call 4, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java</code></li>
+<li>Why: The hibernate5 import was only used in Javadoc. It now points to JPA&#39;s OpenEntityManagerInViewFilter, so runtime behaviour is unchanged.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE BindingErrorsResponse.java (model call 6, attempt 1, US$0.07)
+<ul>
+<li>Files: <code>src/main/java/org/springframework/samples/petclinic/rest/controller/BindingErrorsResponse.java</code></li>
+<li>Why: The Jackson 3 <code>MapperBuilder</code> dropped <code>visibility(...)</code>; <code>changeDefaultVisibility</code> with <code>VisibilityChecker.withVisibility</code> sets field visibility to ANY.</li>
+</ul>
+</li>
+</ol>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>3</td><td>US$0.05</td></tr>
+<tr><td>fix</td><td>3</td><td>US$0.19</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>7</strong></td><td><strong>US$0.26</strong></td></tr>
+</table>
+<p>51670 input and 2668 output tokens.</p>
+<hr>
+<p>Run <code>20261207-113626-5e1e</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

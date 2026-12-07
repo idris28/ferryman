@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.14 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>This run finished GREEN, upgrading from Spring Boot 3.5.14 to 4.2.0 on branch <code>ferryman/boot4</code>, and stopped because the build is green, with 0 errors left. The upgrade was done entirely by the recipe, which changed 6 files (23 lines added, 14 deleted), with no formatter changes and no model calls. All 28 tests ran and passed both before and after, with no failures, errors or skips. The most important thing to check is the recipe&#39;s edits to <code>JwtAccessDeniedHandler.java</code> and <code>JwtAuthenticationEntryPoint.java</code>. These classes decide how unauthenticated and forbidden requests are answered, and a passing suite of 28 tests does not show that every error path still behaves the same.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The recipe also edited <code>AdminControllerTest.java</code>, <code>AuthControllerTest.java</code> and <code>AuthServiceImplTest.java</code>. TestGuard confirmed their assertions are unchanged, but the security-related setup in <code>AdminControllerTest.java</code> and <code>AuthServiceImplTest.java</code> should still be read.</li>
+<li>The <code>pom.xml</code> changes should be checked to confirm the dependency and version updates are what you expect for Boot 4.2.0.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/me/romangulevatiy/emerald/security/JwtAccessDeniedHandler.java</code>: recipe</li>
+<li><code>src/main/java/me/romangulevatiy/emerald/security/JwtAuthenticationEntryPoint.java</code>: recipe</li>
+<li><code>src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java</code>: recipe</li>
+<li><code>src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/me/romangulevatiy/emerald/controller/AuthControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>28</td><td>28</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>28 / 0 / 0 / 0</td><td>28 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>6</td><td>+23 -14</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/me/romangulevatiy/emerald/security/JwtAccessDeniedHandler.java</code></li>
+<li><code>src/main/java/me/romangulevatiy/emerald/security/JwtAuthenticationEntryPoint.java</code></li>
+<li><code>src/test/java/me/romangulevatiy/emerald/controller/AdminControllerTest.java</code></li>
+<li><code>src/test/java/me/romangulevatiy/emerald/controller/AuthControllerTest.java</code></li>
+<li><code>src/test/java/me/romangulevatiy/emerald/service/impl/AuthServiceImplTest.java</code></li>
+</ul>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>1</strong></td><td><strong>US$0.02</strong></td></tr>
+</table>
+<p>1712 input and 410 output tokens.</p>
+<hr>
+<p>Run <code>20261207-090114-676d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

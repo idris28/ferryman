@@ -1,0 +1,18 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/student-mgmt/full-runs/20261207-115731-8ef0
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SecurityConfig.java:102 -> SPRING_SECURITY_7 (US$0.02)
+    masked 1 secret(s) in the files sent
+[2] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:102 (attempt 1/4) -> KEPT: 2 error(s) fixed, 9 left (US$0.03, total US$0.04)
+[3] classify TEST StudentControllerTest.java:167 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[4] fix JACKSON_3 TEST StudentControllerTest.java:167 (attempt 1/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST StudentControllerTest.java:167: model says a person must decide: The fix belongs in app-wide mapper config, but no config class or application properties are editable, and a controller/filter bean is forbidden. Options:
+1. Add a `JsonMapperBuilderCustomizer` bean calling `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)` in a config class.
+2. Set `spring.jackson.datatype.enum.write-enums-using-to-string=false` (unverified name).
+3. Set `spring.jackson.use-jackson2-defaults=true` (unverified name).
+[5] classify TEST StudentControllerTest.java:360 -> JACKSON_3 (US$0.02)
+    masked 1 secret(s) in the files sent
+[6] fix JACKSON_3 TEST StudentControllerTest.java:360 (attempt 1/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST StudentControllerTest.java:360: model says a person must decide: The fix belongs in an app-wide `JsonMapperBuilderCustomizer`, and no Jackson config class is editable. Jackson 3 writes `HttpStatus` with `toString()`. Options:
+1. Allow creating or editing a config class (e.g. `JacksonConfig`) with `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)`.
+2. Allow editing the error-response DTO or the exception handler so it writes `status.name()`.

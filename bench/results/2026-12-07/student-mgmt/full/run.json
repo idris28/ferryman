@@ -1,0 +1,29 @@
+{
+  "app" : "student-mgmt",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : true,
+  "testsBefore" : 122,
+  "testsAfter" : 122,
+  "failuresAfter" : 9,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "SPRING_SECURITY_7" : 1
+  },
+  "modelCalls" : 7,
+  "inputTokens" : 56507,
+  "outputTokens" : 3103,
+  "costUsd" : 0.288088,
+  "wallClockSeconds" : 68,
+  "upstream" : null,
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ "StudentManagementSystemApplicationTests" ],
+  "classifiedByClass" : {
+    "JACKSON_3" : 2,
+    "SPRING_SECURITY_7" : 1
+  },
+  "blocked" : [ "TEST StudentControllerTest.java:167: model says a person must decide: The fix belongs in app-wide mapper config, but no config class or application properties are editable, and a controller/filter bean is forbidden. Options:\n1. Add a `JsonMapperBuilderCustomizer` bean calling `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)` in a config class.\n2. Set `spring.jackson.datatype.enum.write-enums-using-to-string=false` (unverified name).\n3. Set `spring.jackson.use-jackson2-defaults=true` (unverified name).", "TEST StudentControllerTest.java:360: model says a person must decide: The fix belongs in an app-wide `JsonMapperBuilderCustomizer`, and no Jackson config class is editable. Jackson 3 writes `HttpStatus` with `toString()`. Options:\n1. Allow creating or editing a config class (e.g. `JacksonConfig`) with `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)`.\n2. Allow editing the error-response DTO or the exception handler so it writes `status.name()`." ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

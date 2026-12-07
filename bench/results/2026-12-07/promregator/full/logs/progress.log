@@ -1,0 +1,53 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/promregator/full-runs/20261207-113913-65d3
+Build after stage 1: 2 error(s) {OTHER=2}
+[1] classify OTHER  -> BUILD_CONFIG (US$0.01)
+    masked 1 secret(s) in the files sent
+[2] fix BUILD_CONFIG OTHER  (attempt 1/4) -> KEPT: 2 error(s) fixed, 12 revealed (javac hadn't reached them), 12 left (US$0.06, total US$0.07)
+[3] classify COMPILE InternalMetrics.java:9 -> UNKNOWN (US$0.02)
+[4] fix UNKNOWN COMPILE InternalMetrics.java:9 (attempt 1/2) -> KEPT: 1 error(s) fixed, 11 left (US$0.03, total US$0.13)
+[5] classify COMPILE PromregatorMetricsEndpoint.java:8 -> UNKNOWN (US$0.02)
+[6] fix UNKNOWN COMPILE PromregatorMetricsEndpoint.java:8 (attempt 1/2) -> KEPT: 1 error(s) fixed, 10 left (US$0.05, total US$0.20)
+[7] classify COMPILE GenericMetricFamilySamplesPrefixRewriter.java:11 -> UNKNOWN (US$0.02)
+[8] fix UNKNOWN COMPILE GenericMetricFamilySamplesPrefixRewriter.java:11 (attempt 1/2) -> KEPT: 2 error(s) fixed, 8 left (US$0.03, total US$0.25)
+[9] classify COMPILE SingleTargetMetricsEndpoint.java:53 -> UNKNOWN (US$0.02)
+[10] fix UNKNOWN COMPILE SingleTargetMetricsEndpoint.java:53 (attempt 1/2) -> KEPT: 2 error(s) fixed, 6 left (US$0.08, total US$0.35)
+[11] classify COMPILE ErrorSpringConfiguration.java:3 -> MODULE_RELOCATION (US$0.02)
+    masked 1 secret(s) in the files sent
+[12] fix MODULE_RELOCATION COMPILE ErrorSpringConfiguration.java:3 (attempt 1/4) -> KEPT: 3 error(s) fixed, 7 revealed (javac hadn't reached them), 7 left (US$0.10, total US$0.46)
+[13] classify COMPILE OAuth2XSUAAEnricher.java:44 -> UNKNOWN (US$0.03)
+[14] fix UNKNOWN COMPILE OAuth2XSUAAEnricher.java:44 (attempt 1/2) -> NOT_IMPROVED: the targeted error is still there; errors now: (US$0.08, total US$0.57)
+[15] fix UNKNOWN COMPILE OAuth2XSUAAEnricher.java:44 (attempt 2/2) -> BLOCKED (US$0.05)
+    BLOCKED COMPILE OAuth2XSUAAEnricher.java:44: model says a person must decide: SAP token-client's `HttpClientFactory` and `DefaultOAuth2TokenService` still use Apache HttpClient 4. That library is no longer on the classpath, and pom edits are not allowed here. Options:
+1. Add `org.apache.httpcomponents:httpclient` 4.x to pom.xml and restore the `org.apache.http` imports.
+2. Upgrade the SAP security library to a version that supports HttpClient 5.
+3. Rewrite token retrieval with a Spring `RestTemplate` and hc5, including mTLS setup.
+[16] classify COMPILE OAuth2XSUAAEnricher.java:45 -> UNKNOWN (US$0.02)
+[17] fix UNKNOWN COMPILE OAuth2XSUAAEnricher.java:45 (attempt 1/2) -> BLOCKED (US$0.05)
+    BLOCKED COMPILE OAuth2XSUAAEnricher.java:45: model says a person must decide: The SAP security library's `HttpClientFactory` and `DefaultOAuth2TokenService` apparently disagree on Apache HttpClient generations (4 vs 5). I can't confirm a valid constructor or replacement without the library's API. Options:
+- Upgrade com.sap.cloud.security to a version whose token service accepts HttpClient 5.
+- Pin a compatible httpclient4 and revert the import.
+- Switch to another `OAuth2TokenService` implementation.
+[18] classify COMPILE PromregatorHttpClientFactory.java:22 -> UNKNOWN (US$0.02)
+[19] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:22 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.05, total US$0.76)
+[20] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:22 (attempt 2/2) -> BLOCKED (US$0.04)
+    BLOCKED COMPILE PromregatorHttpClientFactory.java:22: model says a person must decide: SAP `HttpClientFactory.createClient(ClientIdentity)` expects a return type this classpath cannot satisfy. Apache HttpClient 4 (`org.apache.http`) is missing, and pom edits are not allowed here. A person must choose one of:
+1. Add an explicit `org.apache.httpcomponents:httpclient` 4.x dependency.
+2. Upgrade the SAP `token-client` to a version whose factory interface matches HttpClient 5.
+3. Remove the custom factory.
+[21] classify COMPILE PromregatorHttpClientFactory.java:34 -> UNKNOWN (US$0.02)
+[22] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:34 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.04, total US$0.86)
+[23] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:34 (attempt 2/2) -> BLOCKED (US$0.03)
+    BLOCKED COMPILE PromregatorHttpClientFactory.java:34: model says a person must decide: The SAP `token-client` `HttpClientFactory` interface expects a different `CloseableHttpClient` type. The HttpClient 4 (`org.apache.http`) classes are not on the classpath, and pom edits are not allowed here. A person must choose one of these:
+1. Add `org.apache.httpcomponents:httpclient` 4.x to the pom.
+2. Move to a SAP java-security version that uses HttpClient 5.
+3. Remove the custom factory.
+[24] classify COMPILE PromregatorHttpClientFactory.java:33 -> UNKNOWN (US$0.02)
+[25] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:33 (attempt 1/2) -> BLOCKED (US$0.04)
+    BLOCKED COMPILE PromregatorHttpClientFactory.java:33: model says a person must decide: The SAP `HttpClientFactory` on the classpath no longer declares `createClient(ClientIdentity)`. The class still uses Apache HttpClient 5 types. I can't see the library's new API. Removing `@Override` would compile, but the factory might be silently ignored. Options:
+- Pin a cloud-security library version whose interface matches.
+- Rewrite the factory against the library's new API.
+- Drop the custom factory.
+[26] classify COMPILE PromregatorHttpClientFactory.java:55 -> UNKNOWN (US$0.02)
+[27] fix UNKNOWN COMPILE PromregatorHttpClientFactory.java:55 (attempt 1/2) -> KEPT: 1 error(s) fixed, 6 left (US$0.04, total US$1.01)
+[28] classify COMPILE SecurityConfig.java:82 -> SPRING_SECURITY_7 (US$0.01)
+[29] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:82 (attempt 1/4) -> KEPT: 1 error(s) fixed, 5 left (US$0.04, total US$1.06)

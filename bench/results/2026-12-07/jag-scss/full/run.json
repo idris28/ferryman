@@ -1,0 +1,40 @@
+{
+  "app" : "jag-scss",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : true,
+  "testsBefore" : 44,
+  "testsAfter" : 36,
+  "failuresAfter" : 32,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "SPRING_FRAMEWORK_7" : 1
+  },
+  "modelCalls" : 28,
+  "inputTokens" : 398971,
+  "outputTokens" : 41568,
+  "costUsd" : 2.427244,
+  "wallClockSeconds" : 606,
+  "upstream" : {
+    "upstreamCommit" : "99d35ab85ad72b26f06fa250817ec0bf12dab8de",
+    "ferrymanFiles" : 19,
+    "ferrymanAdded" : 232,
+    "ferrymanDeleted" : 228,
+    "upstreamFiles" : 18,
+    "upstreamAdded" : 91,
+    "upstreamDeleted" : 109,
+    "bothFiles" : [ "pom.xml", "src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java", "src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java", "src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java", "src/main/java/ca/bc/gov/open/scss/controllers/FileController.java", "src/main/java/ca/bc/gov/open/scss/controllers/HealthController.java", "src/main/java/ca/bc/gov/open/scss/controllers/NotificationController.java", "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantDeserializer.java", "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantSerializer.java", "src/test/java/ca/bc/gov/open/scss/CommonTests.java", "src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java", "src/test/java/ca/bc/gov/open/scss/FileControllerTests.java", "src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java", "src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java", "src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java" ],
+    "ferrymanOnly" : [ "src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java", "src/main/resources/application.yml", "src/main/resources/logback-spring.xml", "src/main/resources/logback.xml" ],
+    "upstreamOnly" : [ "AutomatedTest/pom.xml", "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/MyBasicAuthenticationEntryPoint.java", "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/SecurityConfig.java" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "DEPENDENCY_VERSION" : 5,
+    "SPRING_FRAMEWORK_7" : 1
+  },
+  "blocked" : [ "TEST FileControllerTests.java:32: model says a person must decide: The `log4j2.version=2.17.1` pin is too old for Spring Framework 7's commons-logging bridge. Removing it was rejected (needs build-edit permission). Bumping it to 2.25.3 caused ApplicationContext load failures in other tests. Options: (a) allow build edits so the property can be removed and the Boot BOM manages Log4j; (b) choose a specific Log4j version yourself.", "TEST FileControllerTests.java:32: model says a person must decide: Raising `log4j2.version` to 2.25.x fixes this error, as attempts 9 and 11 showed. It then exposes an ApplicationContext load failure whose root cause isn't shown. A person must provide that cause (full stack trace). Options:\n- Remove the `log4j2.version` override (needs `--allow-build-edits`).\n- Align the pinned `spring-security-crypto`, okhttp or splunk versions.\n- Fix the bean wiring.", "TEST CourtController.java:180: model says a person must decide: Pinned log4j 2.17.1 breaks `LogManager` initialisation. Raising it to 2.24.3 or 2.25.3 (attempts 14–16) breaks Spring context loading instead. That suggests a logging-binding conflict, likely from splunk-library-javalogging. A version change alone can't fix it. Someone must choose one of these:\n1. Remove the `log4j2.version` override and exclude the conflicting log4j jars from splunk.\n2. Upgrade or replace splunk-library-javalogging.\n3. Drop the Splunk runtime dependency.", "TEST ca.bc.gov.open.scss.CommonTests#initializationError: model says a person must decide: The `log4j2.version=2.17.1` override causes this error. Bumping it (attempts 19 and 21) cleared it but exposed an unrelated ApplicationContext failure. The error report does not show the cause of that failure. Removing the override needs build-edit permission. Options:\n(a) Allow removing the `log4j2.version` and `snakeyaml.version` overrides.\n(b) Accept the 2.25.x bump and handle the context failure as a separate error.", "OTHER : no kept fix after 4 attempts" ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

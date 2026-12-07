@@ -1,0 +1,17 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/efm-kosmos/full-runs/20261207-115218-1fa4
+Build after stage 1: 2 error(s) {DEPENDENCY=2}
+[1] classify DEPENDENCY pom.xml:194 -> DEPENDENCY_VERSION (US$0.01)
+[2] fix DEPENDENCY_VERSION DEPENDENCY pom.xml:194 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left (US$0.04, total US$0.05)
+[3] classify COMPILE LocalPropertyEnvironmentPostProcessor.java:7 -> MODULE_RELOCATION (US$0.02)
+[4] fix MODULE_RELOCATION COMPILE LocalPropertyEnvironmentPostProcessor.java:7 (attempt 1/4) -> KEPT: 1 error(s) fixed, 18 left (US$0.05, total US$0.12)
+[5] classify TEST WebClientJavaArchiveRepositoryTest.java:95 -> BUILD_CONFIG (US$0.02)
+[6] fix BUILD_CONFIG TEST WebClientJavaArchiveRepositoryTest.java:95 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.07, total US$0.21)
+[7] fix BUILD_CONFIG TEST WebClientJavaArchiveRepositoryTest.java:95 (attempt 2/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST WebClientJavaArchiveRepositoryTest.java:95: model says a person must decide: The correct fix is removing `<netty.version>` so Boot 4.2's BOM picks Netty 4.2 (attempt 6). That got past this error. The cucumber `NotAMockException` failures at `LauncherSteps.java:26` are most likely a separate issue that only appeared once surefire passed. A person must choose: accept attempt 6 and fix `LauncherSteps.java` separately (that file must be made editable), or allow broader edits.
+[8] classify TEST WebClientJavaArchiveRepository.java:78 -> BUILD_CONFIG (US$0.02)
+[9] fix BUILD_CONFIG TEST WebClientJavaArchiveRepository.java:78 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.07, total US$0.40)
+[10] fix BUILD_CONFIG TEST WebClientJavaArchiveRepository.java:78 (attempt 2/4) -> NEW_ERRORS: new errors: (US$0.09, total US$0.49)
+[11] fix BUILD_CONFIG TEST WebClientJavaArchiveRepository.java:78 (attempt 3/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST WebClientJavaArchiveRepository.java:78: model says a person must decide: Removing the `<netty.version>` pin (attempt 9) fixes this error, and it cannot be repeated. It exposes an unrelated `NotAMockException` at `LauncherSteps.java:26`, which I may not edit. Options:
+1. Accept attempt 9 and treat `LauncherSteps` as a separate error.
+2. Allow editing `LauncherSteps.java` (for example, its mock declaration such as `@MockBean` → `@MockitoBean`).

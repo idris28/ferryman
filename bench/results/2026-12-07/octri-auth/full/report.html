@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: GREEN</strong>: Spring Boot 3.5.16 to 4.2.0 on branch <code>ferryman/boot4</code> (build is green).</p>
+<h2>Summary</h2>
+<p>This upgrade from Spring Boot 3.5.16 to 4.2.0 finished GREEN: the run stopped because the build is green, with all 88 tests passing before and after and no blocked items. The main change is the move from Spring Security&#39;s removed OpenSAML 4 classes to their OpenSaml5 equivalents. That touches <code>OpenSaml5AuthenticationProvider</code>, its <code>ResponseToken</code>, the default assertion validator and <code>OpenSaml5LogoutRequestResolver</code>, across <code>SamlAuthenticationConfiguration.java</code>, <code>DefaultSecurityConfigurer.java</code> and the SAML converter and validator classes. A smaller part of the change is relocated Boot 4 modules and a switch to Jackson 3. The most important check is that <code>DatabaseUserSamlAssertionValidator.java</code> and <code>GroupMembershipSamlAssertionValidator.java</code> still apply the same database-user and group-membership rules on top of OpenSaml5&#39;s <code>AssertionValidator.withDefaults()</code>. These classes decide who can log in via SAML, and the run data doesn&#39;t show that the tests exercise a SAML login.</p>
+<p>Worth a second look:</p>
+<ul>
+<li><code>JsonResponseAuthenticationSuccessHandler.java</code> was changed by both the recipe and a patch, and it now injects Boot 4&#39;s Jackson 3 <code>JsonMapper</code> instead of a Jackson 2 converter, so confirm the JSON written on successful login is unchanged.</li>
+<li>The root <code>pom.xml</code> gained <code>spring-boot-starter-mustache</code> after three attempts to resolve the relocated <code>MustacheProperties</code> in <code>TemplateConfiguration.java</code>, so confirm that dependency belongs in the root POM.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java</code>: recipe</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetails.java</code>: recipe</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java</code>: recipe, patch (call 24, JACKSON_3)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java</code>: recipe</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java</code>: recipe</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java</code>: recipe</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/DefaultSecurityConfigurer.java</code>: patch (call 2, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java</code>: patch (call 4, SPRING_SECURITY_7), patch (call 6, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java</code>: patch (call 14, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserAuthenticationConverter.java</code>: patch (call 16, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserSamlAssertionValidator.java</code>: patch (call 18, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/GroupMembershipSamlAssertionValidator.java</code>: patch (call 20, SPRING_SECURITY_7)</li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlResponseUserDetailsAuthenticationConverter.java</code>: patch (call 22, SPRING_SECURITY_7)</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>authentication_lib/pom.xml</code>: recipe</li>
+<li><code>pom.xml</code>: recipe, patch (call 10, MODULE_RELOCATION)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>authentication_lib/src/test/java/org/octri/authentication/server/security/service/EmailNotificationServiceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>88</td><td>88</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>88 / 0 / 0 / 0</td><td>88 / 0 / 0 / 0</td></tr>
+</table>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>15</td><td>+53 -27</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: SPRING_SECURITY_7 (8 patches)</td><td>7</td><td>+19 -20</td></tr>
+<tr><td>Fix loop: MODULE_RELOCATION (2 patches)</td><td>3</td><td>+9 -2</td></tr>
+<tr><td>Fix loop: JACKSON_3 (1 patch)</td><td>1</td><td>+6 -8</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>authentication_lib/pom.xml</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/controller/ErrorController.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetails.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/exception/DuplicateEmailException.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidLdapUserDetailsException.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidPasswordException.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/service/PasswordGeneratorService.java</code></li>
+<li><code>authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java</code></li>
+<li><code>authentication_lib/src/test/java/org/octri/authentication/server/security/service/EmailNotificationServiceTest.java</code></li>
+<li><code>pom.xml</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE DefaultSecurityConfigurer.java (model call 2, attempt 1, US$0.09)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/DefaultSecurityConfigurer.java</code></li>
+<li>Why: Spring Security 7 removed the OpenSAML 4 classes. OpenSaml5AuthenticationProvider in the same package replaces it, and the SAML auth rules stay the same.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE SamlAuthenticationConfiguration.java (model call 4, attempt 1, US$0.11)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java</code></li>
+<li>Why: Spring Security 7 removed OpenSaml4AuthenticationProvider; OpenSaml5AuthenticationProvider is the replacement. The converter and validator files need the matching OpenSaml5 token types.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE SamlAuthenticationConfiguration.java (model call 6, attempt 1, US$0.09)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java</code></li>
+<li>Why: Spring Security 7 removed the OpenSaml4 classes. OpenSaml5LogoutRequestResolver is the drop-in replacement with the same constructor and parameters-consumer API.</li>
+</ul>
+</li>
+<li><strong>MODULE_RELOCATION</strong> for COMPILE TemplateConfiguration.java (model call 10, attempt 3, US$0.09)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/config/TemplateConfiguration.java</code>, <code>pom.xml</code></li>
+<li>Why: Boot 4 moved MustacheProperties to the spring-boot-mustache module (<code>org.springframework.boot.mustache.autoconfigure</code>). spring-boot-starter-mustache puts that module on the classpath.</li>
+</ul>
+</li>
+<li><strong>MODULE_RELOCATION</strong> for COMPILE ErrorController.java (model call 12, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/controller/ErrorController.java</code></li>
+<li>Why: Boot 4 moved servlet <code>ErrorAttributes</code> to <code>org.springframework.boot.webmvc.error</code>. That package ships with spring-boot-webmvc, which <code>BasicErrorController</code> already uses, so no new starter.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE AssertionUtils.java (model call 14, attempt 1, US$0.04)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java</code></li>
+<li>Why: The removed OpenSaml4AuthenticationProvider class was imported only for Javadoc links. Dropped the import and made the links plain text. No runtime or security behavior changes.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE DatabaseUserAuthenticationConverter.java (model call 16, attempt 1, US$0.10)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserAuthenticationConverter.java</code></li>
+<li>Why: Spring Security 7 removed OpenSaml4AuthenticationProvider. OpenSaml5AuthenticationProvider.ResponseToken provides the same getResponse() and getToken() methods, and the conversion logic is unchanged.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE DatabaseUserSamlAssertionValidator.java (model call 18, attempt 1, US$0.14)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserSamlAssertionValidator.java</code></li>
+<li>Why: Security 7 removed OpenSaml4AuthenticationProvider; OpenSaml5&#39;s AssertionValidator.withDefaults() provides the default assertion checks, and the database user check is unchanged.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE GroupMembershipSamlAssertionValidator.java (model call 20, attempt 1, US$0.08)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/GroupMembershipSamlAssertionValidator.java</code></li>
+<li>Why: Spring Security 7 removed OpenSaml4AuthenticationProvider. This switches to OpenSaml5AuthenticationProvider with the default assertion validator and keeps the group check unchanged.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE SamlResponseUserDetailsAuthenticationConverter.java (model call 22, attempt 1, US$0.10)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlResponseUserDetailsAuthenticationConverter.java</code></li>
+<li>Why: Security 7 drops OpenSaml4AuthenticationProvider; OpenSaml5AuthenticationProvider.ResponseToken has the same getResponse()/getToken() API, so the conversion logic is unchanged.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE JsonResponseAuthenticationSuccessHandler.java (model call 24, attempt 1, US$0.07)
+<ul>
+<li>Files: <code>authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java</code></li>
+<li>Why: The success handler was taking a Jackson 2 converter. It now injects Boot 4&#39;s auto-configured Jackson 3 <code>JsonMapper</code> directly, the same mapper the converter used.</li>
+</ul>
+</li>
+</ol>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>11</td><td>US$0.21</td></tr>
+<tr><td>fix</td><td>13</td><td>US$1.05</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>25</strong></td><td><strong>US$1.29</strong></td></tr>
+</table>
+<p>219096 input and 20901 output tokens.</p>
+<hr>
+<p>Run <code>20261207-121426-ec1e</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

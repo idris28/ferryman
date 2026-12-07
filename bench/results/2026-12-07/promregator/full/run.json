@@ -1,0 +1,45 @@
+{
+  "app" : "promregator",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 200,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "SPRING_SECURITY_7" : 1,
+    "BUILD_CONFIG" : 1,
+    "MODULE_RELOCATION" : 1,
+    "UNKNOWN" : 5
+  },
+  "modelCalls" : 30,
+  "inputTokens" : 145254,
+  "outputTokens" : 26408,
+  "costUsd" : 1.109176,
+  "wallClockSeconds" : 350,
+  "upstream" : {
+    "upstreamCommit" : "d4fcb9b881a5a6f7343b42cac304317cd50d0302",
+    "ferrymanFiles" : 29,
+    "ferrymanAdded" : 161,
+    "ferrymanDeleted" : 152,
+    "upstreamFiles" : 23,
+    "upstreamAdded" : 3941,
+    "upstreamDeleted" : 34,
+    "bothFiles" : [ "pom.xml", "src/main/java/org/cloudfoundry/promregator/springconfig/ErrorSpringConfiguration.java", "src/main/java/org/cloudfoundry/promregator/websecurity/SecurityConfig.java" ],
+    "ferrymanOnly" : [ "src/main/java/org/cloudfoundry/promregator/auth/AuthenticationEnricher.java", "src/main/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricher.java", "src/main/java/org/cloudfoundry/promregator/auth/NullEnricher.java", "src/main/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricher.java", "src/main/java/org/cloudfoundry/promregator/auth/PromregatorHttpClientFactory.java", "src/main/java/org/cloudfoundry/promregator/cfaccessor/CFAccessorCacheCaffeine.java", "src/main/java/org/cloudfoundry/promregator/cfaccessor/ReactiveCFAccessorImpl.java", "src/main/java/org/cloudfoundry/promregator/config/Target.java", "src/main/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpoint.java", "src/main/java/org/cloudfoundry/promregator/endpoint/SingleTargetMetricsEndpoint.java", "src/main/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcher.java", "src/main/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherSimulator.java", "src/main/java/org/cloudfoundry/promregator/internalmetrics/InternalMetrics.java", "src/test/java/org/cloudfoundry/promregator/JUnitTestUtils.java", "src/test/java/org/cloudfoundry/promregator/auth/BasicAuthenticationEnricherTest.java", "src/test/java/org/cloudfoundry/promregator/auth/OAuth2XSUAAEnricherTest.java", "src/test/java/org/cloudfoundry/promregator/cache/CaffeineAsyncLoadingTest.java", "src/test/java/org/cloudfoundry/promregator/endpoint/LabelEnrichmentMockedMetricsEndpointSpringApplication.java", "src/test/java/org/cloudfoundry/promregator/endpoint/MockedAppInstanceScannerEndpointSpringApplication.java", "src/test/java/org/cloudfoundry/promregator/endpoint/MockedMetricsEndpointSpringApplication.java", "src/test/java/org/cloudfoundry/promregator/endpoint/NoTargetsConfiguredSpringApplication.java", "src/test/java/org/cloudfoundry/promregator/endpoint/PromregatorMetricsEndpointTest.java", "src/test/java/org/cloudfoundry/promregator/fetcher/CFMetricsFetcherContentTypeTest.java", "src/test/java/org/cloudfoundry/promregator/fetcher/MetricsFetcherTest.java", "src/test/java/org/cloudfoundry/promregator/lifecycle/InstanceLifecycleHandlerTest.java", "src/test/java/org/cloudfoundry/promregator/rewrite/MetricSetMergerTest.java" ],
+    "upstreamOnly" : [ ".claude/migrations/spring-boot-4/Jackson-3-Migration-guide.md", ".claude/migrations/spring-boot-4/Spring-Boot-4.0-Migration-Guide.asciidoc", ".claude/migrations/spring-boot-4/Spring-Boot-4.0-Release-Notes.asciidoc", ".claude/migrations/spring-boot-4/Spring-Boot-4.1-Release-Notes.asciidoc", ".claude/migrations/spring-boot-4/Spring-Boot-4.1.0-Configuration-Changelog.asciidoc", ".claude/migrations/spring-boot-4/Spring-boot-Supported-Versions.md", ".claude/plans/this-project-currently-istwinkly-thimble.md", "src/main/resources/application.yml", "src/test/java/org/cloudfoundry/promregator/SpringBootLoadPropertiesForTesting.java", "src/test/java/org/cloudfoundry/promregator/SpringBootLoadPropertiesForTestingOtherKey.java", "src/test/java/org/cloudfoundry/promregator/scanner/CachingTargetResolverTest.java", "src/test/java/org/cloudfoundry/promregator/scanner/ReactiveTargetResolverTest.java", "src/test/resources/application.yml", "src/test/resources/org/cloudfoundry/promregator/auth/default.properties", "src/test/resources/org/cloudfoundry/promregator/default.properties", "src/test/resources/org/cloudfoundry/promregator/discovery/default.properties", "src/test/resources/org/cloudfoundry/promregator/endpoint/default.properties", "src/test/resources/org/cloudfoundry/promregator/endpoint/disabledLabelEnrichment.properties", "src/test/resources/org/cloudfoundry/promregator/endpoint/no_promregator_metrics.properties", "src/test/resources/org/cloudfoundry/promregator/scanner/default.properties" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "SPRING_SECURITY_7" : 1,
+    "BUILD_CONFIG" : 1,
+    "MODULE_RELOCATION" : 1,
+    "UNKNOWN" : 10
+  },
+  "blocked" : [ "COMPILE OAuth2XSUAAEnricher.java:44: model says a person must decide: SAP token-client's `HttpClientFactory` and `DefaultOAuth2TokenService` still use Apache HttpClient 4. That library is no longer on the classpath, and pom edits are not allowed here. Options:\n1. Add `org.apache.httpcomponents:httpclient` 4.x to pom.xml and restore the `org.apache.http` imports.\n2. Upgrade the SAP security library to a version that supports HttpClient 5.\n3. Rewrite token retrieval with a Spring `RestTemplate` and hc5, including mTLS setup.", "COMPILE OAuth2XSUAAEnricher.java:45: model says a person must decide: The SAP security library's `HttpClientFactory` and `DefaultOAuth2TokenService` apparently disagree on Apache HttpClient generations (4 vs 5). I can't confirm a valid constructor or replacement without the library's API. Options:\n- Upgrade com.sap.cloud.security to a version whose token service accepts HttpClient 5.\n- Pin a compatible httpclient4 and revert the import.\n- Switch to another `OAuth2TokenService` implementation.", "COMPILE PromregatorHttpClientFactory.java:22: model says a person must decide: SAP `HttpClientFactory.createClient(ClientIdentity)` expects a return type this classpath cannot satisfy. Apache HttpClient 4 (`org.apache.http`) is missing, and pom edits are not allowed here. A person must choose one of:\n1. Add an explicit `org.apache.httpcomponents:httpclient` 4.x dependency.\n2. Upgrade the SAP `token-client` to a version whose factory interface matches HttpClient 5.\n3. Remove the custom factory.", "COMPILE PromregatorHttpClientFactory.java:34: model says a person must decide: The SAP `token-client` `HttpClientFactory` interface expects a different `CloseableHttpClient` type. The HttpClient 4 (`org.apache.http`) classes are not on the classpath, and pom edits are not allowed here. A person must choose one of these:\n1. Add `org.apache.httpcomponents:httpclient` 4.x to the pom.\n2. Move to a SAP java-security version that uses HttpClient 5.\n3. Remove the custom factory.", "COMPILE PromregatorHttpClientFactory.java:33: model says a person must decide: The SAP `HttpClientFactory` on the classpath no longer declares `createClient(ClientIdentity)`. The class still uses Apache HttpClient 5 types. I can't see the library's new API. Removing `@Override` would compile, but the factory might be silently ignored. Options:\n- Pin a cloud-security library version whose interface matches.\n- Rewrite the factory against the library's new API.\n- Drop the custom factory." ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

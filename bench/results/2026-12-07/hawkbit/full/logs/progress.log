@@ -1,0 +1,34 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/hawkbit/full-runs/20261207-123059-06c9
+Project formatter: com.diffplug.spotless:spotless-maven-plugin (runs after every patch, before the rebuild)
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE Node.java:127 -> UNKNOWN (US$0.02)
+[2] fix UNKNOWN COMPILE Node.java:127 (attempt 1/2) -> KEPT: 1 error(s) fixed, 1 left (US$0.03, total US$0.05)
+[3] classify COMPILE HibernateUtils.java:26 -> UNKNOWN (US$0.02)
+[4] fix UNKNOWN COMPILE HibernateUtils.java:26 (attempt 1/2) -> NEW_ERRORS: new errors: (US$0.04, total US$0.11)
+[5] fix UNKNOWN COMPILE HibernateUtils.java:26 (attempt 2/2) -> KEPT: 1 error(s) fixed, 2 revealed (javac hadn't reached them), 2 left (US$0.09, total US$0.20)
+[6] classify COMPILE SpecificationBuilderTest.java:29 -> MODULE_RELOCATION (US$0.02)
+[7] fix MODULE_RELOCATION COMPILE SpecificationBuilderTest.java:29 (attempt 1/4) -> KEPT: 2 error(s) fixed, 11 revealed (javac hadn't reached them), 11 left (US$0.19, total US$0.41)
+[8] classify COMPILE StaticAuthenticationProvider.java:23 -> MODULE_RELOCATION (US$0.02)
+[9] fix MODULE_RELOCATION COMPILE StaticAuthenticationProvider.java:23 (attempt 1/4) -> KEPT: 4 error(s) fixed, 6 left (US$0.11, total US$0.53)
+[10] classify COMPILE DefaultTenantConfiguration.java:24 -> MODULE_RELOCATION (US$0.02)
+[11] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:24 (attempt 1/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:57 (US$0.23, total US$0.78)
+[12] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:24 (attempt 2/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:91 (US$0.26, total US$1.03)
+[13] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:24 (attempt 3/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:91 (US$0.26, total US$1.29)
+[14] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:24 (attempt 4/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:93 (US$0.22, total US$1.51)
+    BLOCKED COMPILE DefaultTenantConfiguration.java:24: no kept fix after 4 attempts
+[15] classify COMPILE DefaultTenantConfiguration.java:25 -> MODULE_RELOCATION (US$0.02)
+[16] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:25 (attempt 1/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:22 (US$0.14, total US$1.66)
+[17] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:25 (attempt 2/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:33 (US$0.15, total US$1.81)
+[18] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:25 (attempt 3/4) -> APPLY_FAILED: error: patch failed: hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java:23 (US$0.17, total US$1.98)
+[19] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:25 (attempt 4/4) -> KEPT: 1 error(s) fixed, 5 left (US$0.18, total US$2.16)
+[20] classify COMPILE DefaultTenantConfiguration.java:26 -> MODULE_RELOCATION (US$0.01)
+[21] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:26 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.16, total US$2.33)
+[22] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:26 (attempt 2/4) -> BLOCKED (US$0.12)
+    BLOCKED COMPILE DefaultTenantConfiguration.java:26: model says a person must decide: The classes now live in `org.springframework.boot.data.metrics`, in the `spring-boot-data-commons` module. No starter brings in only that module. Options:
+(a) Add `org.springframework.boot:spring-boot-data-commons` to `hawkbit-core/pom.xml`. That file is not editable here.
+(b) Add `spring-boot-starter-data-jpa` to the root pom. This forces JPA onto every module.
+(c) Drop the repository-tags customisation.
+[23] classify COMPILE DefaultTenantConfiguration.java:92 -> MODULE_RELOCATION (US$0.01)
+[24] fix MODULE_RELOCATION COMPILE DefaultTenantConfiguration.java:92 (attempt 1/4) -> KEPT: 2 error(s) fixed, 3 left (US$0.14, total US$2.62)
+[25] classify COMPILE DefaultTenantConfiguration.java:110 -> MODULE_RELOCATION (US$0.02)
+Stopping: the next call could cost up to US$0.40, only US$0.37 of the budget is left

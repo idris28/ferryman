@@ -1,0 +1,88 @@
+{
+  "runId" : "20261207-090235-74b5",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.16",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 60,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 60,
+    "failures" : 0,
+    "errors" : 17,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 23,
+    "deleted" : 11,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/banking/config/RedisCacheConfig.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/banking/security/JwtAuthenticationFilter.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/AccountControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/TransactionControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/controller/UserControllerTest.java",
+    "added" : 5,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/security/JwtServiceTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/banking/security/SecurityUtillsTest.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/com/banking/annotation/ratelimit/RateLimitInterceptor.java", "src/main/java/com/banking/config/SecurityConfig.java", "src/main/java/com/banking/security/JwtAuthenticationFilter.java", "src/main/java/com/banking/security/SecurityUtils.java", "src/main/java/com/banking/service/impl/UserServiceImpl.java", "src/test/java/com/banking/security/JwtAuthenticationFilterTest.java", "src/test/java/com/banking/security/SecurityConfigTest.java", "src/test/java/com/banking/security/SecurityUtillsTest.java", "src/test/java/com/banking/service/UserServiceImplTest.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: model says a person must decide: Boot 4 `@WebMvcTest` no longer auto-configures a cache, so `@EnableCaching` fails in every slice test, not just this one. Patching only this file (as attempt 6 did) leaves the other test classes failing. A person must choose:\n(a) move `@EnableCaching` from `BankingSystemApplication` into a separate `@Configuration` class;\n(b) add a test dependency (likely `spring-boot-cache-test`) and use `@AutoConfigureCache`;\n(c) import `NoOpCacheManager` in every `@WebMvcTest`.", "TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: no kept fix after 2 attempts", "TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 2 attempts", "TEST com.banking.controller.AccountControllerTest#deposit_shouldReturnOk: model says a person must decide: Boot 4's `@WebMvcTest` no longer applies `@AutoConfigureCache`, so `@EnableCaching` fails in every slice test. Attempts 16 and 17 fixed this test, but User, Transaction and JwtService tests fail the same way. The fix needs files outside scope. Options:\n(a) move `@EnableCaching` from `BankingSystemApplication` to a separate `@Configuration` class;\n(b) add `@AutoConfigureCache` to every slice test;\n(c) accept attempt 16 or 17." ],
+  "environment" : [ ],
+  "errorsLeft" : 17,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/com/banking/controller/AccountControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/controller/TransactionControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/controller/UserControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/security/JwtServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/banking/security/SecurityUtillsTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

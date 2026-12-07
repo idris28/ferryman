@@ -1,0 +1,43 @@
+{
+  "app" : "octri-auth",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 88,
+  "testsAfter" : 88,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "MODULE_RELOCATION" : 2,
+    "JACKSON_3" : 1,
+    "SPRING_SECURITY_7" : 8
+  },
+  "modelCalls" : 25,
+  "inputTokens" : 219096,
+  "outputTokens" : 20901,
+  "costUsd" : 1.294404,
+  "wallClockSeconds" : 615,
+  "upstream" : {
+    "upstreamCommit" : "84d7c9ff59ec2eb61f660d9bf1de5fa862417ce3",
+    "ferrymanFiles" : 22,
+    "ferrymanAdded" : 86,
+    "ferrymanDeleted" : 56,
+    "upstreamFiles" : 28,
+    "upstreamAdded" : 99,
+    "upstreamDeleted" : 66,
+    "bothFiles" : [ "authentication_lib/pom.xml", "authentication_lib/src/main/java/org/octri/authentication/DefaultSecurityConfigurer.java", "authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/config/TemplateConfiguration.java", "authentication_lib/src/main/java/org/octri/authentication/server/controller/ErrorController.java", "authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetails.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationSuccessHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/DuplicateEmailException.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidLdapUserDetailsException.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/exception/InvalidPasswordException.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserAuthenticationConverter.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/DatabaseUserSamlAssertionValidator.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/GroupMembershipSamlAssertionValidator.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlResponseUserDetailsAuthenticationConverter.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/service/PasswordGeneratorService.java", "authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java", "authentication_lib/src/test/java/org/octri/authentication/server/security/service/EmailNotificationServiceTest.java", "pom.xml" ],
+    "ferrymanOnly" : [ ],
+    "upstreamOnly" : [ ".github/workflows/build.yaml", ".github/workflows/release.yaml", ".github/workflows/test-build.yaml", "CHANGELOG.md", "UPGRADING.md", "authentication_ui_bootstrap5/pom.xml" ]
+  },
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "MODULE_RELOCATION" : 2,
+    "JACKSON_3" : 1,
+    "SPRING_SECURITY_7" : 8
+  },
+  "blocked" : [ ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

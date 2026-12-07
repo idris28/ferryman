@@ -1,0 +1,19 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/basta/full-runs/20261207-120741-9002
+Build after stage 1: 13 error(s) {COMPILE=13}
+[1] classify COMPILE ModelEntityDO.java:5 -> UNKNOWN (US$0.03)
+[2] fix UNKNOWN COMPILE ModelEntityDO.java:5 (attempt 1/2) -> KEPT: 2 error(s) fixed, 11 left (US$0.04, total US$0.06)
+[3] classify COMPILE ResultDO.java:9 -> UNKNOWN (US$0.03)
+[4] fix UNKNOWN COMPILE ResultDO.java:9 (attempt 1/2) -> KEPT: 2 error(s) fixed, 9 left (US$0.03, total US$0.12)
+[5] classify COMPILE UserDO.java:12 -> UNKNOWN (US$0.03)
+[6] fix UNKNOWN COMPILE UserDO.java:12 (attempt 1/2) -> KEPT: 2 error(s) fixed, 7 left (US$0.04, total US$0.18)
+[7] classify COMPILE SpringDbConfig.java:13 -> SPRING_FRAMEWORK_7 (US$0.02)
+[8] fix SPRING_FRAMEWORK_7 COMPILE SpringDbConfig.java:13 (attempt 1/4) -> KEPT: 2 error(s) fixed, 4 left (US$0.04, total US$0.24)
+[9] classify COMPILE RestClient.java:45 -> JACKSON_3 (US$0.03)
+[10] fix JACKSON_3 COMPILE RestClient.java:45 (attempt 1/4) -> KEPT: 1 error(s) fixed, 3 left (US$0.11, total US$0.38)
+[11] classify COMPILE SpringConfig.java:47 -> SPRING_FRAMEWORK_7 (US$0.02)
+    masked 2 secret(s) in the files sent
+[12] fix SPRING_FRAMEWORK_7 COMPILE SpringConfig.java:47 (attempt 1/4) -> KEPT: 1 error(s) fixed, 2 left (US$0.10, total US$0.49)
+[13] classify COMPILE SpringDbConfig.java:36 -> SPRING_FRAMEWORK_7 (US$0.02)
+[14] fix SPRING_FRAMEWORK_7 COMPILE SpringDbConfig.java:36 (attempt 1/4) -> KEPT: 1 error(s) fixed, 1 left (US$0.06, total US$0.58)
+[-] classify COMPILE ValidationHelper.java:57 -> JACKSON2_ONLY_LIBRARY (no AI: networknt json-schema-validator)
+    BLOCKED COMPILE ValidationHelper.java:57: JACKSON2_ONLY_LIBRARY needs a person to decide: networknt json-schema-validator only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library

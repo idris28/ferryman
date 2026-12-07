@@ -1,0 +1,42 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/jag-scss/full-runs/20261207-114802-0f7d
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE SoapConfig.java:28 -> SPRING_FRAMEWORK_7 (US$0.02)
+[2] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:28 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.04, total US$0.06)
+[3] fix SPRING_FRAMEWORK_7 COMPILE SoapConfig.java:28 (attempt 2/4) -> KEPT: 1 error(s) fixed, 33 left (US$0.06, total US$0.13)
+[4] classify TEST FileControllerTests.java:32 -> DEPENDENCY_VERSION (US$0.02)
+[5] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.09, total US$0.24)
+[6] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 2/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.11, total US$0.34)
+[7] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 3/4) -> BLOCKED (US$0.14)
+    BLOCKED TEST FileControllerTests.java:32: model says a person must decide: The `log4j2.version=2.17.1` pin is too old for Spring Framework 7's commons-logging bridge. Removing it was rejected (needs build-edit permission). Bumping it to 2.25.3 caused ApplicationContext load failures in other tests. Options: (a) allow build edits so the property can be removed and the Boot BOM manages Log4j; (b) choose a specific Log4j version yourself.
+[8] classify TEST FileControllerTests.java:32 -> DEPENDENCY_VERSION (US$0.03)
+[9] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.09, total US$0.59)
+[10] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 2/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.11, total US$0.70)
+[11] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 3/4) -> NEW_ERRORS: new errors: (US$0.12, total US$0.82)
+[12] fix DEPENDENCY_VERSION TEST FileControllerTests.java:32 (attempt 4/4) -> BLOCKED (US$0.15)
+    BLOCKED TEST FileControllerTests.java:32: model says a person must decide: Raising `log4j2.version` to 2.25.x fixes this error, as attempts 9 and 11 showed. It then exposes an ApplicationContext load failure whose root cause isn't shown. A person must provide that cause (full stack trace). Options:
+- Remove the `log4j2.version` override (needs `--allow-build-edits`).
+- Align the pinned `spring-security-crypto`, okhttp or splunk versions.
+- Fix the bean wiring.
+[13] classify TEST CourtController.java:180 -> DEPENDENCY_VERSION (US$0.03)
+[14] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.11, total US$1.11)
+[15] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 2/4) -> NEW_ERRORS: new errors: (US$0.17, total US$1.27)
+[16] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 3/4) -> NEW_ERRORS: new errors: (US$0.19, total US$1.46)
+[17] fix DEPENDENCY_VERSION TEST CourtController.java:180 (attempt 4/4) -> BLOCKED (US$0.24)
+    BLOCKED TEST CourtController.java:180: model says a person must decide: Pinned log4j 2.17.1 breaks `LogManager` initialisation. Raising it to 2.24.3 or 2.25.3 (attempts 14–16) breaks Spring context loading instead. That suggests a logging-binding conflict, likely from splunk-library-javalogging. A version change alone can't fix it. Someone must choose one of these:
+1. Remove the `log4j2.version` override and exclude the conflicting log4j jars from splunk.
+2. Upgrade or replace splunk-library-javalogging.
+3. Drop the Splunk runtime dependency.
+[18] classify TEST ca.bc.gov.open.scss.CommonTests#initializationError -> DEPENDENCY_VERSION (US$0.02)
+[19] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.05, total US$1.77)
+[20] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 2/4) -> REJECTED_BUILD_EDIT: pom.xml: changes property log4j2.version; this needs --allow-build-edits (US$0.08, total US$1.85)
+[21] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 3/4) -> NEW_ERRORS: new errors: (US$0.09, total US$1.94)
+[22] fix DEPENDENCY_VERSION TEST ca.bc.gov.open.scss.CommonTests#initializationError (attempt 4/4) -> BLOCKED (US$0.12)
+    BLOCKED TEST ca.bc.gov.open.scss.CommonTests#initializationError: model says a person must decide: The `log4j2.version=2.17.1` override causes this error. Bumping it (attempts 19 and 21) cleared it but exposed an unrelated ApplicationContext failure. The error report does not show the cause of that failure. Removing the override needs build-edit permission. Options:
+(a) Allow removing the `log4j2.version` and `snakeyaml.version` overrides.
+(b) Accept the 2.25.x bump and handle the context failure as a separate error.
+[23] classify OTHER  -> DEPENDENCY_VERSION (US$0.02)
+[24] fix DEPENDENCY_VERSION OTHER  (attempt 1/4) -> NEW_ERRORS: new errors: (US$0.04, total US$2.12)
+[25] fix DEPENDENCY_VERSION OTHER  (attempt 2/4) -> NEW_ERRORS: new errors: (US$0.07, total US$2.19)
+[26] fix DEPENDENCY_VERSION OTHER  (attempt 3/4) -> NEW_ERRORS: new errors: (US$0.10, total US$2.29)
+[27] fix DEPENDENCY_VERSION OTHER  (attempt 4/4) -> NEW_ERRORS: new errors: (US$0.11, total US$2.40)
+    BLOCKED OTHER : no kept fix after 4 attempts

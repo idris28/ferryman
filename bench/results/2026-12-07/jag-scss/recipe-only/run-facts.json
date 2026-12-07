@@ -1,0 +1,142 @@
+{
+  "runId" : "20261207-114622-0986",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.15",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 44,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 31,
+    "deleted" : 16,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java",
+    "added" : 11,
+    "deleted" : 12,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java",
+    "added" : 7,
+    "deleted" : 8,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/controllers/FileController.java",
+    "added" : 5,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/controllers/HealthController.java",
+    "added" : 3,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/controllers/NotificationController.java",
+    "added" : 5,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantDeserializer.java",
+    "added" : 7,
+    "deleted" : 9,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/ca/bc/gov/open/scss/models/serializers/InstantSerializer.java",
+    "added" : 5,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application.yml",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/logback-spring.xml",
+    "added" : 46,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/logback.xml",
+    "added" : 0,
+    "deleted" : 46,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/CommonTests.java",
+    "added" : 3,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java",
+    "added" : 8,
+    "deleted" : 8,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/FileControllerTests.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java",
+    "added" : 85,
+    "deleted" : 83,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/MyBasicAuthenticationEntryPoint.java", "AutomatedTest/src/main/java/ca/bc/gov/open/scss/test/config/SecurityConfig.java", "src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java", "src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java" ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 2,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/ca/bc/gov/open/scss/CommonTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/ca/bc/gov/open/scss/FileControllerTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

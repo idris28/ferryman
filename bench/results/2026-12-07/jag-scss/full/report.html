@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.15 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>The upgrade from Spring Boot 3.5.15 to 4.2.0 ended PARTIAL: the run stopped because every remaining error is blocked or reported, leaving 33 errors, and tests went from 44 passing to 36 run with 17 failures and 15 errors. The recipe changed 19 files, and the model kept one fix in <code>SoapConfig.java</code>, which now implements <code>WsConfigurer</code> in place of the removed <code>WsConfigurerAdapter</code> and uses <code>JacksonJsonHttpMessageConverter</code> so it keeps the same Jackson 3 mapper. The main thing to check is the <code>log4j2.version=2.17.1</code> override in <code>pom.xml</code>, because all four blocked test errors trace back to it. Raising it to 2.24.3 or 2.25.x cleared the original error but led to an ApplicationContext load failure whose root cause the error reports don&#39;t show. The model suggests a logging-binding conflict with splunk-library-javalogging as a possible cause, but the run did not confirm this.</p>
+<p>Worth a second look:</p>
+<ul>
+<li><code>SecurityConfig.java</code> and <code>MyBasicAuthenticationEntryPoint.java</code> were changed by the recipe, and the failing test suite can&#39;t currently confirm their behaviour.</li>
+<li>The run executed 8 fewer tests than before (36 vs 44), so some tests are not running at all, not just failing.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java</code>: recipe</li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/ca/bc/gov/open/scss/CommonTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/FileControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>TEST FileControllerTests.java:32</strong>: model says a person must decide: The <code>log4j2.version=2.17.1</code> pin is too old for Spring Framework 7&#39;s commons-logging bridge. Removing it was rejected (needs build-edit permission). Bumping it to 2.25.3 caused ApplicationContext load failures in other tests. Options: (a) allow build edits so the property can be removed and the Boot BOM manages Log4j; (b) choose a specific Log4j version yourself.</li>
+<li><input type="checkbox" disabled> <strong>TEST FileControllerTests.java:32</strong>: model says a person must decide: Raising <code>log4j2.version</code> to 2.25.x fixes this error, as attempts 9 and 11 showed. It then exposes an ApplicationContext load failure whose root cause isn&#39;t shown. A person must provide that cause (full stack trace). Options:
+<ol>
+<li>Remove the <code>log4j2.version</code> override (needs <code>--allow-build-edits</code>).</li>
+<li>Align the pinned <code>spring-security-crypto</code>, okhttp or splunk versions.</li>
+<li>Fix the bean wiring.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST CourtController.java:180</strong>: model says a person must decide: Pinned log4j 2.17.1 breaks <code>LogManager</code> initialisation. Raising it to 2.24.3 or 2.25.3 (attempts 14–16) breaks Spring context loading instead. That suggests a logging-binding conflict, likely from splunk-library-javalogging. A version change alone can&#39;t fix it. Someone must choose one of these:
+<ol>
+<li>Remove the <code>log4j2.version</code> override and exclude the conflicting log4j jars from splunk.</li>
+<li>Upgrade or replace splunk-library-javalogging.</li>
+<li>Drop the Splunk runtime dependency.</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST ca.bc.gov.open.scss.CommonTests#initializationError</strong>: model says a person must decide: The <code>log4j2.version=2.17.1</code> override causes this error. Bumping it (attempts 19 and 21) cleared it but exposed an unrelated ApplicationContext failure. The error report does not show the cause of that failure. Removing the override needs build-edit permission. Options: (a) Allow removing the <code>log4j2.version</code> and <code>snakeyaml.version</code> overrides. (b) Accept the 2.25.x bump and handle the context failure as a separate error.</li>
+<li><input type="checkbox" disabled> <strong>OTHER </strong>: no kept fix after 4 attempts</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>44</td><td>36</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>44 / 0 / 0 / 0</td><td>36 / 17 / 15 / 0</td></tr>
+</table>
+<p><strong>32 tests fail after the upgrade.</strong></p>
+<p><strong>Fewer tests ran after the upgrade than before.</strong></p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>19</td><td>+227 -221</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: SPRING_FRAMEWORK_7 (1 patch)</td><td>1</td><td>+5 -7</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/MyBasicAuthenticationEntryPoint.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SecurityConfig.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/FileController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/HealthController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/controllers/NotificationController.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/models/serializers/InstantDeserializer.java</code></li>
+<li><code>src/main/java/ca/bc/gov/open/scss/models/serializers/InstantSerializer.java</code></li>
+<li><code>src/main/resources/application.yml</code></li>
+<li><code>src/main/resources/logback-spring.xml</code></li>
+<li><code>src/main/resources/logback.xml</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CommonTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/CourtControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/FileControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/HealthControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/NotificationControllerTests.java</code></li>
+<li><code>src/test/java/ca/bc/gov/open/scss/OrdsErrorTests.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>SPRING_FRAMEWORK_7</strong> for COMPILE SoapConfig.java (model call 3, attempt 2, US$0.06)
+<ul>
+<li>Files: <code>src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java</code></li>
+<li>Why: WsConfigurerAdapter is gone, so implement WsConfigurer, which has default methods. The Jackson 2 converter becomes JacksonJsonHttpMessageConverter so it keeps using the same Jackson 3 mapper.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>33 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>6</td><td>US$0.13</td></tr>
+<tr><td>fix</td><td>21</td><td>US$2.27</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>28</strong></td><td><strong>US$2.43</strong></td></tr>
+</table>
+<p>398971 input and 41568 output tokens.</p>
+<hr>
+<p>Run <code>20261207-114802-0f7d</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

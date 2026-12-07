@@ -1,0 +1,74 @@
+{
+  "runId" : "20261207-115731-8ef0",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.16",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 122,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 122,
+    "failures" : 9,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 52,
+    "deleted" : 39,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/com/sagar/sms/services/StudentServiceImpl.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/sagar/sms/controller/CourseControllerTest.java",
+    "added" : 5,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/sagar/sms/controller/EnrollmentControllerTest.java",
+    "added" : 3,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/sagar/sms/controller/StudentControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/com/sagar/sms/controller/UserControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/com/sagar/sms/config/JwtFilter.java", "src/main/java/com/sagar/sms/config/SecurityConfig.java", "src/main/java/com/sagar/sms/entity/UserPrincipal.java", "src/main/java/com/sagar/sms/services/JWTService.java", "src/main/java/com/sagar/sms/services/MyUserDetailsService.java", "src/main/java/com/sagar/sms/services/UserServiceImpl.java", "src/test/java/com/sagar/sms/controller/StudentControllerTest.java", "src/test/java/com/sagar/sms/service/UserServiceImplTest.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "TEST StudentControllerTest.java:167: model says a person must decide: The fix belongs in app-wide mapper config, but no config class or application properties are editable, and a controller/filter bean is forbidden. Options:\n1. Add a `JsonMapperBuilderCustomizer` bean calling `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)` in a config class.\n2. Set `spring.jackson.datatype.enum.write-enums-using-to-string=false` (unverified name).\n3. Set `spring.jackson.use-jackson2-defaults=true` (unverified name).", "TEST StudentControllerTest.java:360: model says a person must decide: The fix belongs in an app-wide `JsonMapperBuilderCustomizer`, and no Jackson config class is editable. Jackson 3 writes `HttpStatus` with `toString()`. Options:\n1. Allow creating or editing a config class (e.g. `JacksonConfig`) with `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)`.\n2. Allow editing the error-response DTO or the exception handler so it writes `status.name()`." ],
+  "environment" : [ ],
+  "errorsLeft" : 9,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/com/sagar/sms/controller/CourseControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/sagar/sms/controller/EnrollmentControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/sagar/sms/controller/StudentControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/com/sagar/sms/controller/UserControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

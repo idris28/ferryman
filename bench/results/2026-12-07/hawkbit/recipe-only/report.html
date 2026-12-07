@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: BLOCKED</strong>: Spring Boot 3.5.13 to 4.2.0 on branch <code>ferryman/boot4</code> (recipe-only: the errors left need the fix loop).</p>
+<h2>Summary</h2>
+<p><em>Summary not available: recipe-only run, no model calls</em></p>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/SecurityAutoConfiguration.java</code>: recipe</li>
+<li><code>hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/StaticUserManagementAutoConfiguration.java</code>: recipe</li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/StaticAuthenticationProvider.java</code>: recipe</li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/context/AccessContext.java</code>: recipe</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java</code>: recipe</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/ControllerSecurityConfiguration.java</code>: recipe</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java</code>: recipe</li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DeploymentManagement.java</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaRepositoryConfiguration.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>hawkbit-core/pom.xml</code>: recipe</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/pom.xml</code>: recipe</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/pom.xml</code>: recipe</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-starter/pom.xml</code>: recipe</li>
+<li><code>hawkbit-dmf/hawkbit-dmf-api/pom.xml</code>: recipe</li>
+<li><code>hawkbit-mcp/hawkbit-mcp-server/pom.xml</code>: recipe</li>
+<li><code>hawkbit-mcp/hawkbit-mcp-starter/pom.xml</code>: recipe</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/pom.xml</code>: recipe</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/pom.xml</code>: recipe</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-starter/pom.xml</code>: recipe</li>
+<li><code>hawkbit-monolith/hawkbit-update-server/pom.xml</code>: recipe</li>
+<li><code>hawkbit-ql-jpa/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-eclipselink/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-flyway/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-hibernate/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-init/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/pom.xml</code>: recipe</li>
+<li><code>hawkbit-repository/hawkbit-repository-test/pom.xml</code>: recipe</li>
+<li><code>hawkbit-rest/hawkbit-rest-core/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/hawkbit-sdk-demo/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/hawkbit-sdk-device/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/hawkbit-sdk-dmf/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/hawkbit-sdk-mgmt/pom.xml</code>: recipe</li>
+<li><code>hawkbit-sdk/pom.xml</code>: recipe</li>
+<li><code>hawkbit-ui/pom.xml</code>: recipe</li>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionFeedbackTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionHistoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactHashTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelActionToStopTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiChunkTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigDataTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationBaseTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiControllerBaseTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentBaseTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiMetadataTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiPollingTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiProgressTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiResultTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiStatusTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/AbstractDDiApiIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/DdiArtifactDownloadTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-dmf/hawkbit-dmf-amqp/src/test/java/org/eclipse/hawkbit/integration/AmqpMessageHandlerServiceIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/AuditFieldSerializationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtTargetAssignmentResponseBodyTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtBasicAuthResourceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTargetResourceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTenantManagementResourceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/util/ResourceUtility.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/CorsTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/PreAuthorizeEnabledTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/CorsTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/PreAuthorizeEnabledTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-ql-jpa/src/test/java/org/eclipse/hawkbit/ql/jpa/SpecificationBuilderTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/ql/rsql/VirtualPropertyResolverTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/AbstractJpaIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/event/RepositoryEntityEventTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>hawkbit-rest/hawkbit-rest-core/src/test/java/org/eclipse/hawkbit/rest/AbstractRestIntegrationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<p>None.</p>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>1762</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>1830 / 0 / 0 / 68</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>126</td><td>+1189 -976</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>hawkbit-artifact/hawkbit-artifact-fs/src/main/java/org/eclipse/hawkbit/artifact/fs/FileArtifactStorage.java</code></li>
+<li><code>hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/SecurityAutoConfiguration.java</code></li>
+<li><code>hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/security/StaticUserManagementAutoConfiguration.java</code></li>
+<li><code>hawkbit-core/pom.xml</code></li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/auth/StaticAuthenticationProvider.java</code></li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/context/AccessContext.java</code></li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/DefaultTenantConfiguration.java</code></li>
+<li><code>hawkbit-core/src/main/java/org/eclipse/hawkbit/tenancy/TenantAwareCacheManager.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiActivateAutoConfirmation.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationFeedback.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiDeployment.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiResult.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiStatus.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/main/java/org/eclipse/hawkbit/ddi/json/model/DdiUpdateMode.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionFeedbackTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiActionHistoryTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactHashTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiArtifactTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelActionToStopTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiCancelTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiChunkTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigDataTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfigTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiConfirmationBaseTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiControllerBaseTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentBaseTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiDeploymentTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiMetadataTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiPollingTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiProgressTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiResultTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-api/src/test/java/org/eclipse/hawkbit/ddi/json/model/DdiStatusTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/pom.xml</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/AbstractDDiApiIntegrationTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-resource/src/test/java/org/eclipse/hawkbit/ddi/rest/resource/DdiArtifactDownloadTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/pom.xml</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/src/main/resources/application.properties</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-server/src/test/java/org/eclipse/hawkbit/app/ddi/AbstractSecurityTest.java</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-starter/pom.xml</code></li>
+<li><code>hawkbit-ddi/hawkbit-ddi-starter/src/main/java/org/eclipse/hawkbit/autoconfigure/ddi/ControllerSecurityConfiguration.java</code></li>
+<li><code>hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/DmfAmqpDeclarationConfiguration.java</code></li>
+<li><code>hawkbit-dmf/hawkbit-dmf-amqp/src/main/java/org/eclipse/hawkbit/amqp/DmfApiConfiguration.java</code></li>
+<li><code>hawkbit-dmf/hawkbit-dmf-amqp/src/test/java/org/eclipse/hawkbit/integration/AmqpMessageHandlerServiceIntegrationTest.java</code></li>
+<li><code>hawkbit-dmf/hawkbit-dmf-api/pom.xml</code></li>
+<li><code>hawkbit-mcp/hawkbit-mcp-server/pom.xml</code></li>
+<li><code>hawkbit-mcp/hawkbit-mcp-server/src/main/java/org/eclipse/hawkbit/mcp/server/McpServerStart.java</code></li>
+<li><code>hawkbit-mcp/hawkbit-mcp-starter/pom.xml</code></li>
+<li><code>hawkbit-mcp/hawkbit-mcp-starter/src/main/java/org/eclipse/hawkbit/mcp/server/config/HawkbitMcpProperties.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/action/MgmtActionConfirmationRequestBodyPut.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtActionType.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/main/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtCancelationType.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/AuditFieldSerializationTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-api/src/test/java/org/eclipse/hawkbit/mgmt/json/model/distributionset/MgmtTargetAssignmentResponseBodyTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/pom.xml</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtBasicAuthResourceTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTargetResourceTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/MgmtTenantManagementResourceTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-resource/src/test/java/org/eclipse/hawkbit/mgmt/rest/resource/util/ResourceUtility.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/pom.xml</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/main/java/org/eclipse/hawkbit/app/mgmt/ErrorController.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/main/resources/application.properties</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/AbstractSecurityTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/CorsTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-server/src/test/java/org/eclipse/hawkbit/app/mgmt/PreAuthorizeEnabledTest.java</code></li>
+<li><code>hawkbit-mgmt/hawkbit-mgmt-starter/pom.xml</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/pom.xml</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/main/java/org/eclipse/hawkbit/app/ErrorController.java</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/main/resources/application.properties</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/AbstractSecurityTest.java</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/CorsTest.java</code></li>
+<li><code>hawkbit-monolith/hawkbit-update-server/src/test/java/org/eclipse/hawkbit/app/PreAuthorizeEnabledTest.java</code></li>
+<li><code>hawkbit-ql-jpa/pom.xml</code></li>
+<li><code>hawkbit-ql-jpa/src/test/java/org/eclipse/hawkbit/ql/jpa/SpecificationBuilderTest.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/DeploymentManagement.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/AbstractRemoteEvent.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/entity/AbstractActionEvent.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/event/remote/entity/RemoteEntityEvent.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventJacksonMessageConverter.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventPublisherConfiguration.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-core/src/main/java/org/eclipse/hawkbit/event/EventType.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-eclipselink/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-eclipselink/src/main/java/org/eclipse/hawkbit/repository/jpa/HawkbitEclipseLinkJpaDialect.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-eclipselink/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaConfiguration.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-flyway/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-flyway/src/main/java/org/eclipse/hawkbit/autoconfigure/repository/jpa/flyway/HawkbitFlywayAutoConfiguration.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-hibernate/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-hibernate/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaConfiguration.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-hibernate/src/main/java/org/eclipse/hawkbit/repository/jpa/TenantIdentifier.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa-init/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/HawkbitBaseRepositoryFactoryBean.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/JpaRepositoryConfiguration.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/SystemManagementCacheKeyGenerator.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/acm/AccessController.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/management/JpaDeploymentManagement.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/management/JpaSystemManagement.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/ACMRepository.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/BaseEntityRepository.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/BaseEntityRepositoryACM.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/HawkbitBaseRepository.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/JpaSpecificationEntityGraphExecutor.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/NoCountSliceRepository.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/main/java/org/eclipse/hawkbit/repository/jpa/repository/TargetRepository.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/ql/rsql/VirtualPropertyResolverTest.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/AbstractJpaIntegrationTest.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-jpa/src/test/java/org/eclipse/hawkbit/repository/jpa/event/RepositoryEntityEventTest.java</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-test/pom.xml</code></li>
+<li><code>hawkbit-repository/hawkbit-repository-test/src/main/java/org/eclipse/hawkbit/repository/test/util/AbstractIntegrationTest.java</code></li>
+<li><code>hawkbit-rest/hawkbit-rest-core/pom.xml</code></li>
+<li><code>hawkbit-rest/hawkbit-rest-core/src/test/java/org/eclipse/hawkbit/rest/AbstractRestIntegrationTest.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/pom.xml</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/Controller.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/HawkbitClient.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/HawkbitServer.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-commons/src/main/java/org/eclipse/hawkbit/sdk/Tenant.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-demo/pom.xml</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-demo/src/main/java/org/eclipse/hawkbit/sdk/demo/dmf/DmfApp.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-device/pom.xml</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-dmf/pom.xml</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-dmf/src/main/java/org/eclipse/hawkbit/sdk/dmf/amqp/Amqp.java</code></li>
+<li><code>hawkbit-sdk/hawkbit-sdk-mgmt/pom.xml</code></li>
+<li><code>hawkbit-sdk/pom.xml</code></li>
+<li><code>hawkbit-ui/pom.xml</code></li>
+<li><code>hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/view/TargetFilterQueryView.java</code></li>
+<li><code>hawkbit-ui/src/main/java/org/eclipse/hawkbit/ui/view/TargetView.java</code></li>
+<li><code>pom.xml</code></li>
+</ul>
+<h2>Errors left</h2>
+<p>2 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<p>None: the recipe and the project formatter did everything.</p>
+<hr>
+<p>Run <code>20261207-122818-676f</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

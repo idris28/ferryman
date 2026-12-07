@@ -1,0 +1,40 @@
+{
+  "app" : "netzgrafik",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 47,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "MODULE_RELOCATION" : 2
+  },
+  "modelCalls" : 6,
+  "inputTokens" : 24828,
+  "outputTokens" : 2673,
+  "costUsd" : 0.152772,
+  "wallClockSeconds" : 66,
+  "upstream" : {
+    "upstreamCommit" : "7a502d05040c21b90121c5692f603afdd350588c",
+    "ferrymanFiles" : 11,
+    "ferrymanAdded" : 47,
+    "ferrymanDeleted" : 45,
+    "upstreamFiles" : 8,
+    "upstreamAdded" : 36,
+    "upstreamDeleted" : 30,
+    "bothFiles" : [ "pom.xml", "src/main/java/ch/sbb/pfi/netzgrafikeditor/NetzgrafikEditorBackendApplication.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/version/VersionController.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/version/VersionService.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/config/JooqConfig.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/helper/JsonHandler.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/setup/IntegrationTest.java" ],
+    "ferrymanOnly" : [ "lombok.config", "src/main/java/ch/sbb/pfi/netzgrafikeditor/api/common/RestResponseEntityExceptionHandler.java", "src/main/java/ch/sbb/pfi/netzgrafikeditor/config/GzipRequestFilter.java", "src/test/java/ch/sbb/pfi/netzgrafikeditor/integrationtest/setup/H2FlywayTestDatabaseInitializer.java" ],
+    "upstreamOnly" : [ "src/lombok.config" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "MODULE_RELOCATION" : 2,
+    "JACKSON2_ONLY_LIBRARY" : 1
+  },
+  "blocked" : [ "COMPILE JsonHandler.java:81: JACKSON2_ONLY_LIBRARY needs a person to decide: zjsonpatch only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

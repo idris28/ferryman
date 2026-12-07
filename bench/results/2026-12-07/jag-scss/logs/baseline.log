@@ -1,0 +1,240 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< ca.bc.gov.open:scss >-------------------------
+[INFO] Building scss 2.0.3-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ scss ---
+[INFO] argLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/work/target/jacoco.exec,excludes=**/configuration/WSDLFilter*:**/ObjectFactory.class:**/ScssApplication.class
+[INFO] 
+[INFO] --- jaxb30:0.15.0:generate (default) @ scss ---
+[INFO] Sources are not up-to-date, XJC will be executed.
+[INFO] Episode file [/work/target/generated-sources/xjc/META-INF/sun-jaxb.episode] was augmented with if-exists="true" attributes.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ scss ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from target/generated-sources/xjc to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ scss ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 68 source files with javac [debug parameters release 17] to target/classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[WARNING] /work/src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java:[40,33] org.springframework.ws.config.annotation.WsConfigurerAdapter in org.springframework.ws.config.annotation has been deprecated and marked for removal
+[WARNING] /work/src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java:[40,33] org.springframework.ws.config.annotation.WsConfigurerAdapter in org.springframework.ws.config.annotation has been deprecated and marked for removal
+[WARNING] /work/src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java:[40,33] org.springframework.ws.config.annotation.WsConfigurerAdapter in org.springframework.ws.config.annotation has been deprecated and marked for removal
+[WARNING] /work/src/main/java/ca/bc/gov/open/scss/configuration/SoapConfig.java:[78,25] setReadTimeout(java.time.Duration) in org.springframework.boot.web.client.RestTemplateBuilder has been deprecated and marked for removal
+[INFO] /work/src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java: Some input files use or override a deprecated API.
+[INFO] /work/src/main/java/ca/bc/gov/open/scss/controllers/CourtController.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ scss ---
+[INFO] skip non existing resourceDirectory /work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ scss ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ scss ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ca.bc.gov.open.scss.FileControllerTests
+11:44:32,312 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.34
+11:44:32,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - Here is a list of configurators discovered as a service, by rank: 
+11:44:32,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+11:44:32,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+11:44:32,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+11:44:32,321 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 3 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+11:44:32,321 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:44:32,325 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:44:32,326 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:44:32,326 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/work/target/classes/logback.xml]
+11:44:32,414 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:44:32,420 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [springProfile] in [ch.qos.logback.classic.LoggerContext]
+11:44:32,420 |-WARN in ch.qos.logback.core.model.processor.ImplicitModelHandler - Ignoring unknown property [springProfile] in [ch.qos.logback.classic.LoggerContext]
+11:44:32,425 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [STDOUT] not referenced. Skipping further processing.
+11:44:32,425 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [SPLUNK] not referenced. Skipping further processing.
+11:44:32,425 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2f5c1332 - End of configuration.
+11:44:32,426 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7ec25216 - Registering current configuration as safe fallback point
+11:44:32,426 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3104f7bd - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 101 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.875 s -- in ca.bc.gov.open.scss.FileControllerTests
+[INFO] Running ca.bc.gov.open.scss.HealthControllerTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.15)
+
+2026-12-07 11:44:34,861 [main] INFO  ca.bc.gov.open.scss.HealthControllerTests:   Starting HealthControllerTests using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07 11:44:34,862 [main] INFO  ca.bc.gov.open.scss.HealthControllerTests:   The following 1 profile is active: "test"
+2026-12-07 11:44:35,768 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer: Tomcat initialized with port 0 (http)
+2026-12-07 11:44:35,778 [main] INFO  org.apache.coyote.http11.Http11NioProtocol:  Initializing ProtocolHandler ["http-nio-auto-1"]
+2026-12-07 11:44:35,779 [main] INFO  org.apache.catalina.core.StandardService:    Starting service [Tomcat]
+2026-12-07 11:44:35,779 [main] INFO  org.apache.catalina.core.StandardEngine:     Starting Servlet engine: [Apache Tomcat/11.0.25]
+2026-12-07 11:44:35,808 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]: Initializing Spring embedded WebApplicationContext
+2026-12-07 11:44:35,808 [main] INFO  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext: Root WebApplicationContext: initialization completed in 935 ms
+2026-12-07 11:44:36,212 [main] INFO  org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver: Exposing 2 endpoints beneath base path '/actuator'
+2026-12-07 11:44:36,251 [main] INFO  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer: Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-07 11:44:36,443 [main] INFO  org.springframework.ws.soap.addressing.server.AnnotationActionEndpointMapping: Supporting [WS-Addressing August 2004, WS-Addressing 1.0]
+2026-12-07 11:44:36,470 [main] INFO  org.springframework.ws.soap.saaj.SaajSoapMessageFactory: Creating SAAJ 1.3 MessageFactory with SOAP 1.1 Protocol
+2026-12-07 11:44:36,770 [main] INFO  org.apache.coyote.http11.Http11NioProtocol:  Starting ProtocolHandler ["http-nio-auto-1"]
+2026-12-07 11:44:36,787 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer: Tomcat started on port 35989 (http) with context path '/'
+2026-12-07 11:44:36,798 [main] INFO  ca.bc.gov.open.scss.HealthControllerTests:   Started HealthControllerTests in 2.281 seconds (process running for 5.146)
+2026-12-07 11:44:36,905 [main] WARN  ca.bc.gov.open.scss.controllers.HealthController: Failed to add endpoint response header
+2026-12-07 11:44:36,905 [main] INFO  ca.bc.gov.open.scss.controllers.HealthController: null
+2026-12-07 11:44:36,912 [main] WARN  ca.bc.gov.open.scss.controllers.HealthController: Failed to add endpoint response header
+2026-12-07 11:44:36,912 [main] INFO  ca.bc.gov.open.scss.controllers.HealthController: null
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.785 s -- in ca.bc.gov.open.scss.HealthControllerTests
+[INFO] Running ca.bc.gov.open.scss.CourtControllerTests
+2026-12-07 11:44:36,933 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,934 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,936 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,937 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,954 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,954 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,957 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,957 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,962 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,962 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,964 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,965 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,966 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,966 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:36,967 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:36,968 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in ca.bc.gov.open.scss.CourtControllerTests
+[INFO] Running ca.bc.gov.open.scss.CommonTests
+2026-12-07 11:44:36,975 [main] INFO  org.springframework.test.context.support.AnnotationConfigContextLoaderUtils: Could not detect default configuration classes for test class [ca.bc.gov.open.scss.CommonTests]: CommonTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07 11:44:36,979 [main] INFO  org.springframework.boot.test.context.SpringBootTestContextBootstrapper: Found @SpringBootConfiguration ca.bc.gov.open.scss.ScssApplication for test class ca.bc.gov.open.scss.CommonTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.15)
+
+2026-12-07 11:44:37,009 [main] INFO  ca.bc.gov.open.scss.CommonTests:             Starting CommonTests using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07 11:44:37,010 [main] INFO  ca.bc.gov.open.scss.CommonTests:             The following 1 profile is active: "test"
+2026-12-07 11:44:37,302 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer: Tomcat initialized with port 0 (http)
+2026-12-07 11:44:37,303 [main] INFO  org.apache.coyote.http11.Http11NioProtocol:  Initializing ProtocolHandler ["http-nio-auto-2"]
+2026-12-07 11:44:37,303 [main] INFO  org.apache.catalina.core.StandardService:    Starting service [Tomcat]
+2026-12-07 11:44:37,303 [main] INFO  org.apache.catalina.core.StandardEngine:     Starting Servlet engine: [Apache Tomcat/11.0.25]
+2026-12-07 11:44:37,310 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/]: Initializing Spring embedded WebApplicationContext
+2026-12-07 11:44:37,311 [main] INFO  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext: Root WebApplicationContext: initialization completed in 299 ms
+2026-12-07 11:44:37,400 [main] INFO  org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver: Exposing 2 endpoints beneath base path '/actuator'
+2026-12-07 11:44:37,403 [main] INFO  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer: Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-07 11:44:37,408 [main] INFO  org.springframework.ws.soap.addressing.server.AnnotationActionEndpointMapping: Supporting [WS-Addressing August 2004, WS-Addressing 1.0]
+2026-12-07 11:44:37,410 [main] INFO  org.springframework.ws.soap.saaj.SaajSoapMessageFactory: Creating SAAJ 1.3 MessageFactory with SOAP 1.1 Protocol
+2026-12-07 11:44:37,465 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat-1].[localhost].[/]: Initializing Spring TestDispatcherServlet ''
+2026-12-07 11:44:37,465 [main] INFO  org.springframework.test.web.servlet.TestDispatcherServlet: Initializing Servlet ''
+2026-12-07 11:44:37,466 [main] INFO  org.springframework.test.web.servlet.TestDispatcherServlet: Completed initialization in 1 ms
+2026-12-07 11:44:37,482 [main] INFO  org.apache.coyote.http11.Http11NioProtocol:  Starting ProtocolHandler ["http-nio-auto-2"]
+2026-12-07 11:44:37,490 [main] INFO  org.springframework.boot.web.embedded.tomcat.TomcatWebServer: Tomcat started on port 43911 (http) with context path '/'
+2026-12-07 11:44:37,493 [main] INFO  ca.bc.gov.open.scss.CommonTests:             Started CommonTests in 0.511 seconds (process running for 5.841)
+2026-12-07 11:44:37,634 [main] ERROR ca.bc.gov.open.scss.models.serializers.InstantDeserializer: Could not parse date I am bad
+2026-12-07 11:44:37,735 [main] WARN  ca.bc.gov.open.scss.configuration.MyBasicAuthenticationEntryPoint: Unauthorized request to the api received
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.782 s -- in ca.bc.gov.open.scss.CommonTests
+[INFO] Running ca.bc.gov.open.scss.OrdsErrorTests
+2026-12-07 11:44:37,779 [main] WARN  ca.bc.gov.open.scss.controllers.HealthController: Failed to add endpoint response header
+2026-12-07 11:44:37,779 [main] INFO  ca.bc.gov.open.scss.controllers.HealthController: null
+2026-12-07 11:44:37,781 [main] ERROR ca.bc.gov.open.scss.controllers.HealthController: null
+2026-12-07 11:44:37,785 [main] WARN  ca.bc.gov.open.scss.controllers.HealthController: Failed to add endpoint response header
+2026-12-07 11:44:37,785 [main] INFO  ca.bc.gov.open.scss.controllers.HealthController: null
+2026-12-07 11:44:37,785 [main] ERROR ca.bc.gov.open.scss.controllers.HealthController: ca.bc.gov.open.scss.models.OrdsErrorLog@437674c
+2026-12-07 11:44:37,787 [main] WARN  ca.bc.gov.open.scss.controllers.FileController: Failed to add endpoint response header
+2026-12-07 11:44:37,788 [main] INFO  ca.bc.gov.open.scss.controllers.FileController: null
+2026-12-07 11:44:37,788 [main] ERROR ca.bc.gov.open.scss.controllers.FileController: null
+2026-12-07 11:44:37,790 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,791 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,791 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,793 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:37,793 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,793 [main] ERROR ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,795 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,795 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,799 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,799 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,801 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:37,801 [main] ERROR ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,803 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,803 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,803 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,804 [main] WARN  ca.bc.gov.open.scss.controllers.FileController: Failed to add endpoint response header
+2026-12-07 11:44:37,804 [main] ERROR ca.bc.gov.open.scss.controllers.FileController: null
+2026-12-07 11:44:37,806 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:37,806 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,807 [main] ERROR ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,808 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,808 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,810 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,810 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,812 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:37,812 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,812 [main] ERROR ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,814 [main] WARN  ca.bc.gov.open.scss.controllers.FileController: Failed to add endpoint response header
+2026-12-07 11:44:37,814 [main] ERROR ca.bc.gov.open.scss.controllers.FileController: null
+2026-12-07 11:44:37,816 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,816 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,818 [main] WARN  ca.bc.gov.open.scss.controllers.FileController: Failed to add endpoint response header
+2026-12-07 11:44:37,818 [main] ERROR ca.bc.gov.open.scss.controllers.FileController: null
+2026-12-07 11:44:37,819 [main] WARN  ca.bc.gov.open.scss.controllers.CourtController: Failed to add endpoint response header
+2026-12-07 11:44:37,819 [main] INFO  ca.bc.gov.open.scss.controllers.CourtController: null
+2026-12-07 11:44:37,819 [main] ERROR ca.bc.gov.open.scss.controllers.CourtController: null
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in ca.bc.gov.open.scss.OrdsErrorTests
+[INFO] Running ca.bc.gov.open.scss.NotificationControllerTests
+2026-12-07 11:44:37,822 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:37,822 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:37,987 [main] WARN  ca.bc.gov.open.scss.models.serializers.InstantSoapConverter: Bad date received from soap request: I am bad
+2026-12-07 11:44:38,006 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:38,006 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:38,007 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:38,007 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+2026-12-07 11:44:38,008 [main] WARN  ca.bc.gov.open.scss.controllers.NotificationController: Failed to add endpoint response header
+2026-12-07 11:44:38,009 [main] INFO  ca.bc.gov.open.scss.controllers.NotificationController: null
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in ca.bc.gov.open.scss.NotificationControllerTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ scss ---
+[INFO] Loading execution data file /work/target/jacoco.exec
+[INFO] Analyzed bundle 'scss' with 65 classes
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ scss ---
+[INFO] Building jar: /work/target/scss-application.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.15:repackage (repackage) @ scss ---
+[INFO] Replacing main artifact /work/target/scss-application.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/scss-application.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.478 s
+[INFO] Finished at: 2026-12-07T11:44:40Z
+[INFO] ------------------------------------------------------------------------

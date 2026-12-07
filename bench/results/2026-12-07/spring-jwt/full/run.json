@@ -1,0 +1,28 @@
+{
+  "app" : "spring-jwt",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "GREEN",
+  "compiles" : true,
+  "testsBefore" : 14,
+  "testsAfter" : 14,
+  "failuresAfter" : 0,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "MODULE_RELOCATION" : 1
+  },
+  "modelCalls" : 3,
+  "inputTokens" : 11576,
+  "outputTokens" : 1235,
+  "costUsd" : 0.071004,
+  "wallClockSeconds" : 42,
+  "upstream" : null,
+  "detail" : "build is green",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "MODULE_RELOCATION" : 1
+  },
+  "blocked" : [ ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

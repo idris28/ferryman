@@ -1,0 +1,461 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] authentication_lib_parent                                          [pom]
+[INFO] authentication_lib                                                 [jar]
+[INFO] authentication_ui_bootstrap5                                       [jar]
+[INFO] 
+[INFO] ---------< org.octri.authentication:authentication_lib_parent >---------
+[INFO] Building authentication_lib_parent 4.4.1-SNAPSHOT                  [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ authentication_lib_parent ---
+[INFO] 
+[INFO] --- javadoc:3.11.3:jar (attach-javadocs) @ authentication_lib_parent ---
+[INFO] Not executing Javadoc as the project is not a Java classpath-capable package
+[INFO] 
+[INFO] ------------< org.octri.authentication:authentication_lib >-------------
+[INFO] Building authentication_lib 4.4.1-SNAPSHOT                         [2/3]
+[INFO]   from authentication_lib/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ authentication_lib ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ authentication_lib ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 89 source files with javac [debug parameters release 17] to target/classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ authentication_lib ---
+[INFO] skip non existing resourceDirectory /work/authentication_lib/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ authentication_lib ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ authentication_lib ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.octri.authentication.server.security.password.StructuredPasswordGeneratorTest
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in org.octri.authentication.server.security.password.StructuredPasswordGeneratorTest
+[INFO] Running org.octri.authentication.server.security.password.PasswordGeneratorTest
+11:54:05.478 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.3.Final
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in org.octri.authentication.server.security.password.PasswordGeneratorTest
+[INFO] Running org.octri.authentication.server.security.password.UserConstraintValidationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.octri.authentication.server.security.password.UserConstraintValidationTest
+[INFO] Running org.octri.authentication.server.security.password.RandomDictionaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.octri.authentication.server.security.password.RandomDictionaryTest
+[INFO] Running org.octri.authentication.server.security.password.PasswordConstraintValidatorTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.octri.authentication.server.security.password.PasswordConstraintValidatorTest
+[INFO] Running org.octri.authentication.server.security.SecurityHelperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.octri.authentication.server.security.SecurityHelperTest
+[INFO] Running org.octri.authentication.server.security.AuthenticationUrlHelperTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.octri.authentication.server.security.AuthenticationUrlHelperTest
+[INFO] Running org.octri.authentication.server.security.service.UserServiceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.031 s -- in org.octri.authentication.server.security.service.UserServiceTest
+[INFO] Running org.octri.authentication.server.security.service.PasswordResetTokenServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in org.octri.authentication.server.security.service.PasswordResetTokenServiceTest
+[INFO] Running org.octri.authentication.server.security.service.EmailNotificationServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in org.octri.authentication.server.security.service.EmailNotificationServiceTest
+[INFO] Running org.octri.authentication.server.security.scheduled.LockoutCooldownJobTest
+11:54:09.810 [main] ERROR org.octri.authentication.server.security.scheduled.LockoutCooldownJob -- Failed to save unlocked user account
+org.octri.authentication.server.security.exception.UserManagementException: Could not save user
+	at org.octri.authentication.server.security.service.UserService.save(UserService.java:116)
+	at org.octri.authentication.server.security.scheduled.LockoutCooldownJob.lambda$checkLockoutCooldown$0(LockoutCooldownJob.java:60)
+	at java.base/java.util.AbstractList$RandomAccessSpliterator.forEachRemaining(AbstractList.java:722)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at org.octri.authentication.server.security.scheduled.LockoutCooldownJob.checkLockoutCooldown(LockoutCooldownJob.java:53)
+	at org.octri.authentication.server.security.scheduled.LockoutCooldownJobTest.lambda$testFailureToSaveIsHandledGracefully$0(LockoutCooldownJobTest.java:109)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:40)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3218)
+	at org.octri.authentication.server.security.scheduled.LockoutCooldownJobTest.testFailureToSaveIsHandledGracefully(LockoutCooldownJobTest.java:109)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+11:54:09.815 [main] WARN org.octri.authentication.server.security.scheduled.LockoutCooldownJob -- No failed login attempts found for foo's locked account
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.octri.authentication.server.security.scheduled.LockoutCooldownJobTest
+[INFO] Running org.octri.authentication.server.security.saml.ApplicationSaml2AuthenticatedPrincipalTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in org.octri.authentication.server.security.saml.ApplicationSaml2AuthenticatedPrincipalTest
+[INFO] Running org.octri.authentication.RequestUtilsTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.octri.authentication.RequestUtilsTest
+[INFO] Running org.octri.authentication.validation.ValidEmailDomainValidatorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.octri.authentication.validation.ValidEmailDomainValidatorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 88, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ authentication_lib ---
+[INFO] Building jar: /work/authentication_lib/target/authentication_lib-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ authentication_lib ---
+[INFO] Building jar: /work/authentication_lib/target/authentication_lib-4.4.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.11.3:jar (attach-javadocs) @ authentication_lib ---
+[WARNING] Javadoc 1.4+ doesn't support the -1.1 switch anymore. Ignore this option.
+[WARNING] Javadoc Warnings
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/TableBasedAuthenticationProvider.java:10: warning: no main description
+[WARNING] * @author harrelst
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/ApplicationAuthenticationFailureHandler.java:24: warning: use of default constructor, which does not provide a comment
+[WARNING] public class ApplicationAuthenticationFailureHandler extends AuditLoginAuthenticationFailureHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/ApplicationAuthenticationSuccessHandler.java:28: warning: use of default constructor, which does not provide a comment
+[WARNING] public class ApplicationAuthenticationSuccessHandler extends AuditLoginAuthenticationSuccessHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:111: warning: no main description
+[WARNING] * @return the NameID the SAML IdP used to identify the user
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:118: warning: no main description
+[WARNING] * @return the user's first name
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:125: warning: no main description
+[WARNING] * @param firstName
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:133: warning: no main description
+[WARNING] * @return the user's last name
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:140: warning: no main description
+[WARNING] * @param lastName
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:148: warning: no main description
+[WARNING] * @return the user's email address
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/ApplicationSaml2AuthenticatedPrincipal.java:155: warning: no main description
+[WARNING] * @param email
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/AssertionUtils.java:25: warning: use of default constructor, which does not provide a comment
+[WARNING] public class AssertionUtils {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/AuditLoginAuthenticationFailureHandler.java:31: warning: use of default constructor, which does not provide a comment
+[WARNING] public class AuditLoginAuthenticationFailureHandler extends SimpleUrlAuthenticationFailureHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/AuditLoginAuthenticationSuccessHandler.java:24: warning: use of default constructor, which does not provide a comment
+[WARNING] public abstract class AuditLoginAuthenticationSuccessHandler extends SavedRequestAwareAuthenticationSuccessHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/rest/AuthenticationController.java:17: warning: no main description
+[WARNING] * @param user
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/rest/AuthenticationController.java:14: warning: use of default constructor, which does not provide a comment
+[WARNING] public class AuthenticationController {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/AuthenticationRouteProperties.java:12: warning: use of default constructor, which does not provide a comment
+[WARNING] public class AuthenticationRouteProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetailsService.java:46: warning: no main description
+[WARNING] * @return - the current user, or null if there is no current authenticated user.
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/AuthenticationUserDetailsService.java:39: warning: no comment
+[WARNING] public AuthenticationUserDetailsService(UserService userService, UserUserRoleService userUserRoleService) {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/ContentSecurityPolicyProperties.java:12: warning: use of default constructor, which does not provide a comment
+[WARNING] public class ContentSecurityPolicyProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/DefaultSecurityConfigurer.java:54: warning: use of default constructor, which does not provide a comment
+[WARNING] public class DefaultSecurityConfigurer {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/DeprecationMessages.java:6: warning: use of default constructor, which does not provide a comment
+[WARNING] public class DeprecationMessages {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/FormAuthenticationController.java:18: warning: use of default constructor, which does not provide a comment
+[WARNING] public class FormAuthenticationController {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/JsonResponseAuthenticationFailureHandler.java:21: warning: use of default constructor, which does not provide a comment
+[WARNING] public class JsonResponseAuthenticationFailureHandler extends AuditLoginAuthenticationFailureHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/KeepaliveController.java:18: warning: use of default constructor, which does not provide a comment
+[WARNING] public class KeepaliveController {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LdapContextProperties.java:15: warning: use of default constructor, which does not provide a comment
+[WARNING] public class LdapContextProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/scheduled/LockoutCooldownJob.java:31: warning: no description for @param
+[WARNING] * @param lockoutCooldownProperties
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/scheduled/LockoutCooldownJob.java:32: warning: no description for @param
+[WARNING] * @param loginAttemptService
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/scheduled/LockoutCooldownJob.java:33: warning: no description for @param
+[WARNING] * @param userService
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/scheduled/LockoutCooldownJob.java:20: warning: no comment
+[WARNING] public class LockoutCooldownJob {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:40: warning: no description for @return
+[WARNING] * @return
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:49: warning: no description for @param
+[WARNING] * @param enabled
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:58: warning: no description for @return
+[WARNING] * @return
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:67: warning: no description for @param
+[WARNING] * @param duration
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:76: warning: no description for @return
+[WARNING] * @return
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:85: warning: no description for @param
+[WARNING] * @param pollingSchedule
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/LockoutCooldownProperties.java:13: warning: use of default constructor, which does not provide a comment
+[WARNING] public class LockoutCooldownProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/firewall/LoggingRequestRejectedHandler.java:19: warning: use of default constructor, which does not provide a comment
+[WARNING] public class LoggingRequestRejectedHandler implements RequestRejectedHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/entity/LoginAttempt.java:33: warning: use of default constructor, which does not provide a comment
+[WARNING] public class LoginAttempt {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/LoginAttemptController.java:27: warning: no comment
+[WARNING] public LoginAttemptController(LoginAttemptService loginAttemptService) {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/LoginAttemptController.java:32: warning: no comment
+[WARNING] public ModelAndView listLoginAttempts(ModelMap model) {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/repository/LoginAttemptRepository.java:25: warning: no comment
+[WARNING] public static final String FIND_BY_USERNAME_OR_EMAIL_SINCE_QUERY = """
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/repository/LoginAttemptRepository.java:19: warning: no comment
+[WARNING] public static final String FIND_BY_USERNAME_SINCE_QUERY = """
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/MethodSecurityExpressions.java:36: warning: empty comment
+[WARNING] public static final String ANONYMOUS = "isAnonymous()";
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/MethodSecurityExpressions.java:11: warning: use of default constructor, which does not provide a comment
+[WARNING] public class MethodSecurityExpressions {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/OctriAuthenticationProperties.java:16: warning: use of default constructor, which does not provide a comment
+[WARNING] public class OctriAuthenticationProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/password/PasswordConstraintValidator.java:31: warning: use of default constructor, which does not provide a comment
+[WARNING] public class PasswordConstraintValidator {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/password/PasswordGenConfig.java:20: warning: use of default constructor, which does not provide a comment
+[WARNING] public class PasswordGenConfig {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/PasswordGeneratorService.java:75: warning: no main description
+[WARNING] * @return a password generated with the provided Generator.
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/PasswordResetTokenService.java:28: warning: use of default constructor, which does not provide a comment
+[WARNING] public class PasswordResetTokenService {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/SamlAuthenticationConfiguration.java:38: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SamlAuthenticationConfiguration {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationFailureHandler.java:25: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SamlAuthenticationFailureHandler extends SimpleUrlAuthenticationFailureHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/saml/SamlAuthenticationSuccessHandler.java:25: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SamlAuthenticationSuccessHandler extends SavedRequestAwareAuthenticationSuccessHandler {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/SamlProperties.java:10: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SamlProperties {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/SessionDestroyedListener.java:14: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SessionDestroyedListener implements ApplicationListener<SessionDestroyedEvent> {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/SessionEventService.java:23: warning: use of default constructor, which does not provide a comment
+[WARNING] public class SessionEventService {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/StatusOnlyAuthenticationEntryPoint.java:21: warning: use of default constructor, which does not provide a comment
+[WARNING] public class StatusOnlyAuthenticationEntryPoint implements AuthenticationEntryPoint {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/password/StructuredPasswordGenerator.java:61: warning: no main description
+[WARNING] * @return the character code used to represent the component
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/TableBasedAuthenticationConfiguration.java:18: warning: use of default constructor, which does not provide a comment
+[WARNING] public class TableBasedAuthenticationConfiguration {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/TemplateAdvice.java:28: warning: use of default constructor, which does not provide a comment
+[WARNING] public class TemplateAdvice {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/rest/UserApiController.java:30: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserApiController {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:359: warning: no main description
+[WARNING] * @return Boolean indicating LDAP is enabled or disabled.
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:367: warning: no main description
+[WARNING] * @return Boolean indicating table-based authentication is enabled or disabled.
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:375: warning: no main description
+[WARNING] * @return the email domain of LDAP accounts, if LDAP authentication is enabled.
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:383: warning: no main description
+[WARNING] * @return the style of usernames supported (plain, email address, or mixed)
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:392: warning: no main description
+[WARNING] * @return path of JavaScript used for custom role handling
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserController.java:65: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserController {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/config/UserManagementCustomizerConfiguration.java:20: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserManagementCustomizerConfiguration {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/controller/UserPasswordController.java:74: warning: no comment
+[WARNING] public UserPasswordController(UserService userService, PasswordResetTokenService passwordResetTokenService,
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/entity/UserRole.java:21: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserRole extends AbstractEntity implements Labelled, Comparable<UserRole> {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/UserRoleService.java:18: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserRoleService {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/UserService.java:41: warning: no comment
+[WARNING] public UserService(OctriAuthenticationProperties authenticationProperties, UserRepository userRepository,
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/server/security/service/UserUserRoleService.java:22: warning: use of default constructor, which does not provide a comment
+[WARNING] public class UserUserRoleService {
+[WARNING] ^
+[WARNING] /work/authentication_lib/src/main/java/org/octri/authentication/utils/ValidationUtils.java:24: warning: use of default constructor, which does not provide a comment
+[WARNING] public class ValidationUtils<T> {
+[WARNING] ^
+[WARNING] 73 warnings
+[INFO] Building jar: /work/authentication_lib/target/authentication_lib-4.4.1-SNAPSHOT-javadoc.jar
+[INFO] 
+[INFO] -------< org.octri.authentication:authentication_ui_bootstrap5 >--------
+[INFO] Building authentication_ui_bootstrap5 4.4.1-SNAPSHOT               [3/3]
+[INFO]   from authentication_ui_bootstrap5/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ authentication_ui_bootstrap5 ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 43 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ authentication_ui_bootstrap5 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ authentication_ui_bootstrap5 ---
+[INFO] skip non existing resourceDirectory /work/authentication_ui_bootstrap5/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ authentication_ui_bootstrap5 ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ authentication_ui_bootstrap5 ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ authentication_ui_bootstrap5 ---
+[INFO] Building jar: /work/authentication_ui_bootstrap5/target/authentication_ui_bootstrap5-4.4.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ authentication_ui_bootstrap5 ---
+[INFO] Building jar: /work/authentication_ui_bootstrap5/target/authentication_ui_bootstrap5-4.4.1-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- javadoc:3.11.3:jar (attach-javadocs) @ authentication_ui_bootstrap5 ---
+[WARNING] Javadoc 1.4+ doesn't support the -1.1 switch anymore. Ignore this option.
+[WARNING] Javadoc Warnings
+[WARNING] /work/authentication_ui_bootstrap5/src/main/java/org/octri/authentication/ui/bootstrap5/DocumentationDummy.java:6: warning: use of default constructor, which does not provide a comment
+[WARNING] public class DocumentationDummy {
+[WARNING] ^
+[WARNING] 1 warning
+[INFO] Building jar: /work/authentication_ui_bootstrap5/target/authentication_ui_bootstrap5-4.4.1-SNAPSHOT-javadoc.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for authentication_lib_parent 4.4.1-SNAPSHOT:
+[INFO] 
+[INFO] authentication_lib_parent .......................... SUCCESS [  0.380 s]
+[INFO] authentication_lib ................................. SUCCESS [  8.397 s]
+[INFO] authentication_ui_bootstrap5 ....................... SUCCESS [  0.589 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.477 s
+[INFO] Finished at: 2026-12-07T11:54:12Z
+[INFO] ------------------------------------------------------------------------

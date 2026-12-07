@@ -1,0 +1,5 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-14375653930631772109/messaging-lib/full-runs/20261206-233044-345e
+Build after stage 1: 24 error(s) {COMPILE=24}
+[1] classify COMPILE TwilioHelper.java:10 -> JACKSON2_ONLY_LIBRARY (US$0.02)
+    BLOCKED COMPILE TwilioHelper.java:10: JACKSON2_ONLY_LIBRARY needs a person to decide: Recipe rewrote Twilio helper imports to Jackson 3; Twilio SDK needs Jackson 2 types, so Jackson 3 is absent.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library
+ENV_FAILURE: ModelException: Model call failed: Request failed

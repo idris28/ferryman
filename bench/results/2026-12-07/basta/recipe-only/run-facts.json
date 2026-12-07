@@ -1,0 +1,366 @@
+{
+  "runId" : "20261207-120700-f6bd",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.12",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 288,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 2
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 38,
+    "deleted" : 42,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/BigIPClient.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/FasitRestClient.java",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/FasitUpdateService.java",
+    "added" : 9,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/OracleClient.java",
+    "added" : 5,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/RestClient.java",
+    "added" : 6,
+    "deleted" : 12,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/serviceuser/ActiveDirectory.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/backend/serviceuser/cservice/CertificateService.java",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/domain/input/vm/VMOrderInput.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/bigip/BigIPOrderRestService.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/database/OracleOrderRestService.java",
+    "added" : 5,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/serviceuser/ServiceUserCertificateRestService.java",
+    "added" : 8,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/serviceuser/ServiceUserCredentialOperationRestService.java",
+    "added" : 8,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/vm/AbstractVmOrderRestService.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/vm/BpmOrderRestService.java",
+    "added" : 7,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/vm/VmOperationsRestService.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/rest/vm/WebsphereOrderRestService.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/spring/SpringDbConfig.java",
+    "added" : 2,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/spring/VaultConfig.java",
+    "added" : 2,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/no/nav/aura/basta/util/ValidationHelper.java",
+    "added" : 11,
+    "deleted" : 8,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/ConvertersTest.java",
+    "added" : 7,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/StandaloneBastaJettyRunner.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/backend/BigIPClientSetupTest.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/backend/FasitRestClientTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/backend/OrderStatusTest.java",
+    "added" : 6,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/backend/vmware/orchestrator/OrchestratorUtilTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/backend/vmware/orchestrator/VmOrderHandlerTest.java",
+    "added" : 16,
+    "deleted" : 20,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/domain/MapOperationsTest.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/domain/input/mq/MqOrderInputTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/domain/result/vm/VMOrderResultTest.java",
+    "added" : 5,
+    "deleted" : 9,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/persistence/DatabaseScriptsTest.java",
+    "added" : 14,
+    "deleted" : 17,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/persistence/OrderRepositoryTest.java",
+    "added" : 7,
+    "deleted" : 10,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/AbstractRestServiceTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/FasitLookupServiceTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/OrdersRestServiceTest.java",
+    "added" : 8,
+    "deleted" : 11,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/api/CertificateRestApiTest.java",
+    "added" : 9,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/api/OrderSearchRestServiceTest.java",
+    "added" : 3,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/api/ServiceUserRestApiTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/bigip/BigIPOrderRestServiceTest.java",
+    "added" : 2,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/database/OracleOrderRestServiceTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/mq/MqChannelRestServiceTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/mq/MqChannelRestValidationServiceTest.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/mq/MqQueueRestServiceTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/mq/MqQueueRestServiceValidationTest.java",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/rest/vm/BpmOrderRestServiceTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/spring/StandaloneRunnerTestConfig.java",
+    "added" : 17,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/no/nav/aura/basta/util/StringHelperTest.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/no/nav/aura/basta/rest/config/security/RestAuthenticationSuccessHandler.java", "src/main/java/no/nav/aura/basta/security/ApplicationRole.java", "src/main/java/no/nav/aura/basta/security/AuthoritiesMapper.java", "src/main/java/no/nav/aura/basta/security/Guard.java", "src/main/java/no/nav/aura/basta/security/JwtTokenProvider.java", "src/main/java/no/nav/aura/basta/security/JwtUser.java", "src/main/java/no/nav/aura/basta/security/NAVLdapUserDetailsMapper.java", "src/main/java/no/nav/aura/basta/security/User.java", "src/main/java/no/nav/aura/basta/spring/SpringSecurityConfig.java", "src/main/java/no/nav/aura/basta/spring/SpringSecurityHandlersConfig.java", "src/test/java/no/nav/aura/basta/rest/AbstractRestServiceTest.java", "src/test/java/no/nav/aura/basta/rest/bigip/BigIPOrderRestServiceTest.java", "src/test/java/no/nav/aura/basta/spring/SpringSecurityTestConfig.java" ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 13,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/no/nav/aura/basta/ConvertersTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(T.fasitPlatformTypeEnumFrom(T.T), equalTo(T.T));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/StandaloneBastaJettyRunner.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/backend/BigIPClientSetupTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/backend/FasitRestClientTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/backend/OrderStatusTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(T.abbreviateExceptionMessage(e).length(), is(160));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/backend/vmware/orchestrator/OrchestratorUtilTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(hostnames, T.containsInAnyOrder(\"host1\", \"host2\", \"host3\"));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/backend/vmware/orchestrator/VmOrderHandlerTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(failedOrder.getStatus(), is(T.T));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/domain/MapOperationsTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(map.get(\"balle\"), is(nullValue()));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/domain/input/mq/MqOrderInputTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(\"norske bokstaver\", input.generateDescription(new T(\"a123123123\", \"Bæ bø\", new T<>(), false)), not(containsString(\"bø\")));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/domain/result/vm/VMOrderResultTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(results.size(), is(3));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/persistence/DatabaseScriptsTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(T.newHashSet(orderRepository.findAll()).size(), equalTo(1));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/persistence/OrderRepositoryTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(all, contains(T.hasProperty(\"id\", equalTo(with.getId()))));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/AbstractRestServiceTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(order, notNullValue());"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/FasitLookupServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/OrdersRestServiceTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(nodes.size(), equalTo(1));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/api/CertificateRestApiTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/api/OrderSearchRestServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/api/ServiceUserRestApiTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/bigip/BigIPOrderRestServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/database/OracleOrderRestServiceTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: assertEquals(\"yields matching endpoint\", endpoint, oracleRestService.getOEMEndpointFromFasit(\"69\"));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/mq/MqChannelRestServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/mq/MqChannelRestValidationServiceTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(e.getReason(), T.containsString(message));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/mq/MqQueueRestServiceTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/mq/MqQueueRestServiceValidationTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(e.getReason(), T.containsString(message));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/rest/vm/BpmOrderRestServiceTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(order.getExternalId(), is(notNullValue()));"
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/spring/StandaloneRunnerTestConfig.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/no/nav/aura/basta/util/StringHelperTest.java",
+    "status" : "CHANGED",
+    "finding" : "removes or changes a check: T.assertThat(T.generateRandom(14).length(), is(14));"
+  } ]
+}

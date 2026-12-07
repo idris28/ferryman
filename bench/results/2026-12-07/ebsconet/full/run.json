@@ -1,0 +1,41 @@
+{
+  "app" : "ebsconet",
+  "mode" : "FULL",
+  "heldout" : false,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 56,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "BUILD_CONFIG" : 1
+  },
+  "modelCalls" : 6,
+  "inputTokens" : 27071,
+  "outputTokens" : 1934,
+  "costUsd" : 0.146964,
+  "wallClockSeconds" : 176,
+  "upstream" : {
+    "upstreamCommit" : "c8b789c8cdccb600055a5f83416819940738f6ee",
+    "ferrymanFiles" : 9,
+    "ferrymanAdded" : 67,
+    "ferrymanDeleted" : 44,
+    "upstreamFiles" : 16,
+    "upstreamAdded" : 156,
+    "upstreamDeleted" : 129,
+    "bothFiles" : [ "pom.xml", "src/main/java/org/folio/ebsconet/ModEbscoNetApplication.java", "src/main/java/org/folio/ebsconet/client/NoteTypeClient.java", "src/main/java/org/folio/ebsconet/config/ModEbsconetSpringConfiguration.java", "src/main/resources/application.yaml", "src/test/java/org/folio/ebsconet/service/NotesServiceTest.java", "src/test/java/org/folio/ebsconet/service/OrdersServiceTest.java" ],
+    "ferrymanOnly" : [ "src/main/java/org/folio/ebsconet/service/NotesService.java", "src/test/java/org/folio/ebsconet/TestUtils.java" ],
+    "upstreamOnly" : [ "src/main/java/org/folio/ebsconet/client/FinanceClient.java", "src/main/java/org/folio/ebsconet/client/NoteLinksClient.java", "src/main/java/org/folio/ebsconet/client/NotesClient.java", "src/main/java/org/folio/ebsconet/client/OrdersClient.java", "src/main/java/org/folio/ebsconet/client/OrganizationClient.java", "src/main/java/org/folio/ebsconet/config/HttpClientConfiguration.java", "src/main/java/org/folio/ebsconet/error/DefaultErrorHandler.java", "src/main/java/org/folio/ebsconet/service/OrdersService.java", "src/test/java/org/folio/ebsconet/controller/OrdersControllerTest.java" ]
+  },
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "JACKSON2_ONLY_LIBRARY" : 1,
+    "BUILD_CONFIG" : 1,
+    "UNKNOWN" : 2
+  },
+  "blocked" : [ "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "COMPILE ModEbsconetSpringConfiguration.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: The jackson-databind-nullable JsonNullableModule is a Jackson 2 Module and cannot convert to Jackson 3 JacksonModule.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}
