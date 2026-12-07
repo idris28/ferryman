@@ -3,6 +3,7 @@ package dev.ferryman.fix;
 import static dev.ferryman.git.TestRepos.git;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.ferryman.errors.BuildError;
 import dev.ferryman.errors.MavenErrorParser;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
@@ -19,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -330,6 +332,54 @@ class PatchVerifierTest {
         BuildOutcome timedOut = new BuildOutcome(List.of(), false, true, Set.of(BuildOutcome.Phase.DEPENDENCIES));
 
         assertThat(PatchVerifier.judge(before, timedOut).outcome()).isEqualTo(Outcome.NOT_IMPROVED);
+    }
+
+    /**
+     * jag-scss in the 2026-12-07 bench: raising the log4j pin got past the logging failure, and the next build failed
+     * to load the Spring context. Only the Surefire report says why (two primary ObjectMapper beans), so the
+     * rejection sent back to the model carries it; the two failing classes share one report's cause, given once.
+     */
+    @Test
+    void aRejectedPatchCarriesTheRootCausesOfItsFailedTests(@TempDir Path rebuilt) throws IOException {
+        Path reports = Files.createDirectories(rebuilt.resolve("target/surefire-reports"));
+        for (String report : List.of("ca.bc.gov.open.scss.HealthControllerTests.txt",
+                "ca.bc.gov.open.scss.CourtControllerTests.txt")) {
+            Files.copy(Path.of("src/test/resources/surefire-reports/jag-scss").resolve(report), reports.resolve(report));
+        }
+        Set<BuildOutcome.Phase> all = Set.of(BuildOutcome.Phase.DEPENDENCIES, BuildOutcome.Phase.COMPILE,
+                BuildOutcome.Phase.TEST);
+        Set<String> classes = Set.of("ca.bc.gov.open.scss.HealthControllerTests",
+                "ca.bc.gov.open.scss.CourtControllerTests");
+        BuildOutcome logging = new BuildOutcome(List.of(test("ca.bc.gov.open.scss.CommonTests#initializationError",
+                "java.lang.ExceptionInInitializerError")), false, false, all, Optional.empty(), Set.of(), classes);
+        BuildOutcome context = new BuildOutcome(List.of(
+                test("ca.bc.gov.open.scss.HealthControllerTests#getHealthTest", "Failed to load ApplicationContext"),
+                test("ca.bc.gov.open.scss.CourtControllerTests#getCourtTest",
+                        "ApplicationContext failure threshold (1) exceeded")),
+                false, false, all, Optional.empty(), Set.of(), classes).withReports(TestReports.read(rebuilt));
+
+        Verification verdict = PatchVerifier.judge(logging, context);
+
+        assertThat(verdict.outcome()).isEqualTo(Outcome.NEW_ERRORS);
+        assertThat(verdict.detail())
+                .contains("TEST Failed to load ApplicationContext (ca.bc.gov.open.scss.HealthControllerTests#getHealthTest)\n")
+                .contains("Root cause, from target/surefire-reports/ca.bc.gov.open.scss.HealthControllerTests.txt:\n"
+                        + "Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException")
+                .contains("NoUniqueBeanDefinitionException: No qualifying bean of type "
+                        + "'tools.jackson.databind.ObjectMapper' available: more than one 'primary' bean");
+        assertThat(verdict.detail().split("Root cause, from", -1)).hasSize(2);
+    }
+
+    @Test
+    void aRejectedPatchWithoutTestReportsListsOnlyItsErrors() {
+        BuildError error = test("a.FooTest#bar", "expected: <1> but was: <2>");
+
+        assertThat(PatchVerifier.describe(List.of(error), TestReports.none()))
+                .isEqualTo("TEST expected: <1> but was: <2> (a.FooTest#bar)");
+    }
+
+    private static BuildError test(String symbol, String message) {
+        return new BuildError(BuildError.Kind.TEST, null, null, null, symbol, message, message);
     }
 
     @Test

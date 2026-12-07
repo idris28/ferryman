@@ -47,6 +47,8 @@ public final class PatchVerifier {
     private final SandboxRunner sandbox;
     private final MavenErrorParser parser;
     private final Optional<ProjectFormatter> formatter;
+    /** At most this many test reports' root causes go with the errors of a rejected patch. */
+    static final int ROOT_CAUSES = 3;
     private static final Pattern ARTIFACT_ID = Pattern.compile("<artifactId>([^<]+)</artifactId>");
 
     private final TestGuard testGuard = new TestGuard();
@@ -315,15 +317,15 @@ public final class PatchVerifier {
             return new Verification(Outcome.KEPT, "build is green", Optional.of(after), Optional.empty());
         }
         if (!newErrors.isEmpty()) {
-            return new Verification(Outcome.NEW_ERRORS, "new errors:\n" + describe(newErrors), Optional.of(after),
+            return new Verification(Outcome.NEW_ERRORS, "new errors:\n" + describe(newErrors, after.reports()), Optional.of(after),
                     Optional.empty());
         }
         if (targetError != null && beforeKeys.contains(targetError) && afterKeys.contains(targetError)) {
             return new Verification(Outcome.NOT_IMPROVED, "the targeted error is still there; errors now:\n"
-                    + describe(after.errors()), Optional.of(after), Optional.empty());
+                    + describe(after.errors(), after.reports()), Optional.of(after), Optional.empty());
         }
         if (fixed == 0) {
-            return new Verification(Outcome.NOT_IMPROVED, "no error went away; still:\n" + describe(after.errors()),
+            return new Verification(Outcome.NOT_IMPROVED, "no error went away; still:\n" + describe(after.errors(), after.reports()),
                     Optional.of(after), Optional.empty());
         }
         return new Verification(Outcome.KEPT, fixed + " error(s) fixed, "
@@ -378,6 +380,23 @@ public final class PatchVerifier {
     }
 
     /** One line per error, for the run store and the next prompt's "earlier attempts". */
+    /**
+     * The errors, then the root causes of the failed tests among them from {@code reports} (each report once, at most
+     * {@value #ROOT_CAUSES}): this text goes back to the model with a rejected patch, and a test that now fails
+     * differently often only says "Failed to load ApplicationContext" on the console.
+     */
+    static String describe(List<BuildError> errors, TestReports reports) {
+        StringBuilder text = new StringBuilder(describe(errors));
+        Set<String> seen = new LinkedHashSet<>();
+        for (BuildError error : errors) {
+            Optional<TestReports.RootCause> cause = reports.rootCause(error);
+            if (cause.isPresent() && seen.size() < ROOT_CAUSES && seen.add(cause.get().report())) {
+                text.append("\nRoot cause, from ").append(cause.get().report()).append(":\n").append(cause.get().lines());
+            }
+        }
+        return text.toString();
+    }
+
     static String describe(List<BuildError> errors) {
         return errors.stream()
                 .map(error -> error.kind() + " "
