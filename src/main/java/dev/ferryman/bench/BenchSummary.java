@@ -11,7 +11,9 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -36,7 +38,10 @@ public record BenchSummary(String date, List<BenchResult> results, Map<String, M
     public BenchSummary {
         Objects.requireNonNull(date, "date");
         results = List.copyOf(results);
-        totals = Map.copyOf(totals);
+        // In the order given (modes, then groups), so summary.json comes out the same on every run.
+        Map<String, Map<String, Totals>> ordered = new LinkedHashMap<>();
+        totals.forEach((mode, groups) -> ordered.put(mode, Collections.unmodifiableMap(new LinkedHashMap<>(groups))));
+        totals = Collections.unmodifiableMap(ordered);
     }
 
     /**

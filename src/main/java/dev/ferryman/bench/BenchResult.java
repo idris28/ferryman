@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -106,11 +107,14 @@ public record BenchResult(
             // written before RED existed.
             outcome = Outcome.RED;
         }
-        keptByClass = keptByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(keptByClass));
+        // Sorted by class name, so run.json and RESULTS.md come out the same on every run (Map.copyOf's order is
+        // randomized per JVM).
+        keptByClass = keptByClass == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(keptByClass));
         Objects.requireNonNull(costUsd, "costUsd");
         detail = detail == null ? "" : detail;
         excludedTests = excludedTests == null ? List.of() : List.copyOf(excludedTests);
-        classifiedByClass = classifiedByClass == null ? Map.of() : Map.copyOf(new TreeMap<>(classifiedByClass));
+        classifiedByClass = classifiedByClass == null ? Map.of()
+                : Collections.unmodifiableMap(new TreeMap<>(classifiedByClass));
         blocked = blocked == null ? List.of() : List.copyOf(blocked);
         environment = environment == null ? List.of() : List.copyOf(environment);
     }

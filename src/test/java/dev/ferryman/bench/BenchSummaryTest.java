@@ -31,6 +31,18 @@ class BenchSummaryTest {
     }
 
     @Test
+    void keepsTheOrderOfModesAndGroupsWhenWrittenAndReadBack(@TempDir Path dir) {
+        BenchSummary summary = BenchSummary.of("2026-12-07", results());
+
+        BenchSummary back = BenchSummary.read(summary.write(dir).getParent());
+
+        assertThat(summary.totals().keySet()).containsExactly("full", "recipe-only");
+        assertThat(summary.totals().get("full").keySet()).containsExactly("all", "heldout", "tuning");
+        assertThat(back.totals().keySet()).containsExactly("full", "recipe-only");
+        assertThat(back.totals().get("full").keySet()).containsExactly("all", "heldout", "tuning");
+    }
+
+    @Test
     void totalsPerModeKeepTuningAndHeldoutApart() {
         BenchSummary summary = BenchSummary.of("2026-12-02", results());
 

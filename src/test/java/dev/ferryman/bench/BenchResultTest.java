@@ -62,6 +62,28 @@ class BenchResultTest {
         return RunStore.open(recorded(run)).attempts();
     }
 
+    /** basta's real run.json from the v0.2 bench, whose class counts were written in a random order. */
+    @Test
+    void writesTheClassCountsSortedByName() throws java.io.IOException {
+        Path dir = java.nio.file.Files.createDirectories(tempDir.resolve("basta"));
+        java.nio.file.Files.copy(Path.of("bench/results/2026-12-07-2/basta/full/run.json"), dir.resolve("run.json"));
+
+        BenchResult result = BenchResult.read(dir);
+        String written = java.nio.file.Files.readString(result.write(tempDir.resolve("again")));
+
+        assertThat(result.classifiedByClass().keySet())
+                .containsExactly("JACKSON2_ONLY_LIBRARY", "JACKSON_3", "SPRING_FRAMEWORK_7", "UNKNOWN");
+        assertThat(result.keptByClass().keySet()).containsExactly("JACKSON_3", "SPRING_FRAMEWORK_7", "UNKNOWN");
+        assertThat(written.indexOf("\"JACKSON2_ONLY_LIBRARY\"")).isLessThan(written.lastIndexOf("\"JACKSON_3\""));
+        assertThat(written).contains("""
+                "keptByClass" : {
+                    "JACKSON_3" : 1,
+                    "SPRING_FRAMEWORK_7" : 2,
+                    "UNKNOWN" : 3
+                  },""");
+        assertThat(BenchResult.read(tempDir.resolve("again"))).isEqualTo(result);
+    }
+
     @Test
     void security7IsGreenWithThreeSecurityPatches() {
         BenchResult result = BenchResult.of(SECURITY7, Mode.FULL, upgrade("security7"), attempts("security7"),
