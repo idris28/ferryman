@@ -116,9 +116,10 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
   failures, it saw only "Failed to load ApplicationContext", not the cause from the test reports (jag-scss, after
   raising its log4j pin). That was fixed before the heldout run, so the tuning results predate it and the heldout
   results include it.
-- digital-twin-registry never reached the recipe: Ferryman upgrades in a git worktree, whose `.git` file points to a
-  folder the sandbox doesn't mount, and the app's git-commit-id-maven-plugin needs HEAD. That is a Ferryman bug,
-  fixed after this run; the heldout numbers predate the fix.
+- digital-twin-registry never reached the recipe: Ferryman upgraded in a git worktree, and the app's
+  git-commit-id-maven-plugin 5.0.0 uses a JGit that can't read a worktree's packed objects ("Could not get HEAD
+  Ref"). That is a Ferryman bug, fixed after this run by upgrading in a local clone instead; the heldout numbers
+  predate the fix.
 - Both Kotlin heldout apps (eventr, neusta-kotlin) stopped at a Kotlin test file that needed a change, which v0.2
   blocks by design and reports with the diff to apply by hand.
 - heartauth-orchestrator stopped at Spring Cloud 2025.1.x, which doesn't support Spring Boot 4.2 yet.

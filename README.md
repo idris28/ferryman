@@ -25,7 +25,7 @@ Full table with rates, times and refused patches, plus per-app results, failure 
 ## How it works
 
 1. **Baseline**: build and test the app as it is. A red baseline stops the run.
-2. **Recipe**: OpenRewrite's Spring Boot 4 migration, via `rewrite-maven-plugin`, on a new branch `ferryman/boot4` in a separate worktree.
+2. **Recipe**: OpenRewrite's Spring Boot 4 migration, via `rewrite-maven-plugin`, on a new branch `ferryman/boot4`. Ferryman works in a local clone under ~/.ferryman/work, then brings the branch back into your repo. Nothing is pushed.
 3. **Formatter**: the project's own formatter (spotless, spring-javaformat), no AI.
 4. **Guarded fix loop**: Claude classifies each remaining error ([failure classes](docs/failure-classes.md)) and proposes a small diff. Ferryman applies it, rebuilds, and keeps it only if the targeted error is gone and nothing new broke. Edits are limited per class, and there is a cost cap (`--max-cost`, default US$3).
 5. **Report**: `report.md`, `report.html` and `pr-body.md`, with every change, who made it (recipe or model), what is left and what to check closely.
