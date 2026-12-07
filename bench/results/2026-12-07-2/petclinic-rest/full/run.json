@@ -9,9 +9,9 @@
   "failuresAfter" : 0,
   "testGuardRejections" : 0,
   "keptByClass" : {
-    "SPRING_FRAMEWORK_7" : 1,
+    "BUILD_CONFIG" : 1,
     "JACKSON_3" : 1,
-    "BUILD_CONFIG" : 1
+    "SPRING_FRAMEWORK_7" : 1
   },
   "modelCalls" : 7,
   "inputTokens" : 51817,
@@ -33,9 +33,9 @@
   "detail" : "build is green",
   "excludedTests" : [ ],
   "classifiedByClass" : {
-    "SPRING_FRAMEWORK_7" : 1,
+    "BUILD_CONFIG" : 1,
     "JACKSON_3" : 1,
-    "BUILD_CONFIG" : 1
+    "SPRING_FRAMEWORK_7" : 1
   },
   "blocked" : [ ],
   "environment" : [ ],

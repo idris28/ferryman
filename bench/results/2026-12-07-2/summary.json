@@ -35,9 +35,9 @@
     "testGuardRejections" : 0,
     "keptByClass" : {
       "BUILD_CONFIG" : 1,
-      "SPRING_SECURITY_7" : 1,
       "JACKSON_3" : 2,
-      "MODULE_RELOCATION" : 1
+      "MODULE_RELOCATION" : 1,
+      "SPRING_SECURITY_7" : 1
     },
     "modelCalls" : 13,
     "inputTokens" : 121043,
@@ -49,9 +49,9 @@
     "excludedTests" : [ "ArgosServiceApplicationTest", "AttestationRepositoryTest", "LayoutRepositoryTest", "LinkRepositoryTest", "NodeRepositoryTest", "PersonalAccountRepositoryTest", "ReleaseDossierRepositoryTest", "ReleaseRepositoryTest", "RoleAssignmentRepositoryTest", "SecurityConfigTest", "ServiceAccountProviderServiceTest", "ServiceAccountRepositoryTest" ],
     "classifiedByClass" : {
       "BUILD_CONFIG" : 1,
-      "SPRING_SECURITY_7" : 1,
       "JACKSON_3" : 3,
-      "MODULE_RELOCATION" : 1
+      "MODULE_RELOCATION" : 1,
+      "SPRING_SECURITY_7" : 1
     },
     "blocked" : [ "COMPILE JsonMapperTest.java:34: model says a person must decide: Jackson 3 has no `JavaTimeModule`, because java.time support is built into databind. `JsonMapperConfig.dateTimeModule()` is gone too. Fixing `testNotNull` and the injected module field would change what the test checks.\n\nOptions:\n1. A person rewrites or removes `testNotNull` and the `module` field.\n2. Add a placeholder `JacksonModule` bean named `dateTimeModule()`." ],
     "environment" : [ ],
@@ -102,9 +102,9 @@
     "detail" : "cost budget reached (US$2.902212 of US$3.00 spent)",
     "excludedTests" : [ "BankingSystemApplicationTests" ],
     "classifiedByClass" : {
-      "UNKNOWN" : 2,
       "JACKSON_3" : 1,
-      "MODULE_RELOCATION" : 3
+      "MODULE_RELOCATION" : 3,
+      "UNKNOWN" : 2
     },
     "blocked" : [ "TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: no kept fix after 4 attempts", "TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: model says a person must decide: Attempt 12 fixed this test. The reported \"new\" errors are probably the same cache failure in AccountControllerTest, TransactionControllerTest and JwtServiceTest, which I cannot edit. Options: allow `@AutoConfigureCache` (spring-boot-starter-cache-test) on all four test classes; or move `@EnableCaching` from `BankingSystemApplication` into its own `@Configuration` class.", "TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 4 attempts" ],
     "environment" : [ ],
@@ -154,9 +154,9 @@
     "failuresAfter" : null,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "UNKNOWN" : 3,
       "JACKSON_3" : 1,
-      "SPRING_FRAMEWORK_7" : 2
+      "SPRING_FRAMEWORK_7" : 2,
+      "UNKNOWN" : 3
     },
     "modelCalls" : 14,
     "inputTokens" : 97838,
@@ -178,10 +178,10 @@
     "detail" : "every remaining error is blocked or reported",
     "excludedTests" : [ "DatabaseScriptsTest" ],
     "classifiedByClass" : {
-      "UNKNOWN" : 3,
       "JACKSON2_ONLY_LIBRARY" : 1,
       "JACKSON_3" : 1,
-      "SPRING_FRAMEWORK_7" : 2
+      "SPRING_FRAMEWORK_7" : 2,
+      "UNKNOWN" : 3
     },
     "blocked" : [ "COMPILE ValidationHelper.java:57: JACKSON2_ONLY_LIBRARY needs a person to decide: networknt json-schema-validator only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
     "environment" : [ ],
@@ -349,9 +349,9 @@
     "detail" : "every remaining error is blocked or reported",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "UNKNOWN" : 2,
       "BUILD_CONFIG" : 1,
-      "JACKSON2_ONLY_LIBRARY" : 1
+      "JACKSON2_ONLY_LIBRARY" : 1,
+      "UNKNOWN" : 2
     },
     "blocked" : [ "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "COMPILE ModEbsconetSpringConfiguration.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: Library's JsonNullableModule is a Jackson 2 module, incompatible with Jackson 3 JacksonModule bean type.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
     "environment" : [ ],
@@ -426,9 +426,9 @@
     "excludedTests" : [ ],
     "classifiedByClass" : {
       "BUILD_CONFIG" : 1,
-      "TEST_SUPPORT" : 1,
+      "DEPENDENCY_VERSION" : 1,
       "MODULE_RELOCATION" : 1,
-      "DEPENDENCY_VERSION" : 1
+      "TEST_SUPPORT" : 1
     },
     "blocked" : [ "TEST LauncherSteps.java:26: model says a person must decide: The spy is declared in the Cucumber Spring configuration class, which is not in the editable list. The recipe probably turned `@SpyBean` into `@MockitoSpyBean` there. That annotation is silently ignored on `@Configuration` classes, so the injected bean is not a spy. Options:\n1. Allow editing that class and move `@MockitoSpyBean` onto the `@CucumberContextConfiguration` class.\n2. Declare the spy through a `@Bean` method using `Mockito.spy`." ],
     "environment" : [ ],
@@ -639,8 +639,8 @@
     "failuresAfter" : 6,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "UNKNOWN" : 1,
-      "SPRING_SECURITY_7" : 2
+      "SPRING_SECURITY_7" : 2,
+      "UNKNOWN" : 1
     },
     "modelCalls" : 15,
     "inputTokens" : 144755,
@@ -651,8 +651,8 @@
     "detail" : "every remaining error is blocked or reported",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "SPRING_SECURITY_7" : 2,
       "DEPENDENCY_VERSION" : 3,
+      "SPRING_SECURITY_7" : 2,
       "UNKNOWN" : 1
     },
     "blocked" : [ "TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside `<dependencies>`, so they require `--allow-build-edits`. Options:\n1. Upgrade the `spring-cloud-dependencies` import to a release train that supports Boot 4.2.\n2. Downgrade the parent to Boot 4.1.x.\n3. Set `spring.cloud.compatibility-verifier.enabled=false` (hides the incompatibility; not recommended).", "TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither is allowed here.\n\nOptions, each needing --allow-build-edits:\n1. Move spring-cloud-dependencies to a release train that supports Boot 4.2.\n2. Set the parent to Boot 4.1.x.\n3. Set spring.cloud.compatibility-verifier.enabled=false (not recommended).", "TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can't confirm which Spring Cloud release supports 4.2, and a wrong guess won't resolve. Options:\n1. Change the parent to Boot 4.1.x; this may fall outside \"dependency versions only\".\n2. Move `spring-cloud-dependencies` to a release that supports Boot 4.2, once it exists.\n3. Wait for that release." ],
@@ -725,8 +725,8 @@
     "detail" : "every remaining error is blocked or reported",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "SPRING_FRAMEWORK_7" : 1,
-      "DEPENDENCY_VERSION" : 5
+      "DEPENDENCY_VERSION" : 5,
+      "SPRING_FRAMEWORK_7" : 1
     },
     "blocked" : [ "TEST FileControllerTests.java:32: model says a person must decide: The `log4j2.version=2.17.1` pin breaks logging. Removing it needs `--allow-build-edits`. Bumping it to 2.25.3 (attempt 5) fixes logging but exposes ApplicationContext load failures with an unknown cause. Options:\n1. Allow build edits and remove the pin.\n2. Accept the 2.25.3 bump and investigate the context failures separately.\n3. Pick another log4j version.", "TEST FileControllerTests.java:32: no kept fix after 4 attempts", "TEST CourtController.java:180: model says a person must decide: The root cause is the `log4j2.version=2.17.1` override in pom.xml. It pins an old log4j-api that fails to initialize under Spring Framework 7's commons-logging. Changing that property is rejected without `--allow-build-edits`. Options:\n(a) Allow build edits and remove the property.\n(b) Allow build edits and raise it to a 2.24+ version.", "TEST ca.bc.gov.open.scss.CommonTests#initializationError: model says a person must decide: Pinned log4j 2.17.1 breaks commons-logging. Raising it to the Boot-managed version (2.25.3) fixes this, but exposes a separate ApplicationContext failure whose root cause isn't shown. Options:\n1. Accept log4j 2.25.3 (or delete the `log4j2.version` property) and fix the context failure as its own error.\n2. Provide the full context-failure stack trace.", "OTHER : model says a person must decide: The `log4j2.version=2.17.1` pin overrides the Boot 4 BOM and probably causes the `StatusLogger` failure. Changing that property is a build edit, which was rejected.\n\nOptions:\n1. Re-run with `--allow-build-edits` to remove the pin, or raise it to the BOM's log4j2 version.\n2. Exclude Log4j from the dependency that brings it in.\n3. Keep the pin and accept the failing tests." ],
     "environment" : [ ],
@@ -990,9 +990,9 @@
     "detail" : "every remaining error is blocked or reported",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "UNKNOWN" : 1,
       "BUILD_CONFIG" : 1,
-      "SPRING_FRAMEWORK_7" : 1
+      "SPRING_FRAMEWORK_7" : 1,
+      "UNKNOWN" : 1
     },
     "blocked" : [ "COMPILE UploadRequestSender.kt:17: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\ndiff --git a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)", "COMPILE UploadRequestSender.kt:25: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)" ],
     "environment" : [ ],
@@ -1042,9 +1042,9 @@
     "failuresAfter" : 0,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "SPRING_SECURITY_7" : 8,
       "JACKSON_3" : 1,
-      "MODULE_RELOCATION" : 2
+      "MODULE_RELOCATION" : 2,
+      "SPRING_SECURITY_7" : 8
     },
     "modelCalls" : 25,
     "inputTokens" : 219220,
@@ -1066,9 +1066,9 @@
     "detail" : "build is green",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "SPRING_SECURITY_7" : 8,
       "JACKSON_3" : 1,
-      "MODULE_RELOCATION" : 2
+      "MODULE_RELOCATION" : 2,
+      "SPRING_SECURITY_7" : 8
     },
     "blocked" : [ ],
     "environment" : [ ],
@@ -1118,8 +1118,8 @@
     "failuresAfter" : 0,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "SPRING_FRAMEWORK_7" : 3,
-      "JACKSON_3" : 1
+      "JACKSON_3" : 1,
+      "SPRING_FRAMEWORK_7" : 3
     },
     "modelCalls" : 9,
     "inputTokens" : 51557,
@@ -1141,8 +1141,8 @@
     "detail" : "build is green",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "SPRING_FRAMEWORK_7" : 3,
-      "JACKSON_3" : 1
+      "JACKSON_3" : 1,
+      "SPRING_FRAMEWORK_7" : 3
     },
     "blocked" : [ ],
     "environment" : [ ],
@@ -1192,10 +1192,10 @@
     "failuresAfter" : 0,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "UNKNOWN" : 1,
-      "SPRING_SECURITY_7" : 1,
       "JACKSON_3" : 1,
-      "SPRING_FRAMEWORK_7" : 1
+      "SPRING_FRAMEWORK_7" : 1,
+      "SPRING_SECURITY_7" : 1,
+      "UNKNOWN" : 1
     },
     "modelCalls" : 25,
     "inputTokens" : 119812,
@@ -1217,11 +1217,11 @@
     "detail" : "build is green",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "UNKNOWN" : 2,
-      "SPRING_SECURITY_7" : 1,
+      "BUILD_CONFIG" : 7,
       "JACKSON_3" : 1,
       "SPRING_FRAMEWORK_7" : 1,
-      "BUILD_CONFIG" : 7
+      "SPRING_SECURITY_7" : 1,
+      "UNKNOWN" : 2
     },
     "blocked" : [ "OTHER : model says a person must decide: The JAXB failure is in `pcss-criminal-model`, but only the root `pom.xml` is editable, and it has no JAXB plugin. A person must choose:\n1. Allow editing `pcss-criminal-model/pom.xml` to raise the JAXB plugin `<version>`.\n2. Rerun with `--allow-build-edits`.\n3. Check `demsCase.xsd` line 8, column 95 (for example, an external import).", "OTHER : model says a person must decide: The failing JAXB/XJC plugin is configured in `pcss-criminal-model/pom.xml`, which I can't see or edit. Root `pom.xml` has no JAXB settings. A person should check `pcss-2.xsd` at line 45, column 67, then either:\n- raise the JAXB plugin `<version>` in `pcss-criminal-model/pom.xml` (add that file to the editable set), or\n- fix the schema if it is invalid.", "OTHER : model says a person must decide: The schema parse failure comes from the JAXB code-generation plugin in `pcss-criminal-model/pom.xml`. That file is not editable here and its plugin details are unknown; the root pom has no JAXB configuration. Options:\n- Allow editing that module pom to raise the JAXB plugin version, e.g. to `org.jvnet.jaxb:jaxb-maven-plugin` 4.x.\n- Inspect `pcss-1.xsd` line 24 manually.", "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER : model says a person must decide: The schema-parsing error comes from the JAXB/XJC plugin in `pcss-criminal-secure-model/pom.xml`, which I can't edit; the root pom has no JAXB plugin. A person can:\n- allow editing that module pom so its JAXB plugin `<version>` can be raised, or\n- inspect `pcss-secure-2.xsd` line 13, column 83, in case the schema itself is the problem.", "OTHER : model says a person must decide: The schema error comes from the JAXB code-generation plugin in `pcss-criminal-secure-model/pom.xml`, which I am not allowed to edit. The root `pom.xml` has no JAXB plugin. I also can't see `pcss-secure-3.xsd` line 15. Options:\n- Grant edit access to the module pom and raise the JAXB plugin `<version>`.\n- Show the XSD so someone can check whether the schema itself is at fault.", "OTHER : model says a person must decide: The XJC schema-parse failure (`pcss-secure-3.xsd`, line 64) comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. That file isn't editable here, and the root pom has no JAXB plugin. Options:\n- Allow editing that module pom to raise its JAXB plugin version.\n- Inspect line 64 of the XSD for a schema problem.\n- Rerun with `--allow-build-edits`.", "OTHER : model says a person must decide: The schema error comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. I can't see or edit that file, and the root pom has no JAXB plugin. Options:\n1. Allow editing the module pom to raise the JAXB plugin `<version>` to one compatible with Boot 4.2 and Jakarta EE 11.\n2. Have a person inspect `pcss-secure-3.xsd` at line 70, column 46, or its bindings." ],
     "environment" : [ ],
@@ -1271,8 +1271,8 @@
     "failuresAfter" : 0,
     "testGuardRejections" : 0,
     "keptByClass" : {
-      "JACKSON_3" : 1,
       "BUILD_CONFIG" : 1,
+      "JACKSON_3" : 1,
       "SPRING_FRAMEWORK_7" : 1
     },
     "modelCalls" : 7,
@@ -1295,8 +1295,8 @@
     "detail" : "build is green",
     "excludedTests" : [ ],
     "classifiedByClass" : {
-      "JACKSON_3" : 1,
       "BUILD_CONFIG" : 1,
+      "JACKSON_3" : 1,
       "SPRING_FRAMEWORK_7" : 1
     },
     "blocked" : [ ],
@@ -1348,9 +1348,9 @@
     "testGuardRejections" : 0,
     "keptByClass" : {
       "BUILD_CONFIG" : 1,
+      "MODULE_RELOCATION" : 1,
       "SPRING_SECURITY_7" : 1,
-      "UNKNOWN" : 5,
-      "MODULE_RELOCATION" : 1
+      "UNKNOWN" : 5
     },
     "modelCalls" : 30,
     "inputTokens" : 143789,
@@ -1373,9 +1373,9 @@
     "excludedTests" : [ ],
     "classifiedByClass" : {
       "BUILD_CONFIG" : 1,
+      "MODULE_RELOCATION" : 1,
       "SPRING_SECURITY_7" : 1,
-      "UNKNOWN" : 10,
-      "MODULE_RELOCATION" : 1
+      "UNKNOWN" : 10
     },
     "blocked" : [ "COMPILE OAuth2XSUAAEnricher.java:44: model says a person must decide: The SAP token-client 2.x API (`HttpClientFactory`, `DefaultOAuth2TokenService`) needs Apache HttpClient 4. That library is no longer on the classpath, probably because the recipe migrated it to HttpClient 5. pom edits are not allowed here, so a person must choose:\n\n1. Re-add `org.apache.httpcomponents:httpclient` 4.x and revert the import.\n2. Upgrade the SAP java-security token-client to 3.x and migrate to `SecurityHttpClient`.", "COMPILE OAuth2XSUAAEnricher.java:45: model says a person must decide: The `DefaultOAuth2TokenService` constructor in the SAP java-security token-client on the classpath doesn't accept this HttpClient 5 client. Its signature can't be determined from here, and pom edits aren't allowed. Options:\n- Align the token-client version with Apache HttpClient 5.\n- Re-add HttpClient 4 for SAP.\n- Switch to the library's new HTTP-client abstraction.", "COMPILE PromregatorHttpClientFactory.java:22: model says a person must decide: The SAP `HttpClientFactory` probably expects Apache HttpClient 4's `CloseableHttpClient`. HttpClient 4 is no longer on the classpath, and pom edits are not allowed. A person should choose one of these:\n1. Add `org.apache.httpcomponents:httpclient` 4.x explicitly.\n2. Upgrade the SAP `com.sap.cloud.security` libraries to a version built on HttpClient 5.\n3. Remove the custom factory and use the SAP default.", "COMPILE PromregatorHttpClientFactory.java:34: model says a person must decide: SAP `HttpClientFactory.createClient` returns Apache HttpClient 4 `CloseableHttpClient`. That library (`org.apache.http`) is no longer on the classpath, and pom edits aren't allowed. A person must choose one of these options:\n1. Add an explicit `org.apache.httpcomponents:httpclient` 4.x dependency.\n2. Upgrade the SAP security library to a version whose factory uses HttpClient 5.\n3. Drop the custom factory.", "COMPILE PromregatorHttpClientFactory.java:33: model says a person must decide: The SAP `com.sap.cloud.security.client.HttpClientFactory` interface no longer declares `createClient(ClientIdentity)` with this signature. Its Apache HttpClient type differs from the migrated hc5 imports, or the method was dropped. Deleting `@Override` would compile but silently stop using this factory. Options:\n- pin a SAP security version matching hc5;\n- revert this class to HttpClient 4 types;\n- port to the library's new client-provider API." ],
     "environment" : [ ],
@@ -1626,74 +1626,6 @@
     "ferrymanVersion" : "0.2.0-SNAPSHOT"
   } ],
   "totals" : {
-    "recipe-only" : {
-      "all" : {
-        "apps" : 25,
-        "outcomes" : {
-          "GREEN" : 3,
-          "RED" : 22,
-          "PARTIAL" : 0,
-          "BLOCKED" : 0,
-          "BASELINE_RED" : 0,
-          "ENV_FAILURE" : 0
-        },
-        "upgraded" : 25,
-        "greenRate" : 0.12,
-        "compileRate" : 0.12,
-        "testGuardRejections" : 0,
-        "keptByClass" : { },
-        "classifiedByClass" : { },
-        "modelCalls" : 0,
-        "inputTokens" : 0,
-        "outputTokens" : 0,
-        "costUsd" : 0,
-        "wallClockSeconds" : 1820
-      },
-      "heldout" : {
-        "apps" : 5,
-        "outcomes" : {
-          "GREEN" : 0,
-          "RED" : 5,
-          "PARTIAL" : 0,
-          "BLOCKED" : 0,
-          "BASELINE_RED" : 0,
-          "ENV_FAILURE" : 0
-        },
-        "upgraded" : 5,
-        "greenRate" : 0.0,
-        "compileRate" : 0.0,
-        "testGuardRejections" : 0,
-        "keptByClass" : { },
-        "classifiedByClass" : { },
-        "modelCalls" : 0,
-        "inputTokens" : 0,
-        "outputTokens" : 0,
-        "costUsd" : 0,
-        "wallClockSeconds" : 215
-      },
-      "tuning" : {
-        "apps" : 20,
-        "outcomes" : {
-          "GREEN" : 3,
-          "RED" : 17,
-          "PARTIAL" : 0,
-          "BLOCKED" : 0,
-          "BASELINE_RED" : 0,
-          "ENV_FAILURE" : 0
-        },
-        "upgraded" : 20,
-        "greenRate" : 0.15,
-        "compileRate" : 0.15,
-        "testGuardRejections" : 0,
-        "keptByClass" : { },
-        "classifiedByClass" : { },
-        "modelCalls" : 0,
-        "inputTokens" : 0,
-        "outputTokens" : 0,
-        "costUsd" : 0,
-        "wallClockSeconds" : 1605
-      }
-    },
     "full" : {
       "all" : {
         "apps" : 25,
@@ -1810,6 +1742,74 @@
         "outputTokens" : 253164,
         "costUsd" : 14.363108,
         "wallClockSeconds" : 4457
+      }
+    },
+    "recipe-only" : {
+      "all" : {
+        "apps" : 25,
+        "outcomes" : {
+          "GREEN" : 3,
+          "RED" : 22,
+          "PARTIAL" : 0,
+          "BLOCKED" : 0,
+          "BASELINE_RED" : 0,
+          "ENV_FAILURE" : 0
+        },
+        "upgraded" : 25,
+        "greenRate" : 0.12,
+        "compileRate" : 0.12,
+        "testGuardRejections" : 0,
+        "keptByClass" : { },
+        "classifiedByClass" : { },
+        "modelCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0,
+        "wallClockSeconds" : 1820
+      },
+      "heldout" : {
+        "apps" : 5,
+        "outcomes" : {
+          "GREEN" : 0,
+          "RED" : 5,
+          "PARTIAL" : 0,
+          "BLOCKED" : 0,
+          "BASELINE_RED" : 0,
+          "ENV_FAILURE" : 0
+        },
+        "upgraded" : 5,
+        "greenRate" : 0.0,
+        "compileRate" : 0.0,
+        "testGuardRejections" : 0,
+        "keptByClass" : { },
+        "classifiedByClass" : { },
+        "modelCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0,
+        "wallClockSeconds" : 215
+      },
+      "tuning" : {
+        "apps" : 20,
+        "outcomes" : {
+          "GREEN" : 3,
+          "RED" : 17,
+          "PARTIAL" : 0,
+          "BLOCKED" : 0,
+          "BASELINE_RED" : 0,
+          "ENV_FAILURE" : 0
+        },
+        "upgraded" : 20,
+        "greenRate" : 0.15,
+        "compileRate" : 0.15,
+        "testGuardRejections" : 0,
+        "keptByClass" : { },
+        "classifiedByClass" : { },
+        "modelCalls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0,
+        "wallClockSeconds" : 1605
       }
     }
   }

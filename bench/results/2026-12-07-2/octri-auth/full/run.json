@@ -9,9 +9,9 @@
   "failuresAfter" : 0,
   "testGuardRejections" : 0,
   "keptByClass" : {
+    "JACKSON_3" : 1,
     "MODULE_RELOCATION" : 2,
-    "SPRING_SECURITY_7" : 8,
-    "JACKSON_3" : 1
+    "SPRING_SECURITY_7" : 8
   },
   "modelCalls" : 25,
   "inputTokens" : 219220,
@@ -33,9 +33,9 @@
   "detail" : "build is green",
   "excludedTests" : [ ],
   "classifiedByClass" : {
+    "JACKSON_3" : 1,
     "MODULE_RELOCATION" : 2,
-    "SPRING_SECURITY_7" : 8,
-    "JACKSON_3" : 1
+    "SPRING_SECURITY_7" : 8
   },
   "blocked" : [ ],
   "environment" : [ ],

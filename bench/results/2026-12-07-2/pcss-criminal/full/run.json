@@ -11,8 +11,8 @@
   "keptByClass" : {
     "JACKSON_3" : 1,
     "SPRING_FRAMEWORK_7" : 1,
-    "UNKNOWN" : 1,
-    "SPRING_SECURITY_7" : 1
+    "SPRING_SECURITY_7" : 1,
+    "UNKNOWN" : 1
   },
   "modelCalls" : 25,
   "inputTokens" : 119812,
@@ -34,11 +34,11 @@
   "detail" : "build is green",
   "excludedTests" : [ ],
   "classifiedByClass" : {
+    "BUILD_CONFIG" : 7,
     "JACKSON_3" : 1,
     "SPRING_FRAMEWORK_7" : 1,
-    "BUILD_CONFIG" : 7,
-    "UNKNOWN" : 2,
-    "SPRING_SECURITY_7" : 1
+    "SPRING_SECURITY_7" : 1,
+    "UNKNOWN" : 2
   },
   "blocked" : [ "OTHER : model says a person must decide: The JAXB failure is in `pcss-criminal-model`, but only the root `pom.xml` is editable, and it has no JAXB plugin. A person must choose:\n1. Allow editing `pcss-criminal-model/pom.xml` to raise the JAXB plugin `<version>`.\n2. Rerun with `--allow-build-edits`.\n3. Check `demsCase.xsd` line 8, column 95 (for example, an external import).", "OTHER : model says a person must decide: The failing JAXB/XJC plugin is configured in `pcss-criminal-model/pom.xml`, which I can't see or edit. Root `pom.xml` has no JAXB settings. A person should check `pcss-2.xsd` at line 45, column 67, then either:\n- raise the JAXB plugin `<version>` in `pcss-criminal-model/pom.xml` (add that file to the editable set), or\n- fix the schema if it is invalid.", "OTHER : model says a person must decide: The schema parse failure comes from the JAXB code-generation plugin in `pcss-criminal-model/pom.xml`. That file is not editable here and its plugin details are unknown; the root pom has no JAXB configuration. Options:\n- Allow editing that module pom to raise the JAXB plugin version, e.g. to `org.jvnet.jaxb:jaxb-maven-plugin` 4.x.\n- Inspect `pcss-1.xsd` line 24 manually.", "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER : model says a person must decide: The schema-parsing error comes from the JAXB/XJC plugin in `pcss-criminal-secure-model/pom.xml`, which I can't edit; the root pom has no JAXB plugin. A person can:\n- allow editing that module pom so its JAXB plugin `<version>` can be raised, or\n- inspect `pcss-secure-2.xsd` line 13, column 83, in case the schema itself is the problem.", "OTHER : model says a person must decide: The schema error comes from the JAXB code-generation plugin in `pcss-criminal-secure-model/pom.xml`, which I am not allowed to edit. The root `pom.xml` has no JAXB plugin. I also can't see `pcss-secure-3.xsd` line 15. Options:\n- Grant edit access to the module pom and raise the JAXB plugin `<version>`.\n- Show the XSD so someone can check whether the schema itself is at fault.", "OTHER : model says a person must decide: The XJC schema-parse failure (`pcss-secure-3.xsd`, line 64) comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. That file isn't editable here, and the root pom has no JAXB plugin. Options:\n- Allow editing that module pom to raise its JAXB plugin version.\n- Inspect line 64 of the XSD for a schema problem.\n- Rerun with `--allow-build-edits`.", "OTHER : model says a person must decide: The schema error comes from the JAXB plugin in `pcss-criminal-secure-model/pom.xml`. I can't see or edit that file, and the root pom has no JAXB plugin. Options:\n1. Allow editing the module pom to raise the JAXB plugin `<version>` to one compatible with Boot 4.2 and Jakarta EE 11.\n2. Have a person inspect `pcss-secure-3.xsd` at line 70, column 46, or its bindings." ],
   "environment" : [ ],

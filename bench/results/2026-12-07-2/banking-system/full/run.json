@@ -21,9 +21,9 @@
   "detail" : "cost budget reached (US$2.902212 of US$3.00 spent)",
   "excludedTests" : [ "BankingSystemApplicationTests" ],
   "classifiedByClass" : {
+    "JACKSON_3" : 1,
     "MODULE_RELOCATION" : 3,
-    "UNKNOWN" : 2,
-    "JACKSON_3" : 1
+    "UNKNOWN" : 2
   },
   "blocked" : [ "TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: no kept fix after 4 attempts", "TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: model says a person must decide: Attempt 12 fixed this test. The reported \"new\" errors are probably the same cache failure in AccountControllerTest, TransactionControllerTest and JwtServiceTest, which I cannot edit. Options: allow `@AutoConfigureCache` (spring-boot-starter-cache-test) on all four test classes; or move `@EnableCaching` from `BankingSystemApplication` into its own `@Configuration` class.", "TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 4 attempts" ],
   "environment" : [ ],

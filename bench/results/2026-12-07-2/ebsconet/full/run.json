@@ -31,9 +31,9 @@
   "detail" : "every remaining error is blocked or reported",
   "excludedTests" : [ ],
   "classifiedByClass" : {
+    "BUILD_CONFIG" : 1,
     "JACKSON2_ONLY_LIBRARY" : 1,
-    "UNKNOWN" : 2,
-    "BUILD_CONFIG" : 1
+    "UNKNOWN" : 2
   },
   "blocked" : [ "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "OTHER : no project file to edit for this error (some files need --allow-build-edits)", "COMPILE ModEbsconetSpringConfiguration.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: Library's JsonNullableModule is a Jackson 2 module, incompatible with Jackson 3 JacksonModule bean type.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) and convert its result back to Jackson 3, for example through a JSON string; move to a release of the library that supports Jackson 3, if there is one; replace the library" ],
   "environment" : [ ],

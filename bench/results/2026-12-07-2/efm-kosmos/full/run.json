@@ -9,9 +9,9 @@
   "failuresAfter" : 12,
   "testGuardRejections" : 0,
   "keptByClass" : {
+    "BUILD_CONFIG" : 1,
     "DEPENDENCY_VERSION" : 1,
-    "MODULE_RELOCATION" : 1,
-    "BUILD_CONFIG" : 1
+    "MODULE_RELOCATION" : 1
   },
   "modelCalls" : 9,
   "inputTokens" : 60529,
@@ -33,9 +33,9 @@
   "detail" : "every remaining error is blocked or reported",
   "excludedTests" : [ ],
   "classifiedByClass" : {
-    "MODULE_RELOCATION" : 1,
-    "DEPENDENCY_VERSION" : 1,
     "BUILD_CONFIG" : 1,
+    "DEPENDENCY_VERSION" : 1,
+    "MODULE_RELOCATION" : 1,
     "TEST_SUPPORT" : 1
   },
   "blocked" : [ "TEST LauncherSteps.java:26: model says a person must decide: The spy is declared in the Cucumber Spring configuration class, which is not in the editable list. The recipe probably turned `@SpyBean` into `@MockitoSpyBean` there. That annotation is silently ignored on `@Configuration` classes, so the injected bean is not a spy. Options:\n1. Allow editing that class and move `@MockitoSpyBean` onto the `@CucumberContextConfiguration` class.\n2. Declare the spy through a `@Bean` method using `Mockito.spy`." ],

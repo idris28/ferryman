@@ -27,7 +27,7 @@ ebsconet, hawkbit, kfz, netzgrafik, swim-dispatch were heldout in 2026-12-03 and
 | App | 2026-12-03 | Ferryman 0.2.0-SNAPSHOT | Change | Kept patches: 2026-12-03 | Kept patches: Ferryman 0.2.0-SNAPSHOT | Cost: 2026-12-03 | Cost: Ferryman 0.2.0-SNAPSHOT |
 |---|---|---|---|---|---|---|---|
 | banking-system | PARTIAL, 60/60 tests, 17 failing | PARTIAL, 60/60 tests, 17 failing | same | JACKSON_3 1, UNKNOWN 1 | JACKSON_3 1, UNKNOWN 1 | US$2.73 | US$2.92 |
-| basta | PARTIAL, 151/286 tests, 22 failing | PARTIAL, doesn't compile | worse | JACKSON_3 2, UNKNOWN 6 | UNKNOWN 3, JACKSON_3 1, SPRING_FRAMEWORK_7 2 | US$0.85 | US$0.55 |
+| basta | PARTIAL, 151/286 tests, 22 failing | PARTIAL, doesn't compile | worse | JACKSON_3 2, UNKNOWN 6 | JACKSON_3 1, SPRING_FRAMEWORK_7 2, UNKNOWN 3 | US$0.85 | US$0.55 |
 | cron-validator | GREEN, 91/91 tests | GREEN, 91/91 tests | same | MODULE_RELOCATION 1 | MODULE_RELOCATION 1 | US$0.08 | US$0.08 |
 | ebsconet | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | BUILD_CONFIG 1 | US$0.43 | US$0.14 |
 | efm-kosmos | PARTIAL, 84/99 tests, 18 failing | PARTIAL, 99/99 tests, 12 failing | same | DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | BUILD_CONFIG 1, DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | US$0.48 | US$0.33 |
@@ -37,11 +37,11 @@ ebsconet, hawkbit, kfz, netzgrafik, swim-dispatch were heldout in 2026-12-03 and
 | kfz | GREEN, 32/32 tests | GREEN, 32/32 tests | same |  |  | US$0.01 | US$0.01 |
 | messaging-lib | PARTIAL, 38/46 tests, 1 failing | PARTIAL, doesn't compile | worse | JACKSON_3 5 | JACKSON_3 4 | US$1.50 | US$1.05 |
 | netzgrafik | PARTIAL, doesn't compile | PARTIAL, doesn't compile | same | MODULE_RELOCATION 2 | MODULE_RELOCATION 2 | US$0.21 | US$0.15 |
-| octri-auth | GREEN, 88/88 tests | GREEN, 88/88 tests | same | SPRING_SECURITY_7 7, JACKSON_3 1, MODULE_RELOCATION 2 | SPRING_SECURITY_7 8, JACKSON_3 1, MODULE_RELOCATION 2 | US$1.02 | US$1.29 |
-| oebs-fullmakt | GREEN, 42/42 tests | GREEN, 42/42 tests | same | JACKSON_3 1, UNKNOWN 3 | SPRING_FRAMEWORK_7 3, JACKSON_3 1 | US$0.27 | US$0.28 |
-| pcss-criminal | PARTIAL, doesn't compile, 6/77 tests | GREEN, 77/77 tests | better | UNKNOWN 1, SPRING_SECURITY_7 1 | UNKNOWN 1, SPRING_SECURITY_7 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.37 | US$0.74 |
-| petclinic-rest | PARTIAL, doesn't compile | GREEN, 216/216 tests | better | UNKNOWN 1 | JACKSON_3 1, BUILD_CONFIG 1, SPRING_FRAMEWORK_7 1 | US$0.52 | US$0.27 |
-| promregator | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | BUILD_CONFIG 1, SPRING_SECURITY_7 1, UNKNOWN 5, MODULE_RELOCATION 1 | US$0.04 | US$1.07 |
+| octri-auth | GREEN, 88/88 tests | GREEN, 88/88 tests | same | JACKSON_3 1, MODULE_RELOCATION 2, SPRING_SECURITY_7 7 | JACKSON_3 1, MODULE_RELOCATION 2, SPRING_SECURITY_7 8 | US$1.02 | US$1.29 |
+| oebs-fullmakt | GREEN, 42/42 tests | GREEN, 42/42 tests | same | JACKSON_3 1, UNKNOWN 3 | JACKSON_3 1, SPRING_FRAMEWORK_7 3 | US$0.27 | US$0.28 |
+| pcss-criminal | PARTIAL, doesn't compile, 6/77 tests | GREEN, 77/77 tests | better | SPRING_SECURITY_7 1, UNKNOWN 1 | JACKSON_3 1, SPRING_FRAMEWORK_7 1, SPRING_SECURITY_7 1, UNKNOWN 1 | US$0.37 | US$0.74 |
+| petclinic-rest | PARTIAL, doesn't compile | GREEN, 216/216 tests | better | UNKNOWN 1 | BUILD_CONFIG 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.52 | US$0.27 |
+| promregator | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | BUILD_CONFIG 1, MODULE_RELOCATION 1, SPRING_SECURITY_7 1, UNKNOWN 5 | US$0.04 | US$1.07 |
 | spring-addons | PARTIAL, doesn't compile | PARTIAL, 2/416 tests, 2 failing | better | SPRING_SECURITY_7 2 | MODULE_RELOCATION 1, SPRING_SECURITY_7 2 | US$0.43 | US$0.42 |
 | spring-jwt | GREEN, 14/14 tests | GREEN, 14/14 tests | same | MODULE_RELOCATION 1 | MODULE_RELOCATION 1 | US$0.07 | US$0.07 |
 | student-mgmt | PARTIAL, 122/122 tests, 3 failing | GREEN, 122/122 tests | better | JACKSON_3 1, SPRING_SECURITY_7 1 | JACKSON_3 2, SPRING_SECURITY_7 1 | US$0.34 | US$0.39 |
@@ -53,9 +53,9 @@ Change compares the end state: green, then compiling, then upgraded but not comp
 
 | App | Size | Features | Recipe only | Recipe + Ferryman | Kept patches | Cost |
 |---|---|---|---|---|---|---|
-| argos-service (heldout) | medium | web, webflux, mongodb, security, oauth2, actuator, openapi-generator | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, SPRING_SECURITY_7 1, JACKSON_3 2, MODULE_RELOCATION 1 | US$0.62 |
+| argos-service (heldout) | medium | web, webflux, mongodb, security, oauth2, actuator, openapi-generator | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, JACKSON_3 2, MODULE_RELOCATION 1, SPRING_SECURITY_7 1 | US$0.62 |
 | banking-system | small | web, jpa, redis, flyway, validation, security | RED, doesn't compile | PARTIAL, 60/60 tests, 17 failing | JACKSON_3 1, UNKNOWN 1 | US$2.92 |
-| basta | large | web, jpa, security, jackson | RED, doesn't compile | PARTIAL, doesn't compile | UNKNOWN 3, JACKSON_3 1, SPRING_FRAMEWORK_7 2 | US$0.55 |
+| basta | large | web, jpa, security, jackson | RED, doesn't compile | PARTIAL, doesn't compile | JACKSON_3 1, SPRING_FRAMEWORK_7 2, UNKNOWN 3 | US$0.55 |
 | cron-validator | small | web, thymeleaf, amqp, quartz, actuator | RED, doesn't compile | GREEN, 91/91 tests | MODULE_RELOCATION 1 | US$0.08 |
 | digital-twin-registry (heldout) | medium | web, jpa, security, oauth2-resource-server, validation, actuator, jetty, liquibase, openapi-generator | RED, doesn't compile | BLOCKED, doesn't compile |  | US$0.00 |
 | ebsconet | small | web, jpa, cache, validation, actuator | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1 | US$0.14 |
@@ -63,17 +63,17 @@ Change compares the end state: green, then compiling, then upgraded but not comp
 | emerald | small | web, jpa, redis, jdbc, validation, actuator, security | GREEN, 28/28 tests | GREEN, 28/28 tests |  | US$0.02 |
 | eventr (heldout) | medium | kotlin, web, jpa, security, mail, websocket, validation | RED, doesn't compile | PARTIAL, doesn't compile | JACKSON_3 1, UNKNOWN 1 | US$0.54 |
 | hawkbit | large | web, jpa, hateoas, security, oauth2, validation, jackson | RED, doesn't compile | PARTIAL, doesn't compile, 7/1762 tests | MODULE_RELOCATION 2, UNKNOWN 2 | US$2.82 |
-| heartauth-orchestrator (heldout) | medium | web, jpa, redis, security, oauth2-resource-server, validation, actuator, openapi-generator | RED, doesn't compile | PARTIAL, 173/173 tests, 6 failing | UNKNOWN 1, SPRING_SECURITY_7 2 | US$0.78 |
+| heartauth-orchestrator (heldout) | medium | web, jpa, redis, security, oauth2-resource-server, validation, actuator, openapi-generator | RED, doesn't compile | PARTIAL, 173/173 tests, 6 failing | SPRING_SECURITY_7 2, UNKNOWN 1 | US$0.78 |
 | jag-scss | medium | web, soap, actuator, security, jackson | RED, doesn't compile | PARTIAL, 36/44 tests, 32 failing | SPRING_FRAMEWORK_7 1 | US$1.74 |
 | kfz | small | web | GREEN, 32/32 tests | GREEN, 32/32 tests |  | US$0.01 |
 | messaging-lib | small | mail, jackson | RED, doesn't compile | PARTIAL, doesn't compile | JACKSON_3 4 | US$1.05 |
 | netzgrafik | medium | web, jooq, security, oauth2-resource-server, actuator, flyway | RED, doesn't compile | PARTIAL, doesn't compile | MODULE_RELOCATION 2 | US$0.15 |
 | neusta-kotlin (heldout) | small | kotlin, web, jackson | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1 | US$0.19 |
-| octri-auth | medium | security, saml2, jpa, mustache, mail, validation, actuator | RED, doesn't compile | GREEN, 88/88 tests | SPRING_SECURITY_7 8, JACKSON_3 1, MODULE_RELOCATION 2 | US$1.29 |
-| oebs-fullmakt | small | web, jpa, jackson, actuator | RED, doesn't compile | GREEN, 42/42 tests | SPRING_FRAMEWORK_7 3, JACKSON_3 1 | US$0.28 |
-| pcss-criminal | medium | soap, security, jackson | RED, doesn't compile, 6/77 tests | GREEN, 77/77 tests | UNKNOWN 1, SPRING_SECURITY_7 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.74 |
-| petclinic-rest | medium | web, jpa, jdbc, security, validation, cache, aop, actuator | RED, doesn't compile | GREEN, 216/216 tests | JACKSON_3 1, BUILD_CONFIG 1, SPRING_FRAMEWORK_7 1 | US$0.27 |
-| promregator | medium | web, security, thymeleaf, actuator, cache | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, SPRING_SECURITY_7 1, UNKNOWN 5, MODULE_RELOCATION 1 | US$1.07 |
+| octri-auth | medium | security, saml2, jpa, mustache, mail, validation, actuator | RED, doesn't compile | GREEN, 88/88 tests | JACKSON_3 1, MODULE_RELOCATION 2, SPRING_SECURITY_7 8 | US$1.29 |
+| oebs-fullmakt | small | web, jpa, jackson, actuator | RED, doesn't compile | GREEN, 42/42 tests | JACKSON_3 1, SPRING_FRAMEWORK_7 3 | US$0.28 |
+| pcss-criminal | medium | soap, security, jackson | RED, doesn't compile, 6/77 tests | GREEN, 77/77 tests | JACKSON_3 1, SPRING_FRAMEWORK_7 1, SPRING_SECURITY_7 1, UNKNOWN 1 | US$0.74 |
+| petclinic-rest | medium | web, jpa, jdbc, security, validation, cache, aop, actuator | RED, doesn't compile | GREEN, 216/216 tests | BUILD_CONFIG 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.27 |
+| promregator | medium | web, security, thymeleaf, actuator, cache | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, MODULE_RELOCATION 1, SPRING_SECURITY_7 1, UNKNOWN 5 | US$1.07 |
 | spring-addons | large | security, oauth2, web, webflux, jpa, thymeleaf, cache, aop, actuator | RED, doesn't compile | PARTIAL, 2/416 tests, 2 failing | MODULE_RELOCATION 1, SPRING_SECURITY_7 2 | US$0.42 |
 | spring-jwt | small | web, security, jpa, validation | RED, doesn't compile | GREEN, 14/14 tests | MODULE_RELOCATION 1 | US$0.07 |
 | student-mgmt | medium | web, jpa, validation, security | RED, doesn't compile | GREEN, 122/122 tests | JACKSON_3 2, SPRING_SECURITY_7 1 | US$0.39 |

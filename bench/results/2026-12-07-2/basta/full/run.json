@@ -9,9 +9,9 @@
   "failuresAfter" : null,
   "testGuardRejections" : 0,
   "keptByClass" : {
+    "JACKSON_3" : 1,
     "SPRING_FRAMEWORK_7" : 2,
-    "UNKNOWN" : 3,
-    "JACKSON_3" : 1
+    "UNKNOWN" : 3
   },
   "modelCalls" : 14,
   "inputTokens" : 97838,
