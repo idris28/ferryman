@@ -77,7 +77,7 @@ class BenchDockerTest {
             // <work>/<date>/<app>/<mode>-runs: each app plays back its own recorded replies.
             String app = runStoreRoot.getParent().getFileName().toString();
             ModelClient model = playback(app);
-            return new UpgradePipeline(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox),
+            return new UpgradePipeline(new MavenBaselineRunner(sandbox), new OpenRewriteStage(sandbox, tempDir.resolve("work")),
                     new FixLoop(sandbox, model, FailureClasses.bundled(), runStoreRoot),
                     new ReportGenerator(new SummaryWriter(model)));
         }, new GitClones("git", tempDir.resolve("cache")), tempDir.resolve("work"));

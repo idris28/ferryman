@@ -51,7 +51,7 @@ class RecordedRunsReplayTest {
 
         BaselineResult baseline = new MavenBaselineRunner(sandbox).run(project, Duration.ofMinutes(15));
         assertThat(baseline.green()).isTrue();
-        OpenRewriteStage recipe = new OpenRewriteStage(sandbox);
+        OpenRewriteStage recipe = new OpenRewriteStage(sandbox, tempDir.resolve("work"));
         RecipeStagePlan plan = recipe.prepare(project);
         RecipeStageResult stage = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage.succeeded()).as(String.join("\n", stage.log())).isTrue();

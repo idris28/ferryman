@@ -6,11 +6,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import dev.ferryman.git.TestRepos;
 import dev.ferryman.maven.PomParent;
 import dev.ferryman.sandbox.SandboxConfig;
+import dev.ferryman.sandbox.SandboxResult;
 import dev.ferryman.sandbox.SandboxRunner;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -52,7 +54,7 @@ class OpenRewriteStageDockerTest {
         git(project, "commit", "--quiet", "-m", "Add Gradle build");
         String originalHead = git(project, "rev-parse", "HEAD").strip();
 
-        OpenRewriteStage stage = new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults()));
+        OpenRewriteStage stage = new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults()), tempDir.resolve("work"));
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
 
         assertThat(result.succeeded()).as(String.join("\n", result.log()) + "\n" + result.failedOutput()).isTrue();
@@ -71,6 +73,36 @@ class OpenRewriteStageDockerTest {
         assertThat(PomParent.read(project.resolve("pom.xml"))).map(PomParent::version).contains("3.5.6");
     }
 
+    /**
+     * digital-twin-registry (v0.2 heldout run): git-commit-id-maven-plugin 5.0.0 can't read a git worktree's packed
+     * objects, so stage 1 failed before the recipe ran. Ferryman's clone has a real .git folder.
+     */
+    @Test
+    void runsTheRecipeOnAProjectWhoseBuildReadsGitWithAnOldJGit() throws IOException {
+        Path project = TestRepos.fromFixture(
+                Path.of("src/test/projects/git-commit-id"), tempDir.resolve("git-commit-id")).toRealPath();
+        git(project, "gc", "--quiet"); // packed objects, as in any real clone
+        SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
+
+        // How earlier versions worked: a worktree, with the main .git folder mounted. The plugin fails there.
+        Path worktree = tempDir.resolve("git-commit-id-old");
+        git(project, "worktree", "add", "--quiet", "-b", "old-worktree", worktree.toString(), "HEAD");
+        SandboxResult old = sandbox.run(worktree, List.of(project.resolve(".git")),
+                List.of("mvn", "-B", "-ntp", "initialize"), Duration.ofMinutes(10));
+        assertThat(old.succeeded()).isFalse();
+        assertThat(old.stdout()).contains("Could not get HEAD Ref");
+        git(project, "worktree", "remove", "--force", worktree.toString());
+        git(project, "branch", "-D", "old-worktree");
+
+        OpenRewriteStage stage = new OpenRewriteStage(sandbox, tempDir.resolve("work"));
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
+
+        assertThat(result.succeeded()).as(String.join("\n", result.log()) + "\n" + result.failedOutput()).isTrue();
+        assertThat(result.log()).anySatisfy(line -> assertThat(line).startsWith("Recipe "));
+        assertThat(PomParent.read(result.workFolder().resolve("pom.xml"))).map(PomParent::version).contains("4.2.0");
+        assertThat(git(project, "rev-parse", "ferryman/boot4").strip()).isEqualTo(result.commit().orElseThrow());
+    }
+
     @Test
     void formatsWhatTheRecipeRewroteInStage1b() throws IOException {
         // Like petclinic: the recipe renames @SpringBootTest properties, moves TestRestTemplate and adds an
@@ -78,7 +110,7 @@ class OpenRewriteStageDockerTest {
         Path project = TestRepos.fromFixture(
                 Path.of("src/test/projects/formatting-recipe"), tempDir.resolve("fmt")).toRealPath();
 
-        OpenRewriteStage stage = new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults()));
+        OpenRewriteStage stage = new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults()), tempDir.resolve("work"));
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
 
         assertThat(result.succeeded()).as(String.join("\n", result.log())).isTrue();

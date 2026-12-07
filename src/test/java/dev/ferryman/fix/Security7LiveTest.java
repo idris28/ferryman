@@ -95,7 +95,7 @@ class Security7LiveTest {
         Path project = TestRepos.fromFixture(Path.of("src/test/projects/security7"), tempDir.resolve("security7")).toRealPath();
         SandboxRunner sandbox = new SandboxRunner(SandboxConfig.defaults());
 
-        OpenRewriteStage recipe = new OpenRewriteStage(sandbox);
+        OpenRewriteStage recipe = new OpenRewriteStage(sandbox, tempDir.resolve("work"));
         RecipeStagePlan plan = recipe.prepare(project);
         RecipeStageResult stage1 = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage1.succeeded()).as(String.join("\n", stage1.log())).isTrue();
