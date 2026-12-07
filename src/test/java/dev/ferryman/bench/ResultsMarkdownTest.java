@@ -3,6 +3,7 @@ package dev.ferryman.bench;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.ferryman.bench.BenchResult.Mode;
+import dev.ferryman.bench.BenchResult.Outcome;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -81,8 +82,25 @@ class ResultsMarkdownTest {
         String markdown = ResultsMarkdown.render(BenchSummary.of("d", results), apps());
 
         assertThat(markdown).contains("| Tuning (1) |").contains("| Heldout (1) |")
-                .contains("| All 2 | 100% (2/2) | 50% (1/2) | 100% (2/2) | 50% (1/2) |")
+                .contains("| All (2) | 100% (2/2) | 50% (1/2) | 100% (2/2) | 50% (1/2) |")
                 .doesNotContain("haven't run in both modes");
+    }
+
+    @Test
+    void theAllRowCountsTheAppsItCoversAndIsLeftOutWithoutHeldoutApps() {
+        List<BenchResult> tuningOnly = new ArrayList<>();
+        for (Mode mode : Mode.values()) {
+            tuningOnly.add(BenchResult.of(BenchResultTest.SECURITY7, mode, BenchResultTest.upgrade("security7"),
+                    List.of(), Duration.ofSeconds(30), null));
+        }
+        tuningOnly.add(BenchResult.failed(apps().get(2), Mode.RECIPE_ONLY, Outcome.BASELINE_RED, 4, "red",
+                Duration.ZERO));
+        tuningOnly.add(BenchResult.failed(apps().get(2), Mode.FULL, Outcome.BASELINE_RED, 4, "red", Duration.ZERO));
+
+        String markdown = ResultsMarkdown.render(BenchSummary.of("d", tuningOnly), apps());
+
+        assertThat(markdown).contains("| Tuning (1) |").doesNotContain("| All").contains("No app in this run is heldout.")
+                .doesNotContain("0 apps are heldout");
     }
 
     @Test

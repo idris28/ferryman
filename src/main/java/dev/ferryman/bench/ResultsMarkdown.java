@@ -55,7 +55,7 @@ public final class ResultsMarkdown {
                 .append("**recipe + Ferryman** (plus the fix loop with Claude). ")
                 .append(sizes(ids, byId)).append(" ")
                 .append(heldout(count(ids, id -> byId.containsKey(id) && byId.get(id).heldout())))
-                .append(": never used while tuning prompts or guidance. Generated from `")
+                .append(" Generated from `")
                 .append(BenchSummary.FILE).append("`.");
         List<String> versions = summary.results().stream().map(BenchResult::ferrymanVersion)
                 .filter(java.util.Objects::nonNull).distinct().sorted().toList();
@@ -99,9 +99,15 @@ public final class ResultsMarkdown {
         List<String> missing = new ArrayList<>();
         group(md, summary, "Tuning", r -> !r.heldout(), missing);
         group(md, summary, "Heldout", BenchResult::heldout, missing);
+        // An "all" row only adds something when there are both tuning and heldout apps, and only once every app
+        // has run in both modes. Like the group rows, it is labelled with the apps it counts.
         List<String> all = apps(summary, r -> true);
-        if (!all.isEmpty() && all.stream().allMatch(app -> bothModes(summary, app))) {
-            row(md, "All " + all.size(), summary, upgradedInBoth(summary, all));
+        boolean bothGroups = !apps(summary, r -> !r.heldout()).isEmpty() && !apps(summary, BenchResult::heldout).isEmpty();
+        if (bothGroups && all.stream().allMatch(app -> bothModes(summary, app))) {
+            List<String> upgraded = upgradedInBoth(summary, all);
+            if (!upgraded.isEmpty()) {
+                row(md, "All (" + upgraded.size() + ")", summary, upgraded);
+            }
         }
         md.append("\n");
         if (!missing.isEmpty()) {
@@ -375,7 +381,11 @@ public final class ResultsMarkdown {
     }
 
     private static String heldout(long count) {
-        return count == 1 ? "1 app is heldout" : count + " apps are heldout";
+        if (count == 0) {
+            return "No app in this run is heldout.";
+        }
+        return (count == 1 ? "1 app is heldout" : count + " apps are heldout")
+                + ": never used while tuning prompts or guidance.";
     }
 
     private static String label(Mode mode) {
