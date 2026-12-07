@@ -41,6 +41,18 @@ class TemporaryCloneTest {
     }
 
     @Test
+    void theBaselineCloneHasTheSubmodulesToo() throws IOException {
+        Path repo = TestRepos.create(tempDir.resolve("app")).toRealPath();
+        Path lib = TestRepos.create(tempDir.resolve("lib")).toRealPath();
+        TestRepos.git(repo, "-c", "protocol.file.allow=always", "submodule", "add", "--quiet", lib.toString(), "lib");
+        TestRepos.git(repo, "commit", "--quiet", "-m", "Add lib");
+
+        try (TemporaryClone clone = TemporaryClone.of(repo, tempDir.resolve("clones"))) {
+            assertThat(clone.project().resolve("lib/pom.xml")).exists();
+        }
+    }
+
+    @Test
     void keepsTheProjectsPlaceInsideTheRepository() throws IOException {
         Path repo = TestRepos.create(tempDir.resolve("mono"));
         Files.createDirectories(repo.resolve("services/api"));

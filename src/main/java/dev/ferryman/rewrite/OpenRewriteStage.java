@@ -66,6 +66,9 @@ public final class OpenRewriteStage implements RecipeStage {
     public static final String AUTHOR_NAME = "Ferryman";
     public static final String AUTHOR_EMAIL = "ferryman@users.noreply.github.com";
 
+    /** The step that checks out submodules and Git LFS files in the clone. */
+    static final String SUBMODULES_AND_LFS = "git submodule and LFS setup";
+
     private static final DateTimeFormatter RUN_ID = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -248,6 +251,13 @@ public final class OpenRewriteStage implements RecipeStage {
         log.add("Local clone " + worktree.root() + " on new branch " + plan.branch() + " at " + base.substring(0, 7)
                 + " (origin can't be pushed to)");
         branchReturn.bringBack().ifPresent(log::add);
+        try {
+            worktree.checkOutSubmodulesAndLfs(plan.repository());
+        } catch (GitException e) {
+            log.add(SUBMODULES_AND_LFS + " failed; the clone is left as it is for inspection");
+            return RecipeStageResult.failure(worktree.root(), plan.branch(), base, log, SUBMODULES_AND_LFS,
+                    e.getMessage());
+        }
 
         Optional<PomParent> before = PomParent.read(pom);
         SandboxResult recipe = sandbox.run(project, mounts, recipeCommand(), timeout);

@@ -10,7 +10,8 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
- * A throwaway clone of the repository that contains a project, at its HEAD commit, so a build can run without
+ * A throwaway clone of the repository that contains a project, at its HEAD commit (with its submodules and Git LFS
+ * files, see {@link GitRepository#checkOutSubmodulesAndLfs}), so a build can run without
  * touching the user's folder (Maven writes {@code target/} into the folder it builds). Closing it deletes the
  * clone; if that fails, {@link #leftOver()} says where it is.
  */
@@ -40,6 +41,7 @@ public final class TemporaryClone implements AutoCloseable {
         TemporaryClone clone = new TemporaryClone(folder, null);
         try {
             GitRepository copy = repository.cloneHeadTo(folder.resolve(repository.root().getFileName()));
+            copy.checkOutSubmodulesAndLfs(repository);
             return new TemporaryClone(folder, copy.root().resolve(relative));
         } catch (RuntimeException e) {
             clone.close();

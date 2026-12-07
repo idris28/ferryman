@@ -324,6 +324,28 @@ class OpenRewriteStageTest {
     }
 
     @Test
+    void stopsBeforeAnyBuildWhenTheSubmodulesCannotBeCheckedOut() throws IOException {
+        Path lib = TestRepos.create(tempDir.resolve("lib-origin")).toRealPath();
+        git(project, "-c", "protocol.file.allow=always", "submodule", "add", "--quiet", lib.toString(), "lib");
+        git(project, "commit", "--quiet", "-m", "Add lib");
+        git(project, "submodule", "deinit", "--quiet", "--force", "lib");
+        git(lib, "config", "core.bare", "true");
+        Files.move(lib.resolve(".git"), tempDir.resolve("lib-gone"));
+        FakeDocker docker = docker(recipeBumpsParentTo4010());
+        OpenRewriteStage stage = stage(docker);
+
+        RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
+
+        assertThat(result.succeeded()).isFalse();
+        assertThat(result.failedStep()).isEqualTo("git submodule and LFS setup");
+        assertThat(result.failedOutput()).startsWith("The repository has git submodules, and Ferryman couldn't "
+                + "check them out in its clone:");
+        assertThat(result.log()).last().asString()
+                .isEqualTo("git submodule and LFS setup failed; the clone is left as it is for inspection");
+        assertThat(docker.calls()).noneMatch(call -> call.startsWith("run "));
+    }
+
+    @Test
     void skipsTheParentBumpWhenTheRecipeDidNotReach4() throws IOException {
         FakeDocker docker = docker("cat '" + recorded + "/rewrite-run.txt'");
         OpenRewriteStage stage = stage(docker);

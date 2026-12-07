@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * A git repository on the host. Git is not a build, so it runs on the host rather than in the sandbox.
@@ -106,7 +107,7 @@ public final class GitRepository {
             throw new GitException("git clone of " + root + " failed:\n" + clone.stderr().strip());
         }
         GitRepository copy = new GitRepository(git, target);
-        copy.check(List.of("checkout", "--quiet", "--detach", commit));
+        copy.check(withoutLfsDownload(List.of("checkout", "--quiet", "--detach", commit)));
         return copy;
     }
 
@@ -135,8 +136,121 @@ public final class GitRepository {
         }
         GitRepository copy = new GitRepository(git, target);
         copy.check(List.of("remote", "set-url", "--push", "origin", NO_PUSH));
-        copy.check(List.of("checkout", "--quiet", "-b", branch, commit));
+        copy.check(withoutLfsDownload(List.of("checkout", "--quiet", "-b", branch, commit)));
         return copy;
+    }
+
+    /**
+     * Git LFS's own "skip smudge" settings ({@code git lfs install --skip-smudge}): a clone's checkout leaves LFS
+     * pointer files instead of downloading, and {@link #checkOutSubmodulesAndLfs} fills them in from the user's
+     * repository. Harmless without LFS: the filter only runs for paths marked {@code filter=lfs}.
+     */
+    private static List<String> withoutLfsDownload(List<String> args) {
+        List<String> all = new ArrayList<>(List.of(
+                "-c", "filter.lfs.smudge=git-lfs smudge --skip -- %f",
+                "-c", "filter.lfs.process=git-lfs filter-process --skip",
+                "-c", "filter.lfs.required=false"));
+        all.addAll(args);
+        return all;
+    }
+
+    /**
+     * Completes a clone of {@code source} (see {@link #cloneForUpgrade}, {@link #cloneHeadTo}): checks out its git
+     * submodules, using the ones checked out in {@code source} where there are some, and fills in its Git LFS files
+     * from {@code source}'s LFS store, without network access. Does nothing for a repository with neither.
+     *
+     * @throws GitException with what to do, when that fails: e.g. git-lfs isn't installed, or LFS files are missing
+     *                      from {@code source}'s store
+     */
+    public void checkOutSubmodulesAndLfs(GitRepository source) {
+        if (Files.isRegularFile(root.resolve(".gitmodules"))) {
+            checkOutSubmodules(source);
+        }
+        if (usesLfs()) {
+            checkOutLfsFiles(source);
+        }
+    }
+
+    private void checkOutSubmodules(GitRepository source) {
+        String hint = "\nCheck that `git submodule update --init --recursive` works in " + source.root()
+                + ", then run Ferryman again.";
+        ProcessResult init = git(List.of("submodule", "init"));
+        if (!init.succeeded()) {
+            throw new GitException("The repository has git submodules, and Ferryman couldn't set them up in its "
+                    + "clone:\n" + init.stderr().strip() + hint);
+        }
+        ProcessResult paths = git(List.of("config", "--file", ".gitmodules", "--get-regexp", "^submodule\\..*\\.path$"));
+        for (String line : paths.stdout().lines().toList()) {
+            int space = line.indexOf(' ');
+            if (space < 0) {
+                continue;
+            }
+            String key = line.substring(0, space);
+            String name = key.substring("submodule.".length(), key.length() - ".path".length());
+            Path checkedOut = source.root().resolve(line.substring(space + 1).strip());
+            if (Files.exists(checkedOut.resolve(".git"))) {
+                // Clone from the user's own checkout: no network, and the same commits they have.
+                check(List.of("config", "submodule." + name + ".url", checkedOut.toString()));
+            }
+        }
+        ProcessResult update = git(withoutLfsDownload(List.of(
+                "-c", "protocol.file.allow=always", "submodule", "update", "--init", "--recursive", "--quiet")));
+        if (!update.succeeded()) {
+            throw new GitException("The repository has git submodules, and Ferryman couldn't check them out in its "
+                    + "clone:\n" + update.stderr().strip() + hint);
+        }
+    }
+
+    /** Whether a {@code .gitattributes} file at HEAD sends files through Git LFS. */
+    boolean usesLfs() {
+        return git(List.of("grep", "--quiet", "-e", "filter=lfs", "HEAD", "--", ":(glob)**/.gitattributes"))
+                .exitCode() == 0;
+    }
+
+    private void checkOutLfsFiles(GitRepository source) {
+        String pull = "Run `git lfs pull` in " + source.root() + ", then run Ferryman again.";
+        if (!git(List.of("lfs", "version")).succeeded()) {
+            throw new GitException("The repository uses Git LFS, but git-lfs isn't installed. Install it "
+                    + "(https://git-lfs.com), then run Ferryman again.");
+        }
+        Path store = source.commonGitDir().resolve("lfs").resolve("objects");
+        if (Files.isDirectory(store)) {
+            linkTree(store, commonGitDir().resolve("lfs").resolve("objects"));
+        }
+        ProcessResult checkout = git(List.of("lfs", "checkout"));
+        if (!checkout.succeeded()) {
+            throw new GitException("The repository uses Git LFS, and `git lfs checkout` failed in Ferryman's clone:\n"
+                    + checkout.stderr().strip() + "\n" + pull);
+        }
+        List<String> missing = check(List.of("lfs", "ls-files")).lines()
+                .map(String::strip)
+                .filter(line -> line.matches("\\S+ - .+"))
+                .map(line -> line.substring(line.indexOf(" - ") + 3))
+                .toList();
+        if (!missing.isEmpty()) {
+            throw new GitException(missing.size() + " Git LFS file(s) aren't in " + source.root() + "'s LFS store"
+                    + " (e.g. " + missing.get(0) + "). " + pull);
+        }
+    }
+
+    /** Hard-links every file under {@code from} into {@code to} (copies where it can't link). */
+    private static void linkTree(Path from, Path to) {
+        try (Stream<Path> files = Files.walk(from)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                Path target = to.resolve(from.relativize(file).toString());
+                if (Files.exists(target)) {
+                    continue;
+                }
+                Files.createDirectories(target.getParent());
+                try {
+                    Files.createLink(target, file);
+                } catch (IOException | UnsupportedOperationException e) {
+                    Files.copy(file, target);
+                }
+            }
+        } catch (IOException e) {
+            throw new GitException("Could not copy the Git LFS files from " + from + ": " + e.getMessage());
+        }
     }
 
     /** The URL of {@code origin}, if there is one. */
