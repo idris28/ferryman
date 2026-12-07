@@ -1,7 +1,8 @@
 # UpgradeBench apps. `ferryman bench` upgrades each app at its pinned commit, in a fresh clone,
 # never pushing anything. Set v0.1, chosen 2026-12-03 from bench/candidates.md (the suggested pick): 20 apps,
 # 8 small, 9 medium, 3 large. Its 5 heldout apps became tuning apps for v0.2, so all 20 are tuning apps now.
-# Set v0.2 (at the end), chosen 2026-12-07: 5 new heldout apps, locked until v0.2 is finished.
+# Set v0.2 (at the end), chosen 2026-12-07: 5 new heldout apps, run once on 2026-12-07 (bench/results/2026-12-07-2)
+# and unlocked after that. They count as used: tuning on them from now on makes them unfit as heldout apps.
 #
 # Fields:
 #   id                     lowercase slug; also the results folder name
@@ -32,7 +33,7 @@
 #     heldout: false
 #     notes: "Custom ObjectMapper and a SecurityFilterChain"
 
-locked_sets: [v0.2]
+locked_sets: []
 
 apps:
   - id: spring-jwt

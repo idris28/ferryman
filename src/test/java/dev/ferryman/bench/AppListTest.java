@@ -1,6 +1,7 @@
 package dev.ferryman.bench;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
@@ -120,17 +121,17 @@ class AppListTest {
         assertThat(AppList.read(Path.of("bench/apps.yaml")).apps()).allSatisfy(app -> assertThat(app.id()).isNotBlank());
     }
 
+    /** The v0.2 heldout set was run once (bench/results/2026-12-07-2) and unlocked after that. */
     @Test
-    void theCommittedHeldoutSetIsLocked() {
+    void theCommittedHeldoutSetIsUsedAndUnlocked() {
         AppList list = AppList.read(Path.of("bench/apps.yaml"));
 
         assertThat(list.apps()).filteredOn(BenchApp::heldout).hasSize(5)
-                .allSatisfy(app -> assertThat(list.locked(app)).isTrue())
+                .allSatisfy(app -> assertThat(list.locked(app)).isFalse())
                 .extracting(BenchApp::set).containsOnly("v0.2");
         assertThat(list.apps()).filteredOn(app -> !app.heldout()).hasSize(20)
                 .extracting(BenchApp::set).containsOnly("v0.1");
-        assertThatThrownBy(() -> list.checkUnlocked(list.apps(), true, Set.of()))
-                .hasMessageStartingWith("Heldout set v0.2 is locked");
+        assertThatCode(() -> list.checkUnlocked(list.apps(), true, Set.of())).doesNotThrowAnyException();
     }
 
     @Test
