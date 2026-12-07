@@ -49,7 +49,7 @@ class BuildConfigLiveTest {
         RecipeStagePlan plan = recipe.prepare(project);
         RecipeStageResult stage1 = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage1.succeeded()).as(String.join("\n", stage1.log())).isTrue();
-        Path worktree = stage1.worktree();
+        Path worktree = stage1.workFolder();
         // The recipe itself changes pom.xml and the test's imports; the fix loop must change neither.
         String afterStage1 = git(worktree, "rev-parse", "HEAD").strip();
         String testAfterStage1 = Files.readString(worktree.resolve(TEST));

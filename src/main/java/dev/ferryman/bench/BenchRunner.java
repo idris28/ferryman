@@ -36,7 +36,7 @@ import java.util.function.Consumer;
 
 /**
  * Runs the benchmark: for each app, a clone at the pinned commit, one baseline, then each mode in its own fresh
- * clone, exactly like {@code ferryman run} (worktree, branch {@code ferryman/boot4}, nothing pushed). Apps run in
+ * clone, exactly like {@code ferryman run} (a clone under {@code ~/.ferryman/work}, branch {@code ferryman/boot4}, nothing pushed). Apps run in
  * parallel, modes of one app one after the other.
  *
  * <p>Results go to {@code <results>/<app>/<mode>/}: {@code run.json} ({@link BenchResult}), the report files,
@@ -261,8 +261,8 @@ public final class BenchRunner {
             return null;
         }
         try {
-            GitRepository worktree = GitRepository.open(upgrade.stage().worktree());
-            return UpstreamComparison.of(worktree, app.commit(), worktree.head(), app.upstream().get());
+            GitRepository clone = GitRepository.open(upgrade.stage().workFolder());
+            return UpstreamComparison.of(clone, app.commit(), clone.head(), app.upstream().get());
         } catch (RuntimeException e) {
             log.add("Could not compare with upstream: " + message(e));
             return null;

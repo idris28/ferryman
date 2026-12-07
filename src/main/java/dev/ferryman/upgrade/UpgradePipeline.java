@@ -6,6 +6,7 @@ import dev.ferryman.fix.FixLoopResult;
 import dev.ferryman.fix.FixOptions;
 import dev.ferryman.fix.FixStage;
 import dev.ferryman.fix.FixTarget;
+import dev.ferryman.git.BranchReturn;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.report.ReportGenerator;
 import dev.ferryman.report.RunFacts;
@@ -89,8 +90,8 @@ public final class UpgradePipeline {
         }
 
         events.fixLoopStarting(options);
-        FixTarget target = new FixTarget(GitRepository.open(stage.worktree()), plan.projectPath().toString(),
-                List.of(plan.repository().commonGitDir()));
+        FixTarget target = new FixTarget(GitRepository.open(stage.workFolder()), plan.projectPath().toString(),
+                List.of(), BranchReturn.of(plan.repository(), stage.workFolder(), plan.branch()));
         FixLoopResult result = fixStage.run(target, options, events::fixLoopProgress);
         events.fixLoopDone(result);
 

@@ -4,6 +4,7 @@ import static dev.ferryman.git.TestRepos.git;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.ferryman.baseline.TestSummary;
+import dev.ferryman.git.BranchReturn;
 import dev.ferryman.git.GitRepository;
 import dev.ferryman.git.TestRepos;
 import dev.ferryman.sandbox.FakeDocker;
@@ -113,6 +114,24 @@ class FixLoopTest {
         org.assertj.core.api.Assertions.assertThatThrownBy(
                 () -> new FixOptions(Duration.ofMinutes(1), BigDecimal.ZERO, false))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void aKeptPatchMovesTheBranchInTheUsersRepositoryToo() throws IOException {
+        builds("jackson3-after-recipe.txt:1", "jackson3-fixed.txt:0");
+        model.reply(CLASSIFY_JACKSON).reply(FIX);
+        GitRepository home = GitRepository.open(project);
+        GitRepository clone = home.cloneForUpgrade(tempDir.resolve("work/run/jackson3"), "ferryman/boot4");
+
+        FixLoopResult result = loop.run(new FixTarget(clone, "", List.of(),
+                        BranchReturn.of(home, clone.root(), "ferryman/boot4")),
+                new FixOptions(Duration.ofMinutes(1), new BigDecimal("3"), false), progress::add);
+
+        assertThat(result.outcome()).isEqualTo(FixLoopResult.Outcome.GREEN);
+        assertThat(git(project, "rev-parse", "ferryman/boot4").strip()).isEqualTo(clone.head());
+        assertThat(git(project, "log", "-1", "--format=%s", "ferryman/boot4").strip())
+                .isEqualTo("Stage 2: fix JACKSON_3 in JacksonConfig.java");
+        assertThat(git(project, "branch", "--show-current").strip()).isEqualTo("main");
     }
 
     @Test

@@ -52,12 +52,17 @@ public final class TestRepos {
     }
 
     public static String git(Path folder, String... args) {
-        List<String> command = new ArrayList<>(List.of("git", "-c", "core.hooksPath=/dev/null"));
-        command.addAll(List.of(args));
-        ProcessResult result = ProcessRunner.run(command, folder, null, Duration.ofSeconds(30), () -> {});
+        ProcessResult result = gitResult(folder, args);
         if (!result.succeeded()) {
             throw new IllegalStateException("git " + String.join(" ", args) + " failed: " + result.stderr());
         }
         return result.stdout();
+    }
+
+    /** Runs git without checking the result, for commands that are expected to fail. */
+    public static ProcessResult gitResult(Path folder, String... args) {
+        List<String> command = new ArrayList<>(List.of("git", "-c", "core.hooksPath=/dev/null"));
+        command.addAll(List.of(args));
+        return ProcessRunner.run(command, folder, null, Duration.ofSeconds(30), () -> {});
     }
 }

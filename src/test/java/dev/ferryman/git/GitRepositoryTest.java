@@ -36,6 +36,51 @@ class GitRepositoryTest {
     }
 
     @Test
+    void clonesForAnUpgradeOnANewBranchThatCanNeverBePushed() {
+        String head = repo.head();
+
+        GitRepository clone = repo.cloneForUpgrade(tempDir.resolve("work/run-1/petclinic"), "ferryman/boot4");
+
+        assertThat(clone.root().resolve(".git")).isDirectory();
+        assertThat(clone.head()).isEqualTo(head);
+        assertThat(clone.currentBranch()).isEqualTo("ferryman/boot4");
+        assertThat(clone.originUrl()).contains(folder.toString());
+        assertThat(git(clone.root(), "remote", "get-url", "--push", "origin").strip()).isEqualTo(GitRepository.NO_PUSH);
+        assertThat(TestRepos.gitResult(clone.root(), "push", "origin", "ferryman/boot4").succeeded()).isFalse();
+        // The user's repository has no new branch until it is brought back.
+        assertThat(repo.branchExists("ferryman/boot4")).isFalse();
+        assertThat(repo.currentBranch()).isEqualTo("main");
+    }
+
+    @Test
+    void bringsABranchBackFastForwardOnly() throws IOException {
+        GitRepository clone = repo.cloneForUpgrade(tempDir.resolve("work/run-1/petclinic"), "ferryman/boot4");
+        Files.writeString(clone.root().resolve("upgraded.txt"), "x");
+        String commit = clone.commitAll("Upgrade", "Ferryman", "f@example.com", List.of()).orElseThrow();
+
+        assertThat(repo.fetchBranch(clone.root(), "ferryman/boot4")).isEmpty();
+        assertThat(git(folder, "rev-parse", "ferryman/boot4").strip()).isEqualTo(commit);
+        assertThat(folder.resolve("upgraded.txt")).doesNotExist();
+
+        // Someone committed on the branch in the user's repository: it is left alone.
+        git(folder, "checkout", "--quiet", "ferryman/boot4");
+        Files.writeString(folder.resolve("mine.txt"), "mine");
+        git(folder, "add", "mine.txt");
+        git(folder, "commit", "--quiet", "-m", "mine");
+        String mine = git(folder, "rev-parse", "HEAD").strip();
+        Files.writeString(clone.root().resolve("upgraded.txt"), "y");
+        clone.commitAll("More", "Ferryman", "f@example.com", List.of());
+
+        assertThat(repo.fetchBranch(clone.root(), "ferryman/boot4")).isPresent();
+        assertThat(git(folder, "rev-parse", "ferryman/boot4").strip()).isEqualTo(mine);
+    }
+
+    @Test
+    void aRepositoryWithoutOriginHasNoOriginUrl() {
+        assertThat(repo.originUrl()).isEmpty();
+    }
+
+    @Test
     void opensFromASubfolder() throws IOException {
         Path sub = Files.createDirectories(folder.resolve("src/main"));
 
@@ -103,11 +148,11 @@ class GitRepositoryTest {
     @Test
     void addsAWorktreeWithoutTouchingTheOriginalCheckout() throws IOException {
         String head = repo.head();
-        Path worktreeFolder = tempDir.resolve("My Drive/petclinic-ferryman");
+        Path workFolder = tempDir.resolve("My Drive/petclinic-ferryman");
 
-        GitRepository worktree = repo.addWorktree(worktreeFolder, "ferryman/boot4");
+        GitRepository worktree = repo.addWorktree(workFolder, "ferryman/boot4");
 
-        assertThat(worktree.root()).isEqualTo(worktreeFolder.toAbsolutePath().normalize());
+        assertThat(worktree.root()).isEqualTo(workFolder.toAbsolutePath().normalize());
         assertThat(worktree.currentBranch()).isEqualTo("ferryman/boot4");
         assertThat(worktree.head()).isEqualTo(head);
         assertThat(worktree.root().resolve("pom.xml")).exists();

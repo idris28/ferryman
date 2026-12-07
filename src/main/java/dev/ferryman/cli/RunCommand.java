@@ -43,8 +43,8 @@ import picocli.CommandLine.Spec;
         mixinStandardHelpOptions = true,
         description = {
             "Builds the last commit in the sandbox, in a temporary clone, to get a baseline; then upgrades it on a new branch",
-            "(ferryman/boot4) in a separate worktree folder next to the repository: first the",
-            "OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost).",
+            "(ferryman/boot4) in a local clone under ~/.ferryman/work, brought back into your repository (nothing is",
+            "pushed): first the OpenRewrite recipe, then a fix loop that asks Claude for patches (billed, see --max-cost).",
             "The report (report.md, report.html, pr-body.md) goes to ~/.ferryman/runs/<run-id>/, not into the project."
         },
         exitCodeListHeading = "%nExit codes:%n",

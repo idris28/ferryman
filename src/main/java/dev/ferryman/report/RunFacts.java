@@ -99,13 +99,13 @@ public record RunFacts(
                 result.tests().orElse(null),
                 stage.diff().files(),
                 stage.formatterDiff().files(),
-                SecurityFiles.in(stage.worktree()),
+                SecurityFiles.in(stage.workFolder()),
                 result.outcome().name(),
                 result.stopReason(),
                 result.blocked(),
                 result.reported(),
                 result.remaining().size(),
-                RecipeTestChecks.of(GitRepository.open(stage.worktree()), stage.baseCommit(), stage.commit(),
+                RecipeTestChecks.of(GitRepository.open(stage.workFolder()), stage.baseCommit(), stage.commit(),
                         stage.diff().files()));
     }
 

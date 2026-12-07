@@ -10,7 +10,7 @@ import java.util.Optional;
  * Outcome of the recipe stage.
  *
  * @param succeeded  every sandbox step succeeded
- * @param worktree   folder with the new branch checked out; kept on failure so it can be inspected
+ * @param workFolder Ferryman's clone, with the new branch checked out; kept on failure so it can be inspected
  * @param branch     the new branch
  * @param baseCommit the commit the branch was created from
  * @param commit     the stage commit; empty on failure or when the stage changed nothing
@@ -24,7 +24,7 @@ import java.util.Optional;
  */
 public record RecipeStageResult(
         boolean succeeded,
-        Path worktree,
+        Path workFolder,
         String branch,
         String baseCommit,
         Optional<String> commit,
@@ -37,7 +37,7 @@ public record RecipeStageResult(
         DiffStats formatterDiff) {
 
     public RecipeStageResult {
-        Objects.requireNonNull(worktree, "worktree");
+        Objects.requireNonNull(workFolder, "workFolder");
         Objects.requireNonNull(branch, "branch");
         Objects.requireNonNull(baseCommit, "baseCommit");
         Objects.requireNonNull(commit, "commit");
@@ -51,27 +51,27 @@ public record RecipeStageResult(
     }
 
     public static RecipeStageResult success(
-            Path worktree, String branch, String baseCommit, Optional<String> commit, DiffStats diff, List<String> log) {
-        return new RecipeStageResult(true, worktree, branch, baseCommit, commit, diff, log, "", "",
+            Path workFolder, String branch, String baseCommit, Optional<String> commit, DiffStats diff, List<String> log) {
+        return new RecipeStageResult(true, workFolder, branch, baseCommit, commit, diff, log, "", "",
                 Optional.empty(), Optional.empty(), new DiffStats(List.of()));
     }
 
     public static RecipeStageResult failure(
-            Path worktree, String branch, String baseCommit, List<String> log, String failedStep, String output) {
+            Path workFolder, String branch, String baseCommit, List<String> log, String failedStep, String output) {
         return new RecipeStageResult(
-                false, worktree, branch, baseCommit, Optional.empty(), new DiffStats(List.of()), log, failedStep, output,
+                false, workFolder, branch, baseCommit, Optional.empty(), new DiffStats(List.of()), log, failedStep, output,
                 Optional.empty(), Optional.empty(), new DiffStats(List.of()));
     }
 
     /** The same result with the Spring Boot versions before and after. */
     public RecipeStageResult withVersions(Optional<String> from, Optional<String> to) {
-        return new RecipeStageResult(succeeded, worktree, branch, baseCommit, commit, diff, log, failedStep,
+        return new RecipeStageResult(succeeded, workFolder, branch, baseCommit, commit, diff, log, failedStep,
                 failedOutput, from, to, formatterDiff);
     }
 
     /** The same result with the Stage 1b formatter changes. */
     public RecipeStageResult withFormatterDiff(DiffStats changes) {
-        return new RecipeStageResult(succeeded, worktree, branch, baseCommit, commit, diff, log, failedStep,
+        return new RecipeStageResult(succeeded, workFolder, branch, baseCommit, commit, diff, log, failedStep,
                 failedOutput, fromVersion, toVersion, changes);
     }
 }

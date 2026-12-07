@@ -99,7 +99,7 @@ class Security7LiveTest {
         RecipeStagePlan plan = recipe.prepare(project);
         RecipeStageResult stage1 = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage1.succeeded()).as(String.join("\n", stage1.log())).isTrue();
-        Path worktree = stage1.worktree();
+        Path worktree = stage1.workFolder();
 
         FixLoop loop = new FixLoop(sandbox,
                 new RecordingModelClient(new AnthropicModelClient(), Path.of("target/live-recordings/security7")),

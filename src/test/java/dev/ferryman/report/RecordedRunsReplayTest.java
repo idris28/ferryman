@@ -58,7 +58,7 @@ class RecordedRunsReplayTest {
 
         PlaybackModelClient model = new PlaybackModelClient(run);
         FixLoopResult result = new FixLoop(sandbox, model, FailureClasses.bundled(), tempDir.resolve("runs")).run(
-                new FixTarget(GitRepository.open(stage.worktree()), "", List.of(plan.repository().commonGitDir())),
+                new FixTarget(GitRepository.open(stage.workFolder()), "", List.of(plan.repository().commonGitDir())),
                 new FixOptions(Duration.ofMinutes(15), new BigDecimal("3.00"), false), System.out::println);
         System.out.println("Result: " + result);
         RunFacts.of(plan, baseline, stage, result).write(result.runDir());

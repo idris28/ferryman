@@ -73,7 +73,13 @@ class OpenRewriteStageTest {
     }
 
     private OpenRewriteStage stage(FakeDocker docker) {
-        return new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults().withDocker(docker.executable())));
+        return new OpenRewriteStage(new SandboxRunner(SandboxConfig.defaults().withDocker(docker.executable())),
+                workRoot());
+    }
+
+    /** Where the tests' clones go, instead of ~/.ferryman/work. */
+    private Path workRoot() {
+        return tempDir.resolve("work");
     }
 
     // --- commands
@@ -102,14 +108,16 @@ class OpenRewriteStageTest {
     // --- prepare
 
     @Test
-    void preparesAWorktreeNextToTheRepository() throws IOException {
+    void preparesACloneInARunFolderUnderTheWorkFolder() throws IOException {
         RecipeStagePlan plan = stage(docker("exit 0")).prepare(project);
 
         assertThat(plan.repository().root()).isEqualTo(project);
         assertThat(plan.projectPath()).isEqualTo(Path.of(""));
-        assertThat(plan.worktreeFolder()).isEqualTo(project.resolveSibling("demo-ferryman"));
+        assertThat(plan.workFolder().getFileName()).hasToString("demo");
+        assertThat(plan.workFolder().getParent().getParent()).isEqualTo(workRoot());
+        assertThat(plan.workFolder().getParent().getFileName().toString()).matches("\\d{8}-\\d{6}-[0-9a-f]{4}");
         assertThat(plan.branch()).isEqualTo("ferryman/boot4");
-        assertThat(plan.worktreeFolder()).doesNotExist();
+        assertThat(plan.workFolder()).doesNotExist();
     }
 
     @Test
@@ -123,7 +131,7 @@ class OpenRewriteStageTest {
         RecipeStagePlan plan = stage(docker("exit 0")).prepare(sub);
 
         assertThat(plan.projectPath()).isEqualTo(Path.of("services/api"));
-        assertThat(plan.worktreeFolder()).isEqualTo(repo.resolveSibling("mono-ferryman"));
+        assertThat(plan.workFolder().getFileName()).hasToString("mono");
     }
 
     @Test
@@ -184,7 +192,32 @@ class OpenRewriteStageTest {
                         + "  git -C '" + project + "' branch -D ferryman/boot4");
         runCleanup();
         assertThat(worktree).doesNotExist();
-        assertThat(stage(docker("exit 0")).prepare(project).worktreeFolder()).isEqualTo(worktree);
+        assertThat(stage(docker("exit 0")).prepare(project).workFolder()).startsWithRaw(workRoot());
+    }
+
+    @Test
+    void anEarlierRunsCloneAndBranchGetOneCommandEach() throws IOException {
+        OpenRewriteStage stage = stage(docker("echo '[ERROR] Recipe(s) not found'; exit 1"));
+        Path clone = stage.run(stage.prepare(project), Duration.ofMinutes(1)).workFolder();
+
+        assertThatThrownBy(() -> stage(docker("exit 0")).prepare(project))
+                .isInstanceOf(StageRefusedException.class)
+                .hasMessage("An earlier run left a clone in " + clone + " and branch ferryman/boot4 behind. To run "
+                        + "again, remove them (this deletes that run's changes):\n"
+                        + "  rm -rf " + OpenRewriteStage.shellPath(clone.getParent(), null) + "\n"
+                        + "  git -C '" + project + "' branch -D ferryman/boot4");
+        runCleanup();
+        assertThat(clone.getParent()).doesNotExist();
+        assertThat(stage(docker("exit 0")).prepare(project).branch()).isEqualTo("ferryman/boot4");
+    }
+
+    @Test
+    void anotherRepositorysCloneIsNotALeftOver() throws IOException {
+        Path other = TestRepos.fromFixture(FIXTURE, tempDir.resolve("elsewhere/demo")).toRealPath();
+        OpenRewriteStage stage = stage(docker("exit 0"));
+        stage.run(stage.prepare(other), Duration.ofMinutes(1));
+
+        assertThat(stage.prepare(project).branch()).isEqualTo("ferryman/boot4");
     }
 
     @Test
@@ -225,8 +258,9 @@ class OpenRewriteStageTest {
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
 
         assertThat(result.succeeded()).isTrue();
-        Path worktree = project.resolveSibling("demo-ferryman");
-        assertThat(result.worktree()).isEqualTo(worktree);
+        Path worktree = result.workFolder();
+        assertThat(worktree).startsWithRaw(workRoot());
+        assertThat(worktree.resolve(".git")).isDirectory();
         assertThat(result.baseCommit()).isEqualTo(originalHead);
         assertThat(PomParent.read(worktree.resolve("pom.xml"))).map(PomParent::version).contains("4.2.0");
         assertThat(result.diff().files()).containsExactly(new DiffStats.FileChange("pom.xml", 1, 1, false));
@@ -247,6 +281,12 @@ class OpenRewriteStageTest {
                 .contains("3.5.6 -> 4.0.10 (recipe)")
                 .contains("4.0.10 -> 4.2.0");
 
+        // The branch is back in the user's repository; nothing can be pushed from the clone.
+        assertThat(git(project, "rev-parse", "ferryman/boot4").strip()).isEqualTo(commit);
+        assertThat(result.log()).last().asString().isEqualTo("Branch ferryman/boot4 brought back into " + project);
+        assertThat(git(worktree, "remote", "get-url", "--push", "origin").strip()).isEqualTo("no-push");
+        assertThat(git(worktree, "remote", "get-url", "origin").strip()).isEqualTo(project.toString());
+
         // The user's checkout is untouched.
         assertThat(git(project, "rev-parse", "HEAD").strip()).isEqualTo(originalHead);
         assertThat(git(project, "branch", "--show-current").strip()).isEqualTo("main");
@@ -255,19 +295,18 @@ class OpenRewriteStageTest {
     }
 
     @Test
-    void mountsTheMainGitFolderReadOnlyForEveryStep() throws IOException {
+    void buildsTheCloneWithNothingElseMounted() throws IOException {
         FakeDocker docker = docker(recipeBumpsParentTo4010());
         OpenRewriteStage stage = stage(docker);
 
-        stage.run(stage.prepare(project), Duration.ofMinutes(1));
+        Path clone = stage.run(stage.prepare(project), Duration.ofMinutes(1)).workFolder();
 
-        String gitDir = project.resolve(".git").toString();
         List<String> runs = docker.calls().stream().filter(call -> call.startsWith("run ")).toList();
         // recipe, display-parent-updates, update-parent
         assertThat(runs).hasSize(3);
         assertThat(runs).allSatisfy(call -> assertThat(call)
-                .contains("type=bind,source=" + project.resolveSibling("demo-ferryman") + ",target=/work")
-                .contains("type=bind,source=" + gitDir + ",target=" + gitDir + ",readonly"));
+                .contains("type=bind,source=" + clone + ",target=/work")
+                .doesNotContain(",readonly"));
     }
 
     @Test
@@ -280,8 +319,8 @@ class OpenRewriteStageTest {
         assertThat(result.failedStep()).isEqualTo("OpenRewrite recipe");
         assertThat(result.failedOutput()).contains("Recipe(s) not found");
         assertThat(result.commit()).isEmpty();
-        assertThat(result.worktree()).exists();
-        assertThat(git(result.worktree(), "rev-parse", "HEAD").strip()).isEqualTo(result.baseCommit());
+        assertThat(result.workFolder()).exists();
+        assertThat(git(result.workFolder(), "rev-parse", "HEAD").strip()).isEqualTo(result.baseCommit());
     }
 
     @Test
@@ -332,16 +371,15 @@ class OpenRewriteStageTest {
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
 
         assertThat(result.succeeded()).isTrue();
-        Path worktree = result.worktree();
+        Path worktree = result.workFolder();
         assertThat(git(worktree, "log", "--format=%s", "-2"))
                 .isEqualTo("Stage 1b: project formatter\nStage 1: OpenRewrite recipe\n");
         assertThat(git(worktree, "show", "--name-only", "--format=", "HEAD").strip())
                 .isEqualTo("src/main/java/demo/Greeter.java");
-        assertThat(result.log()).last().asString()
+        assertThat(result.log()).element(result.log().size() - 2).asString()
                 .startsWith("Committed ").contains("\"Stage 1b: project formatter\" (1 file changed, +1 -0)");
         assertThat(docker.calls()).anySatisfy(call -> assertThat(call)
-                .endsWith(" mvn -B -ntp io.spring.javaformat:spring-javaformat-maven-plugin:apply")
-                .contains(",readonly"));
+                .endsWith(" mvn -B -ntp io.spring.javaformat:spring-javaformat-maven-plugin:apply"));
         // The stage 1 diff is still the recipe's own.
         assertThat(result.diff().files()).extracting(DiffStats.FileChange::path).containsExactly("pom.xml");
         assertThat(result.formatterDiff().files())
@@ -354,8 +392,9 @@ class OpenRewriteStageTest {
 
         RecipeStageResult result = stage.run(stage.prepare(formattingProject()), Duration.ofMinutes(1));
 
-        assertThat(result.log()).last().asString().isEqualTo("Stage 1b: the project formatter changed nothing");
-        assertThat(git(result.worktree(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
+        assertThat(result.log()).element(result.log().size() - 2).asString()
+                .isEqualTo("Stage 1b: the project formatter changed nothing");
+        assertThat(git(result.workFolder(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
     }
 
     @Test
@@ -366,10 +405,10 @@ class OpenRewriteStageTest {
         RecipeStageResult result = stage.run(stage.prepare(formattingProject()), Duration.ofMinutes(1));
 
         assertThat(result.succeeded()).isTrue();
-        assertThat(result.log()).last().asString()
+        assertThat(result.log()).element(result.log().size() - 2).asString()
                 .contains("spring-javaformat-maven-plugin:apply failed with exit code 1; continuing without it");
-        assertThat(git(result.worktree(), "status", "--porcelain")).isEmpty();
-        assertThat(git(result.worktree(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
+        assertThat(git(result.workFolder(), "status", "--porcelain")).isEmpty();
+        assertThat(git(result.workFolder(), "log", "-1", "--format=%s").strip()).isEqualTo("Stage 1: OpenRewrite recipe");
     }
 
     @Test
@@ -378,6 +417,6 @@ class OpenRewriteStageTest {
 
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(1));
 
-        assertThat(result.log()).last().asString().contains("Stage 1b skipped");
+        assertThat(result.log()).element(result.log().size() - 2).asString().contains("Stage 1b skipped");
     }
 }

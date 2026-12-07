@@ -267,6 +267,7 @@ public final class FixLoop implements FixStage {
             }
             kept.add(failureClass.name() + " " + label + ": " + (patch.why().isEmpty() ? "(no WHY line)" : patch.why())
                     + flags.stream().map(flag -> " [" + flag + "]").reduce("", String::concat));
+            bringBranchBack();
             return verification.after();
         }
 
@@ -335,7 +336,13 @@ public final class FixLoop implements FixStage {
                 return block(key, label, "the project formatter didn't fix it: " + firstLine(verification.detail()));
             }
             kept.add("FORMATTING " + label + ": ran the project formatter");
+            bringBranchBack();
             return verification.after();
+        }
+
+        /** After a kept commit: the branch in the user's repository moves along (see {@link FixTarget}). */
+        private void bringBranchBack() {
+            target.branchReturn().bringBack().ifPresent(problem -> progress.accept("    " + problem));
         }
 
         private Optional<BuildOutcome> block(String key, String label, String reason) {

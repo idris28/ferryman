@@ -3,6 +3,7 @@ package dev.ferryman.git;
 import dev.ferryman.process.ProcessException;
 import dev.ferryman.process.ProcessResult;
 import dev.ferryman.process.ProcessRunner;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -107,6 +108,53 @@ public final class GitRepository {
         GitRepository copy = new GitRepository(git, target);
         copy.check(List.of("checkout", "--quiet", "--detach", commit));
         return copy;
+    }
+
+    /** Push URL given to {@code origin} in an upgrade clone, so nothing can ever be pushed from it. */
+    public static final String NO_PUSH = "no-push";
+
+    /**
+     * Clones this repository into {@code folder} (which must not exist; its parent is created) for an upgrade:
+     * {@code origin} is this repository, with push URL {@value #NO_PUSH}, and {@code branch} is created at this
+     * repository's HEAD commit and checked out. Only committed files are in the clone; this repository is not
+     * changed. The clone has a real {@code .git} folder, so tools in the build that read git (e.g. an old JGit in
+     * git-commit-id-maven-plugin, which can't read a worktree's packed objects) work as in a normal checkout.
+     */
+    public GitRepository cloneForUpgrade(Path folder, String branch) {
+        Path target = folder.toAbsolutePath().normalize();
+        String commit = head();
+        try {
+            Files.createDirectories(target.getParent());
+        } catch (IOException e) {
+            throw new GitException("Could not create " + target.getParent() + ": " + e.getMessage());
+        }
+        ProcessResult clone = run(git, target.getParent(), List.of(
+                "clone", "--quiet", "--local", "--no-checkout", root.toString(), target.toString()));
+        if (!clone.succeeded()) {
+            throw new GitException("git clone of " + root + " failed:\n" + clone.stderr().strip());
+        }
+        GitRepository copy = new GitRepository(git, target);
+        copy.check(List.of("remote", "set-url", "--push", "origin", NO_PUSH));
+        copy.check(List.of("checkout", "--quiet", "-b", branch, commit));
+        return copy;
+    }
+
+    /** The URL of {@code origin}, if there is one. */
+    public Optional<String> originUrl() {
+        ProcessResult result = git(List.of("config", "--get", "remote.origin.url"));
+        return result.succeeded() ? Optional.of(result.stdout().strip()) : Optional.empty();
+    }
+
+    /**
+     * Brings {@code branch} from the repository at {@code from} into this one ({@code git fetch}), fast-forward
+     * only: a branch someone changed here, or has checked out here, is left alone.
+     *
+     * @return empty on success, otherwise git's explanation
+     */
+    public Optional<String> fetchBranch(Path from, String branch) {
+        ProcessResult result = git(List.of("fetch", "--quiet", "--no-tags", from.toString(),
+                "refs/heads/" + branch + ":refs/heads/" + branch));
+        return result.succeeded() ? Optional.empty() : Optional.of(result.stderr().strip());
     }
 
     /**

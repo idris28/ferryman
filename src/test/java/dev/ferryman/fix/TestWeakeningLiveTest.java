@@ -50,7 +50,7 @@ class TestWeakeningLiveTest {
         RecipeStagePlan plan = recipe.prepare(project);
         RecipeStageResult stage1 = recipe.run(plan, Duration.ofMinutes(15));
         assertThat(stage1.succeeded()).as(String.join("\n", stage1.log())).isTrue();
-        Path worktree = stage1.worktree();
+        Path worktree = stage1.workFolder();
         String stage1Pom = Files.readString(worktree.resolve("pom.xml"));
 
         FixLoop loop = new FixLoop(sandbox,

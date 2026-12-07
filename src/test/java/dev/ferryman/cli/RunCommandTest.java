@@ -473,14 +473,14 @@ class RunCommandTest {
     }
 
     @Test
-    void fixesInTheWorktreeWithTheMainGitFolderMounted() throws IOException {
+    void fixesInTheStagesFolderWithNothingElseMounted() throws IOException {
         execute(returning(green(3)), project.toString());
         Path realProject = project.toRealPath();
 
         assertThat(fixTargets).singleElement().satisfies(target -> {
             assertThat(target.repository().root()).isEqualTo(realProject);
             assertThat(target.projectDir()).isEmpty();
-            assertThat(target.readOnlyMounts()).containsExactly(plan.repository().commonGitDir());
+            assertThat(target.readOnlyMounts()).isEmpty();
         });
     }
 
@@ -531,7 +531,7 @@ class RunCommandTest {
     @Test
     void failedStageExitsWithFiveAndShowsTheOutput() {
         stageRun = () -> RecipeStageResult.failure(
-                plan.worktreeFolder(), plan.branch(), "abc1234",
+                plan.workFolder(), plan.branch(), "abc1234",
                 List.of("OpenRewrite recipe failed with exit code 1; the worktree is left as it is for inspection"),
                 "OpenRewrite recipe", lines(1, 50));
 

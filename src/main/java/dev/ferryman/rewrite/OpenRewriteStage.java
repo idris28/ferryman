@@ -1,6 +1,7 @@
 package dev.ferryman.rewrite;
 
 import dev.ferryman.format.ProjectFormatter;
+import dev.ferryman.git.BranchReturn;
 import dev.ferryman.git.DiffStats;
 import dev.ferryman.git.GitException;
 import dev.ferryman.git.GitRepository;
@@ -13,21 +14,31 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.SecureRandom;
 import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
- * Stage 1: on a new branch in a separate worktree, runs the OpenRewrite Spring Boot 4.0 recipe in the sandbox,
- * bumps the Spring Boot parent to the newest 4.x release, and commits the result.
+ * Stage 1: in a local clone under {@code ~/.ferryman/work/<run-id>/<repo-name>}, on a new branch, runs the OpenRewrite
+ * Spring Boot 4.0 recipe in the sandbox, bumps the Spring Boot parent to the newest 4.x release, commits the result
+ * and brings the branch back into the user's repository. The clone's {@code origin} can't be pushed to.
+ *
+ * <p>The clone is not next to the repository because repositories often live in synced folders (Google Drive,
+ * Dropbox), and not a git worktree because tools in some builds can't read a worktree's git data.
  *
  * <p>Plugin and recipe versions are pinned so the same project gives the same result on every run.
  */
 public final class OpenRewriteStage implements RecipeStage {
 
     public static final String BRANCH = "ferryman/boot4";
+    /** Suffix of the worktree folder that Ferryman before v0.2 put next to the repository. */
     public static final String WORKTREE_SUFFIX = "-ferryman";
     public static final String COMMIT_SUBJECT = "Stage 1: OpenRewrite recipe";
     public static final String FORMATTER_COMMIT_SUBJECT = "Stage 1b: project formatter";
@@ -55,11 +66,27 @@ public final class OpenRewriteStage implements RecipeStage {
     public static final String AUTHOR_NAME = "Ferryman";
     public static final String AUTHOR_EMAIL = "ferryman@users.noreply.github.com";
 
+    private static final DateTimeFormatter RUN_ID = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     private final SandboxRunner sandbox;
+    private final Path workRoot;
     private final ParentUpdateParser parentUpdates = new ParentUpdateParser();
 
+    /** Clones go under {@code ~/.ferryman/work}. */
     public OpenRewriteStage(SandboxRunner sandbox) {
+        this(sandbox, defaultWorkRoot());
+    }
+
+    /** @param workRoot where each run's clone goes, in a folder of its own */
+    public OpenRewriteStage(SandboxRunner sandbox, Path workRoot) {
         this.sandbox = Objects.requireNonNull(sandbox, "sandbox");
+        this.workRoot = Objects.requireNonNull(workRoot, "workRoot").toAbsolutePath().normalize();
+    }
+
+    /** {@code ~/.ferryman/work} */
+    public static Path defaultWorkRoot() {
+        return Path.of(System.getProperty("user.home"), ".ferryman", "work");
     }
 
     static List<String> recipeCommand() {
@@ -83,25 +110,32 @@ public final class OpenRewriteStage implements RecipeStage {
     }
 
     /**
-     * What an earlier run left behind (the worktree folder, the branch), and the exact commands that remove it;
-     * empty when nothing is left. Paths under the home folder are written as {@code "$HOME/..."}, so the
-     * commands still work after the console prints the home folder as {@code ~}.
+     * What an earlier run left behind and the exact commands that remove it; empty when nothing is left. That is
+     * the branch in the user's repository, Ferryman's clones of the repository under {@code workRoot}, and the
+     * {@code <repo>-ferryman} worktree that Ferryman before v0.2 made next to it. Paths under the home folder are
+     * written as {@code "$HOME/..."}, so the commands still work after the console prints the home folder as
+     * {@code ~}.
      */
-    static Optional<String> leftOver(GitRepository repository, Path worktree, String home) {
-        boolean folder = Files.exists(worktree);
+    static Optional<String> leftOver(GitRepository repository, Path oldWorktree, Path workRoot, String home) {
+        boolean folder = Files.exists(oldWorktree);
         boolean branch = repository.branchExists(BRANCH);
-        if (!folder && !branch) {
+        List<Path> clones = clonesOf(repository, workRoot);
+        if (!folder && !branch && clones.isEmpty()) {
             return Optional.empty();
         }
-        boolean registered = folder && repository.worktrees().stream().anyMatch(w -> sameFile(w, worktree));
         List<String> found = new ArrayList<>();
         List<String> commands = new ArrayList<>();
         String repo = shellPath(repository.root(), home);
+        for (Path clone : clones) {
+            found.add("a clone in " + clone);
+            commands.add("rm -rf " + shellPath(clone.getParent(), home));
+        }
         if (folder) {
-            found.add(worktree.getFileName() + (registered ? " (a worktree of this repository)" : ""));
+            boolean registered = repository.worktrees().stream().anyMatch(w -> sameFile(w, oldWorktree));
+            found.add(oldWorktree.getFileName() + (registered ? " (a worktree of this repository)" : ""));
             commands.add(registered
-                    ? "git -C " + repo + " worktree remove --force " + shellPath(worktree, home)
-                    : "rm -rf " + shellPath(worktree, home));
+                    ? "git -C " + repo + " worktree remove --force " + shellPath(oldWorktree, home)
+                    : "rm -rf " + shellPath(oldWorktree, home));
         }
         if (branch) {
             found.add("branch " + BRANCH);
@@ -110,6 +144,35 @@ public final class OpenRewriteStage implements RecipeStage {
         return Optional.of("An earlier run left " + String.join(" and ", found) + " behind. To run again, remove "
                 + (found.size() == 1 ? "it" : "them") + " (this deletes that run's changes):\n  "
                 + String.join("\n  ", commands));
+    }
+
+    /** Ferryman's clones of {@code repository}: {@code workRoot/<run-id>/<name>} whose {@code origin} it is. */
+    static List<Path> clonesOf(GitRepository repository, Path workRoot) {
+        Path name = repository.root().getFileName();
+        if (name == null || !Files.isDirectory(workRoot)) {
+            return List.of();
+        }
+        List<Path> clones = new ArrayList<>();
+        try (Stream<Path> runs = Files.list(workRoot)) {
+            for (Path run : runs.sorted().toList()) {
+                Path clone = run.resolve(name);
+                if (!Files.isDirectory(clone.resolve(".git"))) {
+                    continue;
+                }
+                try {
+                    GitRepository copy = GitRepository.open(clone);
+                    if (copy.root().equals(clone.toRealPath())
+                            && copy.originUrl().map(url -> url.equals(repository.root().toString())).orElse(false)) {
+                        clones.add(clone);
+                    }
+                } catch (GitException | IOException e) {
+                    // Not a clone Ferryman can read: not ours to report.
+                }
+            }
+        } catch (IOException e) {
+            return List.of();
+        }
+        return clones;
     }
 
     /** A path for a shell command: {@code "$HOME/..."} under the home folder, else quoted when needed. */
@@ -150,25 +213,41 @@ public final class OpenRewriteStage implements RecipeStage {
                     + String.join("\n  ", shown)
                     + (changes.size() > shown.size() ? "\n  ... and " + (changes.size() - shown.size()) + " more" : ""));
         }
-        Path worktree = repository.root().resolveSibling(repository.root().getFileName() + WORKTREE_SUFFIX);
-        Optional<String> leftOver = leftOver(repository, worktree, System.getProperty("user.home"));
+        Path oldWorktree = repository.root().resolveSibling(repository.root().getFileName() + WORKTREE_SUFFIX);
+        Optional<String> leftOver = leftOver(repository, oldWorktree, workRoot, System.getProperty("user.home"));
         if (leftOver.isPresent()) {
             throw new StageRefusedException(leftOver.get());
         }
         Path relative = repository.root().relativize(projectReal);
-        return new RecipeStagePlan(repository, relative, worktree, BRANCH);
+        return new RecipeStagePlan(repository, relative, newRunFolder().resolve(repository.root().getFileName()),
+                BRANCH);
+    }
+
+    /** A new, empty folder for one run: {@code workRoot/<yyyyMMdd-HHmmss>-<4 hex>}. */
+    private Path newRunFolder() {
+        String stamp = LocalDateTime.now().format(RUN_ID);
+        for (int i = 0; i < 100; i++) {
+            Path folder = workRoot.resolve(stamp + "-" + HexFormat.of().toHexDigits((short) RANDOM.nextInt()));
+            if (!Files.exists(folder)) {
+                return folder;
+            }
+        }
+        throw new IllegalStateException("No free run folder under " + workRoot);
     }
 
     @Override
     public RecipeStageResult run(RecipeStagePlan plan, Duration timeout) {
-        GitRepository worktree = plan.repository().addWorktree(plan.worktreeFolder(), plan.branch());
+        GitRepository worktree = plan.repository().cloneForUpgrade(plan.workFolder(), plan.branch());
+        BranchReturn branchReturn = BranchReturn.of(plan.repository(), worktree.root(), plan.branch());
         String base = worktree.head();
         Path project = worktree.root().resolve(plan.projectPath());
         Path pom = project.resolve("pom.xml");
-        List<Path> mounts = List.of(plan.repository().commonGitDir());
+        List<Path> mounts = List.of();
         List<String> log = new ArrayList<>();
         List<String> changes = new ArrayList<>();
-        log.add("Worktree " + worktree.root() + " on new branch " + plan.branch() + " at " + base.substring(0, 7));
+        log.add("Local clone " + worktree.root() + " on new branch " + plan.branch() + " at " + base.substring(0, 7)
+                + " (origin can't be pushed to)");
+        branchReturn.bringBack().ifPresent(log::add);
 
         Optional<PomParent> before = PomParent.read(pom);
         SandboxResult recipe = sandbox.run(project, mounts, recipeCommand(), timeout);
@@ -225,6 +304,8 @@ public final class OpenRewriteStage implements RecipeStage {
         log.add(commit.map(c -> "Committed " + c.substring(0, 7) + " \"" + COMMIT_SUBJECT + "\"")
                 .orElse("Nothing to commit: the stage changed no files"));
         DiffStats formatted = formatProject(worktree, project, mounts, timeout, log);
+        log.add(branchReturn.bringBack().orElse("Branch " + plan.branch() + " brought back into "
+                + plan.repository().root()));
         return RecipeStageResult.success(worktree.root(), plan.branch(), base, commit, diff, log)
                 .withVersions(springBootVersion(before), springBootVersion(PomParent.read(pom)))
                 .withFormatterDiff(formatted);
@@ -279,7 +360,7 @@ public final class OpenRewriteStage implements RecipeStage {
     private static RecipeStageResult failure(
             GitRepository worktree, RecipeStagePlan plan, String base, List<String> log, String step, SandboxResult run) {
         log.add(step + (run.timedOut() ? " timed out" : " failed with exit code " + run.exitCode())
-                + "; the worktree is left as it is for inspection");
+                + "; the clone is left as it is for inspection");
         return RecipeStageResult.failure(worktree.root(), plan.branch(), base, log, step, run.stdout());
     }
 }

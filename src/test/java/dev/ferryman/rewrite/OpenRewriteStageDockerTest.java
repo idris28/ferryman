@@ -56,7 +56,7 @@ class OpenRewriteStageDockerTest {
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
 
         assertThat(result.succeeded()).as(String.join("\n", result.log()) + "\n" + result.failedOutput()).isTrue();
-        Path worktree = result.worktree();
+        Path worktree = result.workFolder();
         assertThat(PomParent.read(worktree.resolve("pom.xml"))).map(PomParent::version).contains("4.2.0");
         assertThat(result.commit()).isPresent();
         assertThat(result.diff().files()).extracting(f -> f.path()).contains("pom.xml");
@@ -82,7 +82,7 @@ class OpenRewriteStageDockerTest {
         RecipeStageResult result = stage.run(stage.prepare(project), Duration.ofMinutes(15));
 
         assertThat(result.succeeded()).as(String.join("\n", result.log())).isTrue();
-        Path worktree = result.worktree();
+        Path worktree = result.workFolder();
         assertThat(git(worktree, "log", "--format=%s", "-2"))
                 .isEqualTo("Stage 1b: project formatter\nStage 1: OpenRewrite recipe\n");
         assertThat(git(worktree, "show", "--name-only", "--format=", "HEAD").strip())
