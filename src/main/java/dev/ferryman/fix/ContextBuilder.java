@@ -41,6 +41,9 @@ public final class ContextBuilder {
     static final String JACKSON_3 = "JACKSON_3";
     static final String JACKSON_SETTINGS = " (spring.jackson settings only)";
     static final String ROOT_CAUSE = " (root cause)";
+    static final String NEW_JACKSON_CONFIG = "JacksonConfig.java";
+    static final String NEW_FILE = "(This file doesn't exist yet. Create it, with a diff from /dev/null, only if "
+            + "the fix belongs in a new class.)";
 
     /** Where an app configures its JSON mapper: customizers, Jackson components and mapper or module beans. */
     private static final java.util.regex.Pattern MAPPER_CONFIG = java.util.regex.Pattern.compile(
@@ -103,13 +106,20 @@ public final class ContextBuilder {
                     related.addAll(relatedFiles(file, error, sourceRoots)));
         }
 
+        Optional<String> newFile = Optional.empty();
         if (failureClass.name().equals(JACKSON_3)) {
             // The app's own mapper configuration, so a changed Jackson 3 default is restored app-wide, not in one class.
-            mapperConfigFiles(sourceRoots).stream().filter(file -> !editable.contains(file))
+            List<String> configs = mapperConfigFiles(sourceRoots);
+            configs.stream().filter(file -> !editable.contains(file))
                     .limit(MAX_MAPPER_CONFIG_FILES).forEach(file -> {
                         editable.add(file);
                         related.remove(file);
                     });
+            if (configs.isEmpty()) {
+                // No such class yet: offer one in the application's package rather than a bean in a controller.
+                newFile = applicationPackage(sourceRoots).map(folder -> folder + "/" + NEW_JACKSON_CONFIG)
+                        .filter(file -> !Files.exists(project.resolve(file)));
+            }
         }
         // A file the policy won't let the fix edit (e.g. generated code under target/) is still shown, read-only.
         editable.stream().filter(file -> policy.refusal(file).isPresent() && EditPolicy.maySend(file))
@@ -141,8 +151,31 @@ public final class ContextBuilder {
                 relatedContents.put(file + JACKSON_SETTINGS, text.text());
             });
         }
-        return new FixContext(error, errorKey, failureClass, contents(editable, masked), relatedContents,
-                runStore.failedFixesFor(errorKey), policy.pomRule(failureClass), masked[0]);
+        Map<String, String> editableContents = contents(editable, masked);
+        newFile.ifPresent(file -> editableContents.put(file, NEW_FILE));
+        return new FixContext(error, errorKey, failureClass, editableContents, relatedContents,
+                runStore.failedFixesFor(errorKey), policy.pomRule(failureClass), masked[0],
+                newFile.map(Set::of).orElse(Set.of()));
+    }
+
+    /** The folder of the {@code @SpringBootApplication} class under src/main, relative to the project. */
+    Optional<String> applicationPackage(List<Path> sourceRoots) {
+        for (Path root : sourceRoots) {
+            if (!root.toString().contains("/src/main/")) {
+                continue;
+            }
+            try (Stream<Path> paths = Files.walk(root)) {
+                Optional<Path> app = paths.filter(path -> path.toString().endsWith(".java")).sorted()
+                        .filter(path -> read(project.relativize(path).toString()).contains("@SpringBootApplication"))
+                        .findFirst();
+                if (app.isPresent()) {
+                    return Optional.of(project.relativize(app.get().getParent()).toString());
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
+        return Optional.empty();
     }
 
     /** Main-code classes that configure the JSON mapper, in path order. */

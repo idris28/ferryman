@@ -164,7 +164,9 @@ shim, remove it once no Jackson 2 code is left.
 - The app's own mapper configuration (classes with a `JsonMapperBuilderCustomizer`, a Jackson component, or a
   mapper or module `@Bean`) is offered for editing, and its `spring.jackson` settings are shown read-only. Restore
   a changed default there, so it applies app-wide: one `JsonMapperBuilderCustomizer` bean in the existing config
-  class, not a bean in a controller. Example: Jackson 3 writes enums with `toString()` (`HttpStatus` becomes
+  class, not a bean in a controller. If the app has no such class, a new `JacksonConfig.java` in the application's
+  package is offered: create it (a diff from `/dev/null`) with that one bean. Example: Jackson 3 writes enums with
+  `toString()` (`HttpStatus` becomes
   `"404 NOT_FOUND"`); `builder.disable(EnumFeature.WRITE_ENUMS_USING_TO_STRING)` (`tools.jackson.databind.cfg`)
   brings names back.
 - When no `com.fasterxml.jackson.core` or `.databind` imports remain, remove the

@@ -2,6 +2,7 @@ package dev.ferryman.fix;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class PatchRulesTest {
@@ -46,4 +47,31 @@ class PatchRulesTest {
         return PatchRules.files(diff).rejection().orElse("");
     }
 
+
+    @Test
+    void aFileMayOnlyBeCreatedWhenItWasOfferedAsNew() {
+        String create = """
+                --- /dev/null
+                +++ b/src/main/java/demo/JacksonConfig.java
+                @@ -0,0 +1,3 @@
+                +package demo;
+                +
+                +class JacksonConfig {}
+                """;
+        Set<String> offered = Set.of("src/main/java/demo/JacksonConfig.java");
+
+        assertThat(PatchRules.files(create, offered).files()).containsExactly("src/main/java/demo/JacksonConfig.java");
+        assertThat(PatchRules.files("diff --git a/src/main/java/demo/JacksonConfig.java b/src/main/java/demo/JacksonConfig.java\n"
+                + "new file mode 100644\n" + create, offered).rejection()).isEmpty();
+        assertThat(PatchRules.files(create).rejection()).contains("patch creates or deletes a file");
+        assertThat(PatchRules.files(create.replace("JacksonConfig.java", "Other.java"), offered).rejection())
+                .contains("patch creates src/main/java/demo/Other.java, which was not offered as a new file");
+        String delete = """
+                --- a/src/main/java/demo/JacksonConfig.java
+                +++ /dev/null
+                @@ -1,1 +0,0 @@
+                -package demo;
+                """;
+        assertThat(PatchRules.files(delete, offered).rejection()).contains("patch creates or deletes a file");
+    }
 }

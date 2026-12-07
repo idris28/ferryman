@@ -127,6 +127,33 @@ class PatchVerifierTest {
     }
 
     @Test
+    void createsAFileOnlyWhenItWasOfferedAsNew() throws IOException {
+        String created = "src/main/java/demo/EnumsByName.java";
+        String diff = """
+                --- /dev/null
+                +++ b/src/main/java/demo/EnumsByName.java
+                @@ -0,0 +1,3 @@
+                +package demo;
+                +
+                +class EnumsByName {}
+                """;
+        nextBuild("jackson3-fixed.txt", 0);
+
+        Verification kept = verifier.verify(target, diff, new PatchVerifier.Scope(Set.of(created), new EditPolicy(false),
+                jackson3(), null, Set.of(created)), before, "Stage 2: fix JACKSON_3", Duration.ofMinutes(1));
+
+        assertThat(kept.outcome()).isEqualTo(Outcome.KEPT);
+        assertThat(project.resolve(created)).hasContent("package demo;\n\nclass EnumsByName {}");
+        assertThat(git(project, "show", "--stat", "--format=", "HEAD")).contains(created);
+
+        Verification refused = verifier.verify(target, diff.replace("EnumsByName", "Other"),
+                new PatchVerifier.Scope(Set.of("src/main/java/demo/Other.java"), new EditPolicy(false), jackson3(), null,
+                        Set.of(created)), before, "msg", Duration.ofMinutes(1));
+        assertThat(refused.outcome()).isEqualTo(Outcome.REJECTED_SCOPE);
+        assertThat(project.resolve("src/main/java/demo/Other.java")).doesNotExist();
+    }
+
+    @Test
     void aChangeToAKotlinTestIsBlockedWithTheDiffToApplyByHand() throws IOException {
         String kotlinTest = "src/test/kotlin/demo/OrderTest.kt";
         Files.createDirectories(project.resolve(kotlinTest).getParent());

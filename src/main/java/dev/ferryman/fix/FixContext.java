@@ -24,6 +24,7 @@ import java.util.Set;
  * @param previousAttempts earlier fix attempts for this error that were not kept
  * @param pomRule          what the agent may change in pom.xml, from {@link EditPolicy#pomRule}
  * @param secretsMasked    how many values {@link SecretMasker} replaced in the file contents
+ * @param newFiles         editable files that don't exist yet and that a patch may create
  */
 public record FixContext(
         BuildError error,
@@ -33,12 +34,20 @@ public record FixContext(
         Map<String, String> relatedFiles,
         List<Attempt> previousAttempts,
         String pomRule,
-        int secretsMasked) {
+        int secretsMasked,
+        Set<String> newFiles) {
 
     /** A context whose files held no secrets. */
     public FixContext(BuildError error, String errorKey, FailureClass failureClass, Map<String, String> editableFiles,
             Map<String, String> relatedFiles, List<Attempt> previousAttempts, String pomRule) {
-        this(error, errorKey, failureClass, editableFiles, relatedFiles, previousAttempts, pomRule, 0);
+        this(error, errorKey, failureClass, editableFiles, relatedFiles, previousAttempts, pomRule, 0, Set.of());
+    }
+
+    /** A context without new files. */
+    public FixContext(BuildError error, String errorKey, FailureClass failureClass, Map<String, String> editableFiles,
+            Map<String, String> relatedFiles, List<Attempt> previousAttempts, String pomRule, int secretsMasked) {
+        this(error, errorKey, failureClass, editableFiles, relatedFiles, previousAttempts, pomRule, secretsMasked,
+                Set.of());
     }
 
     public FixContext {
@@ -49,6 +58,10 @@ public record FixContext(
         relatedFiles = Collections.unmodifiableMap(new LinkedHashMap<>(relatedFiles));
         previousAttempts = List.copyOf(previousAttempts);
         Objects.requireNonNull(pomRule, "pomRule");
+        newFiles = newFiles == null ? Set.of() : Set.copyOf(newFiles);
+        if (!editableFiles.keySet().containsAll(newFiles)) {
+            throw new IllegalArgumentException("New files must be editable: " + newFiles);
+        }
     }
 
     /** Paths a patch may touch. */

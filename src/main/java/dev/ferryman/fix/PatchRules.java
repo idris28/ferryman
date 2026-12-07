@@ -41,10 +41,19 @@ final class PatchRules {
 
     /** Paths the diff changes, relative to the project, or the reason it may not be applied at all. */
     static Result files(String diff) {
+        return files(diff, Set.of());
+    }
+
+    /**
+     * @param creatable paths the patch may create (offered as new files); every other file must exist already, and no
+     *                  file may be deleted
+     */
+    static Result files(String diff, Set<String> creatable) {
         Set<String> files = new LinkedHashSet<>();
+        boolean creating = false;
         for (String line : diff.split("\n")) {
             for (String header : FORBIDDEN_HEADERS) {
-                if (line.startsWith(header)) {
+                if (line.startsWith(header) && !(header.equals("new file mode") && !creatable.isEmpty())) {
                     return Result.rejected("patch may only modify existing text files (found '" + header + "')");
                 }
             }
@@ -59,9 +68,19 @@ final class PatchRules {
             if (line.startsWith("--- ") || line.startsWith("+++ ")) {
                 String path = line.substring(4).strip();
                 if (path.equals("/dev/null")) {
+                    if (line.startsWith("--- ") && !creatable.isEmpty()) {
+                        creating = true;
+                        continue;
+                    }
                     return Result.rejected("patch creates or deletes a file");
                 }
                 String relative = strip(strip(path, "a/"), "b/");
+                if (creating) {
+                    creating = false;
+                    if (!line.startsWith("+++ ") || !creatable.contains(relative)) {
+                        return Result.rejected("patch creates " + relative + ", which was not offered as a new file");
+                    }
+                }
                 Optional<String> unsafe = unsafe(relative);
                 if (unsafe.isPresent()) {
                     return Result.rejected(unsafe.get());

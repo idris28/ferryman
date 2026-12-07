@@ -93,12 +93,19 @@ public final class PatchVerifier {
      *                     any error going away is enough.
      */
     public record Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass,
-            String targetError) {
+            String targetError, Set<String> newFiles) {
 
         public Scope {
             allowedFiles = Set.copyOf(allowedFiles);
             Objects.requireNonNull(edits, "edits");
             Objects.requireNonNull(failureClass, "failureClass");
+            newFiles = newFiles == null ? Set.of() : Set.copyOf(newFiles);
+        }
+
+        /** A scope in which every allowed file exists already. */
+        public Scope(Set<String> allowedFiles, EditPolicy edits, FailureClasses.FailureClass failureClass,
+                String targetError) {
+            this(allowedFiles, edits, failureClass, targetError, Set.of());
         }
 
         /** A scope without a targeted error: any error going away counts. */
@@ -129,7 +136,7 @@ public final class PatchVerifier {
             return Verification.rejected(Outcome.BLOCKED, "line contains a secret: " + secret.get());
         }
 
-        PatchRules.Result files = PatchRules.files(patch);
+        PatchRules.Result files = PatchRules.files(patch, scope.newFiles());
         if (files.rejection().isPresent()) {
             return Verification.rejected(Outcome.REJECTED_SCOPE, files.rejection().get());
         }

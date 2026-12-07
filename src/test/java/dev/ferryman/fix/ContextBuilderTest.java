@@ -119,6 +119,25 @@ class ContextBuilderTest {
     }
 
     @Test
+    void anAppWithoutJacksonConfigIsOfferedANewOneInItsPackage() throws IOException {
+        Path app = copy(Path.of("src/test/projects/jackson3-config"), tempDir.resolve("no-config"));
+        Files.delete(app.resolve("src/main/java/demo/JacksonConfig.java"));
+        BuildError byName = errors("jackson3-config-after-recipe.txt").stream()
+                .filter(error -> error.symbol() != null && error.symbol().endsWith("#writesTheStatusByName"))
+                .findFirst().orElseThrow();
+        ContextBuilder appBuilder = new ContextBuilder(app, runStore, new EditPolicy(false));
+
+        FixContext context = appBuilder.build(byName, failureClass("JACKSON_3"));
+
+        assertThat(context.newFiles()).containsExactly("src/main/java/demo/JacksonConfig.java");
+        assertThat(context.editableFiles().get("src/main/java/demo/JacksonConfig.java"))
+                .startsWith("(This file doesn't exist yet.");
+        assertThat(context.allowedFiles()).contains("src/main/java/demo/JacksonConfig.java");
+        assertThat(appBuilder.build(byName, failureClass("UNKNOWN")).newFiles()).isEmpty();
+        assertThat(builder.build(byName, failureClass("JACKSON_3")).newFiles()).as("jackson3 has a JacksonConfig").isEmpty();
+    }
+
+    @Test
     void findsMapperConfigurationAndJacksonSettingsInYaml() {
         assertThat(ContextBuilder.yamlJacksonBlock("""
                 server:
