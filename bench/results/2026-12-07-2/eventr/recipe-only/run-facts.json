@@ -1,0 +1,58 @@
+{
+  "runId" : "20261207-143452-a15d",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.9",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 104,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 20,
+    "deleted" : 21,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/com/eventr/config/FixtureDataLoader.kt",
+    "added" : 103,
+    "deleted" : 105,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/com/eventr/controller/FileUploadController.kt",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application-prod.properties",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/com/eventr/config/UserFixtureTest.kt",
+    "added" : 5,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/resources/application-test.yml",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 4,
+  "recipeTestChecks" : [ ]
+}

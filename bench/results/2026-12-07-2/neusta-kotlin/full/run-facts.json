@@ -1,0 +1,48 @@
+{
+  "runId" : "20261207-143541-dda4",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.8",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 106,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 18,
+    "deleted" : 38,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/de/neusta/ncc/infrastructure/mapper/CsvImportMapper.kt",
+    "added" : 7,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/RoomRestControllerTest.kt",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/mapper/CsvImportMapperTest.kt",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "COMPILE UploadRequestSender.kt:17: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\ndiff --git a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)", "COMPILE UploadRequestSender.kt:25: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)" ],
+  "environment" : [ ],
+  "errorsLeft" : 3,
+  "recipeTestChecks" : [ ]
+}

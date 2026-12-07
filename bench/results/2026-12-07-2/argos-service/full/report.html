@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This run is PARTIAL: the upgrade from Spring Boot 3.5.6 to 4.2.0 on branch <code>ferryman/boot4</code> stopped because every remaining error is blocked or reported, with 2 errors left and no test results after the upgrade (581 tests passed before). The main change is the automated recipe edit across 62 files, plus five model patches for Jackson 3, Spring Security 7 and build configuration. Those patches remove the <code>JavaTimeModule</code> bean from <code>JsonMapperConfig.java</code>, switch <code>SecurityConfig.java</code> and <code>CustomStatelessAuthorizationRequestRepository.java</code> to the new APIs, and add <code>useJakartaEe</code> and a test-scoped webflux test starter to <code>pom.xml</code>. The most important thing to check is that the build still does not compile, because <code>JsonMapperTest.java</code> depends on the removed <code>dateTimeModule()</code> bean. None of the changes, including the security-related ones, has been verified by a test run. Model cost was US$0.56 over 12 calls.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>TestGuard flagged that the recipe changed the expected Jackson error-message assertion in <code>CustomStatelessAuthorizationRequestRepositoryTest.java</code>.</li>
+<li><code>SecurityConfig.java</code> now builds its trusted issuers with <code>fromTrustedIssuers(Collection&lt;String&gt;)</code> instead of the removed constructor, and no test has run against this change.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/com/argosnotary/argos/service/account/ClientRegistrationServiceImpl.java</code>: recipe</li>
+<li><code>src/main/java/com/argosnotary/argos/service/rest/RestServiceExceptionHandler.java</code>: recipe</li>
+<li><code>src/main/java/com/argosnotary/argos/service/rest/nodes/SupplyChainRestServiceImpl.java</code>: recipe</li>
+<li><code>src/main/java/com/argosnotary/argos/service/security/SecurityConfig.java</code>: recipe, patch (call 6, SPRING_SECURITY_7)</li>
+<li><code>src/main/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepository.java</code>: recipe, patch (call 8, JACKSON_3)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/RestServiceExceptionHandlerTest.java</code>: recipe</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/jwt/AccountUserDetailsFilterTest.java</code>: recipe</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepositoryTest.java</code>: recipe</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/OidcAuthenticationSuccessHandlerTest.java</code>: recipe</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe, patch (call 4, BUILD_CONFIG), patch (call 12, MODULE_RELOCATION)</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/com/argosnotary/argos/domain/crypto/KeyPairTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/domain/crypto/signing/JsonSigningSerializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/domain/nodes/OrganizationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/domain/nodes/TreeNodeTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/ArgosServiceApplicationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/ArgosTestContainers.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/JsonMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/account/PersonalAccountServiceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/account/ServiceAccountServiceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/auditlog/AuditLogAdvisorTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/ArgosServiceTestIT.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/DefaultTestData.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/KarateClient.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/ServiceClient.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/CryptoHelper.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/JsonSigningSerializer.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/JsonSigningSerializerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/SigningSerializer.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/account/PersonalAccountRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/account/ServiceAccountRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/attest/AttestationRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/layout/LayoutRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/link/LinkRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/nodes/NodeRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/release/ReleaseDossierRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/release/ReleaseRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/security/RoleAssignmentRepositoryTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/ArtifactMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/RestServiceExceptionHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/account/PersonalAccountMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/account/ServiceAccountRestServiceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/attest/AttestationMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/ApprovalConfigurationMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/LayoutMetaBlockMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/RandomStringHelper.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/ReleaseConfigurationMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/link/LinkMetaBlockMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/release/ReleaseRestServiceTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/release/ReleaseResultMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/SecurityConfigTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/jwt/AccountUserDetailsFilterTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepositoryTest.java</code>: recipe; TestGuard: removes or changes a check: assertEquals(&quot;Unrecognized token &#39;aCookie&#39;: was expecting (JSON String, Number, Array, Object or token &#39;null&#39;, &#39;true&#39; or &#39;false&#39;)\n&quot; + &quot; at [Source: REDACTED (<code>StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION</code> disabled); line: 1, column: 8]&quot;, exception.getMessage());</li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/OidcAuthenticationSuccessHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/com/argosnotary/argos/service/verification/VerificationTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/resources/application-itest.yml</code>: recipe</li>
+<li><code>src/test/resources/application.yml</code>: recipe</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>COMPILE JsonMapperTest.java:34</strong>: model says a person must decide: Jackson 3 has no <code>JavaTimeModule</code>, because java.time support is built into databind. <code>JsonMapperConfig.dateTimeModule()</code> is gone too. Fixing <code>testNotNull</code> and the injected module field would change what the test checks. Options:
+<ol>
+<li>A person rewrites or removes <code>testNotNull</code> and the <code>module</code> field.</li>
+<li>Add a placeholder <code>JacksonModule</code> bean named <code>dateTimeModule()</code>.</li>
+</ol>
+</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>581</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>581 / 0 / 0 / 0</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>62</td><td>+243 -239</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: JACKSON_3 (2 patches)</td><td>2</td><td>+2 -8</td></tr>
+<tr><td>Fix loop: BUILD_CONFIG (1 patch)</td><td>1</td><td>+1 -0</td></tr>
+<tr><td>Fix loop: SPRING_SECURITY_7 (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+<tr><td>Fix loop: MODULE_RELOCATION (1 patch)</td><td>1</td><td>+5 -0</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/com/argosnotary/argos/domain/crypto/signing/JsonSigningSerializer.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/JsonMapperConfig.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/account/ClientRegistrationServiceImpl.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/auditlog/AuditLogAdvisor.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/mongodb/MongoConfig.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/mongodb/release/ReleaseDossierRepository.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/rest/RestServiceExceptionHandler.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/rest/nodes/SupplyChainRestServiceImpl.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/rest/release/ReleaseResultMapper.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/security/SecurityConfig.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepository.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/verification/ArtifactMatcher.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/verification/ArtifactsVerificationContext.java</code></li>
+<li><code>src/main/java/com/argosnotary/argos/service/verification/ExpectedEndProductsVerification.java</code></li>
+<li><code>src/main/resources/application.yml</code></li>
+<li><code>src/test/java/com/argosnotary/argos/domain/crypto/KeyPairTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/domain/crypto/signing/JsonSigningSerializerTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/domain/nodes/OrganizationTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/domain/nodes/TreeNodeTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/ArgosServiceApplicationTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/ArgosTestContainers.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/JsonMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/account/PersonalAccountServiceTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/account/ServiceAccountServiceTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/auditlog/AuditLogAdvisorTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/ArgosServiceTestIT.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/DefaultTestData.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/KarateClient.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/ServiceClient.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/CryptoHelper.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/JsonSigningSerializer.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/JsonSigningSerializerTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/itest/crypto/SigningSerializer.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/account/PersonalAccountRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/account/ServiceAccountRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/attest/AttestationRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/layout/LayoutRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/link/LinkRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/nodes/NodeRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/release/ReleaseDossierRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/release/ReleaseRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/mongodb/security/RoleAssignmentRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/ArtifactMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/RestServiceExceptionHandlerTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/account/PersonalAccountMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/account/ServiceAccountRestServiceTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/attest/AttestationMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/ApprovalConfigurationMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/LayoutMetaBlockMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/RandomStringHelper.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/layout/ReleaseConfigurationMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/link/LinkMetaBlockMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/release/ReleaseRestServiceTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/rest/release/ReleaseResultMapperTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/SecurityConfigTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/jwt/AccountUserDetailsFilterTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepositoryTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/security/oauth/OidcAuthenticationSuccessHandlerTest.java</code></li>
+<li><code>src/test/java/com/argosnotary/argos/service/verification/VerificationTest.java</code></li>
+<li><code>src/test/resources/application-itest.yml</code></li>
+<li><code>src/test/resources/application.yml</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>JACKSON_3</strong> for COMPILE JsonMapperConfig.java (model call 2, attempt 1, US$0.07)
+<ul>
+<li>Files: <code>src/main/java/com/argosnotary/argos/service/JsonMapperConfig.java</code></li>
+<li>Why: Jackson 3 includes java.time support in jackson-databind, and <code>JavaTimeModule</code> no longer exists, so the module bean and its import are removed.</li>
+</ul>
+</li>
+<li><strong>BUILD_CONFIG</strong> for COMPILE RestArtifact.java (model call 4, attempt 1, US$0.06)
+<ul>
+<li>Files: <code>pom.xml</code></li>
+<li>Why: openapi-generator 7.16.0 ignores useSpringBoot4 and falls back to javax; useJakartaEe makes the generated api execution emit jakarta.validation and jakarta.annotation imports.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE SecurityConfig.java (model call 6, attempt 1, US$0.06)
+<ul>
+<li>Files: <code>src/main/java/com/argosnotary/argos/service/security/SecurityConfig.java</code></li>
+<li>Why: Security 7 removed the trusted-issuers Collection constructor. The <code>fromTrustedIssuers(Collection&lt;String&gt;)</code> factory keeps the same trusted issuer set.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE CustomStatelessAuthorizationRequestRepository.java (model call 8, attempt 1, US$0.09)
+<ul>
+<li>Files: <code>src/main/java/com/argosnotary/argos/service/security/oauth/CustomStatelessAuthorizationRequestRepository.java</code></li>
+<li>Why: Spring Security 7&#39;s Jackson 3 <code>SecurityJacksonModules.getModules</code> returns <code>JacksonModule</code>s that <code>JsonMapper.builder().addModules</code> accepts; the Jackson 2 <code>SecurityJackson2Modules</code> returns old <code>Module</code>s.</li>
+</ul>
+</li>
+<li><strong>MODULE_RELOCATION</strong> for COMPILE SecurityConfigTest.java (model call 12, attempt 1, US$0.09)
+<ul>
+<li>Files: <code>pom.xml</code></li>
+<li>Why: The import is already correct; <code>AutoConfigureWebTestClient</code> lives in the spring-boot-webtestclient module, which comes in via the test-scoped <code>spring-boot-starter-webflux-test</code>.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>2 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>6</td><td>US$0.10</td></tr>
+<tr><td>fix</td><td>6</td><td>US$0.46</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.06</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>13</strong></td><td><strong>US$0.62</strong></td></tr>
+</table>
+<p>121043 input and 6593 output tokens.</p>
+<hr>
+<p>Run <code>20261207-143138-072f</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

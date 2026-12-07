@@ -1,0 +1,219 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.eventr:eventr >--------------------------
+[INFO] Building eventr 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ eventr ---
+[INFO] argLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/work/target/jacoco.exec,excludes=**/dto/**:**/model/**:**/config/**:**/EventrApplication.class
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eventr ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 8 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- kotlin:2.3.0:compile (compile) @ eventr ---
+[WARNING] Source root doesn't exist: /work/src/main/java
+[INFO] Applied plugin: 'spring'
+[INFO] Applied plugin: 'jpa'
+[INFO] Applied plugin: 'no-arg'
+[INFO] starting the daemon as: /opt/java/openjdk/bin/java -cp /m2/repository/org/jetbrains/kotlin/kotlin-build-tools-impl/2.3.0/kotlin-build-tools-impl-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-build-tools-api/2.3.0/kotlin-build-tools-api-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.jar:/m2/repository/org/jetbrains/annotations/13.0/annotations-13.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.3.0/kotlin-compiler-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-script-runtime/2.3.0/kotlin-script-runtime-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar:/m2/repository/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.3.0/kotlin-daemon-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-compiler-runner/2.3.0/kotlin-compiler-runner-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-daemon-client/2.3.0/kotlin-daemon-client-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.3.0/kotlin-scripting-compiler-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-common/2.3.0/kotlin-scripting-common-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-jvm/2.3.0/kotlin-scripting-jvm-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.3.0/kotlin-scripting-compiler-impl-embeddable-2.3.0.jar -Djava.awt.headless=true -Djava.rmi.server.hostname=127.0.0.1 -Xmx2458m -XX:ReservedCodeCacheSize=320m -ea -XX:+UseCodeCacheFlushing -XX:+UseParallelGC -Dkotlin.daemon.initiator.marker.file=/tmp/kotlin-compiler-client-15259178638483869921-is-running --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.jetbrains.kotlin.daemon.KotlinCompileDaemon --daemon-runFilesPath /home/ferryman/.kotlin/daemon --daemon-autoshutdownIdleSeconds=7200 --daemon-shutdownDelayMilliseconds=1800000 --daemon-compilerClasspath /m2/repository/org/jetbrains/kotlin/kotlin-build-tools-impl/2.3.0/kotlin-build-tools-impl-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-build-tools-api/2.3.0/kotlin-build-tools-api-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-stdlib/2.3.0/kotlin-stdlib-2.3.0.jar:/m2/repository/org/jetbrains/annotations/13.0/annotations-13.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.3.0/kotlin-compiler-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-script-runtime/2.3.0/kotlin-script-runtime-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar:/m2/repository/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.3.0/kotlin-daemon-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-compiler-runner/2.3.0/kotlin-compiler-runner-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-daemon-client/2.3.0/kotlin-daemon-client-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.3.0/kotlin-scripting-compiler-embeddable-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-common/2.3.0/kotlin-scripting-common-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-jvm/2.3.0/kotlin-scripting-jvm-2.3.0.jar:/m2/repository/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.3.0/kotlin-scripting-compiler-impl-embeddable-2.3.0.jar
+[INFO] #1 retrying connecting to the daemon 
+[INFO] Options for KOTLIN DAEMON: CompilationOptions(compilerMode=NON_INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0, 3], reportSeverity=2, requestedCompilationResults=[], kotlinScriptExtensions=null)
+[WARNING] file:///work/src/main/kotlin/com/eventr/config/security/SecurityConfig.kt:122:14 'fun requiresChannel(requiresChannelCustomizer: Customizer<ChannelSecurityConfigurer.ChannelRequestMatcherRegistry<HttpSecurity!>!>!): HttpSecurity!' is deprecated. Deprecated in Java.
+[WARNING] file:///work/src/main/kotlin/com/eventr/controller/EventController.kt:106:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Boolean'.
+[WARNING] file:///work/src/main/kotlin/com/eventr/controller/FileUploadController.kt:12:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+[WARNING] file:///work/src/main/kotlin/com/eventr/service/FileUploadService.kt:15:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (java-compile) @ eventr ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eventr ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- kotlin:2.3.0:test-compile (test-compile) @ eventr ---
+[WARNING] Source root doesn't exist: /work/src/test/java
+[INFO] Applied plugin: 'spring'
+[INFO] Applied plugin: 'jpa'
+[INFO] Applied plugin: 'no-arg'
+[INFO] Options for KOTLIN DAEMON: CompilationOptions(compilerMode=NON_INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0, 3], reportSeverity=2, requestedCompilationResults=[], kotlinScriptExtensions=null)
+[WARNING] file:///work/src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt:11:8 'annotation class MockBean : Any, Annotation' is deprecated. Deprecated in Java.
+[WARNING] file:///work/src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt:26:6 'annotation class MockBean : Any, Annotation' is deprecated. Deprecated in Java.
+[WARNING] file:///work/src/test/kotlin/com/eventr/service/EventDrivenCheckInServiceTest.kt:79:43 Unnecessary safe call on a non-null receiver of type 'CheckInDto'.
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (java-test-compile) @ eventr ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ eventr ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.eventr.dto.EventDtoTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.eventr.dto.EventDtoTest
+[INFO] Running com.eventr.config.UserFixtureTest
+✅ User fixture validation passed!
+📧 Found 5 development users
+   - admin@eventr.dev (ADMIN)
+   - organizer@eventr.dev (ORGANIZER)
+   - user@eventr.dev (ATTENDEE)
+   - superadmin@eventr.dev (SUPER_ADMIN)
+   - test@example.com (ATTENDEE)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.416 s -- in com.eventr.config.UserFixtureTest
+[INFO] Running com.eventr.controller.FileUploadControllerTest
+14:33:54.563 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.eventr.controller.FileUploadControllerTest]: FileUploadControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:33:54.775 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.eventr.EventrApplication for test class com.eventr.controller.FileUploadControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-07T14:33:55.281Z  INFO 107 --- [           main] c.e.controller.FileUploadControllerTest  : Starting FileUploadControllerTest using Java 21.0.10 with PID 107 (started by ferryman in /work)
+2026-12-07T14:33:55.282Z  INFO 107 --- [           main] c.e.controller.FileUploadControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:33:56.554Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Configuring CORS with origins: [http://localhost:3000, http://localhost:8080]
+2026-12-07T14:33:56.554Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allowed methods: [GET, POST, PUT, DELETE, OPTIONS]
+2026-12-07T14:33:56.554Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allowed headers: [Content-Type, Authorization, X-Requested-With, Accept, Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+2026-12-07T14:33:56.554Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allow credentials: true
+2026-12-07T14:33:56.960Z  WARN 107 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 83cdfe09-c280-471f-a3bd-ef8b0176a9a0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T14:33:56.968Z  INFO 107 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T14:33:57.132Z  INFO 107 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T14:33:57.132Z  INFO 107 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T14:33:57.132Z  INFO 107 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T14:33:57.157Z  INFO 107 --- [           main] c.e.controller.FileUploadControllerTest  : Started FileUploadControllerTest in 2.279 seconds (process running for 4.927)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.042 s -- in com.eventr.controller.FileUploadControllerTest
+[INFO] Running com.eventr.model.RegistrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.eventr.model.RegistrationTest
+[INFO] Running com.eventr.model.EventTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.eventr.model.EventTest
+[INFO] Running com.eventr.model.EventTypeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.eventr.model.EventTypeTest
+[INFO] Running com.eventr.model.EventStatusTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.eventr.model.EventStatusTest
+[INFO] Running com.eventr.model.EventCategoryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.eventr.model.EventCategoryTest
+[INFO] Running com.eventr.model.SessionRegistrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.eventr.model.SessionRegistrationTest
+[INFO] Running com.eventr.model.SessionTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.eventr.model.SessionTest
+[INFO] Running com.eventr.service.SessionServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in com.eventr.service.SessionServiceTest
+[INFO] Running com.eventr.service.EventDrivenCheckInServiceTest
+2026-12-07T14:33:57.771Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Processing manual check-in for registration: d295092d-e6dc-4041-8715-7f627ef4fdc5
+2026-12-07T14:33:57.826Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Successfully processed manual check-in for registration: d295092d-e6dc-4041-8715-7f627ef4fdc5
+2026-12-07T14:33:57.832Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Processing bulk check-in for 2 registrations
+2026-12-07T14:33:57.833Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Successfully processed bulk check-in: 2/2 registrations
+2026-12-07T14:33:57.834Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Processing manual check-in for registration: 6aaf3509-d779-4a62-8027-0cba615e6993
+2026-12-07T14:33:57.837Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Processing manual check-in for registration: b02060a2-025d-4b04-b702-4b110f9b5122
+2026-12-07T14:33:57.843Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Processing bulk check-in for 2 registrations
+2026-12-07T14:33:57.843Z  WARN 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Skipping duplicate check-in for registration: bc7a8a49-f5eb-4823-907e-fea313af02b5
+2026-12-07T14:33:57.843Z  INFO 107 --- [           main] c.e.s.impl.EventDrivenCheckInService     : Successfully processed bulk check-in: 1/2 registrations
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in com.eventr.service.EventDrivenCheckInServiceTest
+[INFO] Running EmailService Tests
+2026-12-07T14:33:57.974Z  INFO 107 --- [           main] net.fortuna.ical4j.util.Configurator     : ical4j.properties not found.
+2026-12-07T14:33:57.983Z  WARN 107 --- [           main] n.fortuna.ical4j.data.CalendarOutputter  : One ore more components have errors: ValidationResult{entries=[ValidationEntry{message='Calendar must contain at least one component', level=ERROR, context='VCALENDAR'}]}
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in EmailService Tests
+[INFO] Running S3 Service Tests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in S3 Service Tests
+[INFO] Running EventModuleApi Tests
+[INFO] Running Clone Event Tests
+2026-12-07T14:33:58.299Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Cloned event d99988ab-c5c8-4dc8-a8dc-1b117c478001 to new event 34d9f1d0-0ce3-434f-b66c-3bd1d7ba6901
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in Clone Event Tests
+[INFO] Running Create Event Tests
+2026-12-07T14:33:58.303Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Creating new event: Test Event
+2026-12-07T14:33:58.305Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Created event Test Event with ID 623e07ad-5e8f-4a26-8ba9-2f5960714a10 and default instance 78ccf1da-b943-4e43-bf34-1e006596c398
+2026-12-07T14:33:58.306Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Creating new event: Test Event
+2026-12-07T14:33:58.306Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Created event Test Event with ID 0e56d694-9a90-4434-88ee-054a5fa8806a and default instance 6aea84e4-aa1e-4bb7-86b2-96c7d1da4795
+2026-12-07T14:33:58.307Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Creating new event: Test Event
+2026-12-07T14:33:58.307Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Created event Test Event with ID ce3f7107-bade-4931-ac18-8eb02359eaac and default instance 35b40878-509e-4ead-bbd3-e3d497898bda
+2026-12-07T14:33:58.310Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Creating new event: Test Event
+2026-12-07T14:33:58.310Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Created event Test Event with ID 8fff93f8-abb2-4220-b4f1-00f6bb9c6d00 and default instance e08604e4-63f2-4407-b6de-5dd45159e59f
+2026-12-07T14:33:58.313Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Creating new event: Test Event
+2026-12-07T14:33:58.313Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Created event Test Event with ID 863ade78-7e15-4b97-a13d-8fcf2ee2f193 and default instance ef322d38-1a8d-4560-bba0-d60a05b72fc8
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in Create Event Tests
+[INFO] Running Delete Event Tests
+2026-12-07T14:33:58.319Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Deleted event Test Event (48ab60f2-b176-4371-82dc-456a96bf8e79)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Delete Event Tests
+[INFO] Running Event Instance Tests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in Event Instance Tests
+[INFO] Running Find Events Tests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Find Events Tests
+[INFO] Running Get Event Tests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Get Event Tests
+[INFO] Running Publish Event Tests
+2026-12-07T14:33:58.336Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Published event Test Event (772cda67-1842-4fbc-b5ab-684204a9bfd4)
+2026-12-07T14:33:58.338Z  INFO 107 --- [           main] c.e.m.event.internal.EventModuleApiImpl  : Published event Test Event (470b758d-bc65-4de7-b055-8110745e9145)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in Publish Event Tests
+[INFO] Running Update Event Tests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in Update Event Tests
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in EventModuleApi Tests
+[INFO] Running com.eventr.EventrApplicationTests
+2026-12-07T14:33:58.346Z  INFO 107 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.eventr.EventrApplicationTests]: EventrApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T14:33:58.366Z  INFO 107 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.eventr.EventrApplication for test class com.eventr.EventrApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.9)
+
+2026-12-07T14:33:58.472Z  INFO 107 --- [           main] com.eventr.EventrApplicationTests        : Starting EventrApplicationTests using Java 21.0.10 with PID 107 (started by ferryman in /work)
+2026-12-07T14:33:58.472Z DEBUG 107 --- [           main] com.eventr.EventrApplicationTests        : Running with Spring Boot v3.5.9, Spring v6.2.15
+2026-12-07T14:33:58.472Z  INFO 107 --- [           main] com.eventr.EventrApplicationTests        : The following 1 profile is active: "test"
+2026-12-07T14:34:00.220Z  WARN 107 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-07T14:34:02.812Z  WARN 107 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-07T14:34:02.857Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Configuring CORS with origins: [http://localhost:3000, http://localhost:8080]
+2026-12-07T14:34:02.858Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allowed methods: [GET, POST, PUT, DELETE, OPTIONS, PATCH]
+2026-12-07T14:34:02.858Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allowed headers: [*]
+2026-12-07T14:34:02.858Z  INFO 107 --- [           main] c.eventr.config.application.WebConfig    : Allow credentials: true
+2026-12-07T14:34:02.907Z  WARN 107 --- [           main] thorizationManagerRequestMatcherRegistry : One of the patterns in [GET, /api/events/public/**] is missing a leading slash. This is discouraged; please include the leading slash in all your request matcher patterns. In future versions of Spring Security, leaving out the leading slash will result in an exception.
+2026-12-07T14:34:03.095Z  INFO 107 --- [           main] com.eventr.EventrApplicationTests        : Started EventrApplicationTests in 4.726 seconds (process running for 10.865)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.755 s -- in com.eventr.EventrApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 104, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ eventr ---
+[INFO] Loading execution data file /work/target/jacoco.exec
+[INFO] Analyzed bundle 'eventr' with 70 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ eventr ---
+[INFO] Loading execution data file /work/target/jacoco.exec
+[INFO] Analyzed bundle 'eventr' with 70 classes
+[INFO] All coverage checks have been met.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ eventr ---
+[INFO] Building jar: /work/target/eventr-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.9:repackage (repackage) @ eventr ---
+[INFO] Replacing main artifact /work/target/eventr-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/eventr-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.463 s
+[INFO] Finished at: 2026-12-07T14:34:06Z
+[INFO] ------------------------------------------------------------------------

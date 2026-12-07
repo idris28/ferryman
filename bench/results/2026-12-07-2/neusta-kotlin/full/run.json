@@ -1,0 +1,30 @@
+{
+  "app" : "neusta-kotlin",
+  "mode" : "FULL",
+  "heldout" : true,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 106,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "BUILD_CONFIG" : 1
+  },
+  "modelCalls" : 7,
+  "inputTokens" : 24068,
+  "outputTokens" : 4534,
+  "costUsd" : 0.186952,
+  "wallClockSeconds" : 85,
+  "upstream" : null,
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "UNKNOWN" : 1,
+    "BUILD_CONFIG" : 1,
+    "SPRING_FRAMEWORK_7" : 1
+  },
+  "blocked" : [ "COMPILE UploadRequestSender.kt:17: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\ndiff --git a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)", "COMPILE UploadRequestSender.kt:25: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\n--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n+++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt\n@@ -14,11 +14,11 @@ class UploadRequestSender {\n     @Autowired\n     private lateinit var testRestTemplate: TestRestTemplate\n \n-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {\n         return sendUploadRequest(file, HttpMethod.POST, responseType)\n     }\n \n-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n+    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {\n         val fileSystemResource = buildFileResource(file)\n         val requestEntity = buildHttpEntity(fileSystemResource)" ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

@@ -1,0 +1,187 @@
+{
+  "runId" : "20261207-143113-2840",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.7",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 173,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : {
+    "testsRun" : 173,
+    "failures" : 0,
+    "errors" : 6,
+    "skipped" : 0
+  },
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 41,
+    "deleted" : 27,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/challenges/api/FlowStatus.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/challenges/app/handlers/CompleteChallengeHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/firebase/infrastructure/messaging/sender/FirebaseSenderImpl.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/api/FlowStatus.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/security/api/DecryptJweCmd.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application.yml",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java",
+    "added" : 3,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/test/config/TestPostgresConfig.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationConverter.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProvider.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationToken.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/mobile/MobileConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationConverter.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationProvider.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationToken.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminController.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileController.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantController.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CreatePairingHandler.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/utils/QrClaimsProvider.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/utils/QrDecoder.java", "src/main/java/knemognition/heartauth/orchestrator/security/config/SecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/security/config/jwt/JwtConfig.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationConverterTest.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationProviderTest.java", "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CreatePairingHandlerTest.java", "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java", "src/test/java/knemognition/heartauth/orchestrator/security/SecurityJwtIntegrationTest.java" ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside `<dependencies>`, so they require `--allow-build-edits`. Options:\n1. Upgrade the `spring-cloud-dependencies` import to a release train that supports Boot 4.2.\n2. Downgrade the parent to Boot 4.1.x.\n3. Set `spring.cloud.compatibility-verifier.enabled=false` (hides the incompatibility; not recommended).", "TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither is allowed here.\n\nOptions, each needing --allow-build-edits:\n1. Move spring-cloud-dependencies to a release train that supports Boot 4.2.\n2. Set the parent to Boot 4.1.x.\n3. Set spring.cloud.compatibility-verifier.enabled=false (not recommended).", "TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can't confirm which Spring Cloud release supports 4.2, and a wrong guess won't resolve. Options:\n1. Change the parent to Boot 4.1.x; this may fall outside \"dependency versions only\".\n2. Move `spring-cloud-dependencies` to a release that supports Boot 4.2, once it exists.\n3. Wait for that release." ],
+  "environment" : [ ],
+  "errorsLeft" : 6,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/test/config/TestPostgresConfig.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

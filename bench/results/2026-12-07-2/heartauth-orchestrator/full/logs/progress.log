@@ -1,0 +1,30 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/heartauth-orchestrator/full-runs/20261207-143113-2840
+Build after stage 1: 2 error(s) {COMPILE=2}
+[1] classify COMPILE DeviceEntity.java:10 -> UNKNOWN (US$0.02)
+[2] fix UNKNOWN COMPILE DeviceEntity.java:10 (attempt 1/2) -> KEPT: 1 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.03, total US$0.05)
+[3] classify COMPILE AdminApiKeyAuthenticationToken.java:14 -> SPRING_SECURITY_7 (US$0.02)
+[4] fix SPRING_SECURITY_7 COMPILE AdminApiKeyAuthenticationToken.java:14 (attempt 1/4) -> KEPT: 1 error(s) fixed, 1 left (US$0.02, total US$0.09)
+[5] classify COMPILE TenantApiKeyAuthenticationToken.java:14 -> SPRING_SECURITY_7 (US$0.02)
+[6] fix SPRING_SECURITY_7 COMPILE TenantApiKeyAuthenticationToken.java:14 (attempt 1/4) -> KEPT: 1 error(s) fixed, 6 revealed (the earlier build hadn't reached them), 6 left (US$0.02, total US$0.13)
+[7] classify TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token -> DEPENDENCY_VERSION (US$0.05)
+[8] fix DEPENDENCY_VERSION TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes the build outside <dependencies> (plugins, profiles, ...); this needs --allow-build-edits (US$0.11, total US$0.29)
+[9] fix DEPENDENCY_VERSION TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token (attempt 2/4) -> BLOCKED (US$0.09)
+    BLOCKED TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside `<dependencies>`, so they require `--allow-build-edits`. Options:
+1. Upgrade the `spring-cloud-dependencies` import to a release train that supports Boot 4.2.
+2. Downgrade the parent to Boot 4.1.x.
+3. Set `spring.cloud.compatibility-verifier.enabled=false` (hides the incompatibility; not recommended).
+[10] classify TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant -> DEPENDENCY_VERSION (US$0.03)
+[11] fix DEPENDENCY_VERSION TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant (attempt 1/4) -> REJECTED_BUILD_EDIT: pom.xml: changes the build outside <dependencies> (plugins, profiles, ...); this needs --allow-build-edits (US$0.10, total US$0.51)
+[12] fix DEPENDENCY_VERSION TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant (attempt 2/4) -> BLOCKED (US$0.08)
+    BLOCKED TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither is allowed here.
+
+Options, each needing --allow-build-edits:
+1. Move spring-cloud-dependencies to a release train that supports Boot 4.2.
+2. Set the parent to Boot 4.1.x.
+3. Set spring.cloud.compatibility-verifier.enabled=false (not recommended).
+[13] classify TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk -> DEPENDENCY_VERSION (US$0.05)
+[14] fix DEPENDENCY_VERSION TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk (attempt 1/4) -> BLOCKED (US$0.11)
+    BLOCKED TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can't confirm which Spring Cloud release supports 4.2, and a wrong guess won't resolve. Options:
+1. Change the parent to Boot 4.1.x; this may fall outside "dependency versions only".
+2. Move `spring-cloud-dependencies` to a release that supports Boot 4.2, once it exists.
+3. Wait for that release.

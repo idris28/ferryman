@@ -1,0 +1,58 @@
+{
+  "runId" : "20261207-143546-2cd6",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.9",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 104,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 20,
+    "deleted" : 21,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/com/eventr/config/FixtureDataLoader.kt",
+    "added" : 103,
+    "deleted" : 105,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/com/eventr/controller/FileUploadController.kt",
+    "added" : 1,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application-prod.properties",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/com/eventr/config/UserFixtureTest.kt",
+    "added" : 5,
+    "deleted" : 7,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt",
+    "added" : 4,
+    "deleted" : 4,
+    "binary" : false
+  }, {
+    "path" : "src/test/resources/application-test.yml",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "PARTIAL",
+  "stopReason" : "every remaining error is blocked or reported",
+  "blocked" : [ "COMPILE UserFixtureTest.kt:46: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:\n--- a/src/test/kotlin/com/eventr/config/UserFixtureTest.kt\n+++ b/src/test/kotlin/com/eventr/config/UserFixtureTest.kt\n@@ -42,7 +42,7 @@ class UserFixtureTest {\n         assert(users.size() >= 3) { \"Should have at least 3 test users\" }\n \n         // Verify required users exist\n-        val userEmails = users.map { it[\"email\"].asString() }.toSet()\n+        val userEmails: Set<String> = users.map { it[\"email\"].asString() }.toSet()\n         assert(userEmails.contains(\"admin@eventr.dev\")) { \"Should have admin user\" }\n         assert(userEmails.contains(\"organizer@eventr.dev\")) { \"Should have organizer user\" }\n         assert(userEmails.contains(\"user@eventr.dev\")) { \"Should have regular user\" }" ],
+  "environment" : [ ],
+  "errorsLeft" : 3,
+  "recipeTestChecks" : [ ]
+}

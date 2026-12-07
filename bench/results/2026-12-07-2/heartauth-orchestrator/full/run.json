@@ -1,0 +1,31 @@
+{
+  "app" : "heartauth-orchestrator",
+  "mode" : "FULL",
+  "heldout" : true,
+  "outcome" : "PARTIAL",
+  "compiles" : true,
+  "testsBefore" : 173,
+  "testsAfter" : 173,
+  "failuresAfter" : 6,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "UNKNOWN" : 1,
+    "SPRING_SECURITY_7" : 2
+  },
+  "modelCalls" : 15,
+  "inputTokens" : 144755,
+  "outputTokens" : 10104,
+  "costUsd" : 0.781100,
+  "wallClockSeconds" : 180,
+  "upstream" : null,
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ ],
+  "classifiedByClass" : {
+    "SPRING_SECURITY_7" : 2,
+    "DEPENDENCY_VERSION" : 3,
+    "UNKNOWN" : 1
+  },
+  "blocked" : [ "TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside `<dependencies>`, so they require `--allow-build-edits`. Options:\n1. Upgrade the `spring-cloud-dependencies` import to a release train that supports Boot 4.2.\n2. Downgrade the parent to Boot 4.1.x.\n3. Set `spring.cloud.compatibility-verifier.enabled=false` (hides the incompatibility; not recommended).", "TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither is allowed here.\n\nOptions, each needing --allow-build-edits:\n1. Move spring-cloud-dependencies to a release train that supports Boot 4.2.\n2. Set the parent to Boot 4.1.x.\n3. Set spring.cloud.compatibility-verifier.enabled=false (not recommended).", "TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can't confirm which Spring Cloud release supports 4.2, and a wrong guess won't resolve. Options:\n1. Change the parent to Boot 4.1.x; this may fall outside \"dependency versions only\".\n2. Move `spring-cloud-dependencies` to a release that supports Boot 4.2, once it exists.\n3. Wait for that release." ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

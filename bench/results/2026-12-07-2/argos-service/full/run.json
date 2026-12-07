@@ -1,0 +1,34 @@
+{
+  "app" : "argos-service",
+  "mode" : "FULL",
+  "heldout" : true,
+  "outcome" : "PARTIAL",
+  "compiles" : false,
+  "testsBefore" : 581,
+  "testsAfter" : null,
+  "failuresAfter" : null,
+  "testGuardRejections" : 0,
+  "keptByClass" : {
+    "BUILD_CONFIG" : 1,
+    "SPRING_SECURITY_7" : 1,
+    "JACKSON_3" : 2,
+    "MODULE_RELOCATION" : 1
+  },
+  "modelCalls" : 13,
+  "inputTokens" : 121043,
+  "outputTokens" : 6593,
+  "costUsd" : 0.616032,
+  "wallClockSeconds" : 160,
+  "upstream" : null,
+  "detail" : "every remaining error is blocked or reported",
+  "excludedTests" : [ "ArgosServiceApplicationTest", "AttestationRepositoryTest", "LayoutRepositoryTest", "LinkRepositoryTest", "NodeRepositoryTest", "PersonalAccountRepositoryTest", "ReleaseDossierRepositoryTest", "ReleaseRepositoryTest", "RoleAssignmentRepositoryTest", "SecurityConfigTest", "ServiceAccountProviderServiceTest", "ServiceAccountRepositoryTest" ],
+  "classifiedByClass" : {
+    "BUILD_CONFIG" : 1,
+    "SPRING_SECURITY_7" : 1,
+    "JACKSON_3" : 3,
+    "MODULE_RELOCATION" : 1
+  },
+  "blocked" : [ "COMPILE JsonMapperTest.java:34: model says a person must decide: Jackson 3 has no `JavaTimeModule`, because java.time support is built into databind. `JsonMapperConfig.dateTimeModule()` is gone too. Fixing `testNotNull` and the injected module field would change what the test checks.\n\nOptions:\n1. A person rewrites or removes `testNotNull` and the `module` field.\n2. Add a placeholder `JacksonModule` bean named `dateTimeModule()`." ],
+  "environment" : [ ],
+  "ferrymanVersion" : "0.2.0-SNAPSHOT"
+}

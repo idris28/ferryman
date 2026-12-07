@@ -1,0 +1,253 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< de.neusta:ncc-kotlin >------------------------
+[INFO] Building Neusta Code Challenge with Kotlin 2017.11.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ncc-kotlin ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ ncc-kotlin ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- kotlin:1.9.25:compile (compile) @ ncc-kotlin ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ncc-kotlin ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ ncc-kotlin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- kotlin:1.9.25:test-compile (test-compile) @ ncc-kotlin ---
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ ncc-kotlin ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running de.neusta.ncc.application.validator.LdapUserUniqueValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in de.neusta.ncc.application.validator.LdapUserUniqueValidatorTest
+[INFO] Running de.neusta.ncc.application.validator.StringListUniqueCheckerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in de.neusta.ncc.application.validator.StringListUniqueCheckerTest
+[INFO] Running de.neusta.ncc.application.validator.RoomUniqueValidatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in de.neusta.ncc.application.validator.RoomUniqueValidatorTest
+[INFO] Running de.neusta.ncc.application.RoomImportServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in de.neusta.ncc.application.RoomImportServiceTest
+[INFO] Running de.neusta.ncc.infrastructure.UploadRestControllerIntegrationTest
+14:34:23.395 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [de.neusta.ncc.infrastructure.UploadRestControllerIntegrationTest]: UploadRestControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:34:23.584 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration de.neusta.ncc.NccApplication for test class de.neusta.ncc.infrastructure.UploadRestControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.8)
+
+2026-12-07T14:34:23.853Z  INFO 63 --- [           main] .n.i.UploadRestControllerIntegrationTest : Starting UploadRestControllerIntegrationTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T14:34:23.854Z  INFO 63 --- [           main] .n.i.UploadRestControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:34:24.398Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-07T14:34:24.407Z  INFO 63 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T14:34:24.407Z  INFO 63 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.49]
+2026-12-07T14:34:24.435Z  INFO 63 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T14:34:24.435Z  INFO 63 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 571 ms
+2026-12-07T14:34:24.663Z  INFO 63 --- [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-07T14:34:24.812Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 45859 (http) with context path '/'
+2026-12-07T14:34:24.817Z  INFO 63 --- [           main] .n.i.UploadRestControllerIntegrationTest : Started UploadRestControllerIntegrationTest in 1.128 seconds (process running for 2.077)
+2026-12-07T14:34:25.423Z  INFO 63 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T14:34:25.423Z  INFO 63 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T14:34:25.425Z  INFO 63 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.184 s -- in de.neusta.ncc.infrastructure.UploadRestControllerIntegrationTest
+[INFO] Running de.neusta.ncc.infrastructure.mapper.RoomMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in de.neusta.ncc.infrastructure.mapper.RoomMapperTest
+[INFO] Running de.neusta.ncc.infrastructure.mapper.CacheRoomRepositoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in de.neusta.ncc.infrastructure.mapper.CacheRoomRepositoryTest
+[INFO] Running de.neusta.ncc.infrastructure.mapper.CsvImportMapperTest
+2026-12-07T14:34:25.519Z ERROR 63 --- [           main] d.n.n.i.mapper.CsvImportMapper           : File %s is empty
+2026-12-07T14:34:25.522Z ERROR 63 --- [           main] d.n.n.i.mapper.CsvImportMapper           : File %s is empty
+2026-12-07T14:34:25.524Z ERROR 63 --- [           main] d.n.n.i.mapper.CsvImportMapper           : Could not import 
+
+java.io.IOException: null
+	at de.neusta.ncc.infrastructure.mapper.CsvImportMapperTest$BytesThrowsExceptionMultipartFile.getBytes(CsvImportMapperTest.kt:85) ~[test-classes/:na]
+	at de.neusta.ncc.infrastructure.mapper.CsvImportMapper.loadBytes(CsvImportMapper.kt:46) ~[classes/:na]
+	at de.neusta.ncc.infrastructure.mapper.CsvImportMapper.map(CsvImportMapper.kt:29) ~[classes/:na]
+	at de.neusta.ncc.infrastructure.mapper.CsvImportMapperTest.testMapWithGetBytesThrowsIOException(CsvImportMapperTest.kt:80) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786) ~[junit-platform-commons-1.14.1.jar:1.14.1]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514) ~[junit-platform-commons-1.14.1.jar:1.14.1]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-5.14.1.jar:5.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.14.1.jar:1.14.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.4.jar:3.5.4]
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in de.neusta.ncc.infrastructure.mapper.CsvImportMapperTest
+[INFO] Running de.neusta.ncc.infrastructure.mapper.CsvPersonToPersonMapperTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in de.neusta.ncc.infrastructure.mapper.CsvPersonToPersonMapperTest
+[INFO] Running de.neusta.ncc.infrastructure.UploadRestControllerTest
+2026-12-07T14:34:25.538Z  INFO 63 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [de.neusta.ncc.infrastructure.UploadRestControllerTest]: UploadRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T14:34:25.540Z  INFO 63 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration de.neusta.ncc.NccApplication for test class de.neusta.ncc.infrastructure.UploadRestControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.8)
+
+2026-12-07T14:34:25.560Z  INFO 63 --- [           main] d.n.n.i.UploadRestControllerTest         : Starting UploadRestControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T14:34:25.561Z  INFO 63 --- [           main] d.n.n.i.UploadRestControllerTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:34:25.857Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-07T14:34:25.859Z  INFO 63 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T14:34:25.859Z  INFO 63 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.49]
+2026-12-07T14:34:25.875Z  INFO 63 --- [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-07T14:34:25.875Z  INFO 63 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 313 ms
+2026-12-07T14:34:25.975Z  INFO 63 --- [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-07T14:34:26.022Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 46365 (http) with context path '/'
+2026-12-07T14:34:26.028Z  INFO 63 --- [           main] d.n.n.i.UploadRestControllerTest         : Started UploadRestControllerTest in 0.484 seconds (process running for 3.288)
+2026-12-07T14:34:26.146Z  INFO 63 --- [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T14:34:26.148Z  INFO 63 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T14:34:26.149Z  INFO 63 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-07T14:34:26.208Z  WARN 63 --- [o-auto-2-exec-3] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+2026-12-07T14:34:26.224Z  WARN 63 --- [o-auto-2-exec-4] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2026-12-07T14:34:26.228Z  WARN 63 --- [o-auto-2-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+2026-12-07T14:34:26.241Z  WARN 63 --- [o-auto-2-exec-7] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.multipart.support.MissingServletRequestPartException: Required part 'file' is not present.]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.864 s -- in de.neusta.ncc.infrastructure.UploadRestControllerTest
+[INFO] Running de.neusta.ncc.infrastructure.RoomRestControllerTest
+2026-12-07T14:34:26.406Z  INFO 63 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [de.neusta.ncc.infrastructure.RoomRestControllerTest]: RoomRestControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-07T14:34:26.409Z  INFO 63 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration de.neusta.ncc.NccApplication for test class de.neusta.ncc.infrastructure.RoomRestControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.8)
+
+2026-12-07T14:34:26.430Z  INFO 63 --- [           main] d.n.n.i.RoomRestControllerTest           : Starting RoomRestControllerTest using Java 21.0.10 with PID 63 (started by ferryman in /work)
+2026-12-07T14:34:26.430Z  INFO 63 --- [           main] d.n.n.i.RoomRestControllerTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:34:26.577Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-07T14:34:26.579Z  INFO 63 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T14:34:26.582Z  INFO 63 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.49]
+2026-12-07T14:34:26.603Z  INFO 63 --- [           main] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-07T14:34:26.603Z  INFO 63 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 171 ms
+2026-12-07T14:34:26.628Z  INFO 63 --- [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-07T14:34:26.641Z  INFO 63 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41607 (http) with context path '/'
+2026-12-07T14:34:26.642Z  INFO 63 --- [           main] d.n.n.i.RoomRestControllerTest           : Started RoomRestControllerTest in 0.226 seconds (process running for 3.902)
+2026-12-07T14:34:26.677Z  INFO 63 --- [o-auto-3-exec-1] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T14:34:26.700Z  INFO 63 --- [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T14:34:26.701Z  INFO 63 --- [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-07T14:34:26.701Z  WARN 63 --- [o-auto-3-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+2026-12-07T14:34:26.716Z  WARN 63 --- [o-auto-3-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-12-07T14:34:26.719Z  WARN 63 --- [o-auto-3-exec-3] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+2026-12-07T14:34:26.807Z  WARN 63 --- [o-auto-3-exec-3] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+2026-12-07T14:34:26.810Z  WARN 63 --- [o-auto-3-exec-4] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'POST' is not supported]
+2026-12-07T14:34:26.813Z  WARN 63 --- [o-auto-3-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.424 s -- in de.neusta.ncc.infrastructure.RoomRestControllerTest
+[INFO] Running Create room with room
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in Create room with room
+[INFO] Running de.neusta.ncc.domain.PersonTest
+[INFO] Running Create person with person
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in Create person with person
+[INFO] Running Test toString() with
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in Test toString() with
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in de.neusta.ncc.domain.PersonTest
+[INFO] Running de.neusta.ncc.domain.PersonTitleTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in de.neusta.ncc.domain.PersonTitleTest
+[INFO] Running de.neusta.ncc.domain.PersonAdditionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in de.neusta.ncc.domain.PersonAdditionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 106, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ ncc-kotlin ---
+[INFO] Building jar: /work/target/ncc-kotlin.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.8:repackage (repackage) @ ncc-kotlin ---
+[INFO] Replacing main artifact /work/target/ncc-kotlin.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/ncc-kotlin.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.014 s
+[INFO] Finished at: 2026-12-07T14:34:27Z
+[INFO] ------------------------------------------------------------------------

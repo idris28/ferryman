@@ -1,0 +1,21 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/eventr/full-runs/20261207-143546-2cd6
+Build after stage 1: 4 error(s) {COMPILE=4}
+[1] classify COMPILE FixtureDataLoader.kt:20 -> UNKNOWN (US$0.02)
+[2] fix UNKNOWN COMPILE FixtureDataLoader.kt:20 (attempt 1/2) -> KEPT: 2 error(s) fixed, 2 left (US$0.05, total US$0.07)
+[3] classify COMPILE FixtureDataLoader.kt:94 -> JACKSON_3 (US$0.02)
+[4] fix JACKSON_3 COMPILE FixtureDataLoader.kt:94 (attempt 1/4) -> NOT_IMPROVED: the targeted error is still there; errors now: (US$0.13, total US$0.22)
+[5] fix JACKSON_3 COMPILE FixtureDataLoader.kt:94 (attempt 2/4) -> KEPT: 1 error(s) fixed, 3 revealed (the earlier build hadn't reached them), 3 left (US$0.11, total US$0.33)
+[6] classify COMPILE UserFixtureTest.kt:46 -> JACKSON_3 (US$0.03)
+[7] fix JACKSON_3 COMPILE UserFixtureTest.kt:46 (attempt 1/4) -> BLOCKED: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: (US$0.17, total US$0.52)
+    BLOCKED COMPILE UserFixtureTest.kt:46: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:
+--- a/src/test/kotlin/com/eventr/config/UserFixtureTest.kt
++++ b/src/test/kotlin/com/eventr/config/UserFixtureTest.kt
+@@ -42,7 +42,7 @@ class UserFixtureTest {
+         assert(users.size() >= 3) { "Should have at least 3 test users" }
+ 
+         // Verify required users exist
+-        val userEmails = users.map { it["email"].asString() }.toSet()
++        val userEmails: Set<String> = users.map { it["email"].asString() }.toSet()
+         assert(userEmails.contains("admin@eventr.dev")) { "Should have admin user" }
+         assert(userEmails.contains("organizer@eventr.dev")) { "Should have organizer user" }
+         assert(userEmails.contains("user@eventr.dev")) { "Should have regular user" }

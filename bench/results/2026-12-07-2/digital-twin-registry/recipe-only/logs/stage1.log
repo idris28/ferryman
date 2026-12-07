@@ -1,0 +1,65 @@
+Worktree ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/digital-twin-registry/recipe-only-ferryman on new branch ferryman/boot4 at 4aa9605
+OpenRewrite recipe failed with exit code 1; the worktree is left as it is for inspection
+--- OpenRewrite recipe output ---
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Tractus-X Semantic Layer Digital Twin Registry                     [pom]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Access Control Interface [jar]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry SQL Backed Access Control Implementation [jar]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Backend             [jar]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Access Control Extension for Eclipse Dataspace Connector Dataplane [jar]
+[INFO] 
+[INFO] -------------< org.eclipse.tractusx:digital-twin-registry >-------------
+[INFO] Building Tractus-X Semantic Layer Digital Twin Registry DEV-SNAPSHOT [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:run (default-cli) > process-test-classes @ digital-twin-registry >>>
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ digital-twin-registry ---
+[INFO] jacocoArgLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/work/target/jacoco.exec,append=true
+[INFO] 
+[INFO] <<< rewrite:6.46.1:run (default-cli) < process-test-classes @ digital-twin-registry <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:run (default-cli) @ digital-twin-registry ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for org.eclipse.tractusx:digital-twin-registry:DEV-SNAPSHOT
+[INFO] 
+[INFO] --< org.eclipse.tractusx.digital_twin_registry:digital-twin-registry-access-control-service-interface >--
+[INFO] Building Tractus-X Semantic Layer Digital Twin Registry Access Control Interface DEV-SNAPSHOT [2/5]
+[INFO]   from access-control-service-interface/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:run (default-cli) > process-test-classes @ digital-twin-registry-access-control-service-interface >>>
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (default) @ digital-twin-registry-access-control-service-interface ---
+[INFO] jacocoArgLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.11/org.jacoco.agent-0.8.11-runtime.jar=destfile=/work/access-control-service-interface/target/jacoco.exec,append=true
+[INFO] 
+[INFO] --- git-commit-id:5.0.0:revision (default) @ digital-twin-registry-access-control-service-interface ---
+[INFO] dotGitDirectory ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/digital-twin-registry/recipe-only/.git/worktrees/recipe-only-ferryman
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Tractus-X Semantic Layer Digital Twin Registry DEV-SNAPSHOT:
+[INFO] 
+[INFO] Tractus-X Semantic Layer Digital Twin Registry ..... SUCCESS [  0.301 s]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Access Control Interface FAILURE [  0.201 s]
+[INFO] Tractus-X Semantic Layer Digital Twin Registry SQL Backed Access Control Implementation SKIPPED
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Backend SKIPPED
+[INFO] Tractus-X Semantic Layer Digital Twin Registry Access Control Extension for Eclipse Dataspace Connector Dataplane SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.652 s
+[INFO] Finished at: 2026-12-07T14:34:14Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal io.github.git-commit-id:git-commit-id-maven-plugin:5.0.0:revision (default) on project digital-twin-registry-access-control-service-interface: Could not complete Mojo execution... Error: Could not get HEAD Ref, are you sure you have some commits in the dotGitDirectory? -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :digital-twin-registry-access-control-service-interface

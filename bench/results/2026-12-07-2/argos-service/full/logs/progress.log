@@ -1,0 +1,20 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/argos-service/full-runs/20261207-143138-072f
+Build after stage 1: 755 error(s) {COMPILE=755}
+[1] classify COMPILE JsonMapperConfig.java:30 -> JACKSON_3 (US$0.01)
+[2] fix JACKSON_3 COMPILE JsonMapperConfig.java:30 (attempt 1/4) -> KEPT: 1 error(s) fixed, 753 left (US$0.07, total US$0.09)
+[3] classify COMPILE RestArtifact.java:11 -> BUILD_CONFIG (US$0.01)
+[4] fix BUILD_CONFIG COMPILE RestArtifact.java:11 (attempt 1/4) -> KEPT: 420 error(s) fixed, 2 revealed (the earlier build hadn't reached them), 2 left (US$0.06, total US$0.16)
+[5] classify COMPILE SecurityConfig.java:119 -> SPRING_SECURITY_7 (US$0.02)
+[6] fix SPRING_SECURITY_7 COMPILE SecurityConfig.java:119 (attempt 1/4) -> KEPT: 1 error(s) fixed, 1 left (US$0.06, total US$0.25)
+[7] classify COMPILE CustomStatelessAuthorizationRequestRepository.java:47 -> JACKSON_3 (US$0.02)
+[8] fix JACKSON_3 COMPILE CustomStatelessAuthorizationRequestRepository.java:47 (attempt 1/4) -> KEPT: 1 error(s) fixed, 4 revealed (the earlier build hadn't reached them), 4 left (US$0.09, total US$0.36)
+[9] classify COMPILE JsonMapperTest.java:34 -> JACKSON_3 (US$0.02)
+[10] fix JACKSON_3 COMPILE JsonMapperTest.java:34 (attempt 1/4) -> BLOCKED (US$0.08)
+    BLOCKED COMPILE JsonMapperTest.java:34: model says a person must decide: Jackson 3 has no `JavaTimeModule`, because java.time support is built into databind. `JsonMapperConfig.dateTimeModule()` is gone too. Fixing `testNotNull` and the injected module field would change what the test checks.
+
+Options:
+1. A person rewrites or removes `testNotNull` and the `module` field.
+2. Add a placeholder `JacksonModule` bean named `dateTimeModule()`.
+[11] classify COMPILE SecurityConfigTest.java:31 -> MODULE_RELOCATION (US$0.02)
+    masked 3 secret(s) in the files sent
+[12] fix MODULE_RELOCATION COMPILE SecurityConfigTest.java:31 (attempt 1/4) -> KEPT: 2 error(s) fixed, 2 left (US$0.09, total US$0.56)

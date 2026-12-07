@@ -1,0 +1,41 @@
+Run store: ~/.ferryman/bench-work/2026-12-07-2-13737758436393019712/neusta-kotlin/full-runs/20261207-143541-dda4
+Build after stage 1: 95 error(s) {OTHER=95}
+[1] classify OTHER  -> BUILD_CONFIG (US$0.01)
+[2] fix BUILD_CONFIG OTHER  (attempt 1/4) -> KEPT: 95 error(s) fixed, 3 revealed (the earlier build hadn't reached them), 3 left (US$0.05, total US$0.06)
+[3] classify COMPILE UploadRequestSender.kt:17 -> SPRING_FRAMEWORK_7 (US$0.02)
+[4] fix SPRING_FRAMEWORK_7 COMPILE UploadRequestSender.kt:17 (attempt 1/4) -> BLOCKED: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: (US$0.03, total US$0.12)
+    BLOCKED COMPILE UploadRequestSender.kt:17: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:
+diff --git a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt
+--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt
++++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt
+@@ -14,11 +14,11 @@ class UploadRequestSender {
+     @Autowired
+     private lateinit var testRestTemplate: TestRestTemplate
+ 
+-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {
++    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {
+         return sendUploadRequest(file, HttpMethod.POST, responseType)
+     }
+ 
+-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {
++    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {
+         val fileSystemResource = buildFileResource(file)
+         val requestEntity = buildHttpEntity(fileSystemResource)
+[5] classify COMPILE UploadRequestSender.kt:25 -> UNKNOWN (US$0.02)
+[6] fix UNKNOWN COMPILE UploadRequestSender.kt:25 (attempt 1/2) -> BLOCKED: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: (US$0.03, total US$0.16)
+    BLOCKED COMPILE UploadRequestSender.kt:25: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand:
+--- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt
++++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt
+@@ -14,11 +14,11 @@ class UploadRequestSender {
+     @Autowired
+     private lateinit var testRestTemplate: TestRestTemplate
+ 
+-    fun <T> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {
++    fun <T : Any> sendUploadRequest(file: String?, responseType: Class<T>): ResponseEntity<T> {
+         return sendUploadRequest(file, HttpMethod.POST, responseType)
+     }
+ 
+-    fun <T> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {
++    fun <T : Any> sendUploadRequest(file: String?, httpMethod: HttpMethod, responseType: Class<T>): ResponseEntity<T> {
+         val fileSystemResource = buildFileResource(file)
+         val requestEntity = buildHttpEntity(fileSystemResource)

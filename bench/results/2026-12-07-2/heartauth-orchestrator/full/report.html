@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.7 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>The run ended PARTIAL on the upgrade from Spring Boot 3.5.7 to 4.2.0, stopping because every remaining error is blocked or reported. Six of 173 tests now error where none did before. The OpenRewrite recipe made most of the change across 23 files. Three small patches were kept on top of it: a Hibernate 7 import move in <code>DeviceEntity.java</code>, and a <code>(Collection) null</code> cast in <code>AdminApiKeyAuthenticationToken.java</code> and <code>TenantApiKeyAuthenticationToken.java</code> to resolve the new Spring Security 7 constructor ambiguity. The most important thing to check is the blocked Spring Cloud incompatibility, because Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x. That incompatibility is what breaks <code>SecurityJwtIntegrationTest</code>, <code>TenantsModuleIntegrationTest</code> and <code>OrchestratorApplicationTests</code>, so the branch can&#39;t merge as-is until someone chooses between a newer release train and a Boot 4.1.x parent, either of which needs <code>--allow-build-edits</code>.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The recipe changed <code>AdminSecurityConfig.java</code> and <code>TenantSecurityConfig.java</code>, but the integration tests that would exercise them don&#39;t start yet, so their behaviour under Spring Security 7 is unverified.</li>
+<li>The model was not sure a Spring Cloud release supporting Boot 4.2 exists yet, so check that before choosing the release-train option.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>Security-related</h3>
+<p>These files use Spring Security. Check that no rule got more open.</p>
+<ul>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java</code>: recipe</li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java</code>: recipe</li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java</code>: recipe</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java</code>: recipe</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java</code>: recipe</li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationToken.java</code>: patch (call 4, SPRING_SECURITY_7)</li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationToken.java</code>: patch (call 6, SPRING_SECURITY_7)</li>
+</ul>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+<li><code>src/test/java/test/config/TestPostgresConfig.java</code>: recipe; assertions unchanged (checked by TestGuard)</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token</strong>: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside <code>&lt;dependencies&gt;</code>, so they require <code>--allow-build-edits</code>. Options:
+<ol>
+<li>Upgrade the <code>spring-cloud-dependencies</code> import to a release train that supports Boot 4.2.</li>
+<li>Downgrade the parent to Boot 4.1.x.</li>
+<li>Set <code>spring.cloud.compatibility-verifier.enabled=false</code> (hides the incompatibility; not recommended).</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant</strong>: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither is allowed here. Options, each needing --allow-build-edits:
+<ol>
+<li>Move spring-cloud-dependencies to a release train that supports Boot 4.2.</li>
+<li>Set the parent to Boot 4.1.x.</li>
+<li>Set spring.cloud.compatibility-verifier.enabled=false (not recommended).</li>
+</ol>
+</li>
+<li><input type="checkbox" disabled> <strong>TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk</strong>: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can&#39;t confirm which Spring Cloud release supports 4.2, and a wrong guess won&#39;t resolve. Options:
+<ol>
+<li>Change the parent to Boot 4.1.x; this may fall outside &quot;dependency versions only&quot;.</li>
+<li>Move <code>spring-cloud-dependencies</code> to a release that supports Boot 4.2, once it exists.</li>
+<li>Wait for that release.</li>
+</ol>
+</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>173</td><td>173</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>173 / 0 / 0 / 0</td><td>173 / 0 / 6 / 0</td></tr>
+</table>
+<p><strong>6 tests fail after the upgrade.</strong></p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>23</td><td>+82 -71</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: UNKNOWN (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+<tr><td>Fix loop: SPRING_SECURITY_7 (2 patches)</td><td>2</td><td>+2 -2</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/challenges/api/FlowStatus.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/challenges/app/handlers/CompleteChallengeHandler.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/firebase/infrastructure/messaging/sender/FirebaseSenderImpl.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/pairings/api/FlowStatus.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandler.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/security/api/DecryptJweCmd.java</code></li>
+<li><code>src/main/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandler.java</code></li>
+<li><code>src/main/resources/application.yml</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java</code></li>
+<li><code>src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java</code></li>
+<li><code>src/test/java/test/config/TestPostgresConfig.java</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>UNKNOWN</strong> for COMPILE DeviceEntity.java (model call 2, attempt 1, US$0.03)
+<ul>
+<li>Files: <code>src/main/java/knemognition/heartauth/orchestrator/users/infastructure/persistence/entity/DeviceEntity.java</code></li>
+<li>Why: Hibernate 7, used by Boot 4, moved <code>PostgreSQLEnumJdbcType</code> from <code>org.hibernate.dialect</code> to <code>org.hibernate.dialect.type</code>.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE AdminApiKeyAuthenticationToken.java (model call 4, attempt 1, US$0.02)
+<ul>
+<li>Files: <code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationToken.java</code></li>
+<li>Why: Spring Security 7 added a builder constructor, so <code>super(null)</code> is ambiguous. The cast picks the original authorities constructor and keeps the same behavior.</li>
+</ul>
+</li>
+<li><strong>SPRING_SECURITY_7</strong> for COMPILE TenantApiKeyAuthenticationToken.java (model call 6, attempt 1, US$0.02)
+<ul>
+<li>Files: <code>src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationToken.java</code></li>
+<li>Why: Casting null selects the existing Collection constructor, which resolves the ambiguity with the new builder constructor. The token still has no authorities.</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>6 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>6</td><td>US$0.19</td></tr>
+<tr><td>fix</td><td>8</td><td>US$0.56</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.03</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>15</strong></td><td><strong>US$0.78</strong></td></tr>
+</table>
+<p>144755 input and 10104 output tokens.</p>
+<hr>
+<p>Run <code>20261207-143113-2840</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>

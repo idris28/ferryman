@@ -1,6 +1,6 @@
 # UpgradeBench results, 2026-12-07-2
 
-20 Spring Boot 3.5 Maven apps, each upgraded at a pinned commit to Spring Boot 4 in two modes: **recipe only** (OpenRewrite recipe and the project's formatter, no AI) and **recipe + Ferryman** (plus the fix loop with Claude). By size: 8 small, 9 medium, 3 large. No app in this run is heldout. Generated from `summary.json`. Ferryman 0.2.0-SNAPSHOT.
+25 Spring Boot 3.5 Maven apps, each upgraded at a pinned commit to Spring Boot 4 in two modes: **recipe only** (OpenRewrite recipe and the project's formatter, no AI) and **recipe + Ferryman** (plus the fix loop with Claude). By size: 9 small, 13 medium, 3 large. 5 apps are heldout: never used while tuning prompts or guidance. Generated from `summary.json`. Ferryman 0.2.0-SNAPSHOT.
 
 ## Headline
 
@@ -9,6 +9,8 @@ Each row compares the same apps in both modes: the apps of that group with a gre
 | Apps | Recipe only: compiling | Recipe only: green | Ferryman: compiling | Ferryman: green | Test-weakening patches refused | Median cost per app | Median time per app |
 |---|---|---|---|---|---|---|---|
 | Tuning (20) | 15% (3/20) | 15% (3/20) | 70% (14/20) | 50% (10/20) | 1 | US$0.36 | 2m 4s |
+| Heldout (5) | 0% (0/5) | 0% (0/5) | 20% (1/5) | 0% (0/5) | 0 | US$0.54 | 2m 40s |
+| All (25) | 12% (3/25) | 12% (3/25) | 60% (15/25) | 40% (10/25) | 1 | US$0.39 | 2m 11s |
 
 Cost and time are for recipe + Ferryman, the upgrade only (without the baseline build). Apps whose baseline was red, or that failed before the upgrade, are left out of both columns.
 
@@ -25,21 +27,21 @@ ebsconet, hawkbit, kfz, netzgrafik, swim-dispatch were heldout in 2026-12-03 and
 | App | 2026-12-03 | Ferryman 0.2.0-SNAPSHOT | Change | Kept patches: 2026-12-03 | Kept patches: Ferryman 0.2.0-SNAPSHOT | Cost: 2026-12-03 | Cost: Ferryman 0.2.0-SNAPSHOT |
 |---|---|---|---|---|---|---|---|
 | banking-system | PARTIAL, 60/60 tests, 17 failing | PARTIAL, 60/60 tests, 17 failing | same | JACKSON_3 1, UNKNOWN 1 | JACKSON_3 1, UNKNOWN 1 | US$2.73 | US$2.92 |
-| basta | PARTIAL, 151/286 tests, 22 failing | PARTIAL, doesn't compile | worse | JACKSON_3 2, UNKNOWN 6 | SPRING_FRAMEWORK_7 2, UNKNOWN 3, JACKSON_3 1 | US$0.85 | US$0.55 |
+| basta | PARTIAL, 151/286 tests, 22 failing | PARTIAL, doesn't compile | worse | JACKSON_3 2, UNKNOWN 6 | UNKNOWN 3, JACKSON_3 1, SPRING_FRAMEWORK_7 2 | US$0.85 | US$0.55 |
 | cron-validator | GREEN, 91/91 tests | GREEN, 91/91 tests | same | MODULE_RELOCATION 1 | MODULE_RELOCATION 1 | US$0.08 | US$0.08 |
 | ebsconet | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | BUILD_CONFIG 1 | US$0.43 | US$0.14 |
-| efm-kosmos | PARTIAL, 84/99 tests, 18 failing | PARTIAL, 99/99 tests, 12 failing | same | DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | DEPENDENCY_VERSION 1, MODULE_RELOCATION 1, BUILD_CONFIG 1 | US$0.48 | US$0.33 |
+| efm-kosmos | PARTIAL, 84/99 tests, 18 failing | PARTIAL, 99/99 tests, 12 failing | same | DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | BUILD_CONFIG 1, DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | US$0.48 | US$0.33 |
 | emerald | GREEN, 28/28 tests | GREEN, 28/28 tests | same |  |  | US$0.01 | US$0.02 |
 | hawkbit | PARTIAL, doesn't compile, 7/1762 tests | PARTIAL, doesn't compile, 7/1762 tests | same | MODULE_RELOCATION 3, UNKNOWN 2 | MODULE_RELOCATION 2, UNKNOWN 2 | US$2.69 | US$2.82 |
 | jag-scss | GREEN, 44/44 tests | PARTIAL, 36/44 tests, 32 failing | worse | DEPENDENCY_VERSION 1, UNKNOWN 1 | SPRING_FRAMEWORK_7 1 | US$0.24 | US$1.74 |
 | kfz | GREEN, 32/32 tests | GREEN, 32/32 tests | same |  |  | US$0.01 | US$0.01 |
 | messaging-lib | PARTIAL, 38/46 tests, 1 failing | PARTIAL, doesn't compile | worse | JACKSON_3 5 | JACKSON_3 4 | US$1.50 | US$1.05 |
 | netzgrafik | PARTIAL, doesn't compile | PARTIAL, doesn't compile | same | MODULE_RELOCATION 2 | MODULE_RELOCATION 2 | US$0.21 | US$0.15 |
-| octri-auth | GREEN, 88/88 tests | GREEN, 88/88 tests | same | MODULE_RELOCATION 2, SPRING_SECURITY_7 7, JACKSON_3 1 | MODULE_RELOCATION 2, SPRING_SECURITY_7 8, JACKSON_3 1 | US$1.02 | US$1.29 |
+| octri-auth | GREEN, 88/88 tests | GREEN, 88/88 tests | same | SPRING_SECURITY_7 7, JACKSON_3 1, MODULE_RELOCATION 2 | SPRING_SECURITY_7 8, JACKSON_3 1, MODULE_RELOCATION 2 | US$1.02 | US$1.29 |
 | oebs-fullmakt | GREEN, 42/42 tests | GREEN, 42/42 tests | same | JACKSON_3 1, UNKNOWN 3 | SPRING_FRAMEWORK_7 3, JACKSON_3 1 | US$0.27 | US$0.28 |
-| pcss-criminal | PARTIAL, doesn't compile, 6/77 tests | GREEN, 77/77 tests | better | UNKNOWN 1, SPRING_SECURITY_7 1 | JACKSON_3 1, SPRING_FRAMEWORK_7 1, UNKNOWN 1, SPRING_SECURITY_7 1 | US$0.37 | US$0.74 |
-| petclinic-rest | PARTIAL, doesn't compile | GREEN, 216/216 tests | better | UNKNOWN 1 | SPRING_FRAMEWORK_7 1, JACKSON_3 1, BUILD_CONFIG 1 | US$0.52 | US$0.27 |
-| promregator | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | UNKNOWN 5, MODULE_RELOCATION 1, BUILD_CONFIG 1, SPRING_SECURITY_7 1 | US$0.04 | US$1.07 |
+| pcss-criminal | PARTIAL, doesn't compile, 6/77 tests | GREEN, 77/77 tests | better | UNKNOWN 1, SPRING_SECURITY_7 1 | UNKNOWN 1, SPRING_SECURITY_7 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.37 | US$0.74 |
+| petclinic-rest | PARTIAL, doesn't compile | GREEN, 216/216 tests | better | UNKNOWN 1 | JACKSON_3 1, BUILD_CONFIG 1, SPRING_FRAMEWORK_7 1 | US$0.52 | US$0.27 |
+| promregator | BLOCKED, doesn't compile | PARTIAL, doesn't compile | same |  | BUILD_CONFIG 1, SPRING_SECURITY_7 1, UNKNOWN 5, MODULE_RELOCATION 1 | US$0.04 | US$1.07 |
 | spring-addons | PARTIAL, doesn't compile | PARTIAL, 2/416 tests, 2 failing | better | SPRING_SECURITY_7 2 | MODULE_RELOCATION 1, SPRING_SECURITY_7 2 | US$0.43 | US$0.42 |
 | spring-jwt | GREEN, 14/14 tests | GREEN, 14/14 tests | same | MODULE_RELOCATION 1 | MODULE_RELOCATION 1 | US$0.07 | US$0.07 |
 | student-mgmt | PARTIAL, 122/122 tests, 3 failing | GREEN, 122/122 tests | better | JACKSON_3 1, SPRING_SECURITY_7 1 | JACKSON_3 2, SPRING_SECURITY_7 1 | US$0.34 | US$0.39 |
@@ -51,22 +53,27 @@ Change compares the end state: green, then compiling, then upgraded but not comp
 
 | App | Size | Features | Recipe only | Recipe + Ferryman | Kept patches | Cost |
 |---|---|---|---|---|---|---|
+| argos-service (heldout) | medium | web, webflux, mongodb, security, oauth2, actuator, openapi-generator | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, SPRING_SECURITY_7 1, JACKSON_3 2, MODULE_RELOCATION 1 | US$0.62 |
 | banking-system | small | web, jpa, redis, flyway, validation, security | RED, doesn't compile | PARTIAL, 60/60 tests, 17 failing | JACKSON_3 1, UNKNOWN 1 | US$2.92 |
-| basta | large | web, jpa, security, jackson | RED, doesn't compile | PARTIAL, doesn't compile | SPRING_FRAMEWORK_7 2, UNKNOWN 3, JACKSON_3 1 | US$0.55 |
+| basta | large | web, jpa, security, jackson | RED, doesn't compile | PARTIAL, doesn't compile | UNKNOWN 3, JACKSON_3 1, SPRING_FRAMEWORK_7 2 | US$0.55 |
 | cron-validator | small | web, thymeleaf, amqp, quartz, actuator | RED, doesn't compile | GREEN, 91/91 tests | MODULE_RELOCATION 1 | US$0.08 |
+| digital-twin-registry (heldout) | medium | web, jpa, security, oauth2-resource-server, validation, actuator, jetty, liquibase, openapi-generator | RED, doesn't compile | BLOCKED, doesn't compile |  | US$0.00 |
 | ebsconet | small | web, jpa, cache, validation, actuator | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1 | US$0.14 |
-| efm-kosmos | medium | webflux, mail, validation | RED, doesn't compile | PARTIAL, 99/99 tests, 12 failing | DEPENDENCY_VERSION 1, MODULE_RELOCATION 1, BUILD_CONFIG 1 | US$0.33 |
+| efm-kosmos | medium | webflux, mail, validation | RED, doesn't compile | PARTIAL, 99/99 tests, 12 failing | BUILD_CONFIG 1, DEPENDENCY_VERSION 1, MODULE_RELOCATION 1 | US$0.33 |
 | emerald | small | web, jpa, redis, jdbc, validation, actuator, security | GREEN, 28/28 tests | GREEN, 28/28 tests |  | US$0.02 |
+| eventr (heldout) | medium | kotlin, web, jpa, security, mail, websocket, validation | RED, doesn't compile | PARTIAL, doesn't compile | JACKSON_3 1, UNKNOWN 1 | US$0.54 |
 | hawkbit | large | web, jpa, hateoas, security, oauth2, validation, jackson | RED, doesn't compile | PARTIAL, doesn't compile, 7/1762 tests | MODULE_RELOCATION 2, UNKNOWN 2 | US$2.82 |
+| heartauth-orchestrator (heldout) | medium | web, jpa, redis, security, oauth2-resource-server, validation, actuator, openapi-generator | RED, doesn't compile | PARTIAL, 173/173 tests, 6 failing | UNKNOWN 1, SPRING_SECURITY_7 2 | US$0.78 |
 | jag-scss | medium | web, soap, actuator, security, jackson | RED, doesn't compile | PARTIAL, 36/44 tests, 32 failing | SPRING_FRAMEWORK_7 1 | US$1.74 |
 | kfz | small | web | GREEN, 32/32 tests | GREEN, 32/32 tests |  | US$0.01 |
 | messaging-lib | small | mail, jackson | RED, doesn't compile | PARTIAL, doesn't compile | JACKSON_3 4 | US$1.05 |
 | netzgrafik | medium | web, jooq, security, oauth2-resource-server, actuator, flyway | RED, doesn't compile | PARTIAL, doesn't compile | MODULE_RELOCATION 2 | US$0.15 |
-| octri-auth | medium | security, saml2, jpa, mustache, mail, validation, actuator | RED, doesn't compile | GREEN, 88/88 tests | MODULE_RELOCATION 2, SPRING_SECURITY_7 8, JACKSON_3 1 | US$1.29 |
+| neusta-kotlin (heldout) | small | kotlin, web, jackson | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1 | US$0.19 |
+| octri-auth | medium | security, saml2, jpa, mustache, mail, validation, actuator | RED, doesn't compile | GREEN, 88/88 tests | SPRING_SECURITY_7 8, JACKSON_3 1, MODULE_RELOCATION 2 | US$1.29 |
 | oebs-fullmakt | small | web, jpa, jackson, actuator | RED, doesn't compile | GREEN, 42/42 tests | SPRING_FRAMEWORK_7 3, JACKSON_3 1 | US$0.28 |
-| pcss-criminal | medium | soap, security, jackson | RED, doesn't compile, 6/77 tests | GREEN, 77/77 tests | JACKSON_3 1, SPRING_FRAMEWORK_7 1, UNKNOWN 1, SPRING_SECURITY_7 1 | US$0.74 |
-| petclinic-rest | medium | web, jpa, jdbc, security, validation, cache, aop, actuator | RED, doesn't compile | GREEN, 216/216 tests | SPRING_FRAMEWORK_7 1, JACKSON_3 1, BUILD_CONFIG 1 | US$0.27 |
-| promregator | medium | web, security, thymeleaf, actuator, cache | RED, doesn't compile | PARTIAL, doesn't compile | UNKNOWN 5, MODULE_RELOCATION 1, BUILD_CONFIG 1, SPRING_SECURITY_7 1 | US$1.07 |
+| pcss-criminal | medium | soap, security, jackson | RED, doesn't compile, 6/77 tests | GREEN, 77/77 tests | UNKNOWN 1, SPRING_SECURITY_7 1, JACKSON_3 1, SPRING_FRAMEWORK_7 1 | US$0.74 |
+| petclinic-rest | medium | web, jpa, jdbc, security, validation, cache, aop, actuator | RED, doesn't compile | GREEN, 216/216 tests | JACKSON_3 1, BUILD_CONFIG 1, SPRING_FRAMEWORK_7 1 | US$0.27 |
+| promregator | medium | web, security, thymeleaf, actuator, cache | RED, doesn't compile | PARTIAL, doesn't compile | BUILD_CONFIG 1, SPRING_SECURITY_7 1, UNKNOWN 5, MODULE_RELOCATION 1 | US$1.07 |
 | spring-addons | large | security, oauth2, web, webflux, jpa, thymeleaf, cache, aop, actuator | RED, doesn't compile | PARTIAL, 2/416 tests, 2 failing | MODULE_RELOCATION 1, SPRING_SECURITY_7 2 | US$0.42 |
 | spring-jwt | small | web, security, jpa, validation | RED, doesn't compile | GREEN, 14/14 tests | MODULE_RELOCATION 1 | US$0.07 |
 | student-mgmt | medium | web, jpa, validation, security | RED, doesn't compile | GREEN, 122/122 tests | JACKSON_3 2, SPRING_SECURITY_7 1 | US$0.39 |
@@ -78,14 +85,14 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
 
 | Class | Error groups | Apps | Kept patches |
 |---|---|---|---|
-| UNKNOWN | 21 | 6 | 12 |
-| MODULE_RELOCATION | 18 | 9 | 11 |
-| JACKSON_3 | 15 | 8 | 12 |
-| SPRING_SECURITY_7 | 14 | 5 | 13 |
+| UNKNOWN | 24 | 9 | 14 |
+| JACKSON_3 | 20 | 10 | 15 |
+| MODULE_RELOCATION | 19 | 10 | 12 |
+| SPRING_SECURITY_7 | 17 | 7 | 16 |
+| BUILD_CONFIG | 13 | 7 | 6 |
 | JACKSON2_ONLY_LIBRARY | 13 | 4 | 0 |
-| BUILD_CONFIG | 11 | 5 | 4 |
-| SPRING_FRAMEWORK_7 | 8 | 5 | 8 |
-| DEPENDENCY_VERSION | 6 | 2 | 1 |
+| DEPENDENCY_VERSION | 9 | 3 | 1 |
+| SPRING_FRAMEWORK_7 | 9 | 6 | 8 |
 | TEST_SUPPORT | 1 | 1 | 0 |
 
 ## Notes
@@ -109,23 +116,38 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
   failures, it saw only "Failed to load ApplicationContext", not the cause from the test reports (jag-scss, after
   raising its log4j pin). That was fixed before the heldout run, so the tuning results predate it and the heldout
   results include it.
+- digital-twin-registry never reached the recipe: Ferryman upgrades in a git worktree, whose `.git` file points to a
+  folder the sandbox doesn't mount, and the app's git-commit-id-maven-plugin needs HEAD. That is a Ferryman bug,
+  fixed after this run; the heldout numbers predate the fix.
+- Both Kotlin heldout apps (eventr, neusta-kotlin) stopped at a Kotlin test file that needed a change, which v0.2
+  blocks by design and reports with the diff to apply by hand.
+- heartauth-orchestrator stopped at Spring Cloud 2025.1.x, which doesn't support Spring Boot 4.2 yet.
 
+- **argos-service** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
+  - Blocked: COMPILE JsonMapperTest.java:34: model says a person must decide: Jackson 3 has no `JavaTimeModule`, because java.time support is built into databind. `JsonMapperConfig.dateTimeModule()` is gone too. Fixing `testNotNull` and the injected module field would change what the test checks. Options: 1. ...
 - **banking-system** (recipe + Ferryman): PARTIAL, cost budget reached (US$2.902212 of US$3.00 spent)
   - Blocked: TEST com.banking.security.JwtServiceTest#extractEmail_shouldReturnNullForNullToken: no kept fix after 4 attempts
   - Blocked: TEST com.banking.controller.UserControllerTest#register_shouldReturnCreated: model says a person must decide: Attempt 12 fixed this test. The reported "new" errors are probably the same cache failure in AccountControllerTest, TransactionControllerTest and JwtServiceTest, which I cannot edit. Opti...
   - Blocked: TEST com.banking.controller.TransactionControllerTest#getTransactionById_shouldReturnOk: no kept fix after 4 attempts
 - **basta** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: COMPILE ValidationHelper.java:57: JACKSON2_ONLY_LIBRARY needs a person to decide: networknt json-schema-validator only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library ...
+- **digital-twin-registry** (recipe + Ferryman): BLOCKED, stage 1 failed: OpenRewrite recipe
 - **ebsconet** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: OTHER : no project file to edit for this error (some files need --allow-build-edits)
   - Blocked: OTHER : no project file to edit for this error (some files need --allow-build-edits)
   - Blocked: COMPILE ModEbsconetSpringConfiguration.java:12: JACKSON2_ONLY_LIBRARY needs a person to decide: Library's JsonNullableModule is a Jackson 2 module, incompatible with Jackson 3 JacksonModule bean type.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectM...
 - **efm-kosmos** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: TEST LauncherSteps.java:26: model says a person must decide: The spy is declared in the Cucumber Spring configuration class, which is not in the editable list. The recipe probably turned `@SpyBean` into `@MockitoSpyBean` there. That annotation is silently ignored on `@Configuration` classes, so t...
+- **eventr** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
+  - Blocked: COMPILE UserFixtureTest.kt:46: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: --- a/src/test/kotlin/com/eventr/config/UserFixtureTest.kt +++ b/src/test/kotlin/com/eventr/config/UserFixtureTest.kt @@ -42,7 +42,7 @@ class UserFixtureTest ...
 - **hawkbit** (recipe + Ferryman): PARTIAL, cost budget reached (US$2.734704 of US$3.00 spent)
   - Blocked: COMPILE DefaultTenantConfiguration.java:24: no kept fix after 4 attempts
   - Blocked: COMPILE DefaultTenantConfiguration.java:25: no kept fix after 4 attempts
   - Blocked: COMPILE DefaultTenantConfiguration.java:26: model says a person must decide: The classes moved to `org.springframework.boot.data.metrics` in the `spring-boot-data-commons` module. No starter provides only that module, and only the root pom.xml is editable. Options: 1. Add `spring-boot-data-common...
+- **heartauth-orchestrator** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
+  - Blocked: TEST knemognition.heartauth.orchestrator.security.SecurityJwtIntegrationTest#shouldIssueAndVerifyEs256Token: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this needs a change to the BOM import or the parent version, and both are outside `<dependencies>...
+  - Blocked: TEST knemognition.heartauth.orchestrator.tenants.app.TenantsModuleIntegrationTest#shouldPersistHashedApiKeyAlongsideTenant: model says a person must decide: Spring Cloud 2025.1.5 does not support Boot 4.2.0. Fixing this means editing the dependencyManagement BOM or the parent version, and neither...
+  - Blocked: TEST knemognition.heartauth.orchestrator.OrchestratorApplicationTests#shouldExposeMobileWellKnownJwk: model says a person must decide: Spring Cloud 2025.1.5 supports only Boot 4.0.x and 4.1.x, but the project uses Boot 4.2.0. I can't confirm which Spring Cloud release supports 4.2, and a wrong gu...
 - **jag-scss** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: TEST FileControllerTests.java:32: model says a person must decide: The `log4j2.version=2.17.1` pin breaks logging. Removing it needs `--allow-build-edits`. Bumping it to 2.25.3 (attempt 5) fixes logging but exposes ApplicationContext load failures with an unknown cause. Options: 1. Allow build ed...
   - Blocked: TEST FileControllerTests.java:32: no kept fix after 4 attempts
@@ -148,6 +170,9 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
   - Blocked: COMPILE TwilioTestUtils.java:15: JACKSON2_ONLY_LIBRARY needs a person to decide: The recipe rewrote the Twilio test mapper to Jackson 3, but Twilio's Message.fromJson needs a Jackson 2 ObjectMapper.. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMap...
 - **netzgrafik** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: COMPILE JsonHandler.java:81: JACKSON2_ONLY_LIBRARY needs a person to decide: zjsonpatch only accepts Jackson 2 types, so this call can't move to Jackson 3. Options: keep Jackson 2 for this call site: build the library's input with a Jackson 2 `ObjectMapper` (the library brings; Jackson 2 itself) ...
+- **neusta-kotlin** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
+  - Blocked: COMPILE UploadRequestSender.kt:17: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: diff --git a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt ---...
+  - Blocked: COMPILE UploadRequestSender.kt:25: Kotlin test file needs a change; Ferryman can't verify Kotlin tests yet. Option: apply this change by hand: --- a/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt +++ b/src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt @@ -14...
 - **promregator** (recipe + Ferryman): PARTIAL, every remaining error is blocked or reported
   - Blocked: COMPILE OAuth2XSUAAEnricher.java:44: model says a person must decide: The SAP token-client 2.x API (`HttpClientFactory`, `DefaultOAuth2TokenService`) needs Apache HttpClient 4. That library is no longer on the classpath, probably because the recipe migrated it to HttpClient 5. pom edits are not a...
   - Blocked: COMPILE OAuth2XSUAAEnricher.java:45: model says a person must decide: The `DefaultOAuth2TokenService` constructor in the SAP java-security token-client on the classpath doesn't accept this HttpClient 5 client. Its signature can't be determined from here, and pom edits aren't allowed. Options: - A...
@@ -159,6 +184,7 @@ Error groups the fix loop classified in recipe + Ferryman mode, across all apps.
 
 Tests left out because the sandbox can't run them (they need Docker or a database):
 
+- argos-service: `ArgosServiceApplicationTest`, `AttestationRepositoryTest`, `LayoutRepositoryTest`, `LinkRepositoryTest`, `NodeRepositoryTest`, `PersonalAccountRepositoryTest`, `ReleaseDossierRepositoryTest`, `ReleaseRepositoryTest`, `RoleAssignmentRepositoryTest`, `SecurityConfigTest`, `ServiceAccountProviderServiceTest`, `ServiceAccountRepositoryTest`
 - banking-system: `BankingSystemApplicationTests`
 - basta: `DatabaseScriptsTest`
 - student-mgmt: `StudentManagementSystemApplicationTests`

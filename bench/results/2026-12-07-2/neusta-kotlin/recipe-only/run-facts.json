@@ -1,0 +1,48 @@
+{
+  "runId" : "20261207-143504-ba68",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.8",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 106,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 18,
+    "deleted" : 38,
+    "binary" : false
+  }, {
+    "path" : "src/main/kotlin/de/neusta/ncc/infrastructure/mapper/CsvImportMapper.kt",
+    "added" : 7,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/RoomRestControllerTest.kt",
+    "added" : 3,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/UploadRequestSender.kt",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/kotlin/de/neusta/ncc/infrastructure/mapper/CsvImportMapperTest.kt",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 95,
+  "recipeTestChecks" : [ ]
+}

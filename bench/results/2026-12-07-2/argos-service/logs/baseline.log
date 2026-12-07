@@ -1,0 +1,1191 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.argosnotary.argos:argos-service >-----------------
+[INFO] Building argos-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ argos-service ---
+[INFO] argLine set to -javaagent:/m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/work/target/jacoco.exec,excludes=com/argosnotary/argos/service/openapi/**/*:com/argosnotary/argos/service/itest/**/*:**/*MapperImpl.class
+[INFO] 
+[INFO] --- openapi-generator:7.14.0:generate (api) @ argos-service ---
+[INFO] Generating with dryRun=false
+[INFO] Output directory (/work/target/generated-sources/openapi) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[INFO] OpenAPI Generator: spring (server)
+[INFO] Generator 'spring' is considered stable.
+[INFO] ----------------------------------
+[INFO] Environment variable JAVA_POST_PROCESS_FILE not defined so the Java code may not be properly formatted. To define it, try 'export JAVA_POST_PROCESS_FILE="/usr/local/bin/clang-format -i"' (Linux/Mac)
+[INFO] NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[INFO] Invoker Package Name, originally not set, is now derived from api package name: com.argosnotary.argos.service.openapi.rest
+[INFO] Processing operation getOAuthProviders
+[INFO] Processing operation getOrganizations
+[INFO] Processing operation createOrganization
+[INFO] Processing operation getOrganization
+[INFO] Processing operation deleteOrganizationById
+[INFO] Processing operation createManagementNode
+[INFO] Processing operation getManagementNodes
+[INFO] Processing operation getManagementNode
+[INFO] Processing operation deleteManagementNodeById
+[INFO] Processing operation createProject
+[INFO] Processing operation getProjects
+[INFO] Processing operation getProject
+[INFO] Processing operation deleteProjectById
+[INFO] Processing operation getServiceAccountsForProject
+[INFO] Processing operation createServiceAccount
+[INFO] Processing operation getServiceAccounts
+[INFO] Processing operation getServiceAccountKey
+[INFO] Processing operation getIdToken
+[INFO] Processing operation getServiceAccountById
+[INFO] Processing operation updateServiceAccountById
+[INFO] Processing operation deleteServiceAccount
+[INFO] Processing operation getServiceAccountKeyById
+[INFO] Processing operation createServiceAccountKeyById
+[INFO] Processing operation createSupplyChain
+[INFO] Processing operation getSupplyChains
+[INFO] Processing operation getSupplyChain
+[INFO] Processing operation updateSupplyChain
+[INFO] Processing operation deleteSupplyChainById
+[INFO] Processing operation searchKeysFromAccount
+[INFO] Processing operation findLink
+[INFO] Processing operation createLink
+[INFO] Processing operation getLayout
+[INFO] Processing operation createOrUpdateLayout
+[INFO] Processing operation validateLayout
+[INFO] Processing operation getReleaseConfiguration
+[INFO] Processing operation createReleaseConfiguration
+[INFO] Processing operation getApprovalConfigurations
+[INFO] Processing operation createApprovalConfigurations
+[INFO] Processing operation getApprovalsForAccount
+[INFO] Processing operation getAttestations
+[INFO] Processing operation createAttestation
+[INFO] Processing operation performVerification
+[INFO] Processing operation createRelease
+[INFO] Processing operation getVerification
+[INFO] Processing operation getRoleAssignments
+[INFO] Processing operation createRoleAssignment
+[INFO] Processing operation deleteRoleAssignemntById
+[INFO] Processing operation whoAmI
+[INFO] Processing operation getKeyPair
+[INFO] Processing operation createKey
+[INFO] Processing operation logout
+[INFO] Processing operation searchPersonalAccounts
+[INFO] Processing operation getPersonalAccountById
+[INFO] Processing operation getPersonalAccountKeyById
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] Model ArtifactArray not generated since it's an alias to array (without property) and `generateAliasAsModel` is set to false (default)
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestAccountInfo.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestAccountKeyInfo.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestAccountType.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestApprovalConfiguration.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestArgosDigest.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestArtifact.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestArtifactCollectorSpecification.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestAttestation.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestBuildDefinition.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestBuilder.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestDomain.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestEnvelope.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestError.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestErrorMessage.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestHashAlgorithm.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestInTotoStatement.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestJwtToken.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestKeyAlgorithm.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestKeyPair.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestLayout.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestLayoutMetaBlock.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestLink.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestLinkMetaBlock.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestManagementNode.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestMatchRule.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestMetaData.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestOAuthProvider.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestOrganization.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestPermission.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestPersonalAccount.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestProfile.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestProject.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestProvenance.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestPublicKey.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestRelease.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestReleaseArtifacts.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestReleaseConfiguration.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestReleaseResult.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestResourceDescriptor.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestRole.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestRoleAssignment.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestRule.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestRunDetails.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestServiceAccount.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestServiceAccountKeyPair.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestSignature.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestStep.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestSupplyChain.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestTokenRequest.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/model/RestVerificationResult.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/AttestationApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/LayoutApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/LinkApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/ManagementNodeApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/OauthProviderApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/OrganizationApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/PersonalAccountApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/ProjectApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/ReleaseApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/RoleAssignmentApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/SearchAccountApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/ServiceAccountApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/SupplyChainApi.java
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/VerificationApi.java
+[INFO] Skipping generation of Webhooks.
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-sources/openapi/pom.xml
+[INFO] writing file /work/target/generated-sources/openapi/README.md
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/com/argosnotary/argos/service/openapi/rest/api/ApiUtil.java
+[INFO] writing file /work/target/generated-sources/openapi/src/main/java/org/openapitools/configuration/EnumConverterConfiguration.java
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator-ignore
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator/VERSION
+[INFO] writing file /work/target/generated-sources/openapi/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donation to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+[INFO] 
+[INFO] --- openapi-generator:7.14.0:generate (client) @ argos-service ---
+[INFO] Generating with dryRun=false
+[INFO] Output directory (/work/target/generated-test-sources/test-annotations/openapi) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[INFO] OpenAPI Generator: java (client)
+[INFO] Generator 'java' is considered stable.
+[INFO] Environment variable JAVA_POST_PROCESS_FILE not defined so the Java code may not be properly formatted. To define it, try 'export JAVA_POST_PROCESS_FILE="/usr/local/bin/clang-format -i"' (Linux/Mac)
+[INFO] NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[INFO] Invoker Package Name, originally not set, is now derived from api package name: com.argosnotary.argos.service.itest.rest.api
+[INFO] Processing operation getOAuthProviders
+[INFO] Processing operation getOrganizations
+[INFO] Processing operation createOrganization
+[INFO] Processing operation getOrganization
+[INFO] Processing operation deleteOrganizationById
+[INFO] Processing operation createManagementNode
+[INFO] Processing operation getManagementNodes
+[INFO] Processing operation getManagementNode
+[INFO] Processing operation deleteManagementNodeById
+[INFO] Processing operation createProject
+[INFO] Processing operation getProjects
+[INFO] Processing operation getProject
+[INFO] Processing operation deleteProjectById
+[INFO] Processing operation getServiceAccountsForProject
+[INFO] Processing operation createServiceAccount
+[INFO] Processing operation getServiceAccounts
+[INFO] Processing operation getServiceAccountKey
+[INFO] Processing operation getIdToken
+[INFO] Processing operation getServiceAccountById
+[INFO] Processing operation updateServiceAccountById
+[INFO] Processing operation deleteServiceAccount
+[INFO] Processing operation getServiceAccountKeyById
+[INFO] Processing operation createServiceAccountKeyById
+[INFO] Processing operation createSupplyChain
+[INFO] Processing operation getSupplyChains
+[INFO] Processing operation getSupplyChain
+[INFO] Processing operation updateSupplyChain
+[INFO] Processing operation deleteSupplyChainById
+[INFO] Processing operation searchKeysFromAccount
+[INFO] Processing operation findLink
+[INFO] Processing operation createLink
+[INFO] Processing operation getLayout
+[INFO] Processing operation createOrUpdateLayout
+[INFO] Processing operation validateLayout
+[INFO] Processing operation getReleaseConfiguration
+[INFO] Processing operation createReleaseConfiguration
+[INFO] Processing operation getApprovalConfigurations
+[INFO] Processing operation createApprovalConfigurations
+[INFO] Processing operation getApprovalsForAccount
+[INFO] Processing operation getAttestations
+[INFO] Processing operation createAttestation
+[INFO] Processing operation performVerification
+[INFO] Processing operation createRelease
+[INFO] Processing operation getVerification
+[INFO] Processing operation getRoleAssignments
+[INFO] Processing operation createRoleAssignment
+[INFO] Processing operation deleteRoleAssignemntById
+[INFO] Processing operation whoAmI
+[INFO] Processing operation getKeyPair
+[INFO] Processing operation createKey
+[INFO] Processing operation logout
+[INFO] Processing operation searchPersonalAccounts
+[INFO] Processing operation getPersonalAccountById
+[INFO] Processing operation getPersonalAccountKeyById
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] Model ArtifactArray not generated since it's an alias to array (without property) and `generateAliasAsModel` is set to false (default)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestAccountInfo.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestAccountInfo.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestAccountKeyInfo.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestAccountKeyInfo.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestAccountType.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestAccountType.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestApprovalConfiguration.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestApprovalConfiguration.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestArgosDigest.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestArgosDigest.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestArtifact.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestArtifact.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestArtifactCollectorSpecification.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestArtifactCollectorSpecification.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestAttestation.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestAttestation.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestBuildDefinition.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestBuildDefinition.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestBuilder.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestBuilder.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestDomain.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestDomain.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestEnvelope.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestEnvelope.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestError.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestError.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestErrorMessage.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestErrorMessage.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestHashAlgorithm.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestHashAlgorithm.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestInTotoStatement.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestInTotoStatement.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestJwtToken.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestJwtToken.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestKeyAlgorithm.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestKeyAlgorithm.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestKeyPair.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestKeyPair.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestLayout.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestLayout.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestLayoutMetaBlock.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestLayoutMetaBlock.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestLink.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestLink.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestLinkMetaBlock.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestLinkMetaBlock.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestManagementNode.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestManagementNode.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestMatchRule.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestMatchRule.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestMetaData.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestMetaData.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestOAuthProvider.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestOAuthProvider.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestOrganization.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestOrganization.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestPermission.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestPermission.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestPersonalAccount.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestPersonalAccount.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestProfile.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestProfile.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestProject.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestProject.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestProvenance.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestProvenance.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestPublicKey.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestPublicKey.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestRelease.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestRelease.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestReleaseArtifacts.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestReleaseArtifacts.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestReleaseConfiguration.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestReleaseConfiguration.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestReleaseResult.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestReleaseResult.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestResourceDescriptor.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestResourceDescriptor.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestRole.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestRole.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestRoleAssignment.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestRoleAssignment.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestRule.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestRule.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestRunDetails.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestRunDetails.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestServiceAccount.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestServiceAccount.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestServiceAccountKeyPair.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestServiceAccountKeyPair.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestSignature.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestSignature.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestStep.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestStep.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestSupplyChain.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestSupplyChain.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestTokenRequest.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestTokenRequest.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/RestVerificationResult.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RestVerificationResult.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/AttestationApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/AttestationApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/AttestationApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/LayoutApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/LayoutApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/LayoutApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/LinkApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/LinkApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/LinkApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/ManagementNodeApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/ManagementNodeApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/ManagementNodeApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/OauthProviderApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/OauthProviderApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/OauthProviderApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/OrganizationApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/OrganizationApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/OrganizationApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/PersonalAccountApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/PersonalAccountApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/PersonalAccountApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/ProjectApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/ProjectApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/ProjectApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/ReleaseApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/ReleaseApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/ReleaseApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/RoleAssignmentApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/RoleAssignmentApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/RoleAssignmentApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/SearchAccountApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/SearchAccountApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/SearchAccountApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/ServiceAccountApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/ServiceAccountApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/ServiceAccountApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/SupplyChainApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/SupplyChainApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/SupplyChainApi.md
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/client/VerificationApi.java
+[INFO] Skipped /work/target/generated-test-sources/test-annotations/openapi/src/test/java/com/argosnotary/argos/service/itest/rest/api/client/VerificationApiTest.java (Skipped by apiTests options supplied by user.)
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/docs/VerificationApi.md
+[INFO] Skipping generation of Webhooks.
+[INFO] 'host' (OAS 2.0) or 'servers' (OAS 3.0) not defined in the spec. Default to [http://localhost] for server URL [http://localhost/api]
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/pom.xml
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/README.md
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/build.gradle
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/build.sbt
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/settings.gradle
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/gradle.properties
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/AndroidManifest.xml
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.travis.yml
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/ApiClient.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/ServerConfiguration.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/ServerVariable.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.github/workflows/maven.yml
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/api/openapi.yaml
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/gradlew
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/gradlew.bat
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/gradle/wrapper/gradle-wrapper.properties
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/gradle/wrapper/gradle-wrapper.jar
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/git_push.sh
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.gitignore
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/ApiException.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/Configuration.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/Pair.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/ApiResponse.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/JSON.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/model/AbstractOpenApiSchema.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/RFC3339DateFormat.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/RFC3339InstantDeserializer.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/src/main/java/com/argosnotary/argos/service/itest/rest/api/RFC3339JavaTimeModule.java
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.openapi-generator-ignore
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.openapi-generator/VERSION
+[INFO] writing file /work/target/generated-test-sources/test-annotations/openapi/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donation to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ argos-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ argos-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 351 source files with javac [debug parameters release 17] to target/classes
+[WARNING] /work/src/main/java/com/argosnotary/argos/domain/attest/predicate/provenance/Provenance.java:[32,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[WARNING] /work/src/main/java/com/argosnotary/argos/service/rest/layout/ApprovalConfigurationMapper.java:[30,27] Unmapped target property: "id".
+[WARNING] /work/src/main/java/com/argosnotary/argos/service/rest/layout/RuleMapper.java:[58,30] Unmapped target properties: "destinationPathPrefix, destinationStepName, destinationType, sourcePathPrefix".
+[WARNING] /work/src/main/java/com/argosnotary/argos/service/security/SecurityConfig.java:[119,24] JwtIssuerAuthenticationManagerResolver(java.util.Collection<java.lang.String>) in org.springframework.security.oauth2.server.resource.authentication.JwtIssuerAuthenticationManagerResolver has been deprecated and marked for removal
+[INFO] /work/src/main/java/com/argosnotary/argos/service/verification/rules/RuleVerificationContext.java: Some input files use unchecked or unsafe operations.
+[INFO] /work/src/main/java/com/argosnotary/argos/service/verification/rules/RuleVerificationContext.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ argos-service ---
+[INFO] Copying 160 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ argos-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 156 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] /work/src/test/java/com/argosnotary/argos/service/auditlog/AuditLogAdvisorTest.java: Some input files use or override a deprecated API.
+[INFO] /work/src/test/java/com/argosnotary/argos/service/auditlog/AuditLogAdvisorTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ argos-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.argosnotary.argos.service.security.jwt.AccountAuthenticationTokenTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.992 s -- in com.argosnotary.argos.service.security.jwt.AccountAuthenticationTokenTest
+[INFO] Running com.argosnotary.argos.service.security.jwt.AccountUserDetailsFilterTest
+14:29:32.932 [main] WARN com.argosnotary.argos.service.security.jwt.AccountUserDetailsFilter -- Login attempt with unknown username: [Gerard], issuer: [http://theissuer], subject: [theSubject]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.267 s -- in com.argosnotary.argos.service.security.jwt.AccountUserDetailsFilterTest
+[INFO] Running com.argosnotary.argos.service.security.oauth.CustomStatelessAuthorizationRequestRepositoryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in com.argosnotary.argos.service.security.oauth.CustomStatelessAuthorizationRequestRepositoryTest
+[INFO] Running com.argosnotary.argos.service.security.oauth.OidcAuthenticationSuccessHandlerTest
+14:29:34.099 [main] INFO com.argosnotary.argos.service.security.oauth.OidcAuthenticationSuccessHandler -- User: theFullName has a malformed picture url.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.611 s -- in com.argosnotary.argos.service.security.oauth.OidcAuthenticationSuccessHandlerTest
+[INFO] Running com.argosnotary.argos.service.security.oauth.OidcAuthenticationFailureHandlerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.argosnotary.argos.service.security.oauth.OidcAuthenticationFailureHandlerTest
+[INFO] Running com.argosnotary.argos.service.security.helpers.TraceIdFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.argosnotary.argos.service.security.helpers.TraceIdFilterTest
+[INFO] Running com.argosnotary.argos.service.security.helpers.LogContextHelperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.argosnotary.argos.service.security.helpers.LogContextHelperTest
+[INFO] Running com.argosnotary.argos.service.security.helpers.CookieHelperTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.argosnotary.argos.service.security.helpers.CookieHelperTest
+[INFO] Running com.argosnotary.argos.service.nodes.ManagementNodeServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.argosnotary.argos.service.nodes.ManagementNodeServiceTest
+[INFO] Running com.argosnotary.argos.service.nodes.OrganizationServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.argosnotary.argos.service.nodes.OrganizationServiceTest
+[INFO] Running com.argosnotary.argos.service.nodes.NodeServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.argosnotary.argos.service.nodes.NodeServiceTest
+[INFO] Running com.argosnotary.argos.service.nodes.ProjectServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.argosnotary.argos.service.nodes.ProjectServiceTest
+[INFO] Running com.argosnotary.argos.service.nodes.SupplyChainServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.argosnotary.argos.service.nodes.SupplyChainServiceTest
+[INFO] Running com.argosnotary.argos.service.nodes.NodeDeleteServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.argosnotary.argos.service.nodes.NodeDeleteServiceTest
+[INFO] Running com.argosnotary.argos.service.layout.ReleaseConfigurationServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.argosnotary.argos.service.layout.ReleaseConfigurationServiceTest
+[INFO] Running com.argosnotary.argos.service.layout.LayoutMetaBlockServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.layout.LayoutMetaBlockServiceTest
+[INFO] Running com.argosnotary.argos.service.layout.ApprovalConfigurationServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.service.layout.ApprovalConfigurationServiceTest
+[INFO] Running com.argosnotary.argos.service.attest.AttestationServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in com.argosnotary.argos.service.attest.AttestationServiceTest
+[INFO] Running com.argosnotary.argos.service.roles.RoleAssignmentServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.argosnotary.argos.service.roles.RoleAssignmentServiceTest
+[INFO] Running com.argosnotary.argos.service.roles.PermissionCheckAdvisorTest
+14:29:35.293 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.295 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions []
+14:29:35.296 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.298 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [LINK_ADD, READ]
+14:29:35.300 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.300 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- access denied for method:testMethode with permissions [READ]
+14:29:35.301 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.302 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions []
+14:29:35.303 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.304 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.305 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+14:29:35.343 [main] INFO com.argosnotary.argos.service.roles.PermissionCheckAdvisor -- checking of method:testMethode with permissions [READ]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in com.argosnotary.argos.service.roles.PermissionCheckAdvisorTest
+[INFO] Running com.argosnotary.argos.service.release.ReleaseServiceTest
+14:29:35.486 [main] INFO com.argosnotary.argos.service.release.ReleaseServiceImpl -- Release Artifacts [[[Artifact(uri=hash12, hash=uri12), Artifact(uri=hash11, hash=uri11)], [Artifact(uri=hash22, hash=uri22), Artifact(uri=hash23, hash=uri23), Artifact(uri=hash21, hash=uri21)]]] for supply chain [9fbd2af3-5973-4c68-bca0-72529910bd46].
+14:29:35.492 [main] INFO com.argosnotary.argos.service.release.ReleaseServiceImpl -- Artifacts released [[[Artifact(uri=hash12, hash=uri12), Artifact(uri=hash11, hash=uri11)], [Artifact(uri=hash22, hash=uri22), Artifact(uri=hash23, hash=uri23), Artifact(uri=hash21, hash=uri21)]]] for supply chain [9fbd2af3-5973-4c68-bca0-72529910bd46].
+14:29:35.495 [main] INFO com.argosnotary.argos.service.release.ReleaseServiceImpl -- Release Artifacts [[[Artifact(uri=hash12, hash=uri12), Artifact(uri=hash11, hash=uri11)], [Artifact(uri=hash22, hash=uri22), Artifact(uri=hash23, hash=uri23), Artifact(uri=hash21, hash=uri21)]]] for supply chain [eff97a14-d55a-481a-980e-baab020a73d8].
+14:29:35.495 [main] INFO com.argosnotary.argos.service.release.ReleaseServiceImpl -- Artifacts already released [[[Artifact(uri=hash12, hash=uri12), Artifact(uri=hash11, hash=uri11)], [Artifact(uri=hash22, hash=uri22), Artifact(uri=hash23, hash=uri23), Artifact(uri=hash21, hash=uri21)]]] for supply chain [eff97a14-d55a-481a-980e-baab020a73d8].
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.146 s -- in com.argosnotary.argos.service.release.ReleaseServiceTest
+[INFO] Running com.argosnotary.argos.service.JsonMapperTest
+14:29:35.723 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:35.992Z  INFO 65 --- [           main] c.a.argos.service.JsonMapperTest         : Starting JsonMapperTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:35.993Z  INFO 65 --- [           main] c.a.argos.service.JsonMapperTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:36.307Z  INFO 65 --- [           main] c.a.argos.service.JsonMapperTest         : Started JsonMapperTest in 0.592 seconds (process running for 5.686)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.885 s -- in com.argosnotary.argos.service.JsonMapperTest
+[INFO] Running com.argosnotary.argos.service.itest.crypto.JsonSigningSerializerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.argosnotary.argos.service.itest.crypto.JsonSigningSerializerTest
+[INFO] Running com.argosnotary.argos.service.mongodb.convert.OffsetDateTimeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.argosnotary.argos.service.mongodb.convert.OffsetDateTimeTest
+[INFO] Running com.argosnotary.argos.service.verification.ArtifactMatcherTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.verification.ArtifactMatcherTest
+[INFO] Running com.argosnotary.argos.service.verification.VerificationProviderTest
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : active verifications:
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_AUTHORIZED_KEYID : LayoutAuthorizedKeyIdVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_METABLOCK_SIGNATURE : LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : KNOWN_STEP : KnownStepVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : STEP_AUTHORIZED_KEYID : StepAuthorizedKeyIdVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LINK_METABLOCK_SIGNATURE : LinkMetaBlockSignatureVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : REQUIRED_NUMBER_OF_LINKS : RequiredNumberOfLinksVerification
+2026-12-07T14:29:36.474Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : RULES : RulesVerification
+2026-12-07T14:29:36.475Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : EXPECTED_END_PRODUCTS : ExpectedEndProductsVerification
+2026-12-07T14:29:36.491Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:36.504Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [build] and should be at least [1]
+2026-12-07T14:29:36.504Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [test] and should be at least [1]
+2026-12-07T14:29:36.505Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [REQUIRE] for step [build]
+2026-12-07T14:29:36.507Z  INFO 65 --- [           main] c.a.a.s.v.rules.RequireRuleVerification  : verify result for [REQUIRE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.507Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [build]
+2026-12-07T14:29:36.507Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [2]
+2026-12-07T14:29:36.507Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [MODIFY] for step [build]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : verify result for [MODIFY] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [CREATE] for step [build]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : verify result for [CREATE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [DELETE] for step [build]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : verify result for [DELETE] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:36.508Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [build]
+2026-12-07T14:29:36.509Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [MATCH] for step [test]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [MATCH] for step [test]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [DISALLOW] for step [test]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : verify result for [DISALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [test]
+2026-12-07T14:29:36.510Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [2]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [MATCH] for step [test]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [REQUIRE] for step [test]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.rules.RequireRuleVerification  : verify result for [REQUIRE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [DISALLOW] for step [test]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : verify result for [DISALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [test]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [test]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:36.511Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : context validity: true
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : active verifications:
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_AUTHORIZED_KEYID : LayoutAuthorizedKeyIdVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_METABLOCK_SIGNATURE : LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : KNOWN_STEP : KnownStepVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : STEP_AUTHORIZED_KEYID : StepAuthorizedKeyIdVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LINK_METABLOCK_SIGNATURE : LinkMetaBlockSignatureVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : REQUIRED_NUMBER_OF_LINKS : RequiredNumberOfLinksVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : RULES : RulesVerification
+2026-12-07T14:29:36.539Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : EXPECTED_END_PRODUCTS : ExpectedEndProductsVerification
+2026-12-07T14:29:36.549Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:36.550Z  INFO 65 --- [           main] s.v.LayoutMetaBlockSignatureVerification : failed LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:36.550Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : context validity: false
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.139 s -- in com.argosnotary.argos.service.verification.VerificationProviderTest
+[INFO] Running com.argosnotary.argos.service.verification.SignatureValidatorServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.393 s -- in com.argosnotary.argos.service.verification.SignatureValidatorServiceTest
+[INFO] Running com.argosnotary.argos.service.verification.LayoutAuthorizedKeyIdVerificationTest
+2026-12-07T14:29:37.013Z  INFO 65 --- [           main] .a.s.v.LayoutAuthorizedKeyIdVerification : failed verification authorizedkeys: [key2] , signature key: key1
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.argosnotary.argos.service.verification.LayoutAuthorizedKeyIdVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.VerificationTest
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : active verifications:
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_AUTHORIZED_KEYID : LayoutAuthorizedKeyIdVerification
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_METABLOCK_SIGNATURE : LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : STEP_AUTHORIZED_KEYID : StepAuthorizedKeyIdVerification
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LINK_METABLOCK_SIGNATURE : LinkMetaBlockSignatureVerification
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : REQUIRED_NUMBER_OF_LINKS : RequiredNumberOfLinksVerification
+2026-12-07T14:29:37.028Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : RULES : RulesVerification
+2026-12-07T14:29:37.038Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [step1] and should be at least [1]
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.041Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : context validity: true
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : active verifications:
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_AUTHORIZED_KEYID : LayoutAuthorizedKeyIdVerification
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_METABLOCK_SIGNATURE : LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : STEP_AUTHORIZED_KEYID : StepAuthorizedKeyIdVerification
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LINK_METABLOCK_SIGNATURE : LinkMetaBlockSignatureVerification
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : REQUIRED_NUMBER_OF_LINKS : RequiredNumberOfLinksVerification
+2026-12-07T14:29:37.055Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : RULES : RulesVerification
+2026-12-07T14:29:37.069Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [step1] and should be at least [1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [step2] and should be at least [1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [MATCH] for step [step1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [step2]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [step2]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.074Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : context validity: true
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : active verifications:
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_AUTHORIZED_KEYID : LayoutAuthorizedKeyIdVerification
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LAYOUT_METABLOCK_SIGNATURE : LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : STEP_AUTHORIZED_KEYID : StepAuthorizedKeyIdVerification
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : LINK_METABLOCK_SIGNATURE : LinkMetaBlockSignatureVerification
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : REQUIRED_NUMBER_OF_LINKS : RequiredNumberOfLinksVerification
+2026-12-07T14:29:37.088Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : RULES : RulesVerification
+2026-12-07T14:29:37.097Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [step1] and should be at least [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [REQUIRE] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.RequireRuleVerification  : verify result for [REQUIRE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [DELETE] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : verify result for [DELETE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [MODIFY] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : verify result for [MODIFY] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [DISALLOW] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : verify result for [DISALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [CREATE] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : verify result for [CREATE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [MATCH] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [step1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.101Z  INFO 65 --- [           main] c.a.a.s.v.VerificationProvider           : context validity: true
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.argosnotary.argos.service.verification.VerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.StepAuthorizedKeyIdVerificationTest
+2026-12-07T14:29:37.153Z  INFO 65 --- [           main] .a.a.s.v.StepAuthorizedKeyIdVerification : LinkMetaBlock for step [null] is signed with the not authorized key [unTrustedKeyId] the linkMetaBlock will be removed from the context
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.argosnotary.argos.service.verification.StepAuthorizedKeyIdVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.ArtifactsVerificationContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.argosnotary.argos.service.verification.ArtifactsVerificationContextTest
+[INFO] Running com.argosnotary.argos.service.verification.LayoutMetaBlockSignatureVerificationTest
+2026-12-07T14:29:37.184Z  INFO 65 --- [           main] s.v.LayoutMetaBlockSignatureVerification : failed LayoutMetaBlockSignatureVerification
+2026-12-07T14:29:37.262Z  INFO 65 --- [           main] s.v.LayoutMetaBlockSignatureVerification : failed LayoutMetaBlockSignatureVerification
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in com.argosnotary.argos.service.verification.LayoutMetaBlockSignatureVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.VerificationContextsProviderTest
+2026-12-07T14:29:37.287Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 2 possible verificationContexts
+2026-12-07T14:29:37.288Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 2 possible verificationContexts
+2026-12-07T14:29:37.289Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.295Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 0 possible verificationContexts
+2026-12-07T14:29:37.296Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.298Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+2026-12-07T14:29:37.299Z  INFO 65 --- [           main] c.a.a.s.v.VerificationContextsProvider   : processExpProductsMatchRules resulted in: 1 possible verificationContexts
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.argosnotary.argos.service.verification.VerificationContextsProviderTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.RuleVerificationResultTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.argosnotary.argos.service.verification.rules.RuleVerificationResultTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.DisallowRuleVerificationTest
+2026-12-07T14:29:37.346Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : verify result for [DISALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.347Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : On rule type [DISALLOW] not consumed artifact: [artifact]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.argosnotary.argos.service.verification.rules.DisallowRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.RuleVerificationContextTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.argosnotary.argos.service.verification.rules.RuleVerificationContextTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.ModifyRuleVerificationTest
+2026-12-07T14:29:37.368Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : On rule type [MODIFY] not consumed artifact: [Artifact(uri=uri, hash=productHash)]
+2026-12-07T14:29:37.369Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : On rule type [MODIFY] not consumed artifact: [Artifact(uri=uri, hash=productHash)]
+2026-12-07T14:29:37.369Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : verify result for [MODIFY] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.370Z  INFO 65 --- [           main] c.a.a.s.v.rules.ModifyRuleVerification   : verify result for [MODIFY] rule was valid, number of consumed artifacts [1]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.argosnotary.argos.service.verification.rules.ModifyRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.AllowRuleVerificationTest
+2026-12-07T14:29:37.371Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.372Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.verification.rules.AllowRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.DeleteRuleVerificationTest
+2026-12-07T14:29:37.374Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : On rule type [DELETE] not consumed artifact: [artifact]
+2026-12-07T14:29:37.374Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : On rule type [DELETE] not consumed artifact: [artifact]
+2026-12-07T14:29:37.375Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : verify result for [DELETE] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.375Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : verify result for [DELETE] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.376Z  INFO 65 --- [           main] c.a.a.s.v.rules.DeleteRuleVerification   : verify result for [DELETE] rule was valid, number of consumed artifacts [1]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.argosnotary.argos.service.verification.rules.DeleteRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.CreateRuleVerificationTest
+2026-12-07T14:29:37.378Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : verify result for [CREATE] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.380Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : On rule type [CREATE] not consumed artifact: [artifact]
+2026-12-07T14:29:37.380Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : verify result for [CREATE] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.381Z  INFO 65 --- [           main] c.a.a.s.v.rules.CreateRuleVerification   : On rule type [CREATE] not consumed artifact: [artifact]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.argosnotary.argos.service.verification.rules.CreateRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.RequireRuleVerificationTest
+2026-12-07T14:29:37.383Z  INFO 65 --- [           main] c.a.a.s.v.rules.RequireRuleVerification  : verify result for [REQUIRE] rule was valid, number of consumed artifacts [1]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.verification.rules.RequireRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.CreateOrModifyRuleVerificationTest
+2026-12-07T14:29:37.386Z  INFO 65 --- [           main] a.a.s.v.r.CreateOrModifyRuleVerification : verify result for [CREATE_OR_MODIFY] rule was valid, number of consumed artifacts [3]
+2026-12-07T14:29:37.387Z  INFO 65 --- [           main] a.a.s.v.r.CreateOrModifyRuleVerification : verify result for [CREATE_OR_MODIFY] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.388Z  INFO 65 --- [           main] a.a.s.v.r.CreateOrModifyRuleVerification : On rule type [CREATE_OR_MODIFY] not consumed artifact: [Artifact(uri=artifactUri, hash=artifactHash)]
+2026-12-07T14:29:37.388Z  INFO 65 --- [           main] a.a.s.v.r.CreateOrModifyRuleVerification : verify result for [CREATE_OR_MODIFY] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.389Z  INFO 65 --- [           main] a.a.s.v.r.CreateOrModifyRuleVerification : On rule type [CREATE_OR_MODIFY] not consumed artifact: [Artifact(uri=artifactUri, hash=artifactHash)]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.argosnotary.argos.service.verification.rules.CreateOrModifyRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.rules.MatchRuleVerificationTest
+2026-12-07T14:29:37.452Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.453Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.454Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=cool.jar, hash=hash)]
+2026-12-07T14:29:37.455Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.456Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.457Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=cool.jar, hash=hash)]
+2026-12-07T14:29:37.457Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.458Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.459Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=src/cool.jar, hash=hash)]
+2026-12-07T14:29:37.460Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=src/cool.jar, hash=hash)]
+2026-12-07T14:29:37.460Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : verify result for [MATCH] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.461Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=src/cool.jar, hash=hash)]
+2026-12-07T14:29:37.461Z  INFO 65 --- [           main] c.a.a.s.v.rules.MatchRuleVerification    : On rule type [MATCH] not consumed artifact: [Artifact(uri=src/cool.jar, hash=hash)]
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.argosnotary.argos.service.verification.rules.MatchRuleVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.VerificationContextTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.verification.VerificationContextTest
+[INFO] Running com.argosnotary.argos.service.verification.RequiredNumberOfLinksVerificationTest
+2026-12-07T14:29:37.465Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [2] links for step [stepName1] and should be at least [3]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [2] links for step [stepName1] and should be at least [2]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName2] and should be at least [1]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName3] and should be at least [1]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [2] links for step [stepName1] and should be at least [1]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName2] and should be at least [1]
+2026-12-07T14:29:37.466Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName3] and should be at least [1]
+2026-12-07T14:29:37.467Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [2] links for step [stepName1] and should be at least [1]
+2026-12-07T14:29:37.467Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName2] and should be at least [1]
+2026-12-07T14:29:37.467Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [1] links for step [stepName3] and should be at least [2]
+2026-12-07T14:29:37.468Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [2] links for step [stepName1] and should be at least [1]
+2026-12-07T14:29:37.468Z  INFO 65 --- [           main] .a.s.v.RequiredNumberOfLinksVerification : [0] different link objects in metablocks for step [Step(name=stepName2, authorizedKeyIds=[], requiredNumberOfLinks=2, expectedMaterials=[], expectedProducts=[])]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.argosnotary.argos.service.verification.RequiredNumberOfLinksVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.RulesVerificationTest
+2026-12-07T14:29:37.489Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.489Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.490Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.491Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.491Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.491Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [DISALLOW] for step [stepName]
+2026-12-07T14:29:37.491Z  INFO 65 --- [           main] c.a.a.s.v.r.DisallowRuleVerification     : On rule type [DISALLOW] not consumed artifact: [Artifact(uri=artifact1, hash=hash)]
+2026-12-07T14:29:37.492Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.492Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.492Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [PRODUCTS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.492Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [1]
+2026-12-07T14:29:37.493Z ERROR 65 --- [           main] c.a.a.s.verification.RulesVerification   : rule verification [DELETE] not implemented
+2026-12-07T14:29:37.494Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : Not consumed artifact [Artifact(uri=artifact1, hash=hash)]
+2026-12-07T14:29:37.495Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : verify expected [MATERIALS] [ALLOW] for step [stepName]
+2026-12-07T14:29:37.495Z  INFO 65 --- [           main] c.a.a.s.v.rules.AllowRuleVerification    : verify result for [ALLOW] rule was valid, number of consumed artifacts [0]
+2026-12-07T14:29:37.495Z  INFO 65 --- [           main] c.a.a.s.verification.RulesVerification   : Not consumed artifact [Artifact(uri=artifact1, hash=hash)]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.argosnotary.argos.service.verification.RulesVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.ExpectedEndProductsVerificationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.argosnotary.argos.service.verification.ExpectedEndProductsVerificationTest
+[INFO] Running com.argosnotary.argos.service.verification.LinkMetaBlockSignatureVerificationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.argosnotary.argos.service.verification.LinkMetaBlockSignatureVerificationTest
+[INFO] Running com.argosnotary.argos.service.link.LinkMetaBlockServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.link.LinkMetaBlockServiceTest
+[INFO] Running com.argosnotary.argos.service.account.ClientRegistrationServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.argosnotary.argos.service.account.ClientRegistrationServiceTest
+[INFO] Running com.argosnotary.argos.service.account.AccountSecurityContextTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.account.AccountSecurityContextTest
+[INFO] Running com.argosnotary.argos.service.account.ServiceAccountServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.197 s -- in com.argosnotary.argos.service.account.ServiceAccountServiceTest
+[INFO] Running com.argosnotary.argos.service.account.PersonalAccountServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.argosnotary.argos.service.account.PersonalAccountServiceTest
+[INFO] Running com.argosnotary.argos.service.account.AccountServiceTest
+2026-12-07T14:29:38.056Z  WARN 65 --- [           main] c.a.a.s.account.AccountServiceImpl       : Unknown provider used, issuer: [%s], subject: [%s]
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.argosnotary.argos.service.account.AccountServiceTest
+[INFO] Running com.argosnotary.argos.service.account.ArgosUserDetailsTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.service.account.ArgosUserDetailsTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.OrganizationMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.argosnotary.argos.service.rest.nodes.OrganizationMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.ProjectRestServiceTest
+2026-12-07T14:29:38.369Z  INFO 65 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-07T14:29:38.369Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T14:29:38.370Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T14:29:38.419Z  WARN 65 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'projectId': Failed to convert value of type 'java.lang.String' to required type 'java.util.UUID'; Invalid UUID string: invaliduuid]
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in com.argosnotary.argos.service.rest.nodes.ProjectRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.ManagementNodeRestServiceTest
+2026-12-07T14:29:38.487Z  INFO 65 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-07T14:29:38.487Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T14:29:38.487Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T14:29:38.488Z  WARN 65 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'managementNodeId': Failed to convert value of type 'java.lang.String' to required type 'java.util.UUID'; Invalid UUID string: invaliduuid]
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.argosnotary.argos.service.rest.nodes.ManagementNodeRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.SupplyChainRestServiceTest
+2026-12-07T14:29:38.527Z  INFO 65 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-07T14:29:38.528Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T14:29:38.528Z  INFO 65 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-07T14:29:38.529Z  WARN 65 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'supplyChainId': Failed to convert value of type 'java.lang.String' to required type 'java.util.UUID'; Invalid UUID string: invaliduuid]
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.argosnotary.argos.service.rest.nodes.SupplyChainRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.OrganizationRestServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.argosnotary.argos.service.rest.nodes.OrganizationRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.ProjectMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.rest.nodes.ProjectMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.ManagementNodeMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.rest.nodes.ManagementNodeMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.nodes.SupplyChainMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.argosnotary.argos.service.rest.nodes.SupplyChainMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.RestServiceExceptionHandlerTest
+2026-12-07T14:29:38.787Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Validation Error: [message]
+2026-12-07T14:29:38.790Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Validation Error: [class RestErrorMessage {
+    field: key1
+    type: MODEL_CONSISTENCY
+    message: message1
+}]
+2026-12-07T14:29:38.790Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Validation Error: [class RestErrorMessage {
+    field: key2
+    type: MODEL_CONSISTENCY
+    message: message2
+}]
+2026-12-07T14:29:38.797Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Error: [not found]
+2026-12-07T14:29:38.798Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Error: [message]
+2026-12-07T14:29:38.799Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Validation Error: [invalid json: json exception]
+2026-12-07T14:29:38.799Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Validation Error: [bad request]
+2026-12-07T14:29:38.802Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Error: [access denied]
+2026-12-07T14:29:38.804Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : message
+
+com.argosnotary.argos.domain.ArgosError: message
+
+2026-12-07T14:29:38.809Z ERROR 65 --- [           main] c.a.a.s.r.RestServiceExceptionHandler    : Rest Error: [message]
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.231 s -- in com.argosnotary.argos.service.rest.RestServiceExceptionHandlerTest
+[INFO] Running com.argosnotary.argos.service.rest.oauthprovider.OauthProviderMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.rest.oauthprovider.OauthProviderMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.oauthprovider.OauthProviderRestServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.rest.oauthprovider.OauthProviderRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.GitContextInputValidatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.argosnotary.argos.service.rest.layout.GitContextInputValidatorTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.RestApprovalConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.argosnotary.argos.service.rest.layout.RestApprovalConfigurationTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.ApprovalConfigurationMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.argosnotary.argos.service.rest.layout.ApprovalConfigurationMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.ReleaseConfigurationMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.service.rest.layout.ReleaseConfigurationMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.RestLayoutMetaBlockTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.162 s -- in com.argosnotary.argos.service.rest.layout.RestLayoutMetaBlockTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.XLDeployContextInputValidatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.argosnotary.argos.service.rest.layout.XLDeployContextInputValidatorTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.LayoutValidatorServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in com.argosnotary.argos.service.rest.layout.LayoutValidatorServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.LayoutMetaBlockRestServiceTest
+2026-12-07T14:29:39.320Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:39.343Z  INFO 65 --- [           main] a.a.s.r.l.LayoutMetaBlockRestServiceTest : Starting LayoutMetaBlockRestServiceTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:39.343Z  INFO 65 --- [           main] a.a.s.r.l.LayoutMetaBlockRestServiceTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:39.350Z  INFO 65 --- [           main] a.a.s.r.l.LayoutMetaBlockRestServiceTest : Started LayoutMetaBlockRestServiceTest in 0.029 seconds (process running for 8.729)
+2026-12-07T14:29:39.391Z  INFO 65 --- [           main] a.a.s.r.l.LayoutMetaBlockRestServiceImpl : createLayout for supplyChainId c4bab6e4-a6f9-4b89-9e22-a5a427adf0ec
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.argosnotary.argos.service.rest.layout.LayoutMetaBlockRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.layout.RestArtifactCollectorSpecificationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.argosnotary.argos.service.rest.layout.RestArtifactCollectorSpecificationTest
+[INFO] Running com.argosnotary.argos.service.rest.attest.AttestationMapperTest
+2026-12-07T14:29:39.490Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:39.511Z  INFO 65 --- [           main] c.a.a.s.r.attest.AttestationMapperTest   : Starting AttestationMapperTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:39.511Z  INFO 65 --- [           main] c.a.a.s.r.attest.AttestationMapperTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:39.539Z  INFO 65 --- [           main] c.a.a.s.r.attest.AttestationMapperTest   : Started AttestationMapperTest in 0.049 seconds (process running for 8.918)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.257 s -- in com.argosnotary.argos.service.rest.attest.AttestationMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.attest.RestAttestationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.argosnotary.argos.service.rest.attest.RestAttestationTest
+[INFO] Running com.argosnotary.argos.service.rest.attest.AttestationRestServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.280 s -- in com.argosnotary.argos.service.rest.attest.AttestationRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.roles.RoleAssignmentMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.argosnotary.argos.service.rest.roles.RoleAssignmentMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.roles.RoleAssignmentRestServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.rest.roles.RoleAssignmentRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.release.ReleaseResultMapperTest
+2026-12-07T14:29:40.057Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:40.078Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseResultMapperTest      : Starting ReleaseResultMapperTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:40.078Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseResultMapperTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:40.085Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseResultMapperTest      : Started ReleaseResultMapperTest in 0.029 seconds (process running for 9.465)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.argosnotary.argos.service.rest.release.ReleaseResultMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.release.ReleaseRestServiceTest
+2026-12-07T14:29:40.093Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:40.107Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseRestServiceTest       : Starting ReleaseRestServiceTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:40.108Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseRestServiceTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:40.114Z  INFO 65 --- [           main] c.a.a.s.r.r.ReleaseRestServiceTest       : Started ReleaseRestServiceTest in 0.021 seconds (process running for 9.494)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.argosnotary.argos.service.rest.release.ReleaseRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.ArtifactMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.service.rest.ArtifactMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.MethodArgumentTypeMismatchExceptionHandlerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.rest.MethodArgumentTypeMismatchExceptionHandlerTest
+[INFO] Running com.argosnotary.argos.service.rest.verification.VerificationRestServiceTest
+2026-12-07T14:29:40.190Z  INFO 65 --- [           main] c.a.a.s.r.v.VerificationRestServiceImpl  : Verification request for paths [[path]] and hashes [[hash]].
+2026-12-07T14:29:40.190Z  INFO 65 --- [           main] c.a.a.s.r.v.VerificationRestServiceImpl  : Verify result [true] for paths [[path]] and hashes [[hash]].
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.argosnotary.argos.service.rest.verification.VerificationRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.verification.VerificationResultMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.service.rest.verification.VerificationResultMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.link.LinkMetaBlockRestServiceTest
+2026-12-07T14:29:40.253Z  INFO 65 --- [           main] c.a.a.s.r.l.LinkMetaBlockRestServiceImpl : createLink supplyChainId : 7a5658f2-e511-4183-a816-7f3c98ddf834
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.argosnotary.argos.service.rest.link.LinkMetaBlockRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.link.RestLinkMetaBlockTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.argosnotary.argos.service.rest.link.RestLinkMetaBlockTest
+[INFO] Running com.argosnotary.argos.service.rest.link.LinkMetaBlockMapperTest
+2026-12-07T14:29:40.295Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:40.317Z  INFO 65 --- [           main] c.a.a.s.r.link.LinkMetaBlockMapperTest   : Starting LinkMetaBlockMapperTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:40.317Z  INFO 65 --- [           main] c.a.a.s.r.link.LinkMetaBlockMapperTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:40.322Z  INFO 65 --- [           main] c.a.a.s.r.link.LinkMetaBlockMapperTest   : Started LinkMetaBlockMapperTest in 0.027 seconds (process running for 9.702)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.argosnotary.argos.service.rest.link.LinkMetaBlockMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.KeyPairMaperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.argosnotary.argos.service.rest.KeyPairMaperTest
+[INFO] Running com.argosnotary.argos.service.rest.account.ServiceAccountRestServiceTest
+2026-12-07T14:29:40.352Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:40.370Z  INFO 65 --- [           main] .a.a.s.r.a.ServiceAccountRestServiceTest : Starting ServiceAccountRestServiceTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:40.370Z  INFO 65 --- [           main] .a.a.s.r.a.ServiceAccountRestServiceTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:40.374Z  INFO 65 --- [           main] .a.a.s.r.a.ServiceAccountRestServiceTest : Started ServiceAccountRestServiceTest in 0.023 seconds (process running for 9.754)
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in com.argosnotary.argos.service.rest.account.ServiceAccountRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.account.PersonalAccountMapperTest
+2026-12-07T14:29:40.552Z  INFO 65 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-07T14:29:40.569Z  INFO 65 --- [           main] c.a.a.s.r.a.PersonalAccountMapperTest    : Starting PersonalAccountMapperTest using Java 21.0.10 with PID 65 (started by ferryman in /work)
+2026-12-07T14:29:40.570Z  INFO 65 --- [           main] c.a.a.s.r.a.PersonalAccountMapperTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T14:29:40.576Z  INFO 65 --- [           main] c.a.a.s.r.a.PersonalAccountMapperTest    : Started PersonalAccountMapperTest in 0.023 seconds (process running for 9.955)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.argosnotary.argos.service.rest.account.PersonalAccountMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.account.PersonalAccountRestServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in com.argosnotary.argos.service.rest.account.PersonalAccountRestServiceTest
+[INFO] Running com.argosnotary.argos.service.rest.account.ServiceAccountMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.argosnotary.argos.service.rest.account.ServiceAccountMapperTest
+[INFO] Running com.argosnotary.argos.service.rest.RestServiceDefaultExceptionHandlerTest
+2026-12-07T14:29:40.697Z ERROR 65 --- [           main] ExceptionHandler                         : error
+
+java.lang.RuntimeException: error
+	at com.argosnotary.argos.service.rest.RestServiceDefaultExceptionHandlerTest.handleRuntimeException(RestServiceDefaultExceptionHandlerTest.java:40) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.4.jar:3.5.4]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.4.jar:3.5.4]
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.service.rest.RestServiceDefaultExceptionHandlerTest
+[INFO] Running com.argosnotary.argos.service.auditlog.AuditLogAdvisorTest
+2026-12-07T14:29:40.755Z  INFO 65 --- [           main] argos.AuditLog                           : AuditLog: null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.argosnotary.argos.service.auditlog.AuditLogAdvisorTest
+[INFO] Running com.argosnotary.argos.domain.crypto.signing.SignatureValidatorTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.argosnotary.argos.domain.crypto.signing.SignatureValidatorTest
+[INFO] Running com.argosnotary.argos.domain.crypto.signing.SignatureAlgorithmTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.domain.crypto.signing.SignatureAlgorithmTest
+[INFO] Running com.argosnotary.argos.domain.crypto.signing.JsonSigningSerializerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.argosnotary.argos.domain.crypto.signing.JsonSigningSerializerTest
+[INFO] Running com.argosnotary.argos.domain.crypto.signing.ClonerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.crypto.signing.ClonerTest
+[INFO] Running com.argosnotary.argos.domain.crypto.signing.SignerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.argosnotary.argos.domain.crypto.signing.SignerTest
+[INFO] Running com.argosnotary.argos.domain.crypto.HashAlgorithmTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.crypto.HashAlgorithmTest
+[INFO] Running com.argosnotary.argos.domain.crypto.SignatureTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.domain.crypto.SignatureTest
+[INFO] Running com.argosnotary.argos.domain.crypto.KeyPairTest
+id:           bd12a22339ff8d3bfde9d95374e19f4aacefa6fe1ef97e228f3319a02d7d5524
+encryptedKey: MIG5MFUGCSqGSIb3DQEFDTBIMCcGCSqGSIb3DQEFDDAaBBQMkdho9yDR6a5D/j3b6B6KxISc4AICCAAwHQYJYIZIAWUDBAEqBBD9eKq8149ep8NC9GktqR+IBGABTL4ccf5vK4DfhO1/gG42fRrsviVmTgsq0a65OoC9Xon5Jcz8k6Zxv7zxQ6zNetW6SU7MlThf8/7PwBoRJ/7YXUfjmJxZxyibzPzXAVwRcvInF8IoAhKpiyJNJ0z1iX8=
+publicKey:    MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEUkzx4bXEVFr7G70/EzNM/GERK5pgwYTQQM013eTqSvOImKjiPWRv5xggK07EE9ESZyyco7XzLtgbXTlBtuA7mJ5PYLzar2JALVEbZoDIgZShVeowL1JX9v5FYb55FLER
+{
+  "keyId": "bd12a22339ff8d3bfde9d95374e19f4aacefa6fe1ef97e228f3319a02d7d5524",
+  "pub": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEUkzx4bXEVFr7G70/EzNM/GERK5pgwYTQQM013eTqSvOImKjiPWRv5xggK07EE9ESZyyco7XzLtgbXTlBtuA7mJ5PYLzar2JALVEbZoDIgZShVeowL1JX9v5FYb55FLER",
+  "encryptedPrivateKey": "MIG5MFUGCSqGSIb3DQEFDTBIMCcGCSqGSIb3DQEFDDAaBBQMkdho9yDR6a5D/j3b6B6KxISc4AICCAAwHQYJYIZIAWUDBAEqBBD9eKq8149ep8NC9GktqR+IBGABTL4ccf5vK4DfhO1/gG42fRrsviVmTgsq0a65OoC9Xon5Jcz8k6Zxv7zxQ6zNetW6SU7MlThf8/7PwBoRJ/7YXUfjmJxZxyibzPzXAVwRcvInF8IoAhKpiyJNJ0z1iX8=",
+  "passphrase": "test"
+}
+signature: MzA2NjAyMzEwMGFlZTNjMmMwZTc5MWVkMGMxYmMxZTg4YzQxYWQ0NWI4ZDQ1NGFiMDEyYzkxYmE2ZWU3MzFkNGZhZmFmOTc3OGU3N2IzOGVlZmE4YzdhZGY2Y2Y3NjI4ZWNiMjQ1OTBhZjAyMzEwMGI4ZDMyYzdmMTQzYTg5ZWVhNWQyODE0Y2Y1MmE4NDdmMDliZDc3ZmJmNTZkNDBkYmMzODlmZDdhYzgzNmNlZWM0OWVlM2YwNDlkYTVlNzQ3NDFiNWJmNjYyZDZmMDBiNw==
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.argosnotary.argos.domain.crypto.KeyPairTest
+[INFO] Running com.argosnotary.argos.domain.crypto.KeyIdProviderImplTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.argosnotary.argos.domain.crypto.KeyIdProviderImplTest
+[INFO] Running com.argosnotary.argos.domain.nodes.TreeNodeTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.argosnotary.argos.domain.nodes.TreeNodeTest
+[INFO] Running com.argosnotary.argos.domain.nodes.ProjectTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.argosnotary.argos.domain.nodes.ProjectTest
+[INFO] Running com.argosnotary.argos.domain.nodes.OrganizationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.nodes.OrganizationTest
+[INFO] Running com.argosnotary.argos.domain.nodes.SupplyChainTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.argosnotary.argos.domain.nodes.SupplyChainTest
+[INFO] Running com.argosnotary.argos.domain.nodes.NodeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.argosnotary.argos.domain.nodes.NodeTest
+[INFO] Running com.argosnotary.argos.domain.ArgosErrorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.domain.ArgosErrorTest
+[INFO] Running com.argosnotary.argos.domain.layout.rule.MatchRuleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.layout.rule.MatchRuleTest
+[INFO] Running com.argosnotary.argos.domain.attest.predicate.provenance.BuilderTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.attest.predicate.provenance.BuilderTest
+[INFO] Running com.argosnotary.argos.domain.attest.predicate.provenance.RunDetailsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.attest.predicate.provenance.RunDetailsTest
+[INFO] Running com.argosnotary.argos.domain.attest.predicate.provenance.ProvenanceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.attest.predicate.provenance.ProvenanceTest
+[INFO] Running com.argosnotary.argos.domain.attest.predicate.provenance.BuildDefinitionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.attest.predicate.provenance.BuildDefinitionTest
+[INFO] Running com.argosnotary.argos.domain.attest.AttestationDataTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.argosnotary.argos.domain.attest.AttestationDataTest
+[INFO] Running com.argosnotary.argos.domain.attest.InTotoStatementTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.argosnotary.argos.domain.attest.InTotoStatementTest
+[INFO] Running com.argosnotary.argos.domain.attest.ResourceDescriptorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.argosnotary.argos.domain.attest.ResourceDescriptorTest
+[INFO] Running com.argosnotary.argos.domain.attest.ArgosDigestTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.attest.ArgosDigestTest
+[INFO] Running com.argosnotary.argos.domain.release.ReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.argosnotary.argos.domain.release.ReleaseTest
+[INFO] Running com.argosnotary.argos.domain.account.ServiceAccountTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.argosnotary.argos.domain.account.ServiceAccountTest
+[INFO] Running com.argosnotary.argos.domain.account.PersonalAccountTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.argosnotary.argos.domain.account.PersonalAccountTest
+[INFO] Running com.argosnotary.argos.domain.permission.RoleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.argosnotary.argos.domain.permission.RoleTest
+[INFO] Running com.argosnotary.argos.domain.permission.RoleAssignmentTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.argosnotary.argos.domain.permission.RoleAssignmentTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 581, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ argos-service ---
+[INFO] Building jar: /work/target/argos-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ argos-service ---
+[INFO] Replacing main artifact /work/target/argos-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /work/target/argos-service-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (report) @ argos-service ---
+[INFO] Loading execution data file /work/target/jacoco.exec
+[INFO] Analyzed bundle 'argos-service' with 138 classes
+[INFO] 
+[INFO] --- license:5.0.0:check (default) @ argos-service ---
+[INFO] Checking licenses...
+[WARNING] Unknown file extension: /work/lombok.config
+[WARNING] Unknown file extension: /work/NOTICE
+[WARNING] Unknown file extension: /work/src/test/resources/publickey
+[WARNING] Unable to find a comment style definition for some files. You may want to add a custom mapping for the relevant file extensions.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.734 s
+[INFO] Finished at: 2026-12-07T14:29:45Z
+[INFO] ------------------------------------------------------------------------

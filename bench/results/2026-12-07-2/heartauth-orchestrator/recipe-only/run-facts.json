@@ -1,0 +1,182 @@
+{
+  "runId" : "20261207-143025-927d",
+  "projectPath" : "",
+  "branch" : "ferryman/boot4",
+  "fromVersion" : "3.5.7",
+  "toVersion" : "4.2.0",
+  "testsBefore" : {
+    "testsRun" : 173,
+    "failures" : 0,
+    "errors" : 0,
+    "skipped" : 0
+  },
+  "testsAfter" : null,
+  "recipeChanges" : [ {
+    "path" : "pom.xml",
+    "added" : 41,
+    "deleted" : 27,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/challenges/api/FlowStatus.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/challenges/app/handlers/CompleteChallengeHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/firebase/infrastructure/messaging/sender/FirebaseSenderImpl.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/api/FlowStatus.java",
+    "added" : 1,
+    "deleted" : 0,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/security/api/DecryptJweCmd.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandler.java",
+    "added" : 1,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/main/resources/application.yml",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java",
+    "added" : 5,
+    "deleted" : 5,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java",
+    "added" : 0,
+    "deleted" : 1,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java",
+    "added" : 2,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java",
+    "added" : 3,
+    "deleted" : 6,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java",
+    "added" : 0,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java",
+    "added" : 3,
+    "deleted" : 2,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java",
+    "added" : 4,
+    "deleted" : 3,
+    "binary" : false
+  }, {
+    "path" : "src/test/java/test/config/TestPostgresConfig.java",
+    "added" : 3,
+    "deleted" : 3,
+    "binary" : false
+  } ],
+  "formatterChanges" : [ ],
+  "securityFiles" : [ "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationConverter.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProvider.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationToken.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminSecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/mobile/MobileConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationConverter.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationProvider.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationToken.java", "src/main/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantSecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminController.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileController.java", "src/main/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantController.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CreatePairingHandler.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapper.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/utils/QrClaimsProvider.java", "src/main/java/knemognition/heartauth/orchestrator/pairings/app/utils/QrDecoder.java", "src/main/java/knemognition/heartauth/orchestrator/security/config/SecurityConfig.java", "src/main/java/knemognition/heartauth/orchestrator/security/config/jwt/JwtConfig.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationConverterTest.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java", "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/tenant/TenantApiKeyAuthenticationProviderTest.java", "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CreatePairingHandlerTest.java", "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java", "src/test/java/knemognition/heartauth/orchestrator/security/SecurityJwtIntegrationTest.java" ],
+  "outcome" : "BLOCKED",
+  "stopReason" : "recipe-only: the errors left need the fix loop",
+  "blocked" : [ ],
+  "environment" : [ ],
+  "errorsLeft" : 2,
+  "recipeTestChecks" : [ {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/OrchestratorApplicationTests.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/interceptors/admin/AdminApiKeyAuthenticationProviderTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/AdminControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/MobileControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/api/rest/v1/TenantControllerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/firebase/infrastructure/sender/FirebaseSenderImplTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/CompletePairingHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/handlers/InitPairingHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/pairings/app/mappers/PairingsMapperTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/knemognition/heartauth/orchestrator/security/app/handlers/DecryptJweHandlerTest.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  }, {
+    "file" : "src/test/java/test/config/TestPostgresConfig.java",
+    "status" : "UNCHANGED",
+    "finding" : ""
+  } ]
+}

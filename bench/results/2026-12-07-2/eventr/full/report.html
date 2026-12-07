@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferryman migration report</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --line: #d1d9e0;
+  --code: #f6f8fa; --accent: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --line: #3d444d; --code: #151b23;
+    --accent: #4493f8; } }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.8em; margin: 0 0 16px; }
+h2 { font-size: 1.3em; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05em; margin: 20px 0 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: 8px 0 16px; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
+th { background: var(--code); }
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0 16px; }
+em { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Ferryman migration report</h1>
+<p><strong>Outcome: PARTIAL</strong>: Spring Boot 3.5.9 to 4.2.0 on branch <code>ferryman/boot4</code> (every remaining error is blocked or reported).</p>
+<h2>Summary</h2>
+<p>This upgrade from Spring Boot 3.5.9 to 4.2.0 ended PARTIAL: the run stopped because every remaining error is blocked or reported, three errors are still left, and the test suite was not run afterwards (104 tests passed before). Most of the work came from the recipe, which changed 7 files including <code>pom.xml</code>. Two compile fixes were also kept in <code>FixtureDataLoader.kt</code>. The first makes the <code>CommandLineRunner.run</code> override take non-null <code>vararg String</code> to match Boot 4&#39;s JSpecify annotations. The second builds the tag lists by index, because Jackson 3&#39;s <code>JsonNode</code> no longer maps to a list of strings. The most important thing to check is <code>UserFixtureTest.kt:46</code>, which still fails to compile and needs the blocked change applied by hand. Until it and the other remaining errors are fixed, nothing on <code>ferryman/boot4</code> has been verified by tests.</p>
+<p>Worth a second look:</p>
+<ul>
+<li>The Jackson 3 fix in <code>FixtureDataLoader.kt</code> took two attempts and touches both tag lines (94 and 181), so confirm both produce the same list as before.</li>
+<li>The recipe edited <code>FileUploadControllerTest.kt</code> and <code>application-test.yml</code>, and no test run has exercised those changes yet.</li>
+</ul>
+<h2>Look closely</h2>
+<p>Read these changes line by line before merging.</p>
+<h3>pom.xml</h3>
+<p>Dependency and build changes.</p>
+<ul>
+<li><code>pom.xml</code>: recipe</li>
+</ul>
+<h3>Test file</h3>
+<p>Check that every test still checks what it did before.</p>
+<ul>
+<li><code>src/test/kotlin/com/eventr/config/UserFixtureTest.kt</code>: recipe</li>
+<li><code>src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt</code>: recipe</li>
+<li><code>src/test/resources/application-test.yml</code>: recipe</li>
+</ul>
+<h2>Decisions for you</h2>
+<ul>
+<li><input type="checkbox" disabled> <strong>COMPILE UserFixtureTest.kt:46</strong>: Kotlin test file needs a change; Ferryman can&#39;t verify Kotlin tests yet. Option: apply this change by hand: --- a/src/test/kotlin/com/eventr/config/UserFixtureTest.kt +++ b/src/test/kotlin/com/eventr/config/UserFixtureTest.kt @@ -42,7 +42,7 @@ class UserFixtureTest { assert(users.size() &gt;= 3) { &quot;Should have at least 3 test users&quot; } // Verify required users exist +        val userEmails: Set&lt;String&gt; = users.map { it[&quot;email&quot;].asString() }.toSet() assert(userEmails.contains(&quot;admin@eventr.dev&quot;)) { &quot;Should have admin user&quot; } assert(userEmails.contains(&quot;organizer@eventr.dev&quot;)) { &quot;Should have organizer user&quot; } assert(userEmails.contains(&quot;user@eventr.dev&quot;)) { &quot;Should have regular user&quot; }
+<ol>
+<li>val userEmails = users.map { it[&quot;email&quot;].asString() }.toSet()</li>
+</ol>
+</li>
+</ul>
+<h2>Tests</h2>
+<table>
+<tr><th></th><th>Before (Boot 3)</th><th>After (Boot 4)</th></tr>
+<tr><td>Executed (run minus skipped)</td><td>104</td><td>none</td></tr>
+<tr><td>Run / failures / errors / skipped</td><td>104 / 0 / 0 / 0</td><td>none</td></tr>
+</table>
+<p>The last build stopped before the tests ran.</p>
+<h2>What changed</h2>
+<table>
+<tr><th>Step</th><th>Files</th><th>Lines</th></tr>
+<tr><td>OpenRewrite recipe</td><td>7</td><td>+137 -143</td></tr>
+<tr><td>Project formatter (Stage 1b)</td><td>0</td><td>-</td></tr>
+<tr><td>Fix loop: UNKNOWN (1 patch)</td><td>1</td><td>+1 -1</td></tr>
+<tr><td>Fix loop: JACKSON_3 (1 patch)</td><td>1</td><td>+2 -2</td></tr>
+</table>
+<h3>Recipe</h3>
+<ul>
+<li><code>pom.xml</code></li>
+<li><code>src/main/kotlin/com/eventr/config/FixtureDataLoader.kt</code></li>
+<li><code>src/main/kotlin/com/eventr/controller/FileUploadController.kt</code></li>
+<li><code>src/main/resources/application-prod.properties</code></li>
+<li><code>src/test/kotlin/com/eventr/config/UserFixtureTest.kt</code></li>
+<li><code>src/test/kotlin/com/eventr/controller/FileUploadControllerTest.kt</code></li>
+<li><code>src/test/resources/application-test.yml</code></li>
+</ul>
+<h3>Kept patches</h3>
+<ol>
+<li><strong>UNKNOWN</strong> for COMPILE FixtureDataLoader.kt (model call 2, attempt 1, US$0.05)
+<ul>
+<li>Files: <code>src/main/kotlin/com/eventr/config/FixtureDataLoader.kt</code></li>
+<li>Why: Spring Boot 4 adds JSpecify null-safety annotations, so <code>CommandLineRunner.run</code> now takes non-null <code>vararg String</code>. The Kotlin override must match that signature.</li>
+</ul>
+</li>
+<li><strong>JACKSON_3</strong> for COMPILE FixtureDataLoader.kt (model call 5, attempt 2, US$0.11)
+<ul>
+<li>Files: <code>src/main/kotlin/com/eventr/config/FixtureDataLoader.kt</code></li>
+<li>Why: In Jackson 3, <code>map</code> on <code>JsonNode</code> no longer yields a list of strings. Build the list by index on both tag lines (94 and 181).</li>
+</ul>
+</li>
+</ol>
+<h2>Errors left</h2>
+<p>3 errors are still in the last build. See the decisions and environment issues above.</p>
+<h2>Model calls</h2>
+<table>
+<tr><th>Step</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>classify</td><td>3</td><td>US$0.07</td></tr>
+<tr><td>fix</td><td>4</td><td>US$0.45</td></tr>
+<tr><td>report</td><td>1</td><td>US$0.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>8</strong></td><td><strong>US$0.54</strong></td></tr>
+</table>
+<p>79092 input and 11046 output tokens.</p>
+<hr>
+<p>Run <code>20261207-143546-2cd6</code>. Every model call, with its prompt files and diff, is in <code>attempts.jsonl</code> next to this report.</p>
+</main>
+</body>
+</html>
